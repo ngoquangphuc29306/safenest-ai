@@ -1,0 +1,29 @@
+[project]
+name = "safenest-backend"
+version = "0.1.0"
+description = "SAFENEST AI - Backend API service"
+requires-python = ">=3.12,<3.13"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["app/tests", "tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501", # line too long (handled by formatter)
+]
