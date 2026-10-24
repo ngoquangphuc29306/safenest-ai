@@ -129,14 +129,18 @@ Returns `202 Accepted` when a review is newly queued, with a response containing
 For a repeated key and matching fingerprint, return the existing review/current state. For a repeated key with a different fingerprint, return `409 Conflict`.
 
 ### `GET /reviews/{review_id}`
-Returns the authenticated owner's review status and validated result when available. Do not return reports for a deleted contract.
+Returns the authenticated owner's review status and validated result via the `ContractReviewResponse` envelope schema (defined in `docs/ai/AI_INTERFACE_CONTRACT.md`).
+- Returns HTTP 200 with current review status (`queued`, `processing`, `completed`, `needs_attention`, `failed`, `cancelled`).
+- Does not return reports for a deleted contract (returns HTTP 404 or `RESOURCE_NOT_ACCESSIBLE`).
+- Report payload (`report`) is present only on terminal valid analysis states as defined in the nullability matrix below.
 
 ### `DELETE /contracts/{contract_id}`
 Canonical deletion endpoint. On acceptance:
-- Block normal access immediately.
+- Block normal reads and downloads immediately upon deletion acceptance. Subsequent requests to `GET /contracts/{contract_id}` and `GET /reviews/{review_id}` must not expose the deleted contract or its report, even while physical deletion is pending.
+- When a request is rejected because the resource is no longer accessible, return HTTP `404 Not Found`. If the established API error-response schema includes an application-level error code, use `RESOURCE_NOT_ACCESSIBLE`. This identifier is not an HTTP status code.
 - Prevent new review creation.
 - Cancel or obsolete queued work.
-- Schedule deletion of original and derived data.
+- Schedule background physical deletion of original file, extracted OCR text, stored `result_json`, review records, and derived data according to established data retention policy.
 - Return `202 Accepted` with `deletion_request_id` and a status URL.
 
 An accepted deletion cannot be cancelled through the MVP API.
@@ -146,15 +150,16 @@ Returns deletion status to the authorized requester. It must not reveal another 
 
 ## 8. Review and deletion states
 
-Review status:
-- `queued`
-- `processing`
-- `completed`
-- `needs_attention`
-- `failed`
-- `cancelled`
+### 8.1. Review Statuses (`ReviewStatusEnum`)
+- `queued`: Request newly registered, waiting for an available background worker.
+- `processing`: Worker has claimed the job and is executing extraction, retrieval, or LLM inference.
+- `completed`: Analysis finished successfully with valid input; report payload is fully populated.
+- `needs_attention`: Analysis finished but input was unreadable or degraded, requiring user attention.
+- `failed`: Terminal failure due to unrecoverable system, pipeline, or schema error.
+- `cancelled`: Review was cancelled before completion (e.g., contract deletion requested).
 
-Job status:
+### 8.2. Job Statuses (`JobStatusEnum`)
+Worker-level execution lifecycle (stored in `review_jobs` table, strictly independent from review status):
 - `queued`
 - `running`
 - `retry_wait`
@@ -162,14 +167,56 @@ Job status:
 - `failed`
 - `cancelled`
 
-Deletion status:
+> [!NOTE]
+> A worker job can reach `succeeded` while the corresponding user-facing review reaches `needs_attention` (e.g., when the worker correctly detects an unreadable scan).
+
+### 8.3. Deletion Statuses (`DeletionStatusEnum`)
 - `accepted`
 - `processing`
 - `completed`
 - `failed`
 - `retention_exception`
 
-A successful job can result in a review status of `needs_attention` when the system correctly identifies unusable input.
+### 8.4. Status, Error Code, and Report Nullability Matrix
+
+| Review Status (`status`) | `error_code` | API `report` | Condition & Expected Client Behavior |
+|:---|:---|:---|:---|
+| `queued` | `null` | `null` | Review waiting in queue. Client continues polling. |
+| `processing` | `null` | `null` | Worker executing pipeline. Client continues polling. |
+| `completed` | `null` | Non-null (`ContractReviewReport`) | Successful validated analysis. Client stops polling and displays report. |
+| `needs_attention` (unreadable) | `DOCUMENT_UNREADABLE` | `null` | Input cannot be processed reliably. Client prompts the user to upload a clearer document. |
+| `needs_attention` (degraded) | `null` | Non-null (`ContractReviewReport`) | Partial analysis is available. `input_quality="degraded"`. Risk level is determined from available evidence; use `undetermined` only when evidence is insufficient. |
+| `failed` | Non-null standardized error code | `null` | Unrecoverable processing failure. Client displays a safe error message and offers retry when supported. |
+| `cancelled` | `REVIEW_CANCELLED` | `null` | Review was cancelled, for example because contract deletion was requested. Client terminates polling and clears the displayed review data. |
+
+The standardized error codes for `failed` are:
+- `SCHEMA_VALIDATION_FAILED`: Candidate output remains invalid after the permitted retry.
+- `LLM_TIMEOUT`: LLM processing times out and cannot be recovered under the configured retry policy.
+- `PIPELINE_ERROR`: An unrecoverable pipeline error not covered by a more specific error code.
+
+`DOCUMENT_UNREADABLE` applies to unreadable `needs_attention` reviews. `REVIEW_CANCELLED` applies to cancelled reviews.
+
+`error_code` is an application-level error identifier, not an HTTP status code. The API must use the HTTP status and error-response structure defined in Section 9 for HTTP errors. It must not expose internal stack traces, provider credentials, raw prompts, or sensitive contract content in error responses.
+
+When deletion is accepted, access to the deleted contract and its review report must be blocked immediately, regardless of the progress of physical deletion.
+
+### 8.5. Report Payload Enums and Approved Contract Limits
+
+When `report` is non-null (`ContractReviewReport`), it adheres to the following confirmed enums and approved project contract limits:
+
+- **Enums:**
+  - `overall_risk_level` (overall report level): `high`, `medium`, `low`, `undetermined`.  
+    *Semantics:* Mandatory `undetermined` when available evidence is insufficient to evaluate risk reliably. Degraded input quality or limitations do not automatically force `undetermined` if sufficient evidence exists. Never default to `low` merely because information is missing.
+  - `severity` (individual finding level): `high`, `medium`, `low`, `informational`. Strictly distinct from `overall_risk_level`.
+  - `category` (finding level): `deposit`, `termination`, `rent_and_fees`, `repair_and_damages`, `party_obligations`, `contract_term`, `unusual_clause`, `other`.
+  - `quote_status` (quote level): `verified` (matched without meaning-altering discrepancy), `uncertain` (cannot verify with certainty due to noisy/degraded OCR; never label `unavailable` just because OCR is poor), `unavailable` (clause/content is definitively absent from retrievable contract text after checking). When `unavailable`, quote `text` is strictly `null` or `""`.
+  - `input_quality` (report level): `acceptable`, `degraded`, `unreadable`.
+
+- **Approved Output Limits:**
+  - *Report-level:* Maximum 30 findings; document summary 10–1,000 characters; overall report summary 20–1,500 characters.
+  - *Finding-level:* Title 5–200 characters; explanation 20–2,000 characters; maximum 5 legal references; maximum 5 questions; maximum 5 suggested actions.
+  - *Item-level:* Each question or suggested action maximum 300 characters; quoted contract text maximum 1,000 characters.
+  - **Finding count enforcement:** A report may contain at most 30 findings. If an LLM candidate exceeds this limit, the backend rejects it and requests regeneration at most once, with an explicit instruction to remain within the limit. Automated truncation or silent dropping of findings is prohibited. If the regenerated candidate still exceeds the limit, it must not be persisted to `contract_reviews.result_json`. The review transitions to `failed` with `error_code="SCHEMA_VALIDATION_FAILED"` and `report=null`.
 
 ## 9. Standard HTTP status codes
 

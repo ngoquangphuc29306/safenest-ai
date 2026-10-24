@@ -61,14 +61,21 @@ All criteria must be verified by automated tests, documented manual tests, or bo
 - AC-AI-03: Same key with a different fingerprint returns `409`.
 - AC-AI-04: Retrying a completed HTTP request does not start another analysis.
 - AC-AI-05: Review status and job status are stored and transitioned independently.
-- AC-AI-06: The backend rejects output with an unsupported schema version, invalid enum, mismatched review ID, or invalid source reference.
-- AC-AI-07: Every verified legal reference maps to an actual corpus document and valid clause metadata.
-- AC-AI-08: Unsupported legal references and fabricated quotations are not displayed as verified facts.
+- AC-AI-06: The backend rejects output with an unsupported schema version, invalid enum, unexpected extra fields (`extra="forbid"`), mismatched review ID, or invalid source reference.
+- AC-AI-07: Every verified legal reference maps to an actual active corpus document (`legal_documents.legal_status = 'verified_active'`) and valid clause metadata.
+- AC-AI-08: Unsupported legal references and fabricated quotations are not displayed as verified facts. When `quote_status == "unavailable"`, quote `text` is strictly null or empty string `""`.
 - AC-AI-09: Low-quality OCR is surfaced as degraded/unreadable input or `needs_attention`.
 - AC-AI-10: Missing legal retrieval results produce an explicit limitation, not a fabricated citation.
 - AC-AI-11: Reports do not claim a definitive legal conclusion.
 - AC-AI-12: Provider/model identifiers and corpus version can be traced for each report.
 - AC-AI-13: Provider errors, rate limits, schema failures, and permanent input errors follow the documented retry classification.
+- AC-AI-14: Three-Tier schema separation and status-nullability invariant: `ContractReviewResponse.report` is strictly `null` for `queued`, `processing`, `failed`, `cancelled`, and unreadable `needs_attention` (with `error_code="DOCUMENT_UNREADABLE"`); it is strictly non-null for `completed` and degraded `needs_attention` (with `input_quality="degraded"` and `overall_risk_level` evaluated from available evidence).
+- AC-AI-15: Quote verification and status distinctions: A string-similarity match score (e.g., $\ge 90\%$) serves solely as a retrieval heuristic; any substantive discrepancy involving monetary amounts, dates, party names, negation qualifiers (e.g., 'không', 'chưa'), or meaning-altering text strictly prevents `quote_status="verified"` and requires `uncertain`. Noisy or degraded OCR must be marked `uncertain`; the system must not assign `unavailable` solely because OCR quality is inadequate. When `quote_status == "unavailable"`, the clause is confirmed absent from retrievable text after proper check, and quote `text` is strictly `null` or empty string `""`.
+- AC-AI-16: Approved output limits and finding count retry enforcement: The backend validation engine strictly rejects candidate output violating approved contract limits (max 30 findings, `document_summary` 10–1,000 chars, `overall_assessment.summary` 20–1,500 chars, title 5–200 chars, explanation 20–2,000 chars, max 5 legal refs, max 5 questions, max 5 actions, each question/action max 300 chars, quote text max 1,000 chars). If candidate findings count exceeds 30, the backend rejects the candidate and triggers regeneration at most once (max 1 retry) with an explicit ceiling directive. The backend never automatically truncates or drops findings by severity. If the regenerated candidate still exceeds 30 findings, it is not persisted to `contract_reviews.result_json`.
+- AC-AI-17: Overall risk level evaluation: `overall_risk_level` strictly belongs to enum `{high, medium, low, undetermined}`. When document input is degraded, unreadable, or available evidence is insufficient to determine risk reliably, `overall_risk_level` must be evaluated as `undetermined`. Degraded quality or isolated limitations (e.g., a blurred signature page) do not automatically force `undetermined` if the remaining text provides sufficient necessary evidence. The system never defaults to `low` merely because information is missing.
+- AC-AI-18: Schema validation retry exhaustion: If an LLM candidate violates the approved schema or output limits, the backend rejects it and requests at most one regeneration. If the regenerated candidate remains invalid, the review transitions to `failed`, returns `error_code="SCHEMA_VALIDATION_FAILED"` with `report=null`, and does not persist the invalid candidate in `contract_reviews.result_json`.
+- AC-API-01: Error code consistency: Review error codes conform to the API contract. `DOCUMENT_UNREADABLE` is used for unreadable `needs_attention`; `SCHEMA_VALIDATION_FAILED`, `LLM_TIMEOUT`, and `PIPELINE_ERROR` are standardized codes for `failed`; `REVIEW_CANCELLED` is used for `cancelled`. Application error codes are not confused with HTTP status codes.
+
 
 ## AC-JOB — Worker reliability
 
@@ -82,7 +89,7 @@ All criteria must be verified by automated tests, documented manual tests, or bo
 ## AC-DEL — Deletion and retention
 
 - AC-DEL-01: Only the owner or another explicitly authorized principal can request deletion.
-- AC-DEL-02: Once deletion is accepted, normal access is blocked immediately.
+- AC-DEL-02: Once deletion is accepted, normal access is blocked immediately; any subsequent API call to `GET /contracts/{contract_id}` or `GET /reviews/{review_id}` immediately returns 404 / `RESOURCE_NOT_ACCESSIBLE` before physical cleanup completes.
 - AC-DEL-03: New reviews are rejected after deletion acceptance.
 - AC-DEL-04: A running worker cannot persist new derived output after deletion is accepted.
 - AC-DEL-05: Successful deletion covers the original, extracted text, OCR output, embeddings, reports, intermediate files, and controlled cache copies.

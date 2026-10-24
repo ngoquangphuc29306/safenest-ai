@@ -156,19 +156,21 @@ Admin emergency blocks and unblocks must be audited separately from version appr
 - `deletion_requested_at`, `deleted_at`
 - `created_at`
 
-Once deletion is accepted, normal reads/downloads and new reviews are blocked. A deletion worker retries failures and records progress without exposing sensitive content.
+Once deletion is accepted, normal reads/downloads and new reviews are blocked immediately, regardless of physical cleanup timing. A deletion worker executes physical cleanup according to the established retention policy without exposing sensitive content.
 
 ### `contract_reviews`
-- `id`, `contract_id`, `owner_id`
+- `id UUID PRIMARY KEY`, `contract_id UUID REFERENCES contracts(id)`, `owner_id UUID REFERENCES auth.users(id)`
 - `status`: `queued`, `processing`, `completed`, `needs_attention`, `failed`, `cancelled`
-- `schema_version`
-- `corpus_version`
-- `input_quality`
-- `result_json JSONB NULL`
-- `error_code NULL`
-- `created_at`, `started_at`, `completed_at`
+- `schema_version VARCHAR(20)`
+- `corpus_version VARCHAR(50)`
+- `input_quality VARCHAR(20)`: `acceptable`, `degraded`, `unreadable`
+- `result_json JSONB NULL` — Stores the validated Tier 2 `ContractReviewReport` payload (conforming to `docs/ai/AI_INTERFACE_CONTRACT.md`, enforcing approved limits including max 30 findings, and containing `overall_risk_level` in `high`, `medium`, `low`, `undetermined`). Raw OCR text and unvalidated LLM output are strictly forbidden here; raw extracted text resides exclusively in `contract_extractions` or private object storage. When status is `queued`, `processing`, `failed`, `cancelled`, or unreadable `needs_attention`, this field is `NULL`.
+- `error_code VARCHAR(50) NULL` — Safe error identifier (e.g. `DOCUMENT_UNREADABLE`; standardized enum catalog for `failed`/`cancelled` is tracked as `NEEDS DECISION`).
+- `created_at TIMESTAMPTZ`, `started_at TIMESTAMPTZ NULL`, `completed_at TIMESTAMPTZ NULL`
 
-A report is visible only to its owner, subject to deletion state.
+Constraints & Indexes:
+- Fast query indexing on `(owner_id, created_at)` and `(contract_id, created_at)`.
+- A report is visible only to its owner, subject to deletion state. If contract deletion is requested, access is immediately blocked before physical cleanup begins.
 
 ### `review_jobs`
 - `id`
@@ -180,7 +182,7 @@ A report is visible only to its owner, subject to deletion state.
 - `last_error_code NULL`
 - `created_at`, `updated_at`
 
-Use atomic job claiming, for example `FOR UPDATE SKIP LOCKED` within a short transaction. Commit the claim before external calls. Use leases/heartbeats or equivalent recovery semantics for abandoned jobs.
+Use atomic job claiming, for example `FOR UPDATE SKIP LOCKED` within a short transaction. Commit the claim before external calls. Workers must re-check contract deletion state immediately before persisting results to avoid recreating data after deletion acceptance. Use leases/heartbeats or equivalent recovery semantics for abandoned jobs.
 
 ### `idempotency_keys`
 - `id`

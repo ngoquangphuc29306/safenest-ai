@@ -40,19 +40,19 @@ Job state, safe error codes, audit events, deletion requests, and aggregate metr
 
 ### Stage 1 — Acceptance
 When an authorized owner requests deletion:
-- Create a deletion request.
+- Create a deletion request (`data_deletion_requests`).
 - Mark the contract `deletion_requested`.
-- Block normal reads/downloads immediately.
-- Reject new reviews.
+- Block normal reads/downloads immediately; any API call to `GET /contracts/{contract_id}` or `GET /reviews/{review_id}` immediately returns 404 / `RESOURCE_NOT_ACCESSIBLE`, blocking access to `contract_reviews.result_json`. Immediate read-blocking takes effect immediately upon acceptance, independent of when physical background cleanup completes.
+- Reject new review creation.
 - Cancel or obsolete queued jobs.
 
 ### Stage 2 — Processing
 - Mark the contract as `deleting`.
-- Remove the original file.
-- Remove extracted PDF text, OCR output, and temporary files.
-- Remove embeddings and stored AI reports.
-- Remove controlled caches and redundant copies.
-- Prevent running workers from saving new output by rechecking deletion state before persistence.
+- Remove the original contract file from private Supabase Storage.
+- Purge raw extracted PDF text, OCR outputs, and extraction records in `contract_extractions` and private storage paths.
+- Purge stored AI reports (`contract_reviews.result_json`) and all associated review records in `contract_reviews` according to established retention procedures, without assuming unapproved database cascade behaviors.
+- Remove derived embeddings, temporary cache files, and intermediate analysis copies.
+- Workers must re-check contract deletion state immediately before persisting results to avoid recreating data after deletion acceptance.
 - Retry transient storage/database failures with bounded retries and operational alerts.
 
 ### Stage 3 — Completion

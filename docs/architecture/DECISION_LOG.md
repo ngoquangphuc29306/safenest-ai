@@ -128,3 +128,54 @@ Deferred:
 ## D-14 — Conflict resolution
 
 If another document conflicts with this log, this log takes precedence until an explicit decision update is approved. Implementation-specific details may extend these decisions but must not contradict them.
+
+## D-15 — Three-Tier Schema Architecture, Approved Output Limits, and Zero-Trust AI Output Boundary
+
+**Decision:** The contract-review data models and verification boundaries are strictly standardized across three tiers:
+1. `ContractReviewResponse`: HTTP polling and delivery envelope containing `review_id`, `contract_id`, `status`, `error_code`, timestamps, and the report payload.
+2. `ContractReviewReport`: Authoritative validated analysis report persisted in `contract_reviews.result_json` (JSONB).
+3. `LLMCandidateReport` / `LLMCandidateFinding`: Untrusted candidate generation schema used exclusively for LLM structured output.
+
+The Backend Worker is the sole authoritative producer of system identifiers (`review_id`, `finding_id`), quote verification assessment (`quote_status`), legal references resolved against active database records (`legal_documents` where `legal_status = 'verified_active'`), and lifecycle status. The LLM has zero authority to mark quotes as verified or mint legal references.
+
+**Approved Project Contract Limits:**
+- Report-level: Maximum 30 findings per contract review; document summary 10–1,000 characters; overall report summary 20–1,500 characters.
+- Finding-level: Finding title 5–200 characters; explanation 20–2,000 characters; maximum 5 legal references; maximum 5 questions; maximum 5 suggested actions.
+- Item-level: Each question or suggested action maximum 300 characters; quoted contract text maximum 1,000 characters.
+
+**Finding Count Enforcement and LLM Regeneration Policy (Approved in this Task):**
+- The LLM prompt must direct the model to generate at most 30 findings, prioritizing the highest-risk clauses.
+- The backend must validate finding count before accepting any candidate report.
+- If candidate output exceeds 30 findings, the backend must reject the candidate and trigger regeneration at most once (max 1 retry), with an explicit instruction to stay within the 30-finding ceiling.
+- Automated truncation or silent dropping of findings according to LLM-suggested severity is strictly prohibited.
+- If the regenerated candidate still exceeds 30 findings, the candidate must not be saved to `contract_reviews.result_json`.
+- The final terminal review status and error code when regeneration retries are exhausted is tracked as `NEEDS DECISION` under general schema failure policy.
+
+**Overall Risk Level Semantics:**
+- `overall_risk_level` enum contains exactly: `high`, `medium`, `low`, `undetermined`.
+- `undetermined` is mandatory when available evidence is insufficient to assess overall risk reliably.
+- `input_quality="degraded"` does not automatically force `overall_risk_level="undetermined"` if the remaining text provides sufficient necessary evidence.
+- Similarly, the presence of a limitation or a blurred scan page does not automatically force `undetermined`; its impact on evidence must be evaluated.
+- A contract must never default to `low` merely because information is missing or the document cannot be assessed adequately.
+- Finding severity (`high`, `medium`, `low`, `informational`) is strictly separate from overall risk level.
+
+**Quote Verification Invariant:**
+- `verified`: Quote matches source text without discrepancies that alter legal meaning. String similarity ($\ge 90\%$) is a search heuristic only, not proof of quote verification. Substantive discrepancies in monetary amounts, dates, party names, or negation (e.g., "không", "chưa") strictly disqualify a quote from `verified`.
+- `uncertain`: Quote cannot be verified with certainty due to noisy/degraded OCR or ambiguous text. The system must not assign `unavailable` merely because OCR quality is too poor to locate the quote.
+- `unavailable`: The clause or subject matter is definitively absent from retrievable contract text after checking. When `quote_status == "unavailable"`, quote `text` must be `null` or empty string `""`.
+
+**Report Nullability and Error Code Matrix:**
+- When review status is `queued`, `processing`, `failed`, `cancelled`, or unreadable `needs_attention`, the API `report` payload is `null`.
+- When review status is `completed` or degraded `needs_attention` with a usable partial analysis, the API `report` payload is non-null.
+- Unreadable `needs_attention` uses `error_code="DOCUMENT_UNREADABLE"`.
+- If LLM candidate validation still fails after the permitted regeneration retry, the review transitions to `failed`, uses `error_code="SCHEMA_VALIDATION_FAILED"`, returns `report=null`, and does not persist the invalid candidate.
+- Standardized error codes for `failed` are `SCHEMA_VALIDATION_FAILED`, `LLM_TIMEOUT`, and `PIPELINE_ERROR`. The standardized code for `cancelled` is `REVIEW_CANCELLED`.
+- Application-level error identifiers are distinct from HTTP status codes.
+
+**Rationale for Schema Failure Classification:**
+Exhausting the permitted LLM regeneration retry is treated as an unrecoverable technical processing failure, not as an input-quality issue requiring user attention. The system must not ask users to split their contracts solely because the LLM produced an invalid candidate.
+
+**Deletion Read-Blocking Invariant:**
+- Immediate read-blocking takes effect immediately upon deletion acceptance (`GET /contracts/{contract_id}` and `GET /reviews/{review_id}` return 404 / `RESOURCE_NOT_ACCESSIBLE`), independent of physical cleanup timing. Workers must re-check deletion state before persisting results.
+
+**Reason:** Eliminate structural and naming conflicts between database columns and JSON payloads; enforce strict zero-trust boundary against LLM hallucinations; provide deterministic nullability contracts and bounded memory/execution guarantees for frontend integration and automated QA.
