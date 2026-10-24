@@ -14,8 +14,8 @@ Define the contract between the AI processing pipeline, worker, database, and AP
 2. Extract embedded PDF text using PyMuPDF when appropriate.
 3. Use OCR for scanned pages or inadequate text extraction.
 4. Assess extraction quality and page coverage.
-5. Retrieve relevant passages from the versioned legal corpus.
-6. Generate structured candidate findings using the configured LLM.
+5. Pre-retrieve relevant legal passages from the versioned legal corpus using contract chunking and rule-based categorizations (e.g., deposit, termination).
+6. Generate structured candidate findings using the configured LLM by injecting both the extracted contract text and the pre-retrieved legal passages into the prompt context.
 7. Validate schema, quotations, legal source IDs, clause metadata, and output limits.
 8. Persist results only after checking that the contract remains accessible and is not being deleted.
 9. Update review and job states independently.
@@ -207,7 +207,9 @@ Used exclusively with LLM structured generation (e.g. Gemini `response_schema`).
 #### Quote Verification (`quote_status`)
 - **`verified`**: The candidate quote matches the extracted source text verbatim (or within acceptable normalization) and has no discrepancies that alter its meaning.
   > [!IMPORTANT]
-  > A string-similarity score (e.g., $\ge 90\%$) is a search heuristic only, **NOT** a sufficient condition for legal verification. Verification must rigorously account for substantive discrepancies involving monetary amounts, dates, party names, negation qualifiers (e.g., "không", "chưa"), or any meaning-changing text. If such discrepancies exist or the quote cannot be located/verified reliably, the quote CANNOT be marked `verified`.
+  > A string-similarity score (e.g., $\ge 80\%$) is a search heuristic used only for fuzzy alignment, **NOT** a sufficient condition for legal verification. 
+  > Backend verification must implement a **Critical Token Guardrail**: It must strictly extract and compare all numerical values (dates, monetary amounts, percentages) and negation qualifiers (e.g., "không", "chưa", "miễn", "trừ") between the candidate quote and the matched source text. 
+  > If the exact set of these critical tokens does not match perfectly, or if the quote cannot be located reliably, the quote CANNOT be marked `verified`. When verified successfully, the backend must overwrite the LLM's candidate text with the exact substring matched from the OCR output to ensure absolute fidelity to the source document.
 - **`uncertain`**: The text cannot be verified with certainty due to noisy/degraded OCR, ambiguous text, or insufficient evidence to confirm a match.
   > [!WARNING]
   > Never assign `unavailable` merely because OCR quality is too poor to locate the quote. If OCR is degraded or ambiguous, the quote status MUST be `uncertain`.
@@ -216,11 +218,10 @@ Used exclusively with LLM structured generation (e.g. Gemini `response_schema`).
   > When `quote_status == "unavailable"`, quote `text` MUST be `null` or empty string `""`. Backend validation MUST reject any attempt to synthesize or fabricate quote text.
 
 #### Legal References Verification
-- The LLM supplies search terms or candidate article references (`cited_law_keywords`). The LLM cannot independently establish authoritative legal citations.
-- The retrieval pipeline queries the versioned legal corpus (`legal_chunks` and `legal_documents`).
-- Legal references included in the final report must be resolved and validated by the backend against actual records in `legal_documents` where `legal_status = 'verified_active'`.
-- The active `corpus_version` must be recorded in every `LegalReference` item and the report payload.
-- If no matching verified statute exists in the corpus, `legal_references` must be empty `[]`. A finding without statutory violation must not have a fabricated legal citation.
+- The retrieval pipeline queries the versioned legal corpus (`legal_chunks` and `legal_documents`) *before* LLM generation.
+- The LLM is provided with these retrieved legal passages in its prompt and must solely select relevant references from this provided context (`cited_law_keywords` or `article_number`). The LLM is strictly prohibited from synthesizing legal citations from its parametric memory.
+- Legal references included in the candidate report must be resolved and validated by the backend against actual records in `legal_documents` where `legal_status = 'verified_active'` and match the active `corpus_version`.
+- If no matching verified statute exists in the provided context, `legal_references` must be empty `[]`. A finding without statutory violation must not have a fabricated legal citation.
 
 ### 5.6. Field Ownership and Producers
 
@@ -267,7 +268,7 @@ The following output limits are approved project contract limits and must be enf
 3. **Regeneration on over-limit (max 1 retry):** If candidate output exceeds 30 findings, the backend must reject the candidate and instruct the LLM to regenerate at most once (max 1 retry), with an explicit prompt instruction that the 30-finding ceiling cannot be exceeded.
 4. **No automated truncation:** The backend must **not** automatically truncate or drop excess findings based on LLM-suggested severity.
 5. **Persistence safeguard:** If the regenerated candidate still exceeds 30 findings, the candidate must **not** be saved to `contract_reviews.result_json`.
-6. **Failure policy classification:** Current project documentation does not yet define a finalized terminal review status/error code for exhaustion of candidate schema retries. This is formally tracked as `NEEDS DECISION` (see Section 8 and Decision Log).
+6. **Failure policy classification:** If the regenerated candidate still exceeds 30 findings or fails schema validation after the maximum allowed retry, the pipeline must permanently halt the generation job. The backend must immediately update the database states to `job.status = "failed"` and `review.status = "failed"`, and assign `error_code = "LLM_SCHEMA_EXHAUSTED"`.
 
 > [!IMPORTANT]
 > Backend validation must enforce these exact limits. No additional limits may be invented without explicit Project Lead approval.
