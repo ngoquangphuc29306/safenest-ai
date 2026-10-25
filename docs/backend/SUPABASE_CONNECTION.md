@@ -2,7 +2,21 @@
 
 **Mốc:** 1 — Cấu hình và lớp kết nối Supabase (Data API + Storage)  
 **Nhánh:** `feat/backend-db-storage`  
-**Cập nhật:** Không tạo API endpoint, không gọi dịch vụ thật, không thay đổi database từ xa.
+**Cập nhật 2026-10-25:** Người dùng đã áp dụng migration và tự xác nhận kiểm tra thật trên `safenest-ai-dev`. Không tạo API endpoint chẩn đoán công khai.
+
+## Trạng thái mốc database/storage
+
+- Người dùng đã áp dụng `backend/migrations/0001_listing_foundation.sql` lên `safenest-ai-dev`.
+  Không chạy lại migration này trên project đó.
+- Kiểm tra thật do người dùng chạy: Database `listings` **OK, 0 dòng**;
+  Storage `contracts` **tồn tại, private=True**.
+- Kết quả trên xác nhận đọc bảng và metadata bucket, chưa xác nhận SQL smoke test,
+  luồng ghi/kiểm duyệt, hành vi grants/RLS hoặc upload/download file.
+- SQL smoke test trong `backend/migrations/tests/0001_listing_foundation_smoke.sql`
+  chưa được chạy; chỉ dành cho Supabase local dùng thử, có rollback fixture.
+- Các kiểm tra Python dùng mock, không thay thế kiểm tra Supabase thật.
+
+Chi tiết schema, quyền và giới hạn xác minh: [hướng dẫn migration](../../backend/migrations/README.md).
 
 ## 1. Cấu hình cần thiết
 
@@ -34,14 +48,15 @@ Kết quả sẽ hiển thị trạng thái của:
 ### 2.2 Chạy unit test (mock, không gọi Supabase thật)
 ```powershell
 cd backend
-pytest -v
+$env:PYTHON_DOTENV_DISABLED='1'
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
 ### 2.3 Chạy linter và kiểm tra phụ thuộc
 ```powershell
 cd backend
-ruff check app
-pip check
+.\.venv\Scripts\python.exe -m ruff check app check_supabase_connection.py diagnose_supabase_storage.py
+.\.venv\Scripts\python.exe -m pip check
 ```
 
 ## 3. Phân biệt kết quả kiểm tra
@@ -49,7 +64,11 @@ pip check
 | Kết quả | Ý nghĩa | Hành động cần thiết |
 |---------|---------|---------------------|
 | `missing_config` | Thiếu `SUPABASE_URL` hoặc `SUPABASE_SERVICE_ROLE_KEY` | Điền vào `backend/.env` |
-| `missing_bucket` | Bucket không tồn tại trên Supabase | Tạo bucket trên Supabase Dashboard |
+| `missing_bucket` | Không tìm thấy bucket mục tiêu trong project/danh sách trả về | Kiểm tra hostname, tên bucket và quyền trước khi kết luận cần tạo bucket |
+| `missing_table` | Không tìm thấy bảng qua Data API | Kiểm tra project, migration và schema cache |
+| `bucket_not_private` | Bucket tồn tại nhưng public | Kiểm tra yêu cầu bảo mật bucket |
+| `auth_error` | Lỗi xác thực hoặc quyền | Kiểm tra cấu hình quyền ở backend |
+| `api_error` / `programming_error` / `unknown_error` | Lỗi API, lập trình hoặc chưa xác định | Dùng loại exception và mã/status an toàn để chẩn đoán |
 | `connection_error` | Lỗi kết nối mạng hoặc Supabase không khả dụng | Kiểm tra kết nối internet, URL, key |
 | `ok: true` | Kết nối thành công | Tiếp tục bước tiếp theo |
 
@@ -61,11 +80,10 @@ pip check
 - Không tạo endpoint chẩn đoán công khai. `check_supabase_connection.py` chỉ chạy cục bộ từ Terminal.
 - Vẫn chưa cài driver PostgreSQL trực tiếp (chỉ dùng Supabase Python client qua Data API).
 
-## 5. Việc còn cần thực hiện trên Supabase
+## 5. Phần chưa xác minh
 
-1. Tạo project Supabase (nếu chưa có).
-2. Tạo bucket private: `contracts` (hoặc tên theo `SUPABASE_PRIVATE_BUCKET`).
-3. (Tuỳ chọn) Tạo bucket public: `listing-images` (hoặc tên theo `SUPABASE_PUBLIC_BUCKET`).
-4. Tạo bảng `listings` (và các bảng khác theo `docs/architecture/DATABASE.md`) thông qua migration SQL.
-5. Cấp quyền RLS cho bảng nếu cần.
-6. Cập nhật `backend/.env` với giá trị thật (không commit).
+1. Chạy SQL smoke test trên môi trường local dùng thử, kiểm tra grants/RLS, trigger và RPC.
+2. Kiểm tra upload/download bằng backend có xác thực; chưa có bằng chứng hoạt động.
+3. Kiểm thử API đọc danh sách/chi tiết và phân quyền thực tế khi các endpoint được triển khai.
+
+Không cần tạo lại `contracts` hoặc chạy lại migration đã áp dụng chỉ để kiểm tra kết nối.

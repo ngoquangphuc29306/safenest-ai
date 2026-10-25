@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from unittest.mock import MagicMock, patch
 
+from postgrest.exceptions import APIError
+
 from check_supabase_connection import check_database
 
 
@@ -16,9 +18,7 @@ def test_check_database_missing_table(monkeypatch):
     get_supabase_settings.cache_clear()
 
     mock_client = MagicMock()
-    mock_client.table.return_value.select.return_value.limit.return_value.execute.side_effect = Exception(
-        '404: relation "nonexistent_table" does not exist'
-    )
+    mock_client.table.return_value.select.return_value.limit.return_value.execute.side_effect = APIError({"code": "42P01", "message": "private SQL"})
 
     with patch("check_supabase_connection.get_supabase_client", return_value=mock_client):
         result = check_database("nonexistent_table")
@@ -37,9 +37,7 @@ def test_check_database_auth_error(monkeypatch):
     get_supabase_settings.cache_clear()
 
     mock_client = MagicMock()
-    mock_client.table.return_value.select.return_value.limit.return_value.execute.side_effect = Exception(
-        "401 Unauthorized: invalid api key"
-    )
+    mock_client.table.return_value.select.return_value.limit.return_value.execute.side_effect = APIError({"code": "42501", "message": "private key"})
 
     with patch("check_supabase_connection.get_supabase_client", return_value=mock_client):
         result = check_database("listings")
@@ -59,7 +57,7 @@ def test_check_database_connection_error(monkeypatch):
     get_supabase_settings.cache_clear()
 
     mock_client = MagicMock()
-    mock_client.table.return_value.select.return_value.limit.return_value.execute.side_effect = Exception(
+    mock_client.table.return_value.select.return_value.limit.return_value.execute.side_effect = ConnectionError(
         "network unreachable"
     )
 

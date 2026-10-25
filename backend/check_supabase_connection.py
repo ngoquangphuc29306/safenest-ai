@@ -16,39 +16,15 @@ import sys
 
 from app.core.config import get_supabase_settings
 from app.integrations.supabase.client import get_supabase_client
+from app.integrations.supabase.errors import classify_error, error_metadata
 from app.integrations.supabase.storage import check_bucket_private
 
 # Tên bảng dùng để kiểm tra Database (có thể override bằng biến môi trường)
 DB_TABLE = os.getenv("SUPABASE_CHECK_TABLE", "listings")
 
 
-def _classify_error(exc: Exception) -> tuple[str, str]:
-    """Phân loại lỗi từ Supabase client mà không rò rỉ thông tin nhạy cảm.
-
-    Trả về (error_type, error_message_safe).
-    """
-    msg = str(exc)
-    lower = msg.lower()
-
-    # Sai quyền / xác thực
-    if any(k in lower for k in ("401", "403", "unauthorized", "forbidden", "permission", "invalid api key", "jwt")):
-        return (
-            "auth_error",
-            "Lỗi xác thực hoặc quyền truy cập Supabase. Kiểm tra SUPABASE_SERVICE_ROLE_KEY.",
-        )
-
-    # Bảng không tồn tại / không tìm thấy resource
-    if any(k in lower for k in ("404", "not found", "relation does not exist", "table", "could not find the table")):
-        return (
-            "missing_table",
-            "Không tìm thấy bảng hoặc resource trên Supabase.",
-        )
-
-    # Lỗi mạng / kết nối
-    return (
-        "connection_error",
-        f"Lỗi kết nối Supabase: {type(exc).__name__}",
-    )
+def _classify_error(exc: Exception) -> tuple[str, str, str | None]:
+    return classify_error(exc)
 
 
 def check_database(table_name: str = DB_TABLE) -> dict:
@@ -76,14 +52,17 @@ def check_database(table_name: str = DB_TABLE) -> dict:
             "row_count": len(result.data or []),
             "error": None,
             "error_type": None,
+            "error_code": None,
         }
     except Exception as exc:  # noqa: BLE001 - cần phân biệt lỗi kết nối
-        error_type, safe_message = _classify_error(exc)
+        error_type, safe_message, error_code = _classify_error(exc)
         return {
             "ok": False,
             "table": table_name,
             "error": safe_message,
             "error_type": error_type,
+            **error_metadata(exc),
+            "error_code": error_code,
         }
 
 
@@ -105,8 +84,10 @@ def main() -> int:
     if db_result["ok"]:
         print(f"Database (bảng '{db_result['table']}'): OK ({db_result['row_count']} dòng đọc được)")
     else:
+        code_part = f" (mã: {db_result['error_code']})" if db_result.get("error_code") else ""
         print(f"Database (bảng '{db_result['table']}'): LỖI - {db_result['error']}")
-        print(f"Loại lỗi: {db_result['error_type']}")
+        print(f"Loại lỗi: {db_result['error_type']}{code_part}")
+        print(f"Exception: {db_result.get('exception_type') or 'không có'}; status: {db_result.get('status_code') or 'không có'}")
 
     # 3. Storage
     print("\n--- Storage (bucket private) ---")
@@ -114,8 +95,10 @@ def main() -> int:
     if storage_result["ok"]:
         print(f"Bucket ('{storage_result['bucket']}'): tồn tại, private={storage_result['is_private']}")
     else:
+        code_part = f" (mã: {storage_result['error_code']})" if storage_result.get("error_code") else ""
         print(f"Bucket ('{storage_result['bucket']}'): LỖI - {storage_result['error']}")
-        print(f"Loại lỗi: {storage_result['error_type']}")
+        print(f"Loại lỗi: {storage_result['error_type']}{code_part}")
+        print(f"Exception: {storage_result.get('exception_type') or 'không có'}; status: {storage_result.get('status_code') or 'không có'}")
 
     print("\n--- LƯU Ý ---")
     print("- Kiểm tra bucket chưa chứng minh upload file hoạt động.")
