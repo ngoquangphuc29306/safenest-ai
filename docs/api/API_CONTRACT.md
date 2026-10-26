@@ -45,6 +45,10 @@ Requests or activates an allowed non-admin role according to backend policy. Thi
 
 ## 3. Public listing discovery
 
+Implementation proposal for query parameters, response JSON, and pagination:
+[`docs/backend/ROOMS_API.md`](../backend/ROOMS_API.md). Those details are pending team
+agreement and do not replace this MVP baseline contract.
+
 ### `GET /rooms`
 Supports validated filters such as location, rent range, area range, deposit, availability, amenities, and sort order.
 

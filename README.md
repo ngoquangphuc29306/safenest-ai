@@ -145,6 +145,9 @@ safenest-ai/
    - **Health Check:** [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
    - **Swagger UI Docs:** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
+   API đọc danh sách/chi tiết phòng và cách thử bằng Swagger:
+   [ROOMS_API.md](docs/backend/ROOMS_API.md). Chi tiết query/response là đề xuất chờ nhóm thống nhất.
+
 ---
 
 ### 5.2. Thiết lập Frontend
