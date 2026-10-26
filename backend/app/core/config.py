@@ -26,6 +26,7 @@ class SupabaseSettings:
     def __init__(self) -> None:
         self.url = os.getenv("SUPABASE_URL", "")
         self.anon_key = os.getenv("SUPABASE_ANON_KEY", "")
+        self.publishable_key = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
         self.service_role_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
         self.private_bucket = os.getenv("SUPABASE_PRIVATE_BUCKET", "")
         self.public_bucket = os.getenv("SUPABASE_PUBLIC_BUCKET", "")

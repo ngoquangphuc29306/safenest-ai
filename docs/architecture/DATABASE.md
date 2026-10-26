@@ -146,6 +146,12 @@ Admin emergency blocks and unblocks must be audited separately from version appr
 ## 5. Contract upload and review
 
 ### `contracts`
+
+Upload persistence/reconciliation implementation proposal for additional `upload_status`
+and `updated_at` fields is documented in
+[`CONTRACT_UPLOAD.md`](../backend/CONTRACT_UPLOAD.md) and migration 0002. These extensions
+are pending team agreement; they do not replace the deletion lifecycle below.
+
 - `id`
 - `owner_id`
 - `storage_path`

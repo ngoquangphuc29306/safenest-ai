@@ -148,6 +148,10 @@ safenest-ai/
    API đọc danh sách/chi tiết phòng và cách thử bằng Swagger:
    [ROOMS_API.md](docs/backend/ROOMS_API.md). Chi tiết query/response là đề xuất chờ nhóm thống nhất.
 
+   API upload hợp đồng private, migration 0002 và kết quả thử dev do người dùng xác nhận:
+   [CONTRACT_UPLOAD.md](docs/backend/CONTRACT_UPLOAD.md). Đã thử JPEG (201), thiếu token (401)
+   và văn bản giả PDF (415); giới hạn còn lại được ghi trong tài liệu.
+
 ---
 
 ### 5.2. Thiết lập Frontend

@@ -35,7 +35,11 @@ async def api_error_handler(request: Request, exc: ApiError) -> JSONResponse:
             request_id=uuid4(),
         )
     )
-    return JSONResponse(status_code=exc.status_code, content=envelope.model_dump(mode="json"))
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=envelope.model_dump(mode="json"),
+        headers={"WWW-Authenticate": "Bearer"} if exc.status_code == 401 else None,
+    )
 
 
 async def validation_error_handler(request: Request, exc: RequestValidationError) -> JSONResponse:

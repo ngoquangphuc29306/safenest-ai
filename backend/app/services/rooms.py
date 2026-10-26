@@ -3,27 +3,10 @@
 from collections import defaultdict
 from uuid import UUID
 
-import httpx
-from postgrest.exceptions import APIError
-
 from app.core.errors import ApiError
-from app.integrations.supabase.errors import error_metadata
 from app.repositories.rooms import RoomRepository
 from app.schemas.rooms import PublicRoomRecord, Room, RoomCost, RoomFilters, RoomImage, RoomPage
-
-
-def database_failure(exc: Exception) -> ApiError:
-    metadata = error_metadata(exc)
-    code = metadata["error_code"]
-    status = metadata["status_code"]
-    unavailable = (
-        isinstance(exc, (httpx.TransportError, ConnectionError, TimeoutError))
-        or (isinstance(exc, APIError) and code in {"PGRST000", "PGRST001", "PGRST002", "PGRST003"})
-        or (status is not None and int(status) >= 500)
-    )
-    if unavailable:
-        return ApiError(503, "DEPENDENCY_UNAVAILABLE", "Room data is temporarily unavailable.")
-    return ApiError(500, "INTERNAL_ERROR", "Unable to read room data.")
+from app.services.failures import database_failure
 
 
 class RoomService:

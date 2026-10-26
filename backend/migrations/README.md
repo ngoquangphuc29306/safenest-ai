@@ -1,5 +1,20 @@
 # Migration database tuần 1: danh sách và chi tiết phòng
 
+## Migration 0002 cho upload hợp đồng — người dùng đã áp dụng trên dev
+
+`0002_contract_upload.sql` chạy sau 0001 khi được duyệt: tạo contracts, metadata owner,
+upload_status theo dõi ghi dở dang, constraints/index/trigger và quyền backend có giới hạn.
+Không sửa 0001, không tạo user/bucket hoặc mở quyền đọc hợp đồng cho client. Người dùng
+đã chạy 0002 trên `safenest-ai-dev`, SQL Editor báo **Success. No rows returned**.
+Không chạy lại 0002 trên project này. Người dùng đã thử đăng nhập/chép access token,
+upload JPEG **HTTP 201**, kiểm tra metadata `upload_status=ready` và thấy `source.jpg`
+trong Storage; thiếu token **HTTP 401 / AUTHENTICATION_REQUIRED**; văn bản tên `fake.pdf`
+**HTTP 415 / UNSUPPORTED_MEDIA_TYPE**. Chưa xác minh `owner_id`, không phát sinh dữ liệu
+sau lượt thất bại, PDF/PNG hợp lệ, file rỗng/quá dung lượng hoặc toàn bộ grants/RLS.
+Agent chưa chạy SQL ở local hay từ xa. Chi tiết đề xuất schema/recovery và hướng dẫn thử tại
+[CONTRACT_UPLOAD.md](../../docs/backend/CONTRACT_UPLOAD.md). Hướng dẫn 0001 bên dưới
+chỉ áp dụng cho môi trường chưa chạy 0001, không chạy lại trên dev đã hoàn tất.
+
 ## Trạng thái triển khai được người dùng xác nhận — 2026-10-25
 
 Người dùng đã áp dụng `0001_listing_foundation.sql` lên `safenest-ai-dev`, sau đó tự
@@ -17,7 +32,7 @@ các luồng này hoạt động. Hướng dẫn áp dụng bên dưới dành c
 2. **Chỉ ở Supabase local dùng thử**, chạy `tests/0001_listing_foundation_smoke.sql` sau migration.
    Đây là bộ kiểm thử với dữ liệu giả và `ROLLBACK`, không phải migration triển khai.
 
-Chưa có migration SQL nào khác trong repo tại thời điểm bổ sung. Không dùng
+0001 là migration đầu tiên; 0002 bổ sung upload như ghi ở đầu tài liệu. Không dùng
 `IF NOT EXISTS` để che giấu schema lệch thiết kế. Nếu project đã có bảng/type/view/function
 cùng tên hoặc schema `safenest_private`, dừng và đối chiếu trước; không xóa đối tượng đang có.
 Migration có `BEGIN`/`COMMIT`; lỗi phải hủy toàn bộ transaction, không chạy tiếp từng đoạn.

@@ -119,6 +119,11 @@ Multipart upload. Accepts PDF, JPEG, and PNG up to 20 MiB. Backend validates act
 
 Returns `201 Created` after the contract resource and private file have been persisted successfully.
 
+The upload implementation proposal (exact response fields, validation safeguards,
+authentication method and partial-upload recovery) is documented in
+[`CONTRACT_UPLOAD.md`](../backend/CONTRACT_UPLOAD.md). These implementation choices
+remain pending team agreement; the endpoint, allowed formats and 20 MiB baseline above are unchanged.
+
 ### `GET /contracts`
 Lists only the caller's contracts that remain accessible.
 
