@@ -164,7 +164,7 @@ def api(monkeypatch):
             "app.integrations.supabase.contract_storage",
         ):
             monkeypatch.setattr(module + ".get_supabase_client", lambda: sdk)
-        with TestClient(app) as client:
+        with TestClient(app, client=("127.0.0.1", 50000)) as client:
             yield client, backend
     get_supabase_settings.cache_clear()
 

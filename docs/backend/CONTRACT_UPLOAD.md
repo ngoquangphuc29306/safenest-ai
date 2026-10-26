@@ -62,7 +62,15 @@ Những phần sau là **đề xuất triển khai chờ nhóm thống nhất**,
 
 ## Luồng lưu và bù trừ
 
-1. Dependency xác minh Bearer user **trước khi parse body**. Thiếu/token không hợp lệ: 401
+Trước luồng này có **IP → Auth → quota user → slot**, tất cả trước multipart.
+Rate limit dev một process: IP 60/60 giây; user đã xác minh 5/60 giây; 1 upload/user,
+2 upload/process. Vượt giới hạn trả **429 / RATE_LIMIT_EXCEEDED** và `Retry-After` dương;
+hết slot đề nghị 2 giây. Store đầy/lỗi trả 503. Cách đếm, giới hạn bộ nhớ, hủy request
+và cách thử không tạo hợp đồng tại [RATE_LIMIT.md](RATE_LIMIT.md). Restart/reload reset
+bộ đếm; chưa dùng chung giữa worker/instance và chưa kiểm thử rate limit trên cloud.
+
+1. Dependency xác minh Bearer user **trước khi parse body**, sau cửa kiểm tra IP.
+   Thiếu/token không hợp lệ trả 401 khi chưa bị chặn bởi quota IP;
    với WWW-Authenticate: Bearer; Auth outage/lỗi provider chưa xác định: 503.
 2. Parse/đếm byte, kiểm tra file rỗng (422), signature và parser. Không tin filename/MIME.
 3. Kiểm tra `SUPABASE_PRIVATE_BUCKET` bằng contracts; gọi get_bucket để xác nhận id đúng
@@ -127,7 +135,8 @@ do người dùng xác nhận. Các kết quả mong đợi khác chưa được
    trong lần kiểm tra ban đầu; dùng PDF/ảnh giả do bạn tạo.
 2. Cài requirements bằng Python .venv. Mở terminal riêng có cấu hình ứng dụng; nếu terminal
    đang bật PYTHON_DOTENV_DISABLED từ lần test, mở terminal mới cho cấu hình dotenv hoạt động.
-3. Từ backend, chạy `.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
+3. Từ backend, chạy `.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --no-proxy-headers`.
+   Reload reset quota; không dùng reload khi muốn giữ cửa sổ đếm trong lần thử rate limit.
 4. Dùng [công cụ đăng nhập tài khoản test](TEST_ACCOUNT_LOGIN.md) để chép access token
    vào clipboard, không tạo lại tài khoản. Mở http://127.0.0.1:8000/docs. Authorize bằng **access_token của user đã đăng nhập
    qua Supabase Auth**. Không dùng anon key/service key/password làm Bearer token, không
@@ -176,8 +185,8 @@ mức RAM của deployment. Chưa có đối soát tự động. Các đề xu�
 thống nhất; việc thử trên dev không tự chuyển các đề xuất thành quyết định đã duyệt.
 Thay đổi local của BACKEND_GUIDE.md được giữ nguyên và không nằm trong commit phần upload.
 
-Kết quả local ngày 2026-10-26: **191 test đạt**, gồm **47 test upload** và **31 test công cụ
-đăng nhập**; Ruff gồm
+Kết quả mốc upload/đăng nhập trước khi thêm limiter ngày 2026-10-26: **191 test đạt**,
+gồm **47 test upload** và **31 test công cụ đăng nhập**; Ruff gồm
 app/scripts/các script chẩn đoán, pip check và git diff --check đạt. Hai cảnh báo còn lại
 là Starlette deprecation và không ghi được pytest cache do quyền thư mục. Dependency
 được thêm và kiểm thử trong .venv: python-multipart 0.0.32, Pillow 13.0.0, pypdf 6.21.2.

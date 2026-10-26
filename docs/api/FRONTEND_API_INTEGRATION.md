@@ -162,7 +162,13 @@ extra parser safeguards are pending team agreement; see
 
 Handle 201 as upload persistence only; it does not start AI review. Handle 401 by
 refreshing/recovering the user session, 413 for the size limit, 415 for invalid/unsupported
-documents and 422 for an empty/missing file. 400 indicates malformed multipart or extra
+documents and 422 for an empty/missing file. For 429 / RATE_LIMIT_EXCEEDED, surface the
+safe envelope and respect the positive integer Retry-After header; a concurrency retry
+delay does not guarantee an available slot. The dev implementation limits IP requests
+before Auth, then verified-user requests and concurrent uploads before reading multipart.
+See [`RATE_LIMIT.md`](../backend/RATE_LIMIT.md); counters reset on restart/reload and are
+not shared across processes. Cross-origin CORS configuration must expose Retry-After
+without broadening the approved origins. 400 indicates malformed multipart or extra
 fields. Surface the safe API error envelope for 5xx; never automatically repeat POST on
 a timeout, because a partial/ambiguous commit may require reconciliation. Do not invent
 a download URL from the ID. OCR/review/download endpoints are not implemented in this task.

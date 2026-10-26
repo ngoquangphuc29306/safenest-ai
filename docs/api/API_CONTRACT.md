@@ -119,6 +119,16 @@ Multipart upload. Accepts PDF, JPEG, and PNG up to 20 MiB. Backend validates act
 
 Returns `201 Created` after the contract resource and private file have been persisted successfully.
 
+The development implementation applies admission checks before reading multipart:
+IP before Auth (60 requests / 60 seconds), verified user UUID (5 requests / 60 seconds),
+then concurrent upload slots (1 per user, 2 per process). Limits are configurable;
+see [`RATE_LIMIT.md`](../backend/RATE_LIMIT.md) for counting semantics and configuration.
+Quota/concurrency rejection returns `429` / `RATE_LIMIT_EXCEEDED`, a positive integer
+`Retry-After` header and the standard error envelope. Slot rejection recommends 2 seconds
+by default. Admission-store capacity/failure returns `503` / `DEPENDENCY_UNAVAILABLE`.
+These counters are for one dev process, reset on restart/reload, and are not shared
+across workers/instances. They do not define review or contact quotas.
+
 The upload implementation proposal (exact response fields, validation safeguards,
 authentication method and partial-upload recovery) is documented in
 [`CONTRACT_UPLOAD.md`](../backend/CONTRACT_UPLOAD.md). These implementation choices

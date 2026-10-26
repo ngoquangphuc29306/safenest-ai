@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from dataclasses import dataclass, fields
 from functools import lru_cache
 
 from dotenv import load_dotenv
@@ -10,6 +11,38 @@ from dotenv import load_dotenv
 # Load biến môi trường từ backend/.env (đường dẫn rõ ràng, không đọc .env ở root)
 _ENV_FILE = os.path.join(os.path.dirname(__file__), "..", "..", ".env")
 load_dotenv(dotenv_path=_ENV_FILE, override=False)
+
+
+@dataclass(frozen=True)
+class RateLimitSettings:
+    """In-process development limits. Values are validated before serving requests."""
+
+    preauth_ip_requests: int = 60
+    preauth_ip_window_seconds: int = 60
+    upload_user_requests: int = 5
+    upload_user_window_seconds: int = 60
+    upload_max_inflight_per_user: int = 1
+    upload_max_inflight_total: int = 2
+    upload_busy_retry_after_seconds: int = 2
+    rate_limit_max_keys: int = 10_000
+
+    def __post_init__(self) -> None:
+        for field in fields(self):
+            value = getattr(self, field.name)
+            if type(value) is not int or value <= 0:
+                raise ValueError(f"{field.name.upper()} must be a positive integer")
+
+    @classmethod
+    def from_env(cls) -> RateLimitSettings:
+        values = {}
+        for field in fields(cls):
+            raw = os.getenv(field.name.upper())
+            if raw is not None:
+                try:
+                    values[field.name] = int(raw)
+                except ValueError:
+                    raise ValueError(f"{field.name.upper()} must be a positive integer") from None
+        return cls(**values)
 
 
 class AppSettings:

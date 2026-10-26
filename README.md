@@ -139,7 +139,7 @@ safenest-ai/
 
 7. Khởi chạy máy chủ API:
    ```bash
-   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 --no-proxy-headers
    ```
    - **API Endpoint:** [http://127.0.0.1:8000](http://127.0.0.1:8000)
    - **Health Check:** [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
@@ -151,6 +151,10 @@ safenest-ai/
    API upload hợp đồng private, migration 0002 và kết quả thử dev do người dùng xác nhận:
    [CONTRACT_UPLOAD.md](docs/backend/CONTRACT_UPLOAD.md). Đã thử JPEG (201), thiếu token (401)
    và văn bản giả PDF (415); giới hạn còn lại được ghi trong tài liệu.
+
+   Rate limit upload cho dev **một process**, cấu hình và cách thử 429 không tạo hợp đồng:
+   [RATE_LIMIT.md](docs/backend/RATE_LIMIT.md). Restart/reload reset quota;
+   không dùng bộ đếm riêng từng process cho deployment nhiều worker/instance.
 
 ---
 
@@ -203,13 +207,16 @@ safenest-ai/
 ## 7. Quy trình làm việc nhóm (Contributing & Git Workflow)
 
 1. **Quy tắc tạo nhánh (Branching Policy):**
-   - Không push hoặc commit trực tiếp vào nhánh `main`.
+   - Tạo nhánh công việc mới từ `dev`; không push hoặc commit trực tiếp vào `dev`/`main`.
+   - Với tác vụ đang dở, giữ nhánh được chỉ định; không chuyển các thay đổi local sang nhánh khác.
    - Đặt tên nhánh theo cấu trúc:
      - Tính năng mới: `feature/<ten-tinh-nang>` (ví dụ: `feature/contract-review-worker`)
      - Sửa lỗi: `fix/<ten-loi>` (ví dụ: `fix/cors-configuration`)
      - Tài liệu: `docs/<ten-tai-lieu>`
 2. **Quy định Pull Request:**
-   - Tạo PR vào nhánh `main` và điền đầy đủ thông tin theo mẫu `.github/pull_request_template.md`.
+   - Tạo PR phát triển vào nhánh `dev` và điền đầy đủ mẫu `.github/pull_request_template.md`.
+   - Workflow CI hiện chỉ khai báo nhánh đích `main`; cần cập nhật trigger cho `dev` trong
+     tác vụ CI riêng. Không báo CI đã chạy/đạt cho PR `dev` khi chưa có bằng chứng.
    - Đảm bảo toàn bộ kiểm tra trong GitHub Actions CI (Backend CI & Frontend CI) đều xanh (passed).
    - Cần ít nhất 1 thành viên review và phê duyệt trước khi merge.
 3. **Bảo mật thông tin:**
