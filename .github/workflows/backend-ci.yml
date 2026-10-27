@@ -41,6 +41,10 @@ jobs:
         run: |
           python -m pip check
 
+      - name: Run Ruff
+        run: |
+          python -m ruff check app scripts check_supabase_connection.py diagnose_supabase_storage.py
+
       - name: Verify application import
         run: |
           python -c "from app.main import app; print('SAFENEST API initialized:', app.title, app.version)"
