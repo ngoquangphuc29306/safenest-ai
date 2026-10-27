@@ -1,0 +1,310 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "010_9367e94e1963e65b",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH BÌNH PHƯỚC"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "Số: 17/2018/QĐ-UBND"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "Bình Phước, ngày 26 tháng 3 năm 2018"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "QUYẾT ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "Bãi bỏ Quyết định số 43/2 0 13/QĐ-UBN D ngày 25/10/2013 của UBND tỉnh ban"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "hành Quy chế quản lý thống nhất các hoạt động đối ngoại"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "trên địa bàn tỉnh Bình Phước"
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH BÌNH PHƯỚC"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Căn cứ Luật Tổ chức ch í nh quy ề n địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành v ă n bản quy phạm pháp luật;"
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Căn cứ Quyết định số 39/201 6 /QĐ-TTg ngày 16 tháng 9 năm 2016 của Thủ tướng Chính phủ về việc bãi bỏ Quyết định số 67/20 11 /QĐ-TTg ngày 12 tháng 12 năm 2011 của Thủ tướng Chính phủ về việc ban hành Quy chế quản lý thống nhất các hoạt động đối ngoại của UBND tỉnh, thành phố trực thuộc Trung ương;"
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "Theo đề nghị của Giám đ ố c Sở Ngoại vụ tại Tờ trình số 40/TTr-SNgV ngày 01 tháng 3 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0016",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0017",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "source_text": "Điều 1. Bãi bỏ Quyết định số 43/2013/QĐ-UBND ngày 25/10/2013 của UBND tỉnh ban hành Quy chế quản lý thống nhất các hoạt động đối ngoại trên địa bàn tỉnh Bình Phước."
+    },
+    {
+      "gold_node_id": "g-0018",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0017",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "source_text": "Lý do: Không còn phù hợp với quy định của pháp luật hiện hành."
+    },
+    {
+      "gold_node_id": "g-0019",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "source_text": "Điều 2. Chánh Văn phòng UBND tỉnh, Giám đốc Sở Ngoại vụ, Thủ trưởng các sở, ban, ngành; Chủ tịch UBND các huyện, thị xã và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này."
+    },
+    {
+      "gold_node_id": "g-0020",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0019",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "source_text": "Quyết định này có hiệu lực thi hành kể từ ngày 10 tháng 4 năm 2018./."
+    },
+    {
+      "gold_node_id": "g-0021",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0019",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "source_text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH"
+    },
+    {
+      "gold_node_id": "g-0022",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0019",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "source_text": "(Đã ký)"
+    },
+    {
+      "gold_node_id": "g-0023",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0019",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "source_text": "Nguyễn Văn Trăm"
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "40484e6543b51ce52fc95497195b1068487fdbd8c042e4c6d3066049ad4f9e7d"
+}

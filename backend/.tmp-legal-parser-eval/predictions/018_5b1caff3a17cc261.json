@@ -1,0 +1,507 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        12,
+        90
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Ban hành Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        92,
+        134
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "__________________________________________"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        136,
+        167
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH BÌNH THUẬN"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        169,
+        227
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức Chính quyền địa phương ngày 19/6/2015;"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        229,
+        292
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22/6/2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        294,
+        506
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Thi đua, khen thưởng ngày 26/11/2003; Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng ngày 14/6/2005 và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng ngày 16/11/2013;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        508,
+        707
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        709,
+        1008
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 08/2017/TT-BNV ngày 27/10/2017 của Bộ Nội vụ Quy định chi tiết thi hành một số điều của Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        1010,
+        1198
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị quyết số 30/2017/NQ-HĐND ngày 13/12/2017 của Hội đồng nhân dân tỉnh Bình Thuận về quy định mức chi công tác phí, chi tổ chức hội nghị của các cơ quan, đơn vị trên địa bàn tỉnh;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        1200,
+        1280
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Nội vụ tại Tờ trình số 1485/TTr-SNV ngày 02/7/2018."
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        1282,
+        1293
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1295,
+        1406
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Điều 1. Ban hành kèm theo Quyết định này Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận."
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1408,
+        1645
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 8 năm 2018 và thay thế Quyết định số 50/2014/QĐ-UBND ngày 28/11/2014 của Ủy ban nhân dân tỉnh về ban hành Quy chế công tác thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1647,
+        1984
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "Điều 3. Chánh Văn phòng UBND tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các Sở, ban, ngành, Mặt trận và các đoàn thể tỉnh, Chủ tịch UBND các huyện, thị xã, thành phố, các cơ quan, đơn vị, địa phương, doanh nghiệp là thành viên của 15 Cụm, Khối thi đua thuộc tỉnh, các tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "canonical_text": "QUYẾT ĐỊNH\n\nBan hành Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận\n\n__________________________________________\n\nỦY BAN NHÂN DÂN TỈNH BÌNH THUẬN\n\nCăn cứ Luật Tổ chức Chính quyền địa phương ngày 19/6/2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22/6/2015;\n\nCăn cứ Luật Thi đua, khen thưởng ngày 26/11/2003; Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng ngày 14/6/2005 và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng ngày 16/11/2013;\n\nCăn cứ Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng;\n\nCăn cứ Thông tư số 08/2017/TT-BNV ngày 27/10/2017 của Bộ Nội vụ Quy định chi tiết thi hành một số điều của Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng;\n\nCăn cứ Nghị quyết số 30/2017/NQ-HĐND ngày 13/12/2017 của Hội đồng nhân dân tỉnh Bình Thuận về quy định mức chi công tác phí, chi tổ chức hội nghị của các cơ quan, đơn vị trên địa bàn tỉnh;\n\nTheo đề nghị của Giám đốc Sở Nội vụ tại Tờ trình số 1485/TTr-SNV ngày 02/7/2018.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Ban hành kèm theo Quyết định này Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận.\n\nĐiều 2. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 8 năm 2018 và thay thế Quyết định số 50/2014/QĐ-UBND ngày 28/11/2014 của Ủy ban nhân dân tỉnh về ban hành Quy chế công tác thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận.\n\nĐiều 3. Chánh Văn phòng UBND tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các Sở, ban, ngành, Mặt trận và các đoàn thể tỉnh, Chủ tịch UBND các huyện, thị xã, thành phố, các cơ quan, đơn vị, địa phương, doanh nghiệp là thành viên của 15 Cụm, Khối thi đua thuộc tỉnh, các tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+  "canonical_text_sha256": "f4d18886ca7f29b1f2e4fa8c0cf807f34d75a34a427e23f24408f04932cf7365",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "81900fe5ffa594379286e640dd4b1386e28873d0df0cae6902f4375cc1a3f5e2",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7445142a51d85fdbd09e",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12,
+        90
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-5b4b3ef9d993b2ad47e8",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "Ban hành Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        92,
+        134
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3e8666725a53a7f0b769",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "__________________________________________",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        136,
+        167
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1717fa80836b228f86f1",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH BÌNH THUẬN",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        169,
+        227
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-5a774a62189c7e27d3bf",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức Chính quyền địa phương ngày 19/6/2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        229,
+        292
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-81c9661a168bc2c65863",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22/6/2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        294,
+        506
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c95080f058db8bb9f770",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Thi đua, khen thưởng ngày 26/11/2003; Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng ngày 14/6/2005 và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng ngày 16/11/2013;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        508,
+        707
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-799fed12fbbaf0898b80",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        709,
+        1008
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-a28306c1968885a6d90d",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 08/2017/TT-BNV ngày 27/10/2017 của Bộ Nội vụ Quy định chi tiết thi hành một số điều của Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng và Luật sửa đổi, bổ sung một số điều của Luật Thi đua, khen thưởng;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1010,
+        1198
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-fee916c25ef165e30a7d",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị quyết số 30/2017/NQ-HĐND ngày 13/12/2017 của Hội đồng nhân dân tỉnh Bình Thuận về quy định mức chi công tác phí, chi tổ chức hội nghị của các cơ quan, đơn vị trên địa bàn tỉnh;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1200,
+        1280
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b16482da4411cf22e34f",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Nội vụ tại Tờ trình số 1485/TTr-SNV ngày 02/7/2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1282,
+        1293
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-6000bb31e44daa410011",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1295,
+        1406
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-2623df28c5ce5a1dd131",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Điều 1. Ban hành kèm theo Quyết định này Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận.",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": "Ban hành kèm theo Quyết định này Quy chế về công tác Thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1408,
+        1645
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-2d6cfc5a94b489624dda",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 8 năm 2018 và thay thế Quyết định số 50/2014/QĐ-UBND ngày 28/11/2014 của Ủy ban nhân dân tỉnh về ban hành Quy chế công tác thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 8 năm 2018 và thay thế Quyết định số 50/2014/QĐ-UBND ngày 28/11/2014 của Ủy ban nhân dân tỉnh về ban hành Quy chế công tác thi đua, khen thưởng trên địa bàn tỉnh Bình Thuận."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1647,
+        1984
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-5b97730593ab160706f3",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Điều 3. Chánh Văn phòng UBND tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các Sở, ban, ngành, Mặt trận và các đoàn thể tỉnh, Chủ tịch UBND các huyện, thị xã, thành phố, các cơ quan, đơn vị, địa phương, doanh nghiệp là thành viên của 15 Cụm, Khối thi đua thuộc tỉnh, các tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": "Chánh Văn phòng UBND tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các Sở, ban, ngành, Mặt trận và các đoàn thể tỉnh, Chủ tịch UBND các huyện, thị xã, thành phố, các cơ quan, đơn vị, địa phương, doanh nghiệp là thành viên của 15 Cụm, Khối thi đua thuộc tỉnh, các tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "018_5b1caff3a17cc261",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "be10ff46ebd5c5af3cbddf6213fff0462ea40c3546626d6f83d64f2ab379a62b"
+  },
+  "status": "accepted_for_chunking",
+  "unassigned_block_indices": []
+}

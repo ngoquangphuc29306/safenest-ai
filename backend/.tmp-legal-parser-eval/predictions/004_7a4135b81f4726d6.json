@@ -1,0 +1,2625 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        12,
+        82
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        84,
+        172
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "của Ủy ban nhân dân tỉnh quy định về một số phong trào thi đua trên địa bàn tỉnh Lào Cai"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        174,
+        202
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "UỶ BAN NHÂN DÂN TỈNH LÀO CAI"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        204,
+        272
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        274,
+        347
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        349,
+        408
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Thi đua, Khen thưởng ngày 26 tháng 11 năm 2003;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        410,
+        496
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Sửa đổi, bổ sung một số điều của Luật Thi đua, Khen thưởng ngày 14/6/2005;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        498,
+        585
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ Luật sửa đổi, bổ sung một số điều của Luật thi đua, khen thưởng ngày 16/11/2013;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        587,
+        752
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14/5/2016 của Chính phủ quy định chi tiết thi hành một số điều và biện pháp thi hành Luật ban hành văn bản quy phạm pháp luật;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        754,
+        886
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng;"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        888,
+        1123
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư 08/2017/TT-BNV ngày 27/10/2017 của Bộ Nội vụ về việc quy định chi tiết thi hành một số điều của Nghị định 91/2017/NĐ-CP ngày 31/07/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng;"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1125,
+        1461
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị quyết số 38/2016/NQ-HĐND ngày 18/7/2016 của HĐND tỉnh Lào Cai về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á;Châu lục và quốc tế trong các lĩnh vực giáo dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học – nghệ thuật trên địa bàn tỉnh Lào Cai;"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1463,
+        1552
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Nội vụ tại Tờ trình số 195/TTr–SNV ngày 03 tháng 5 năm 2018."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1554,
+        1565
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        1567,
+        1836
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy định v ề phong trào thi đua “ Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân ” trên địa bàn tỉnh Lào Cai giai đoạn 2016 – 2020 (ban hành kèm theo Quyết định số 38/2016/QĐ-UBND ngày 06/7/2016 của Uỷ ban nhân dân tỉnh Lào Cai)"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        1838,
+        1869
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "1. Điều 7 được sửa đổi như sau:"
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        1871,
+        1905
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "“ Điều 7. Cờ thi đua của Chính phủ"
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        1907,
+        2082
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "1. Thực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        2084,
+        2296
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "2. Ngoài ra, hàng năm, Ủy ban nhân dân tỉnh xét, đề nghị tặng Cờ thi đua của Chính phủ cho 01 (một) đơn vị trực thuộc ngành y tế trong số tập thể đạt tiêu chuẩn Cờ thi đua của UBND tỉnh, đáp ứng các quy định sau:"
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        2298,
+        2355
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "a) Là tập thể xuất sắc nhất trong phong trào thi đua này;"
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        2357,
+        2512
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "b) Có thành tích, hoàn thành vượt mức các chỉ tiêu thi đua và nhiệm vụ được giao trong năm; có mô hình mới, nhân tố mới tiêu biểu xuất sắc trong toàn quốc;"
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        2514,
+        2632
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "c) Nội bộ đoàn kết, đi đầu trong việc thực hành tiết kiệm, chống lãng phí, chống tham nhũng và các tệ nạn xã hội khác;"
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        2634,
+        2698
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "d) Tổ chức đảng, đoàn thể được công nhận trong sạch, vững mạnh”."
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        2700,
+        2740
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "2. Khoản 1, Điều 8 được sửa đổi như sau:"
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        2742,
+        2812
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "“1. Cờ thi đua của UBND tỉnh tặng cho đơn vị dẫn đầu các khối thi đua:"
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        2814,
+        2847
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[29]",
+      "table_rows": null,
+      "text": "a) Khối các bệnh viện tuyến tỉnh;"
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        2849,
+        2907
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[30]",
+      "table_rows": null,
+      "text": "b) Khối các chi cục và trung tâm tuyến tỉnh thuộc Sở Y tế;"
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        2909,
+        2951
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[31]",
+      "table_rows": null,
+      "text": "c) Khối các bệnh viện đa khoa tuyến huyện;"
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        2953,
+        2993
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[32]",
+      "table_rows": null,
+      "text": "d) Khối các trung tâm y tế tuyến huyện”."
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        2995,
+        3044
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[33]",
+      "table_rows": null,
+      "text": "3. Điểm b, khoản 2, Điều 10 được sửa đổi như sau:"
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        3046,
+        3306
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[34]",
+      "table_rows": null,
+      "text": "“b) Tặng cho xã tiêu biểu xuất sắc của mỗi huyện, thành phố có 05 (năm) năm liên tục trở lên hoàn thành 100% các chỉ tiêu kế hoạch công tác dân số và đã được Chủ tịch Ủy ban nhân dân cấp huyện hoặc Giám đốc Sở Y tế tặng Giấy khen trong phong trào thi đua này”."
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        3308,
+        3352
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[35]",
+      "table_rows": null,
+      "text": "4. Điểm a, khoản 2, Điều 12 sửa đổi như sau:"
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        3354,
+        3485
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[36]",
+      "table_rows": null,
+      "text": "“a) Tặng cho xã tiêu biểu xuất sắc hoàn thành toàn diện và vượt mức các chỉ tiêu kế hoạch về công tác dân số 02 (hai) năm trở lên”."
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        3487,
+        3523
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[37]",
+      "table_rows": null,
+      "text": "5. Khoản 2, Điều 13 sửa đổi như sau:"
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        3525,
+        3765
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[38]",
+      "table_rows": null,
+      "text": "“2. Tiền thưởng kèm theo các danh hiệu thi đua, danh hiệu vinh dự nhà nước và các hình thức khen thưởng cấp nhà nước, cấp tỉnh, cấp sở, địa phương, đơn vị thực hiện theo quy định tại Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”."
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        3767,
+        3794
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[39]",
+      "table_rows": null,
+      "text": "6. Điều 14 sửa đổi như sau:"
+    },
+    {
+      "block_index": 37,
+      "canonical_text_span": [
+        3796,
+        3822
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[40]",
+      "table_rows": null,
+      "text": "“ Điều 14. Đăng ký thi đua"
+    },
+    {
+      "block_index": 38,
+      "canonical_text_span": [
+        3824,
+        3985
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[41]",
+      "table_rows": null,
+      "text": "1. Đăng ký thi đua trong phong trào “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” thực hiện theo Quyết định sngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai."
+    },
+    {
+      "block_index": 39,
+      "canonical_text_span": [
+        3987,
+        4016
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[42]",
+      "table_rows": null,
+      "text": "2. Thời gian đăng ký thi đua:"
+    },
+    {
+      "block_index": 40,
+      "canonical_text_span": [
+        4018,
+        4284
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[43]",
+      "table_rows": null,
+      "text": "a) Các đơn vị, cơ sở y tế tuyến huyện và các cá nhân thuộc đơn vị, cơ sở y tế tuyến huyện đăng ký các danh hiệu thi đua qua UBND các huyện, thành phố (gửi phòng Nội vụ). UBND huyện, thành phố tổng hợp và đăng ký với UBND tỉnh (qua Sở Y tế) trước ngày 30/01 hàng năm;"
+    },
+    {
+      "block_index": 41,
+      "canonical_text_span": [
+        4286,
+        4399
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[44]",
+      "table_rows": null,
+      "text": "b) Các đơn vị, cơ sở y tế tuyến tỉnh thuộc Sở Y tế đăng ký các danh hiệu thi đua về Sở Y tế trước 30/01 hàng năm;"
+    },
+    {
+      "block_index": 42,
+      "canonical_text_span": [
+        4401,
+        4517
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[45]",
+      "table_rows": null,
+      "text": "c) Sở Y tế tổng hợp danh sách đăng ký với UBND tỉnh (qua Ban Thi đua - Khen thưởng tỉnh) trước ngày 10/02 hàng năm”."
+    },
+    {
+      "block_index": 43,
+      "canonical_text_span": [
+        4519,
+        4564
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[46]",
+      "table_rows": null,
+      "text": "7. Khoản 1, khoản 2, Điều 15 sửa đổi như sau:"
+    },
+    {
+      "block_index": 44,
+      "canonical_text_span": [
+        4566,
+        4743
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[47]",
+      "table_rows": null,
+      "text": "“1. Hồ sơ đề nghị các cấp khen thưởng hoặc trình cấp trên khen thưởng thực hiện theo quy định tại Quyết định số 50/2017/QĐ-UBND ngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai."
+    },
+    {
+      "block_index": 45,
+      "canonical_text_span": [
+        4745,
+        4930
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[48]",
+      "table_rows": null,
+      "text": "2. Các đơn vị, cơ sở y tế tuyến huyện gửi hồ sơ trình, đề nghị khen thưởng đến Phòng Nội vụ để trình Ủy ban nhân dân cùng cấp xét hoặc trình cơ quan cấp trên khen thưởng theo quy định.\""
+    },
+    {
+      "block_index": 46,
+      "canonical_text_span": [
+        4932,
+        4959
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[49]",
+      "table_rows": null,
+      "text": "8. Điều 17 sửa đổi như sau:"
+    },
+    {
+      "block_index": 47,
+      "canonical_text_span": [
+        4961,
+        4994
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[50]",
+      "table_rows": null,
+      "text": "“Điều 17. Tổng kết và trao thưởng"
+    },
+    {
+      "block_index": 48,
+      "canonical_text_span": [
+        4996,
+        5346
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[51]",
+      "table_rows": null,
+      "text": "1. Hàng năm, các đơn vị y tế tuyến tỉnh trực thuộc Sở Y tế tùy điều kiện cụ thể tổ chức tuyên dương, trao thưởng cho các tập thể, cá nhân được khen thưởng trong phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” nhân dịp gặp mặt ngày truyền thống của ngành hoặc tại hội nghị giao ban, sơ kết, tổng kết hàng năm của cơ quan, đơn vị ”."
+    },
+    {
+      "block_index": 49,
+      "canonical_text_span": [
+        5348,
+        5615
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[52]",
+      "table_rows": null,
+      "text": "2. Hàng năm, Ủy ban nhân dân các huyện, thành phố tổ chức Lễ tuyên dương các tập thể, cá nhân có thành tích xuất sắc và tổng kết phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” trên địa bàn huyện, thành phố vào dịp ngày Thầy thuốc Việt Nam (27/2)."
+    },
+    {
+      "block_index": 50,
+      "canonical_text_span": [
+        5617,
+        5780
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[53]",
+      "table_rows": null,
+      "text": "3. Ủy ban nhân dân tỉnh tổ chức Lễ Tuyên dương và tổng kết phong trào thi đua giai đoạn 2016 – 2020 vào dịp kỷ niệm 65 năm ngày Thầy thuốc Việt Nam (27/02/2020) ”."
+    },
+    {
+      "block_index": 51,
+      "canonical_text_span": [
+        5782,
+        6043
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[54]",
+      "table_rows": null,
+      "text": "Điều 2. Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “ Toàn dân tham gia xây dựng và củng cố quốc phòng, an ninh vững chắc ” trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 105/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)"
+    },
+    {
+      "block_index": 52,
+      "canonical_text_span": [
+        6045,
+        6102
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[55]",
+      "table_rows": null,
+      "text": "1. Điểm b, khoản 3, Điều 6 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 53,
+      "canonical_text_span": [
+        6104,
+        6242
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[56]",
+      "table_rows": null,
+      "text": "“b) Công an xã, Ban bảo vệ dân phố và Ban Chỉ huy Quân sự xã, phường, thị trấn được đánh giá, phân xếp loại Hoàn thành xuất sắc nhiệm vụ”."
+    },
+    {
+      "block_index": 54,
+      "canonical_text_span": [
+        6244,
+        6284
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[57]",
+      "table_rows": null,
+      "text": "2. Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 55,
+      "canonical_text_span": [
+        6286,
+        6372
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[58]",
+      "table_rows": null,
+      "text": "“Điều 9. Danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến”."
+    },
+    {
+      "block_index": 56,
+      "canonical_text_span": [
+        6374,
+        6684
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[59]",
+      "table_rows": null,
+      "text": "1. Tiêu chuẩn danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến” thực hiện theo quy định tại Thông tư của Bộ Công an quy định chi tiết thi hành và hướng dẫn công tác thi đua, khen thưởng trong công an nhân dân, công an xã, bảo vệ dân phố và phong trào toàn dân bảo vệ an ninh Tổ quốc."
+    },
+    {
+      "block_index": 57,
+      "canonical_text_span": [
+        6686,
+        6994
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[60]",
+      "table_rows": null,
+      "text": "2. Cá nhân là công an xã, bảo vệ dân phố có hành động mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu đạt hiệu quả cao và có phạm vi ảnh hưởng trong huyện, thành phố hoặc trong tỉnh được xem xét vận dụng tương đương có sáng kiến để xét tặng danh hiệu Chiến sỹ thi đua cơ sở và Chiến sỹ thi đua cấp tỉnh."
+    },
+    {
+      "block_index": 58,
+      "canonical_text_span": [
+        6996,
+        7229
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[61]",
+      "table_rows": null,
+      "text": "3. Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cơ sở đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Trưởng Công an huyện, thành phố."
+    },
+    {
+      "block_index": 59,
+      "canonical_text_span": [
+        7231,
+        7459
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[62]",
+      "table_rows": null,
+      "text": "4. Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cấp tỉnh đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Giám đốc Công an tỉnh ”."
+    },
+    {
+      "block_index": 60,
+      "canonical_text_span": [
+        7461,
+        7510
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[63]",
+      "table_rows": null,
+      "text": "3. Bổ sung thêm điểm c, khoản 2, Điều 10 như sau:"
+    },
+    {
+      "block_index": 61,
+      "canonical_text_span": [
+        7512,
+        7727
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[64]",
+      "table_rows": null,
+      "text": "“c) 01 xã, phường, thị trấn dẫn đầu khối các xã, phường, thị trấn khu vực biên giới và 01 xã, phường, thị trấn khu vực còn lại có đủ tiêu chuẩn tặng Cờ thi đua nhưng không được tặng Cờ thi đua trong phong trào này”."
+    },
+    {
+      "block_index": 62,
+      "canonical_text_span": [
+        7729,
+        7968
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[65]",
+      "table_rows": null,
+      "text": "Điều 3. Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “Thanh niên làm chủ đất nước” trên địa bàn tỉnh Lào Cai giai đoạn 2016-2020 (ban hành kèm theo Quyết định số 106/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)"
+    },
+    {
+      "block_index": 63,
+      "canonical_text_span": [
+        7970,
+        8005
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[66]",
+      "table_rows": null,
+      "text": "1. Điều 8 sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 64,
+      "canonical_text_span": [
+        8007,
+        8041
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[67]",
+      "table_rows": null,
+      "text": "“ Điều 8. Cờ thi đua của Chính phủ"
+    },
+    {
+      "block_index": 65,
+      "canonical_text_span": [
+        8043,
+        8215
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[68]",
+      "table_rows": null,
+      "text": "Thực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan."
+    },
+    {
+      "block_index": 66,
+      "canonical_text_span": [
+        8217,
+        8258
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[69]",
+      "table_rows": null,
+      "text": "2. Khoản 2, Điều 12 được sửa đổi như sau:"
+    },
+    {
+      "block_index": 67,
+      "canonical_text_span": [
+        8260,
+        8422
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[70]",
+      "table_rows": null,
+      "text": "“Tiền thưởng kèm theo các danh hiệu thi đua, hình thức khen thưởng các cấp được thực hiện theo quy định tại Nghị định 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”."
+    },
+    {
+      "block_index": 68,
+      "canonical_text_span": [
+        8424,
+        8826
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[71]",
+      "table_rows": null,
+      "text": "Điều 4. Sửa đổi, bổ sung một số điều của Quy định về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á, Châu lục và quốc tế trong các lĩnh vực giáp dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học - nghệ thuật trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh)"
+    },
+    {
+      "block_index": 69,
+      "canonical_text_span": [
+        8828,
+        8886
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[72]",
+      "table_rows": null,
+      "text": "1. Khoản 1, Khoản 2, Điều 5 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 70,
+      "canonical_text_span": [
+        8888,
+        9385
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[73]",
+      "table_rows": null,
+      "text": "“1. Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Đại hội, giải thể thao quy mô quốc tế; Đại hội, giải thể thao quy mô Châu lục; Đại hội, giải thể thao khu vực Đông Nam á; Đại hội Thể dục - Thể thao toàn quốc (cả giải thi đấu ở khu vực được công nhận là giải toàn quốc); Giải vô địch toàn quốc từng môn được thưởng theo mức quy định tại Phụ lục 2 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh."
+    },
+    {
+      "block_index": 71,
+      "canonical_text_span": [
+        9387,
+        9728
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[74]",
+      "table_rows": null,
+      "text": "2. Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Giải Vô địch trẻ thanh thiếu niên - nhi đồng quốc tế, Châu lục, khu vực Đông Nam Á, toàn quốc và giải Cúp các Câu lạc bộ toàn quốc của giải trẻ được thưởng bằng 50% (năm mươi phần trăm) mức thưởng quy định tại khoản 1 Điều này ” ."
+    },
+    {
+      "block_index": 72,
+      "canonical_text_span": [
+        9730,
+        9779
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[75]",
+      "table_rows": null,
+      "text": "2. Khoản 1, Điều 6 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 73,
+      "canonical_text_span": [
+        9781,
+        10215
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[76]",
+      "table_rows": null,
+      "text": "“1. Tập thể và cá nhân có các công trình nghiên cứu khoa học, các hoạt động khoa học và công nghệ thực hiện trên địa bàn tỉnh Lào Cai tham gia các cuộc thi, kỳ thi quốc tế, châu lục, khu vực Đông Nam Á và toàn quốc được trao giải vàng, bạc, đồng (hoặc xếp loại nhất, nhì, ba), giải khuyến khích được hưởng mức thưởng theo quy định tại Phụ lục 3 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh”."
+    },
+    {
+      "block_index": 74,
+      "canonical_text_span": [
+        10217,
+        10275
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[77]",
+      "table_rows": null,
+      "text": "Điều 5. Hiệu lực thi hành và trách nhiệm tổ chức thực hiện"
+    },
+    {
+      "block_index": 75,
+      "canonical_text_span": [
+        10277,
+        10347
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[78]",
+      "table_rows": null,
+      "text": "1. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 6 năm 2018."
+    },
+    {
+      "block_index": 76,
+      "canonical_text_span": [
+        10349,
+        10567
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[79]",
+      "table_rows": null,
+      "text": "2. Chánh Văn phòng Uỷ ban nhân dân tỉnh, Thủ trưởng các Sở, ban, ngành, Hội đồng Thi đua - Khen thưởng tỉnh, Chủ tịch Uỷ ban nhân dân các huyện, thành phố và các tổ chức, cá nhân liên quan căn cứ quyết định thi hành./."
+    }
+  ],
+  "canonical_text": "QUYẾT ĐỊNH\n\nSửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định\n\ncủa Ủy ban nhân dân tỉnh quy định về một số phong trào thi đua trên địa bàn tỉnh Lào Cai\n\nUỶ BAN NHÂN DÂN TỈNH LÀO CAI\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Luật Thi đua, Khen thưởng ngày 26 tháng 11 năm 2003;\n\nCăn cứ Luật Sửa đổi, bổ sung một số điều của Luật Thi đua, Khen thưởng ngày 14/6/2005;\n\nCăn cứ Luật sửa đổi, bổ sung một số điều của Luật thi đua, khen thưởng ngày 16/11/2013;\n\nCăn cứ Nghị định số 34/2016/NĐ-CP ngày 14/5/2016 của Chính phủ quy định chi tiết thi hành một số điều và biện pháp thi hành Luật ban hành văn bản quy phạm pháp luật;\n\nCăn cứ Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng;\n\nCăn cứ Thông tư 08/2017/TT-BNV ngày 27/10/2017 của Bộ Nội vụ về việc quy định chi tiết thi hành một số điều của Nghị định 91/2017/NĐ-CP ngày 31/07/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng;\n\nCăn cứ Nghị quyết số 38/2016/NQ-HĐND ngày 18/7/2016 của HĐND tỉnh Lào Cai về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á;Châu lục và quốc tế trong các lĩnh vực giáo dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học – nghệ thuật trên địa bàn tỉnh Lào Cai;\n\nTheo đề nghị của Giám đốc Sở Nội vụ tại Tờ trình số 195/TTr–SNV ngày 03 tháng 5 năm 2018.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Sửa đổi, bổ sung một số điều của Quy định v ề phong trào thi đua “ Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân ” trên địa bàn tỉnh Lào Cai giai đoạn 2016 – 2020 (ban hành kèm theo Quyết định số 38/2016/QĐ-UBND ngày 06/7/2016 của Uỷ ban nhân dân tỉnh Lào Cai)\n\n1. Điều 7 được sửa đổi như sau:\n\n“ Điều 7. Cờ thi đua của Chính phủ\n\n1. Thực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan.\n\n2. Ngoài ra, hàng năm, Ủy ban nhân dân tỉnh xét, đề nghị tặng Cờ thi đua của Chính phủ cho 01 (một) đơn vị trực thuộc ngành y tế trong số tập thể đạt tiêu chuẩn Cờ thi đua của UBND tỉnh, đáp ứng các quy định sau:\n\na) Là tập thể xuất sắc nhất trong phong trào thi đua này;\n\nb) Có thành tích, hoàn thành vượt mức các chỉ tiêu thi đua và nhiệm vụ được giao trong năm; có mô hình mới, nhân tố mới tiêu biểu xuất sắc trong toàn quốc;\n\nc) Nội bộ đoàn kết, đi đầu trong việc thực hành tiết kiệm, chống lãng phí, chống tham nhũng và các tệ nạn xã hội khác;\n\nd) Tổ chức đảng, đoàn thể được công nhận trong sạch, vững mạnh”.\n\n2. Khoản 1, Điều 8 được sửa đổi như sau:\n\n“1. Cờ thi đua của UBND tỉnh tặng cho đơn vị dẫn đầu các khối thi đua:\n\na) Khối các bệnh viện tuyến tỉnh;\n\nb) Khối các chi cục và trung tâm tuyến tỉnh thuộc Sở Y tế;\n\nc) Khối các bệnh viện đa khoa tuyến huyện;\n\nd) Khối các trung tâm y tế tuyến huyện”.\n\n3. Điểm b, khoản 2, Điều 10 được sửa đổi như sau:\n\n“b) Tặng cho xã tiêu biểu xuất sắc của mỗi huyện, thành phố có 05 (năm) năm liên tục trở lên hoàn thành 100% các chỉ tiêu kế hoạch công tác dân số và đã được Chủ tịch Ủy ban nhân dân cấp huyện hoặc Giám đốc Sở Y tế tặng Giấy khen trong phong trào thi đua này”.\n\n4. Điểm a, khoản 2, Điều 12 sửa đổi như sau:\n\n“a) Tặng cho xã tiêu biểu xuất sắc hoàn thành toàn diện và vượt mức các chỉ tiêu kế hoạch về công tác dân số 02 (hai) năm trở lên”.\n\n5. Khoản 2, Điều 13 sửa đổi như sau:\n\n“2. Tiền thưởng kèm theo các danh hiệu thi đua, danh hiệu vinh dự nhà nước và các hình thức khen thưởng cấp nhà nước, cấp tỉnh, cấp sở, địa phương, đơn vị thực hiện theo quy định tại Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”.\n\n6. Điều 14 sửa đổi như sau:\n\n“ Điều 14. Đăng ký thi đua\n\n1. Đăng ký thi đua trong phong trào “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” thực hiện theo Quyết định sngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai.\n\n2. Thời gian đăng ký thi đua:\n\na) Các đơn vị, cơ sở y tế tuyến huyện và các cá nhân thuộc đơn vị, cơ sở y tế tuyến huyện đăng ký các danh hiệu thi đua qua UBND các huyện, thành phố (gửi phòng Nội vụ). UBND huyện, thành phố tổng hợp và đăng ký với UBND tỉnh (qua Sở Y tế) trước ngày 30/01 hàng năm;\n\nb) Các đơn vị, cơ sở y tế tuyến tỉnh thuộc Sở Y tế đăng ký các danh hiệu thi đua về Sở Y tế trước 30/01 hàng năm;\n\nc) Sở Y tế tổng hợp danh sách đăng ký với UBND tỉnh (qua Ban Thi đua - Khen thưởng tỉnh) trước ngày 10/02 hàng năm”.\n\n7. Khoản 1, khoản 2, Điều 15 sửa đổi như sau:\n\n“1. Hồ sơ đề nghị các cấp khen thưởng hoặc trình cấp trên khen thưởng thực hiện theo quy định tại Quyết định số 50/2017/QĐ-UBND ngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai.\n\n2. Các đơn vị, cơ sở y tế tuyến huyện gửi hồ sơ trình, đề nghị khen thưởng đến Phòng Nội vụ để trình Ủy ban nhân dân cùng cấp xét hoặc trình cơ quan cấp trên khen thưởng theo quy định.\"\n\n8. Điều 17 sửa đổi như sau:\n\n“Điều 17. Tổng kết và trao thưởng\n\n1. Hàng năm, các đơn vị y tế tuyến tỉnh trực thuộc Sở Y tế tùy điều kiện cụ thể tổ chức tuyên dương, trao thưởng cho các tập thể, cá nhân được khen thưởng trong phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” nhân dịp gặp mặt ngày truyền thống của ngành hoặc tại hội nghị giao ban, sơ kết, tổng kết hàng năm của cơ quan, đơn vị ”.\n\n2. Hàng năm, Ủy ban nhân dân các huyện, thành phố tổ chức Lễ tuyên dương các tập thể, cá nhân có thành tích xuất sắc và tổng kết phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” trên địa bàn huyện, thành phố vào dịp ngày Thầy thuốc Việt Nam (27/2).\n\n3. Ủy ban nhân dân tỉnh tổ chức Lễ Tuyên dương và tổng kết phong trào thi đua giai đoạn 2016 – 2020 vào dịp kỷ niệm 65 năm ngày Thầy thuốc Việt Nam (27/02/2020) ”.\n\nĐiều 2. Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “ Toàn dân tham gia xây dựng và củng cố quốc phòng, an ninh vững chắc ” trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 105/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)\n\n1. Điểm b, khoản 3, Điều 6 được sửa đổi, bổ sung như sau:\n\n“b) Công an xã, Ban bảo vệ dân phố và Ban Chỉ huy Quân sự xã, phường, thị trấn được đánh giá, phân xếp loại Hoàn thành xuất sắc nhiệm vụ”.\n\n2. Điều 9 được sửa đổi, bổ sung như sau:\n\n“Điều 9. Danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến”.\n\n1. Tiêu chuẩn danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến” thực hiện theo quy định tại Thông tư của Bộ Công an quy định chi tiết thi hành và hướng dẫn công tác thi đua, khen thưởng trong công an nhân dân, công an xã, bảo vệ dân phố và phong trào toàn dân bảo vệ an ninh Tổ quốc.\n\n2. Cá nhân là công an xã, bảo vệ dân phố có hành động mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu đạt hiệu quả cao và có phạm vi ảnh hưởng trong huyện, thành phố hoặc trong tỉnh được xem xét vận dụng tương đương có sáng kiến để xét tặng danh hiệu Chiến sỹ thi đua cơ sở và Chiến sỹ thi đua cấp tỉnh.\n\n3. Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cơ sở đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Trưởng Công an huyện, thành phố.\n\n4. Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cấp tỉnh đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Giám đốc Công an tỉnh ”.\n\n3. Bổ sung thêm điểm c, khoản 2, Điều 10 như sau:\n\n“c) 01 xã, phường, thị trấn dẫn đầu khối các xã, phường, thị trấn khu vực biên giới và 01 xã, phường, thị trấn khu vực còn lại có đủ tiêu chuẩn tặng Cờ thi đua nhưng không được tặng Cờ thi đua trong phong trào này”.\n\nĐiều 3. Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “Thanh niên làm chủ đất nước” trên địa bàn tỉnh Lào Cai giai đoạn 2016-2020 (ban hành kèm theo Quyết định số 106/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)\n\n1. Điều 8 sửa đổi, bổ sung như sau:\n\n“ Điều 8. Cờ thi đua của Chính phủ\n\nThực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan.\n\n2. Khoản 2, Điều 12 được sửa đổi như sau:\n\n“Tiền thưởng kèm theo các danh hiệu thi đua, hình thức khen thưởng các cấp được thực hiện theo quy định tại Nghị định 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”.\n\nĐiều 4. Sửa đổi, bổ sung một số điều của Quy định về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á, Châu lục và quốc tế trong các lĩnh vực giáp dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học - nghệ thuật trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh)\n\n1. Khoản 1, Khoản 2, Điều 5 được sửa đổi, bổ sung như sau:\n\n“1. Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Đại hội, giải thể thao quy mô quốc tế; Đại hội, giải thể thao quy mô Châu lục; Đại hội, giải thể thao khu vực Đông Nam á; Đại hội Thể dục - Thể thao toàn quốc (cả giải thi đấu ở khu vực được công nhận là giải toàn quốc); Giải vô địch toàn quốc từng môn được thưởng theo mức quy định tại Phụ lục 2 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh.\n\n2. Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Giải Vô địch trẻ thanh thiếu niên - nhi đồng quốc tế, Châu lục, khu vực Đông Nam Á, toàn quốc và giải Cúp các Câu lạc bộ toàn quốc của giải trẻ được thưởng bằng 50% (năm mươi phần trăm) mức thưởng quy định tại khoản 1 Điều này ” .\n\n2. Khoản 1, Điều 6 được sửa đổi, bổ sung như sau:\n\n“1. Tập thể và cá nhân có các công trình nghiên cứu khoa học, các hoạt động khoa học và công nghệ thực hiện trên địa bàn tỉnh Lào Cai tham gia các cuộc thi, kỳ thi quốc tế, châu lục, khu vực Đông Nam Á và toàn quốc được trao giải vàng, bạc, đồng (hoặc xếp loại nhất, nhì, ba), giải khuyến khích được hưởng mức thưởng theo quy định tại Phụ lục 3 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh”.\n\nĐiều 5. Hiệu lực thi hành và trách nhiệm tổ chức thực hiện\n\n1. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 6 năm 2018.\n\n2. Chánh Văn phòng Uỷ ban nhân dân tỉnh, Thủ trưởng các Sở, ban, ngành, Hội đồng Thi đua - Khen thưởng tỉnh, Chủ tịch Uỷ ban nhân dân các huyện, thành phố và các tổ chức, cá nhân liên quan căn cứ quyết định thi hành./.",
+  "canonical_text_sha256": "d7dc12f6612a447799de7cebbfe4831e992b15884b46c4077c0629c9782995a9",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "4491c395c72e21d871ff451cd09ce0e1f16bf7fe3b314d90287c0eefea93e4e1",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 24,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 30,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 31,
+      "code": "quoted_point_parent_unresolved",
+      "message": "Quoted point has no quoted clause parent.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 32,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 33,
+      "code": "quoted_point_parent_unresolved",
+      "message": "Quoted point has no quoted clause parent.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 34,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 36,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 43,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 46,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 52,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 53,
+      "code": "quoted_point_parent_unresolved",
+      "message": "Quoted point has no quoted clause parent.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 54,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 60,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 61,
+      "code": "quoted_point_parent_unresolved",
+      "message": "Quoted point has no quoted clause parent.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 63,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 66,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 69,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 72,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 76,
+      "code": "unclosed_amendment_quote",
+      "message": "Amendment quote did not close in the source.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3833c9194d2e5e529492",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12,
+        82
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1140c3aff0a07d04dc65",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "Sửa đổi, bổ sung một số điều của Quy định ban hành kèm theo Quyết định",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        84,
+        172
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-312d48504760587424a4",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "của Ủy ban nhân dân tỉnh quy định về một số phong trào thi đua trên địa bàn tỉnh Lào Cai",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        174,
+        202
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-017b8c50e9cf8d82b7f8",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "UỶ BAN NHÂN DÂN TỈNH LÀO CAI",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        204,
+        272
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-0e3a88ded7060e0fa3b0",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        274,
+        347
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-5d6b3b5889519c6b0957",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        349,
+        408
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ebd43527b2458d840146",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Thi đua, Khen thưởng ngày 26 tháng 11 năm 2003;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        410,
+        496
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7cc59e7931c23debe7bd",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Sửa đổi, bổ sung một số điều của Luật Thi đua, Khen thưởng ngày 14/6/2005;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        498,
+        585
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ced45f7bdc872c083f78",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật sửa đổi, bổ sung một số điều của Luật thi đua, khen thưởng ngày 16/11/2013;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        587,
+        752
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-d8bfa0032999c36d6895",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14/5/2016 của Chính phủ quy định chi tiết thi hành một số điều và biện pháp thi hành Luật ban hành văn bản quy phạm pháp luật;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        754,
+        886
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3c7a516ed405a227d619",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng;",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        888,
+        1123
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c715b6d65f1f2161b7cf",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư 08/2017/TT-BNV ngày 27/10/2017 của Bộ Nội vụ về việc quy định chi tiết thi hành một số điều của Nghị định 91/2017/NĐ-CP ngày 31/07/2017 của Chính phủ quy định chi tiết thi hành một số điều của Luật Thi đua, khen thưởng;",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1125,
+        1461
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-fc70fa84a91a5d3cdbad",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị quyết số 38/2016/NQ-HĐND ngày 18/7/2016 của HĐND tỉnh Lào Cai về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á;Châu lục và quốc tế trong các lĩnh vực giáo dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học – nghệ thuật trên địa bàn tỉnh Lào Cai;",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1463,
+        1552
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1b9293e1453ea6f7ca4a",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Nội vụ tại Tờ trình số 195/TTr–SNV ngày 03 tháng 5 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1554,
+        1565
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-387cdaed249e50ce44dd",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1567,
+        1836
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-e56d5eadaa4c2f406585",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy định v ề phong trào thi đua “ Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân ” trên địa bàn tỉnh Lào Cai giai đoạn 2016 – 2020 (ban hành kèm theo Quyết định số 38/2016/QĐ-UBND ngày 06/7/2016 của Uỷ ban nhân dân tỉnh Lào Cai)",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số điều của Quy định v ề phong trào thi đua “ Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân ” trên địa bàn tỉnh Lào Cai giai đoạn 2016 – 2020 (ban hành kèm theo Quyết định số 38/2016/QĐ-UBND ngày 06/7/2016 của Uỷ ban nhân dân tỉnh Lào Cai)"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Điều 7 được sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1838,
+        1869
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-0a0977da810b160c98eb",
+      "order": 16,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "1. Điều 7 được sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": "Điều 7 được sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1871,
+        1905
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "7",
+      "node_id": "legal-0ddf725bef0f8ca23853",
+      "order": 17,
+      "parent_id": "legal-0a0977da810b160c98eb",
+      "raw_text": "“ Điều 7. Cờ thi đua của Chính phủ",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Cờ thi đua của Chính phủ"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1907,
+        2082
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-2756e0f85c061db48cb5",
+      "order": 18,
+      "parent_id": "legal-0ddf725bef0f8ca23853",
+      "raw_text": "1. Thực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Thực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2084,
+        2296
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-901ee4734950d08a59c4",
+      "order": 19,
+      "parent_id": "legal-0ddf725bef0f8ca23853",
+      "raw_text": "2. Ngoài ra, hàng năm, Ủy ban nhân dân tỉnh xét, đề nghị tặng Cờ thi đua của Chính phủ cho 01 (một) đơn vị trực thuộc ngành y tế trong số tập thể đạt tiêu chuẩn Cờ thi đua của UBND tỉnh, đáp ứng các quy định sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Ngoài ra, hàng năm, Ủy ban nhân dân tỉnh xét, đề nghị tặng Cờ thi đua của Chính phủ cho 01 (một) đơn vị trực thuộc ngành y tế trong số tập thể đạt tiêu chuẩn Cờ thi đua của UBND tỉnh, đáp ứng các quy định sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2298,
+        2355
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-978bfa3bf6b11fcb0c9e",
+      "order": 20,
+      "parent_id": "legal-901ee4734950d08a59c4",
+      "raw_text": "a) Là tập thể xuất sắc nhất trong phong trào thi đua này;",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": "Là tập thể xuất sắc nhất trong phong trào thi đua này;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2357,
+        2512
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-2d5b7258057412850e24",
+      "order": 21,
+      "parent_id": "legal-901ee4734950d08a59c4",
+      "raw_text": "b) Có thành tích, hoàn thành vượt mức các chỉ tiêu thi đua và nhiệm vụ được giao trong năm; có mô hình mới, nhân tố mới tiêu biểu xuất sắc trong toàn quốc;",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": "Có thành tích, hoàn thành vượt mức các chỉ tiêu thi đua và nhiệm vụ được giao trong năm; có mô hình mới, nhân tố mới tiêu biểu xuất sắc trong toàn quốc;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2514,
+        2632
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-1aa68c7c13cb3ccddb41",
+      "order": 22,
+      "parent_id": "legal-901ee4734950d08a59c4",
+      "raw_text": "c) Nội bộ đoàn kết, đi đầu trong việc thực hành tiết kiệm, chống lãng phí, chống tham nhũng và các tệ nạn xã hội khác;",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": "Nội bộ đoàn kết, đi đầu trong việc thực hành tiết kiệm, chống lãng phí, chống tham nhũng và các tệ nạn xã hội khác;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2634,
+        2698
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-473f7cd306226e92872a",
+      "order": 23,
+      "parent_id": "legal-901ee4734950d08a59c4",
+      "raw_text": "d) Tổ chức đảng, đoàn thể được công nhận trong sạch, vững mạnh”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": "Tổ chức đảng, đoàn thể được công nhận trong sạch, vững mạnh”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Khoản 1, Điều 8 được sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2700,
+        2740
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-5923451477871aac8bf6",
+      "order": 24,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "2. Khoản 1, Điều 8 được sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "Khoản 1, Điều 8 được sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2742,
+        2812
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-fd9dce8317460c8a2c53",
+      "order": 25,
+      "parent_id": "legal-5923451477871aac8bf6",
+      "raw_text": "“1. Cờ thi đua của UBND tỉnh tặng cho đơn vị dẫn đầu các khối thi đua:",
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": "Cờ thi đua của UBND tỉnh tặng cho đơn vị dẫn đầu các khối thi đua:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2814,
+        2847
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-e2ff071066f5da2cf3b1",
+      "order": 26,
+      "parent_id": "legal-fd9dce8317460c8a2c53",
+      "raw_text": "a) Khối các bệnh viện tuyến tỉnh;",
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": "Khối các bệnh viện tuyến tỉnh;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2849,
+        2907
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-a1de5377551a14a178c0",
+      "order": 27,
+      "parent_id": "legal-fd9dce8317460c8a2c53",
+      "raw_text": "b) Khối các chi cục và trung tâm tuyến tỉnh thuộc Sở Y tế;",
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": "Khối các chi cục và trung tâm tuyến tỉnh thuộc Sở Y tế;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2909,
+        2951
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-c06bb08c2ae2a333ad13",
+      "order": 28,
+      "parent_id": "legal-fd9dce8317460c8a2c53",
+      "raw_text": "c) Khối các bệnh viện đa khoa tuyến huyện;",
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": "Khối các bệnh viện đa khoa tuyến huyện;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2953,
+        2993
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-dd32463d8ea946b69b3e",
+      "order": 29,
+      "parent_id": "legal-fd9dce8317460c8a2c53",
+      "raw_text": "d) Khối các trung tâm y tế tuyến huyện”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": "Khối các trung tâm y tế tuyến huyện”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "3. Điểm b, khoản 2, Điều 10 được sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2995,
+        3044
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "3",
+      "node_id": "legal-d1fd61ca0898505988a1",
+      "order": 30,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "3. Điểm b, khoản 2, Điều 10 được sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": "Điểm b, khoản 2, Điều 10 được sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3046,
+        3306
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-aad0ce7ec01e60deaa65",
+      "order": 31,
+      "parent_id": "legal-d1fd61ca0898505988a1",
+      "raw_text": "“b) Tặng cho xã tiêu biểu xuất sắc của mỗi huyện, thành phố có 05 (năm) năm liên tục trở lên hoàn thành 100% các chỉ tiêu kế hoạch công tác dân số và đã được Chủ tịch Ủy ban nhân dân cấp huyện hoặc Giám đốc Sở Y tế tặng Giấy khen trong phong trào thi đua này”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": "Tặng cho xã tiêu biểu xuất sắc của mỗi huyện, thành phố có 05 (năm) năm liên tục trở lên hoàn thành 100% các chỉ tiêu kế hoạch công tác dân số và đã được Chủ tịch Ủy ban nhân dân cấp huyện hoặc Giám đốc Sở Y tế tặng Giấy khen trong phong trào thi đua này”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "4. Điểm a, khoản 2, Điều 12 sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3308,
+        3352
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "4",
+      "node_id": "legal-520244428a49248b6a80",
+      "order": 32,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "4. Điểm a, khoản 2, Điều 12 sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": "Điểm a, khoản 2, Điều 12 sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3354,
+        3485
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-38d2fcb010e71d3ff01c",
+      "order": 33,
+      "parent_id": "legal-520244428a49248b6a80",
+      "raw_text": "“a) Tặng cho xã tiêu biểu xuất sắc hoàn thành toàn diện và vượt mức các chỉ tiêu kế hoạch về công tác dân số 02 (hai) năm trở lên”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": "Tặng cho xã tiêu biểu xuất sắc hoàn thành toàn diện và vượt mức các chỉ tiêu kế hoạch về công tác dân số 02 (hai) năm trở lên”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "5. Khoản 2, Điều 13 sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3487,
+        3523
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "5",
+      "node_id": "legal-b8926ed38e923987c723",
+      "order": 34,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "5. Khoản 2, Điều 13 sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": "Khoản 2, Điều 13 sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3525,
+        3765
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-8623347274ccbff92599",
+      "order": 35,
+      "parent_id": "legal-b8926ed38e923987c723",
+      "raw_text": "“2. Tiền thưởng kèm theo các danh hiệu thi đua, danh hiệu vinh dự nhà nước và các hình thức khen thưởng cấp nhà nước, cấp tỉnh, cấp sở, địa phương, đơn vị thực hiện theo quy định tại Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": "Tiền thưởng kèm theo các danh hiệu thi đua, danh hiệu vinh dự nhà nước và các hình thức khen thưởng cấp nhà nước, cấp tỉnh, cấp sở, địa phương, đơn vị thực hiện theo quy định tại Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "6. Điều 14 sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3767,
+        3794
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "6",
+      "node_id": "legal-13f49fc7c3460250261b",
+      "order": 36,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "6. Điều 14 sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": "Điều 14 sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3796,
+        3822
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "14",
+      "node_id": "legal-de7d97c33c526ac5d396",
+      "order": 37,
+      "parent_id": "legal-13f49fc7c3460250261b",
+      "raw_text": "“ Điều 14. Đăng ký thi đua",
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "title_raw": "Đăng ký thi đua"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3824,
+        3985
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-202c0f37f951d0e7d4a2",
+      "order": 38,
+      "parent_id": "legal-de7d97c33c526ac5d396",
+      "raw_text": "1. Đăng ký thi đua trong phong trào “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” thực hiện theo Quyết định sngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai.",
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "title_raw": "Đăng ký thi đua trong phong trào “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” thực hiện theo Quyết định sngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3987,
+        4016
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-6a3f9f8dd06286a69b86",
+      "order": 39,
+      "parent_id": "legal-de7d97c33c526ac5d396",
+      "raw_text": "2. Thời gian đăng ký thi đua:",
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "title_raw": "Thời gian đăng ký thi đua:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4018,
+        4284
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-a6ccdecb8e32115fb7fa",
+      "order": 40,
+      "parent_id": "legal-6a3f9f8dd06286a69b86",
+      "raw_text": "a) Các đơn vị, cơ sở y tế tuyến huyện và các cá nhân thuộc đơn vị, cơ sở y tế tuyến huyện đăng ký các danh hiệu thi đua qua UBND các huyện, thành phố (gửi phòng Nội vụ). UBND huyện, thành phố tổng hợp và đăng ký với UBND tỉnh (qua Sở Y tế) trước ngày 30/01 hàng năm;",
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "title_raw": "Các đơn vị, cơ sở y tế tuyến huyện và các cá nhân thuộc đơn vị, cơ sở y tế tuyến huyện đăng ký các danh hiệu thi đua qua UBND các huyện, thành phố (gửi phòng Nội vụ). UBND huyện, thành phố tổng hợp và đăng ký với UBND tỉnh (qua Sở Y tế) trước ngày 30/01 hàng năm;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4286,
+        4399
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-cfbd06c09d4f763e5e9f",
+      "order": 41,
+      "parent_id": "legal-6a3f9f8dd06286a69b86",
+      "raw_text": "b) Các đơn vị, cơ sở y tế tuyến tỉnh thuộc Sở Y tế đăng ký các danh hiệu thi đua về Sở Y tế trước 30/01 hàng năm;",
+      "scope_id": "main",
+      "source_block_indices": [
+        41
+      ],
+      "title_raw": "Các đơn vị, cơ sở y tế tuyến tỉnh thuộc Sở Y tế đăng ký các danh hiệu thi đua về Sở Y tế trước 30/01 hàng năm;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4401,
+        4517
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-1676a1e936e9c8227bc5",
+      "order": 42,
+      "parent_id": "legal-6a3f9f8dd06286a69b86",
+      "raw_text": "c) Sở Y tế tổng hợp danh sách đăng ký với UBND tỉnh (qua Ban Thi đua - Khen thưởng tỉnh) trước ngày 10/02 hàng năm”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        42
+      ],
+      "title_raw": "Sở Y tế tổng hợp danh sách đăng ký với UBND tỉnh (qua Ban Thi đua - Khen thưởng tỉnh) trước ngày 10/02 hàng năm”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "7. Khoản 1, khoản 2, Điều 15 sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4519,
+        4564
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "7",
+      "node_id": "legal-f3503429e35cc78394dc",
+      "order": 43,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "7. Khoản 1, khoản 2, Điều 15 sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        43
+      ],
+      "title_raw": "Khoản 1, khoản 2, Điều 15 sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4566,
+        4743
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-4c72a6bb6771255ad33a",
+      "order": 44,
+      "parent_id": "legal-f3503429e35cc78394dc",
+      "raw_text": "“1. Hồ sơ đề nghị các cấp khen thưởng hoặc trình cấp trên khen thưởng thực hiện theo quy định tại Quyết định số 50/2017/QĐ-UBND ngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai.",
+      "scope_id": "main",
+      "source_block_indices": [
+        44
+      ],
+      "title_raw": "Hồ sơ đề nghị các cấp khen thưởng hoặc trình cấp trên khen thưởng thực hiện theo quy định tại Quyết định số 50/2017/QĐ-UBND ngày 29/12/2017 của Ủy ban nhân dân tỉnh Lào Cai."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4745,
+        4930
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-8af4d9bab143f9858e63",
+      "order": 45,
+      "parent_id": "legal-f3503429e35cc78394dc",
+      "raw_text": "2. Các đơn vị, cơ sở y tế tuyến huyện gửi hồ sơ trình, đề nghị khen thưởng đến Phòng Nội vụ để trình Ủy ban nhân dân cùng cấp xét hoặc trình cơ quan cấp trên khen thưởng theo quy định.\"",
+      "scope_id": "main",
+      "source_block_indices": [
+        45
+      ],
+      "title_raw": "Các đơn vị, cơ sở y tế tuyến huyện gửi hồ sơ trình, đề nghị khen thưởng đến Phòng Nội vụ để trình Ủy ban nhân dân cùng cấp xét hoặc trình cơ quan cấp trên khen thưởng theo quy định.\""
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "8. Điều 17 sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4932,
+        4959
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "8",
+      "node_id": "legal-552209c99757feb884ff",
+      "order": 46,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "8. Điều 17 sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        46
+      ],
+      "title_raw": "Điều 17 sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4961,
+        4994
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "17",
+      "node_id": "legal-acec172cffde250b52a1",
+      "order": 47,
+      "parent_id": "legal-552209c99757feb884ff",
+      "raw_text": "“Điều 17. Tổng kết và trao thưởng",
+      "scope_id": "main",
+      "source_block_indices": [
+        47
+      ],
+      "title_raw": "Tổng kết và trao thưởng"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4996,
+        5346
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-0e7b8349ff4df68c3df7",
+      "order": 48,
+      "parent_id": "legal-acec172cffde250b52a1",
+      "raw_text": "1. Hàng năm, các đơn vị y tế tuyến tỉnh trực thuộc Sở Y tế tùy điều kiện cụ thể tổ chức tuyên dương, trao thưởng cho các tập thể, cá nhân được khen thưởng trong phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” nhân dịp gặp mặt ngày truyền thống của ngành hoặc tại hội nghị giao ban, sơ kết, tổng kết hàng năm của cơ quan, đơn vị ”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        48
+      ],
+      "title_raw": "Hàng năm, các đơn vị y tế tuyến tỉnh trực thuộc Sở Y tế tùy điều kiện cụ thể tổ chức tuyên dương, trao thưởng cho các tập thể, cá nhân được khen thưởng trong phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” nhân dịp gặp mặt ngày truyền thống của ngành hoặc tại hội nghị giao ban, sơ kết, tổng kết hàng năm của cơ quan, đơn vị ”."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5348,
+        5615
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-4151d0bd36c7c7941e3e",
+      "order": 49,
+      "parent_id": "legal-acec172cffde250b52a1",
+      "raw_text": "2. Hàng năm, Ủy ban nhân dân các huyện, thành phố tổ chức Lễ tuyên dương các tập thể, cá nhân có thành tích xuất sắc và tổng kết phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” trên địa bàn huyện, thành phố vào dịp ngày Thầy thuốc Việt Nam (27/2).",
+      "scope_id": "main",
+      "source_block_indices": [
+        49
+      ],
+      "title_raw": "Hàng năm, Ủy ban nhân dân các huyện, thành phố tổ chức Lễ tuyên dương các tập thể, cá nhân có thành tích xuất sắc và tổng kết phong trào thi đua “Bảo vệ, chăm sóc và nâng cao sức khỏe nhân dân” trên địa bàn huyện, thành phố vào dịp ngày Thầy thuốc Việt Nam (27/2)."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5617,
+        5780
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-412668a18abb34474c7f",
+      "order": 50,
+      "parent_id": "legal-acec172cffde250b52a1",
+      "raw_text": "3. Ủy ban nhân dân tỉnh tổ chức Lễ Tuyên dương và tổng kết phong trào thi đua giai đoạn 2016 – 2020 vào dịp kỷ niệm 65 năm ngày Thầy thuốc Việt Nam (27/02/2020) ”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        50
+      ],
+      "title_raw": "Ủy ban nhân dân tỉnh tổ chức Lễ Tuyên dương và tổng kết phong trào thi đua giai đoạn 2016 – 2020 vào dịp kỷ niệm 65 năm ngày Thầy thuốc Việt Nam (27/02/2020) ”."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5782,
+        6043
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-896ac6ebda398b8b98fc",
+      "order": 51,
+      "parent_id": "legal-552209c99757feb884ff",
+      "raw_text": "Điều 2. Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “ Toàn dân tham gia xây dựng và củng cố quốc phòng, an ninh vững chắc ” trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 105/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)",
+      "scope_id": "main",
+      "source_block_indices": [
+        51
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “ Toàn dân tham gia xây dựng và củng cố quốc phòng, an ninh vững chắc ” trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 105/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Điểm b, khoản 3, Điều 6 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6045,
+        6102
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-eb6a0350644a34386281",
+      "order": 52,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "1. Điểm b, khoản 3, Điều 6 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        52
+      ],
+      "title_raw": "Điểm b, khoản 3, Điều 6 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6104,
+        6242
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-6426ebdf48ccc32665d6",
+      "order": 53,
+      "parent_id": "legal-eb6a0350644a34386281",
+      "raw_text": "“b) Công an xã, Ban bảo vệ dân phố và Ban Chỉ huy Quân sự xã, phường, thị trấn được đánh giá, phân xếp loại Hoàn thành xuất sắc nhiệm vụ”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        53
+      ],
+      "title_raw": "Công an xã, Ban bảo vệ dân phố và Ban Chỉ huy Quân sự xã, phường, thị trấn được đánh giá, phân xếp loại Hoàn thành xuất sắc nhiệm vụ”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Điều 9 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6244,
+        6284
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-beb792d17d221b19d573",
+      "order": 54,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "2. Điều 9 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        54
+      ],
+      "title_raw": "Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6286,
+        6372
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "9",
+      "node_id": "legal-2426b837edfe0b060ac3",
+      "order": 55,
+      "parent_id": "legal-beb792d17d221b19d573",
+      "raw_text": "“Điều 9. Danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        55
+      ],
+      "title_raw": "Danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến”."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6374,
+        6684
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-a39912970f3c41c3fff9",
+      "order": 56,
+      "parent_id": "legal-2426b837edfe0b060ac3",
+      "raw_text": "1. Tiêu chuẩn danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến” thực hiện theo quy định tại Thông tư của Bộ Công an quy định chi tiết thi hành và hướng dẫn công tác thi đua, khen thưởng trong công an nhân dân, công an xã, bảo vệ dân phố và phong trào toàn dân bảo vệ an ninh Tổ quốc.",
+      "scope_id": "main",
+      "source_block_indices": [
+        56
+      ],
+      "title_raw": "Tiêu chuẩn danh hiệu “Đơn vị tiên tiến”, “Chiến sỹ thi đua cơ sở”, “Chiến sỹ tiên tiến” thực hiện theo quy định tại Thông tư của Bộ Công an quy định chi tiết thi hành và hướng dẫn công tác thi đua, khen thưởng trong công an nhân dân, công an xã, bảo vệ dân phố và phong trào toàn dân bảo vệ an ninh Tổ quốc."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6686,
+        6994
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-3ed7932c16597d5c0eeb",
+      "order": 57,
+      "parent_id": "legal-2426b837edfe0b060ac3",
+      "raw_text": "2. Cá nhân là công an xã, bảo vệ dân phố có hành động mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu đạt hiệu quả cao và có phạm vi ảnh hưởng trong huyện, thành phố hoặc trong tỉnh được xem xét vận dụng tương đương có sáng kiến để xét tặng danh hiệu Chiến sỹ thi đua cơ sở và Chiến sỹ thi đua cấp tỉnh.",
+      "scope_id": "main",
+      "source_block_indices": [
+        57
+      ],
+      "title_raw": "Cá nhân là công an xã, bảo vệ dân phố có hành động mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu đạt hiệu quả cao và có phạm vi ảnh hưởng trong huyện, thành phố hoặc trong tỉnh được xem xét vận dụng tương đương có sáng kiến để xét tặng danh hiệu Chiến sỹ thi đua cơ sở và Chiến sỹ thi đua cấp tỉnh."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6996,
+        7229
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-19761f2656095204996b",
+      "order": 58,
+      "parent_id": "legal-2426b837edfe0b060ac3",
+      "raw_text": "3. Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cơ sở đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Trưởng Công an huyện, thành phố.",
+      "scope_id": "main",
+      "source_block_indices": [
+        58
+      ],
+      "title_raw": "Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cơ sở đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Trưởng Công an huyện, thành phố."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7231,
+        7459
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-98d74ba5af89138d6f09",
+      "order": 59,
+      "parent_id": "legal-2426b837edfe0b060ac3",
+      "raw_text": "4. Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cấp tỉnh đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Giám đốc Công an tỉnh ”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        59
+      ],
+      "title_raw": "Việc công nhận mưu trí, sáng tạo trong chiến đấu, phục vụ chiến đấu và phạm vi ảnh hưởng làm căn cứ xét tặng danh hiệu Chiến sỹ thi đua cấp tỉnh đối với công an xã, bảo vệ dân phố thuộc thẩm quyền của Giám đốc Công an tỉnh ”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "3. Bổ sung thêm điểm c, khoản 2, Điều 10 như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7461,
+        7510
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "3",
+      "node_id": "legal-1ecd65065f1af8ee13ed",
+      "order": 60,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "3. Bổ sung thêm điểm c, khoản 2, Điều 10 như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        60
+      ],
+      "title_raw": "Bổ sung thêm điểm c, khoản 2, Điều 10 như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7512,
+        7727
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-160cef4407201a2321bf",
+      "order": 61,
+      "parent_id": "legal-1ecd65065f1af8ee13ed",
+      "raw_text": "“c) 01 xã, phường, thị trấn dẫn đầu khối các xã, phường, thị trấn khu vực biên giới và 01 xã, phường, thị trấn khu vực còn lại có đủ tiêu chuẩn tặng Cờ thi đua nhưng không được tặng Cờ thi đua trong phong trào này”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        61
+      ],
+      "title_raw": "01 xã, phường, thị trấn dẫn đầu khối các xã, phường, thị trấn khu vực biên giới và 01 xã, phường, thị trấn khu vực còn lại có đủ tiêu chuẩn tặng Cờ thi đua nhưng không được tặng Cờ thi đua trong phong trào này”."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7729,
+        7968
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-b7ca94e44421feaf9518",
+      "order": 62,
+      "parent_id": "legal-1ecd65065f1af8ee13ed",
+      "raw_text": "Điều 3. Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “Thanh niên làm chủ đất nước” trên địa bàn tỉnh Lào Cai giai đoạn 2016-2020 (ban hành kèm theo Quyết định số 106/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)",
+      "scope_id": "main",
+      "source_block_indices": [
+        62
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số điều của Quy định về phong trào thi đua “Thanh niên làm chủ đất nước” trên địa bàn tỉnh Lào Cai giai đoạn 2016-2020 (ban hành kèm theo Quyết định số 106/2016/QĐ-UBND ngày 15/12/2016 của Uỷ ban nhân dân tỉnh)"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Điều 8 sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7970,
+        8005
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-86737a41120f286d9cda",
+      "order": 63,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "1. Điều 8 sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        63
+      ],
+      "title_raw": "Điều 8 sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8007,
+        8041
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "8",
+      "node_id": "legal-862a7b456a6adc23b22e",
+      "order": 64,
+      "parent_id": "legal-86737a41120f286d9cda",
+      "raw_text": "“ Điều 8. Cờ thi đua của Chính phủ",
+      "scope_id": "main",
+      "source_block_indices": [
+        64
+      ],
+      "title_raw": "Cờ thi đua của Chính phủ"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8043,
+        8215
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-80275cfb1bc61bcdb62f",
+      "order": 65,
+      "parent_id": "legal-862a7b456a6adc23b22e",
+      "raw_text": "Thực hiện theo quy định tại Điều 25, Luật Thi đua, Khen thưởng năm 2003 và Điều 11 Nghị định số 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ và các văn bản khác có liên quan.",
+      "scope_id": "main",
+      "source_block_indices": [
+        65
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Khoản 2, Điều 12 được sửa đổi như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8217,
+        8258
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-12037ad19c9dce037ba3",
+      "order": 66,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "2. Khoản 2, Điều 12 được sửa đổi như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        66
+      ],
+      "title_raw": "Khoản 2, Điều 12 được sửa đổi như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8260,
+        8422
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-d0764fb183ce9767ecaf",
+      "order": 67,
+      "parent_id": "legal-12037ad19c9dce037ba3",
+      "raw_text": "“Tiền thưởng kèm theo các danh hiệu thi đua, hình thức khen thưởng các cấp được thực hiện theo quy định tại Nghị định 91/2017/NĐ-CP ngày 31/7/2017 của Chính phủ”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        67
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8424,
+        8826
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "4",
+      "node_id": "legal-018e5f9b7eb3446cff94",
+      "order": 68,
+      "parent_id": "legal-12037ad19c9dce037ba3",
+      "raw_text": "Điều 4. Sửa đổi, bổ sung một số điều của Quy định về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á, Châu lục và quốc tế trong các lĩnh vực giáp dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học - nghệ thuật trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh)",
+      "scope_id": "main",
+      "source_block_indices": [
+        68
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số điều của Quy định về mức thưởng cho các tập thể, cá nhân lập thành tích cao tại các cuộc thi quốc gia, khu vực Đông Nam Á, Châu lục và quốc tế trong các lĩnh vực giáp dục và đào tạo; thể dục, thể thao; khoa học công nghệ và kỹ thuật; văn học - nghệ thuật trên địa bàn tỉnh Lào Cai (ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh)"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Khoản 1, Khoản 2, Điều 5 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8828,
+        8886
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-520a5e00f3e07f77ddb3",
+      "order": 69,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "1. Khoản 1, Khoản 2, Điều 5 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        69
+      ],
+      "title_raw": "Khoản 1, Khoản 2, Điều 5 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8888,
+        9385
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-3b50c108c2a06e06358f",
+      "order": 70,
+      "parent_id": "legal-520a5e00f3e07f77ddb3",
+      "raw_text": "“1. Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Đại hội, giải thể thao quy mô quốc tế; Đại hội, giải thể thao quy mô Châu lục; Đại hội, giải thể thao khu vực Đông Nam á; Đại hội Thể dục - Thể thao toàn quốc (cả giải thi đấu ở khu vực được công nhận là giải toàn quốc); Giải vô địch toàn quốc từng môn được thưởng theo mức quy định tại Phụ lục 2 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh.",
+      "scope_id": "main",
+      "source_block_indices": [
+        70
+      ],
+      "title_raw": "Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Đại hội, giải thể thao quy mô quốc tế; Đại hội, giải thể thao quy mô Châu lục; Đại hội, giải thể thao khu vực Đông Nam á; Đại hội Thể dục - Thể thao toàn quốc (cả giải thi đấu ở khu vực được công nhận là giải toàn quốc); Giải vô địch toàn quốc từng môn được thưởng theo mức quy định tại Phụ lục 2 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9387,
+        9728
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-3006ada09f862e2e6864",
+      "order": 71,
+      "parent_id": "legal-520a5e00f3e07f77ddb3",
+      "raw_text": "2. Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Giải Vô địch trẻ thanh thiếu niên - nhi đồng quốc tế, Châu lục, khu vực Đông Nam Á, toàn quốc và giải Cúp các Câu lạc bộ toàn quốc của giải trẻ được thưởng bằng 50% (năm mươi phần trăm) mức thưởng quy định tại khoản 1 Điều này ” .",
+      "scope_id": "main",
+      "source_block_indices": [
+        71
+      ],
+      "title_raw": "Vận động viên đạt Huy chương Vàng, Huy chương Bạc, Huy chương Đồng (hoặc giải Nhất, giải Nhì, giải Ba) tại: Giải Vô địch trẻ thanh thiếu niên - nhi đồng quốc tế, Châu lục, khu vực Đông Nam Á, toàn quốc và giải Cúp các Câu lạc bộ toàn quốc của giải trẻ được thưởng bằng 50% (năm mươi phần trăm) mức thưởng quy định tại khoản 1 Điều này ” ."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Khoản 1, Điều 6 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9730,
+        9779
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-9271ee964ba8a84597f1",
+      "order": 72,
+      "parent_id": "legal-e56d5eadaa4c2f406585",
+      "raw_text": "2. Khoản 1, Điều 6 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        72
+      ],
+      "title_raw": "Khoản 1, Điều 6 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9781,
+        10215
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-c044c27ab34fddfbd257",
+      "order": 73,
+      "parent_id": "legal-9271ee964ba8a84597f1",
+      "raw_text": "“1. Tập thể và cá nhân có các công trình nghiên cứu khoa học, các hoạt động khoa học và công nghệ thực hiện trên địa bàn tỉnh Lào Cai tham gia các cuộc thi, kỳ thi quốc tế, châu lục, khu vực Đông Nam Á và toàn quốc được trao giải vàng, bạc, đồng (hoặc xếp loại nhất, nhì, ba), giải khuyến khích được hưởng mức thưởng theo quy định tại Phụ lục 3 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        73
+      ],
+      "title_raw": "Tập thể và cá nhân có các công trình nghiên cứu khoa học, các hoạt động khoa học và công nghệ thực hiện trên địa bàn tỉnh Lào Cai tham gia các cuộc thi, kỳ thi quốc tế, châu lục, khu vực Đông Nam Á và toàn quốc được trao giải vàng, bạc, đồng (hoặc xếp loại nhất, nhì, ba), giải khuyến khích được hưởng mức thưởng theo quy định tại Phụ lục 3 ban hành kèm theo Quyết định số 90/2016/QĐ-UBND ngày 07/9/2016 của Uỷ ban nhân dân tỉnh”."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10217,
+        10275
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "5",
+      "node_id": "legal-1ae86342360ed5745ca8",
+      "order": 74,
+      "parent_id": "legal-9271ee964ba8a84597f1",
+      "raw_text": "Điều 5. Hiệu lực thi hành và trách nhiệm tổ chức thực hiện",
+      "scope_id": "main",
+      "source_block_indices": [
+        74
+      ],
+      "title_raw": "Hiệu lực thi hành và trách nhiệm tổ chức thực hiện"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10277,
+        10347
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-f0f66ef944e191eada4e",
+      "order": 75,
+      "parent_id": "legal-1ae86342360ed5745ca8",
+      "raw_text": "1. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 6 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        75
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 6 năm 2018."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10349,
+        10567
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-137fc18e976c59837d4b",
+      "order": 76,
+      "parent_id": "legal-1ae86342360ed5745ca8",
+      "raw_text": "2. Chánh Văn phòng Uỷ ban nhân dân tỉnh, Thủ trưởng các Sở, ban, ngành, Hội đồng Thi đua - Khen thưởng tỉnh, Chủ tịch Uỷ ban nhân dân các huyện, thành phố và các tổ chức, cá nhân liên quan căn cứ quyết định thi hành./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        76
+      ],
+      "title_raw": "Chánh Văn phòng Uỷ ban nhân dân tỉnh, Thủ trưởng các Sở, ban, ngành, Hội đồng Thi đua - Khen thưởng tỉnh, Chủ tịch Uỷ ban nhân dân các huyện, thành phố và các tổ chức, cá nhân liên quan căn cứ quyết định thi hành./."
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "004_7a4135b81f4726d6",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "a35e8d04900c06f2f8509be777be7c624114281d7e02e6663166cb9fd54a6122"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

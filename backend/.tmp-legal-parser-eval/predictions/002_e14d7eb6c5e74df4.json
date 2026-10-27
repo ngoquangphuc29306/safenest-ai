@@ -1,0 +1,1664 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        195
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[1]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "ỦY BAN NHÂN DÂN TỈNH HÀ NAM _______"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc __________________"
+            }
+          ],
+          "row_index": 0
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "Số: 31/2018/QĐ-UBND"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "Hà Nam, ngày 31 tháng 08 năm 2018"
+            }
+          ],
+          "row_index": 1
+        }
+      ],
+      "text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH HÀ NAM _______ | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc __________________ [ROW] Số: 31/2018/QĐ-UBND | Hà Nam, ngày 31 tháng 08 năm 2018"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        197,
+        207
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        209,
+        431
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "Sửa đổi, bổ sung một số điều của quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14/8/2013 của Ủy ban nhân dân tỉnh Hà Nam."
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        433,
+        458
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "_________________________"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        460,
+        487
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH HÀ NAM"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        489,
+        557
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức Chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        559,
+        614
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Bảo vệ môi trường ngày 23 tháng 6 năm 2014;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        616,
+        822
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 18/2015/NĐ-CP ngày 14 tháng 02 năm 2015 của Chính phủ quy định về quy hoạch bảo vệ môi trường, đánh giá môi trường chiến lược, đánh giá tác động môi trường và kế hoạch bảo vệ môi trường;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        824,
+        962
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 19/2015/NĐ-CP ngày 14/02/2015 của Chính phủ về việc quy định chi tiết thi hành một số điều của Luật Bảo vệ môi trường;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        964,
+        1128
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 27/2015/TT-BTNMT ngày 29 tháng 5 năm 2015 về đánh giá môi trường chiến lược, đánh giá tác động môi trường và kế hoạch bảo vệ môi trường đơn giản;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        1130,
+        1227
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ nghị định số 67/2018/NĐ-CP ngày 14/5/2018 quy định chi tiết một số điều của Luật Thủy Lợi;"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        1229,
+        1343
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 82/2018/NĐ-CP ngày 22/5/2018 của Chính phủ quy định về quản lý khu công nghiệp và khu kinh tế;"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1345,
+        1521
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 35/2015/TT-BNTMT ngày 30 tháng 6 năm 2015 của Bộ Tài nguyên và Môi trường về bảo vệ môi trường khu kinh tế, khu công nghiệp, khu chế xuất, khu công nghệ cao;"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1523,
+        1722
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1724,
+        1792
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Trưởng Ban Quản lý các Khu công nghiệp tỉnh Hà Nam."
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        1794,
+        1805
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        1807,
+        2047
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "Điều 1. Sửa đổi, bổ sung một số Điều của Quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14 tháng 8 năm 2013 của Ủy ban nhân dân tỉnh Hà Nam."
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        2049,
+        2098
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "1. Khoản 4, Điều 3 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        2100,
+        2396
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "“4. Định kỳ theo quy định báo cáo kết quả thẩm định, phê duyệt báo cáo đánh giá tác động môi trường, kế hoạch bảo vệ môi trường, kết quả báo cáo quan trắc môi trường tại các khu công nghiệp gửi Sở Tài nguyên và Môi trường tổng hợp báo cáo Ủy ban nhân dân tỉnh, Tổng Cục Môi trường theo quy định.”"
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        2398,
+        2467
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "2. Khoản 2, Khoản 5 và Khoản 9, Điều 4 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        2469,
+        2783
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "“2. Chủ trì, phối hợp với Ban Quản lý các KCN tỉnh tổ chức thực hiện thanh tra, kiểm tra về bảo vệ môi trường, xử lý vi phạm hành chính đối với hoạt động của các doanh nghiệp trong khu công nghiệp theo thẩm quyền; xác minh, giải quyết khiếu nại, tố cáo trong lĩnh vực bảo vệ môi trường đối với các khu công nghiệp."
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        2785,
+        3058
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "5. Phối hợp với Ban Quản lý các KCN tỉnh, Sở Nông nghiệp và Phát triển nông thôn trong việc thẩm tra hồ sơ xin cấp giấy phép xả nước thải vào nguồn nước; Cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng khu công nghiệp, chủ đầu tư thứ cấp trong khu công nghiệp."
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        3060,
+        3266
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "9. Thực hiện ủy quyền cho Ban Quản lý các khu công nghiệp tỉnh xác nhận đăng ký kế hoạch bảo vệ môi trường đối với dự án đầu tư trong khu công nghiệp thuộc thẩm quyền xác nhận của Sở Tài nguyên Môi trường.\""
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        3268,
+        3317
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "3. Khoản 1, Điều 8 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        3319,
+        3762
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "“1. Chủ trì, phối hợp với Sở Tài nguyên và Môi trường, Ban Quản lý các KCN tỉnh trong việc thẩm tra hồ sơ xin cấp phép xả nước thải vào các công trình thủy lợi; cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng KCN, các doanh nghiệp hoạt động trong các KCN trước khi trình Ủy ban nhân dân tỉnh giấy phép xả nước thải đã qua xử lý của khu công nghiệp vào nguồn tiếp nhận là kênh tiêu thủy lợi; cấp giấy phép thăm dò, khai thác nước.”"
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        3764,
+        3813
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "4. Khoản 4, Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        3815,
+        3995
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "“4. Cử đại diện tham gia Hội đồng thẩm định báo cáo đánh giá tác động môi trường đối với các dự án đầu tư vào khu công nghiệp thuộc thẩm quyền quyết định của Ủy ban nhân dân tỉnh”."
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        3997,
+        4047
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "5. Khoản 2, Điều 11 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        4049,
+        4303
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[29]",
+      "table_rows": null,
+      "text": "“2. Thực hiện ủy quyền cho Ban Quản lý các Khu công nghiệp tỉnh xác nhận kế hoạch bảo vệ môi trường thuộc thẩm quyền xác nhận của UBND cấp huyện đối với những dự án đầu tư vào các khu công nghiệp trên địa bàn quản lý đảm bảo sự thống nhất trong quản lý.”"
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        4305,
+        4346
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[30]",
+      "table_rows": null,
+      "text": "6. Điều 12 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        4348,
+        4431
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[31]",
+      "table_rows": null,
+      "text": "\"Điều 12. Trách nhiệm của chủ đầu tư xây dựng và kinh doanh hạ tầng khu công nghiệp"
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        4433,
+        4501
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[32]",
+      "table_rows": null,
+      "text": "1. Có bộ phận chuyên môn về bảo vệ môi trường đáp ứng điều kiện sau:"
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        4503,
+        4531
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[33]",
+      "table_rows": null,
+      "text": "a) Có ít nhất ba (03) người;"
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        4533,
+        4792
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[34]",
+      "table_rows": null,
+      "text": "b) Người phụ trách về bảo vệ môi trường phải có trình độ đại học trở lên thuộc các chuyên ngành về quản lý môi trường; khoa học, công nghệ, kỹ thuật môi trường; hóa học; sinh học và có tối thiểu hai (02) năm kinh nghiệm làm việc trong các lĩnh vực môi trường."
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        4794,
+        5010
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[35]",
+      "table_rows": null,
+      "text": "2. Vận hành thường xuyên, liên tục công trình hạ tầng kỹ thuật bảo vệ môi trường khu công nghiệp, bảo đảm diện tích cây xanh trong phạm vi khu công nghiệp đạt tối thiểu 10% tổng diện tích của toàn bộ khu công nghiệp."
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        5012,
+        5103
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[36]",
+      "table_rows": null,
+      "text": "3. Thực hiện chương trình quan trắc môi trường khu công nghiệp theo quy định của pháp luật."
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        5105,
+        5273
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[37]",
+      "table_rows": null,
+      "text": "4. Triển khai kịp thời các biện pháp ứng phó, khắc phục các sự cố môi trường trong khu công nghiệp và báo cáo kịp thời cho cơ quan có thẩm quyền để phối hợp giải quyết."
+    },
+    {
+      "block_index": 37,
+      "canonical_text_span": [
+        5275,
+        5588
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[38]",
+      "table_rows": null,
+      "text": "5. Tổng hợp, báo cáo kết quả quan trắc môi trường và công tác bảo vệ môi trường khu công nghiệp, các cơ sở sản xuất kinh doanh, dịch vụ trong khu công nghiệp theo mẫu quy định tại Phụ lục 6 Thông tư 35/2015/TT-BTNMT gửi Ban Quản lý các khu công nghiệp, Sở Tài nguyên và Môi trường trước ngày 31 tháng 12 hàng năm."
+    },
+    {
+      "block_index": 38,
+      "canonical_text_span": [
+        5590,
+        5883
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[39]",
+      "table_rows": null,
+      "text": "6. Thực hiện đầy đủ trách nhiệm bảo vệ môi trường trong thi công xây dựng công trình theo Điều 3 của Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng."
+    },
+    {
+      "block_index": 39,
+      "canonical_text_span": [
+        5885,
+        6195
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[40]",
+      "table_rows": null,
+      "text": "7. Tổng hợp, báo cáo công tác bảo vệ môi trường của các cơ sở sản xuất ngành xây dựng hoạt động trong khu công nghiệp theo mẫu tại phụ lục I, ban hành kèm theo Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng, gửi về Sở xây dựng trước ngày 31/12 hàng năm để báo cáo UBND tỉnh và Bộ Xây dựng.”"
+    },
+    {
+      "block_index": 40,
+      "canonical_text_span": [
+        6197,
+        6258
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[41]",
+      "table_rows": null,
+      "text": "7. Khoản 1 và Khoản 5, Điều 13 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 41,
+      "canonical_text_span": [
+        6260,
+        6550
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[42]",
+      "table_rows": null,
+      "text": "“1. Sau khi được Ủy ban nhân dân tỉnh chấp thuận dự án đầu tư vào khu công nghiệp, chủ đầu tư thứ cấp có trách nhiệm lập, trình cơ quan có thẩm quyền phê duyệt báo cáo đánh giá tác động môi trường (ĐTM) hoặc xác nhận đăng ký kế hoạch bảo vệ môi trường theo quy định của pháp luật hiện hành."
+    },
+    {
+      "block_index": 42,
+      "canonical_text_span": [
+        6552,
+        6812
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[43]",
+      "table_rows": null,
+      "text": "5. Phải thực hiện thu gom, phân loại và hợp đồng với đơn vị có đủ chức năng để vận chuyển và xử lý đối với 100% chất thải rắn sinh hoạt và chất thải rắn công nghiệp thông thường, chất thải nguy hại phát sinh từ hoạt động sản xuất, kinh doanh của doanh nghiệp.”"
+    },
+    {
+      "block_index": 43,
+      "canonical_text_span": [
+        6814,
+        6855
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[44]",
+      "table_rows": null,
+      "text": "8. Điều 16 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 44,
+      "canonical_text_span": [
+        6857,
+        7398
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[45]",
+      "table_rows": null,
+      "text": "“Điều 16: Các cơ quan nhà nước có thẩm quyền về thanh tra, kiểm tra công tác bảo vệ môi trường của các khu công nghiệp, các doanh nghiệp trong khu công nghiệp khi tiến hành cần thống nhất với Ban Quản lý các KCN tỉnh về kế hoạch, nội dung thanh tra, kiểm tra và có sự tham gia của Ban Quản lý các KCN tỉnh. Thực hiện quy định mỗi năm thanh tra không quá một lần đối với doanh nghiệp theo chỉ đạo của Chính phủ và kế hoạch thanh tra, kiểm tra của Ủy ban nhân dân tỉnh. Trừ trường hợp kiểm tra, thanh tra đột xuất theo quy định của pháp luật.”"
+    },
+    {
+      "block_index": 45,
+      "canonical_text_span": [
+        7400,
+        7472
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[46]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực thi hành từ ngày 15 tháng 9 năm 2018."
+    },
+    {
+      "block_index": 46,
+      "canonical_text_span": [
+        7474,
+        7923
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[47]",
+      "table_rows": null,
+      "text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Trưởng Ban Quản lý các Khu công nghiệp tỉnh; Giám đốc Sở Tài nguyên và Môi trường; Giám đốc Công an tỉnh; Thủ trưởng các đơn vị liên quan; Chủ tịch Ủy ban nhân dân huyện, thành phố nơi có Khu công nghiệp; Chủ đầu tư xây dựng, kinh doanh hạ tầng Khu công nghiệp; các cơ sở sản xuất, kinh doanh, dịch vụ trong Khu công nghiệp và các đơn vị, tổ chức có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "block_index": 47,
+      "canonical_text_span": [
+        7925,
+        8275
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[2]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Nơi nhận: - Các Bộ: TN&MT, KH&ĐT, Xây dựng; - Cục kiểm tra VBQPPL- Bộ Tư pháp; - TTTU, TT HĐND tỉnh (để b/c); - Chủ tịch, các PCT UBND tỉnh; - Như Điều 3; - Báo Hà Nam, Đài PT-TH tỉnh, Cổng thông tin điện tử tỉnh; - VPUB: LĐVP(2), KT, TH, TN; - Lưu: VT, TH(H). LVH"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trương Quốc Huy"
+            }
+          ],
+          "row_index": 0
+        }
+      ],
+      "text": "[TABLE] [ROW] Nơi nhận: - Các Bộ: TN&MT, KH&ĐT, Xây dựng; - Cục kiểm tra VBQPPL- Bộ Tư pháp; - TTTU, TT HĐND tỉnh (để b/c); - Chủ tịch, các PCT UBND tỉnh; - Như Điều 3; - Báo Hà Nam, Đài PT-TH tỉnh, Cổng thông tin điện tử tỉnh; - VPUB: LĐVP(2), KT, TH, TN; - Lưu: VT, TH(H). LVH | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trương Quốc Huy"
+    }
+  ],
+  "canonical_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH HÀ NAM _______ | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc __________________ [ROW] Số: 31/2018/QĐ-UBND | Hà Nam, ngày 31 tháng 08 năm 2018\n\nQUYẾT ĐỊNH\n\nSửa đổi, bổ sung một số điều của quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14/8/2013 của Ủy ban nhân dân tỉnh Hà Nam.\n\n_________________________\n\nỦY BAN NHÂN DÂN TỈNH HÀ NAM\n\nCăn cứ Luật Tổ chức Chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Bảo vệ môi trường ngày 23 tháng 6 năm 2014;\n\nCăn cứ Nghị định số 18/2015/NĐ-CP ngày 14 tháng 02 năm 2015 của Chính phủ quy định về quy hoạch bảo vệ môi trường, đánh giá môi trường chiến lược, đánh giá tác động môi trường và kế hoạch bảo vệ môi trường;\n\nCăn cứ Nghị định số 19/2015/NĐ-CP ngày 14/02/2015 của Chính phủ về việc quy định chi tiết thi hành một số điều của Luật Bảo vệ môi trường;\n\nCăn cứ Thông tư số 27/2015/TT-BTNMT ngày 29 tháng 5 năm 2015 về đánh giá môi trường chiến lược, đánh giá tác động môi trường và kế hoạch bảo vệ môi trường đơn giản;\n\nCăn cứ nghị định số 67/2018/NĐ-CP ngày 14/5/2018 quy định chi tiết một số điều của Luật Thủy Lợi;\n\nCăn cứ Nghị định số 82/2018/NĐ-CP ngày 22/5/2018 của Chính phủ quy định về quản lý khu công nghiệp và khu kinh tế;\n\nCăn cứ Thông tư số 35/2015/TT-BNTMT ngày 30 tháng 6 năm 2015 của Bộ Tài nguyên và Môi trường về bảo vệ môi trường khu kinh tế, khu công nghiệp, khu chế xuất, khu công nghệ cao;\n\nCăn cứ Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng.\n\nTheo đề nghị của Trưởng Ban Quản lý các Khu công nghiệp tỉnh Hà Nam.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Sửa đổi, bổ sung một số Điều của Quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14 tháng 8 năm 2013 của Ủy ban nhân dân tỉnh Hà Nam.\n\n1. Khoản 4, Điều 3 được sửa đổi, bổ sung như sau:\n\n“4. Định kỳ theo quy định báo cáo kết quả thẩm định, phê duyệt báo cáo đánh giá tác động môi trường, kế hoạch bảo vệ môi trường, kết quả báo cáo quan trắc môi trường tại các khu công nghiệp gửi Sở Tài nguyên và Môi trường tổng hợp báo cáo Ủy ban nhân dân tỉnh, Tổng Cục Môi trường theo quy định.”\n\n2. Khoản 2, Khoản 5 và Khoản 9, Điều 4 được sửa đổi, bổ sung như sau:\n\n“2. Chủ trì, phối hợp với Ban Quản lý các KCN tỉnh tổ chức thực hiện thanh tra, kiểm tra về bảo vệ môi trường, xử lý vi phạm hành chính đối với hoạt động của các doanh nghiệp trong khu công nghiệp theo thẩm quyền; xác minh, giải quyết khiếu nại, tố cáo trong lĩnh vực bảo vệ môi trường đối với các khu công nghiệp.\n\n5. Phối hợp với Ban Quản lý các KCN tỉnh, Sở Nông nghiệp và Phát triển nông thôn trong việc thẩm tra hồ sơ xin cấp giấy phép xả nước thải vào nguồn nước; Cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng khu công nghiệp, chủ đầu tư thứ cấp trong khu công nghiệp.\n\n9. Thực hiện ủy quyền cho Ban Quản lý các khu công nghiệp tỉnh xác nhận đăng ký kế hoạch bảo vệ môi trường đối với dự án đầu tư trong khu công nghiệp thuộc thẩm quyền xác nhận của Sở Tài nguyên Môi trường.\"\n\n3. Khoản 1, Điều 8 được sửa đổi, bổ sung như sau:\n\n“1. Chủ trì, phối hợp với Sở Tài nguyên và Môi trường, Ban Quản lý các KCN tỉnh trong việc thẩm tra hồ sơ xin cấp phép xả nước thải vào các công trình thủy lợi; cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng KCN, các doanh nghiệp hoạt động trong các KCN trước khi trình Ủy ban nhân dân tỉnh giấy phép xả nước thải đã qua xử lý của khu công nghiệp vào nguồn tiếp nhận là kênh tiêu thủy lợi; cấp giấy phép thăm dò, khai thác nước.”\n\n4. Khoản 4, Điều 9 được sửa đổi, bổ sung như sau:\n\n“4. Cử đại diện tham gia Hội đồng thẩm định báo cáo đánh giá tác động môi trường đối với các dự án đầu tư vào khu công nghiệp thuộc thẩm quyền quyết định của Ủy ban nhân dân tỉnh”.\n\n5. Khoản 2, Điều 11 được sửa đổi, bổ sung như sau:\n\n“2. Thực hiện ủy quyền cho Ban Quản lý các Khu công nghiệp tỉnh xác nhận kế hoạch bảo vệ môi trường thuộc thẩm quyền xác nhận của UBND cấp huyện đối với những dự án đầu tư vào các khu công nghiệp trên địa bàn quản lý đảm bảo sự thống nhất trong quản lý.”\n\n6. Điều 12 được sửa đổi, bổ sung như sau:\n\n\"Điều 12. Trách nhiệm của chủ đầu tư xây dựng và kinh doanh hạ tầng khu công nghiệp\n\n1. Có bộ phận chuyên môn về bảo vệ môi trường đáp ứng điều kiện sau:\n\na) Có ít nhất ba (03) người;\n\nb) Người phụ trách về bảo vệ môi trường phải có trình độ đại học trở lên thuộc các chuyên ngành về quản lý môi trường; khoa học, công nghệ, kỹ thuật môi trường; hóa học; sinh học và có tối thiểu hai (02) năm kinh nghiệm làm việc trong các lĩnh vực môi trường.\n\n2. Vận hành thường xuyên, liên tục công trình hạ tầng kỹ thuật bảo vệ môi trường khu công nghiệp, bảo đảm diện tích cây xanh trong phạm vi khu công nghiệp đạt tối thiểu 10% tổng diện tích của toàn bộ khu công nghiệp.\n\n3. Thực hiện chương trình quan trắc môi trường khu công nghiệp theo quy định của pháp luật.\n\n4. Triển khai kịp thời các biện pháp ứng phó, khắc phục các sự cố môi trường trong khu công nghiệp và báo cáo kịp thời cho cơ quan có thẩm quyền để phối hợp giải quyết.\n\n5. Tổng hợp, báo cáo kết quả quan trắc môi trường và công tác bảo vệ môi trường khu công nghiệp, các cơ sở sản xuất kinh doanh, dịch vụ trong khu công nghiệp theo mẫu quy định tại Phụ lục 6 Thông tư 35/2015/TT-BTNMT gửi Ban Quản lý các khu công nghiệp, Sở Tài nguyên và Môi trường trước ngày 31 tháng 12 hàng năm.\n\n6. Thực hiện đầy đủ trách nhiệm bảo vệ môi trường trong thi công xây dựng công trình theo Điều 3 của Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng.\n\n7. Tổng hợp, báo cáo công tác bảo vệ môi trường của các cơ sở sản xuất ngành xây dựng hoạt động trong khu công nghiệp theo mẫu tại phụ lục I, ban hành kèm theo Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng, gửi về Sở xây dựng trước ngày 31/12 hàng năm để báo cáo UBND tỉnh và Bộ Xây dựng.”\n\n7. Khoản 1 và Khoản 5, Điều 13 được sửa đổi, bổ sung như sau:\n\n“1. Sau khi được Ủy ban nhân dân tỉnh chấp thuận dự án đầu tư vào khu công nghiệp, chủ đầu tư thứ cấp có trách nhiệm lập, trình cơ quan có thẩm quyền phê duyệt báo cáo đánh giá tác động môi trường (ĐTM) hoặc xác nhận đăng ký kế hoạch bảo vệ môi trường theo quy định của pháp luật hiện hành.\n\n5. Phải thực hiện thu gom, phân loại và hợp đồng với đơn vị có đủ chức năng để vận chuyển và xử lý đối với 100% chất thải rắn sinh hoạt và chất thải rắn công nghiệp thông thường, chất thải nguy hại phát sinh từ hoạt động sản xuất, kinh doanh của doanh nghiệp.”\n\n8. Điều 16 được sửa đổi, bổ sung như sau:\n\n“Điều 16: Các cơ quan nhà nước có thẩm quyền về thanh tra, kiểm tra công tác bảo vệ môi trường của các khu công nghiệp, các doanh nghiệp trong khu công nghiệp khi tiến hành cần thống nhất với Ban Quản lý các KCN tỉnh về kế hoạch, nội dung thanh tra, kiểm tra và có sự tham gia của Ban Quản lý các KCN tỉnh. Thực hiện quy định mỗi năm thanh tra không quá một lần đối với doanh nghiệp theo chỉ đạo của Chính phủ và kế hoạch thanh tra, kiểm tra của Ủy ban nhân dân tỉnh. Trừ trường hợp kiểm tra, thanh tra đột xuất theo quy định của pháp luật.”\n\nĐiều 2. Quyết định này có hiệu lực thi hành từ ngày 15 tháng 9 năm 2018.\n\nĐiều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Trưởng Ban Quản lý các Khu công nghiệp tỉnh; Giám đốc Sở Tài nguyên và Môi trường; Giám đốc Công an tỉnh; Thủ trưởng các đơn vị liên quan; Chủ tịch Ủy ban nhân dân huyện, thành phố nơi có Khu công nghiệp; Chủ đầu tư xây dựng, kinh doanh hạ tầng Khu công nghiệp; các cơ sở sản xuất, kinh doanh, dịch vụ trong Khu công nghiệp và các đơn vị, tổ chức có liên quan chịu trách nhiệm thi hành Quyết định này./.\n\n[TABLE] [ROW] Nơi nhận: - Các Bộ: TN&MT, KH&ĐT, Xây dựng; - Cục kiểm tra VBQPPL- Bộ Tư pháp; - TTTU, TT HĐND tỉnh (để b/c); - Chủ tịch, các PCT UBND tỉnh; - Như Điều 3; - Báo Hà Nam, Đài PT-TH tỉnh, Cổng thông tin điện tử tỉnh; - VPUB: LĐVP(2), KT, TH, TN; - Lưu: VT, TH(H). LVH | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trương Quốc Huy",
+  "canonical_text_sha256": "0c345135fa03ee012970deeace80dddac1bdee804dcb380017f5f88d763d6288",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "4eef76b424cd2624d8afbc06d8fa06dcd1a6e796366f01076eecef6492f577d6",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 0,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 23,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 27,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 40,
+      "code": "inferred_quote_boundary_before_new_amendment",
+      "message": "A new amendment instruction ended an unclosed quote.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 47,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        195
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-11aeb7fa895e16f6ed54",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH HÀ NAM _______ | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc __________________ [ROW] Số: 31/2018/QĐ-UBND | Hà Nam, ngày 31 tháng 08 năm 2018",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        197,
+        207
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-63a22e70e98ba57c3e15",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        209,
+        431
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c74c8cfd030bc906e61e",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Sửa đổi, bổ sung một số điều của quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14/8/2013 của Ủy ban nhân dân tỉnh Hà Nam.",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        433,
+        458
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-27815ca6ca324365e09a",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "_________________________",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        460,
+        487
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-961cc008e2d1f43e1784",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH HÀ NAM",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        489,
+        557
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-6e81f9726f5416613348",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức Chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        559,
+        614
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-a9f9739a068a6887134b",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Bảo vệ môi trường ngày 23 tháng 6 năm 2014;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        616,
+        822
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-2b39dd40c3c21a55f514",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 18/2015/NĐ-CP ngày 14 tháng 02 năm 2015 của Chính phủ quy định về quy hoạch bảo vệ môi trường, đánh giá môi trường chiến lược, đánh giá tác động môi trường và kế hoạch bảo vệ môi trường;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        824,
+        962
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b2332e26887d6f8deac6",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 19/2015/NĐ-CP ngày 14/02/2015 của Chính phủ về việc quy định chi tiết thi hành một số điều của Luật Bảo vệ môi trường;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        964,
+        1128
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-39870686c831d6617159",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 27/2015/TT-BTNMT ngày 29 tháng 5 năm 2015 về đánh giá môi trường chiến lược, đánh giá tác động môi trường và kế hoạch bảo vệ môi trường đơn giản;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1130,
+        1227
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-adb83ff7fb1db2d3bcb7",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Căn cứ nghị định số 67/2018/NĐ-CP ngày 14/5/2018 quy định chi tiết một số điều của Luật Thủy Lợi;",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1229,
+        1343
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-2e54e234c07ba337ad10",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 82/2018/NĐ-CP ngày 22/5/2018 của Chính phủ quy định về quản lý khu công nghiệp và khu kinh tế;",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1345,
+        1521
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-886bc77c47eaff38d098",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 35/2015/TT-BNTMT ngày 30 tháng 6 năm 2015 của Bộ Tài nguyên và Môi trường về bảo vệ môi trường khu kinh tế, khu công nghiệp, khu chế xuất, khu công nghệ cao;",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1523,
+        1722
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-72b6a374531d07d56059",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1724,
+        1792
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-5e272f64b7acf71917e4",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Trưởng Ban Quản lý các Khu công nghiệp tỉnh Hà Nam.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1794,
+        1805
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-fcb9ee8dd6bbde3bd92d",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1807,
+        2047
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-9d752adaa2ea7952bbb6",
+      "order": 16,
+      "parent_id": null,
+      "raw_text": "Điều 1. Sửa đổi, bổ sung một số Điều của Quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14 tháng 8 năm 2013 của Ủy ban nhân dân tỉnh Hà Nam.",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số Điều của Quy chế phối hợp công tác quản lý môi trường tại các khu công nghiệp trên địa bàn tỉnh Hà Nam ban hành kèm theo Quyết định số 41/2013/QĐ-UBND ngày 14 tháng 8 năm 2013 của Ủy ban nhân dân tỉnh Hà Nam."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Khoản 4, Điều 3 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2049,
+        2098
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-29bf74299f69969bfd10",
+      "order": 17,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "1. Khoản 4, Điều 3 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Khoản 4, Điều 3 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2100,
+        2396
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-056c549a6cc21e3bbec5",
+      "order": 18,
+      "parent_id": "legal-29bf74299f69969bfd10",
+      "raw_text": "“4. Định kỳ theo quy định báo cáo kết quả thẩm định, phê duyệt báo cáo đánh giá tác động môi trường, kế hoạch bảo vệ môi trường, kết quả báo cáo quan trắc môi trường tại các khu công nghiệp gửi Sở Tài nguyên và Môi trường tổng hợp báo cáo Ủy ban nhân dân tỉnh, Tổng Cục Môi trường theo quy định.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Định kỳ theo quy định báo cáo kết quả thẩm định, phê duyệt báo cáo đánh giá tác động môi trường, kế hoạch bảo vệ môi trường, kết quả báo cáo quan trắc môi trường tại các khu công nghiệp gửi Sở Tài nguyên và Môi trường tổng hợp báo cáo Ủy ban nhân dân tỉnh, Tổng Cục Môi trường theo quy định.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Khoản 2, Khoản 5 và Khoản 9, Điều 4 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2398,
+        2467
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-3b2062817b773f0c72c5",
+      "order": 19,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "2. Khoản 2, Khoản 5 và Khoản 9, Điều 4 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Khoản 2, Khoản 5 và Khoản 9, Điều 4 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2469,
+        2783
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-8aa8a887152d9eabfbfe",
+      "order": 20,
+      "parent_id": "legal-3b2062817b773f0c72c5",
+      "raw_text": "“2. Chủ trì, phối hợp với Ban Quản lý các KCN tỉnh tổ chức thực hiện thanh tra, kiểm tra về bảo vệ môi trường, xử lý vi phạm hành chính đối với hoạt động của các doanh nghiệp trong khu công nghiệp theo thẩm quyền; xác minh, giải quyết khiếu nại, tố cáo trong lĩnh vực bảo vệ môi trường đối với các khu công nghiệp.",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": "Chủ trì, phối hợp với Ban Quản lý các KCN tỉnh tổ chức thực hiện thanh tra, kiểm tra về bảo vệ môi trường, xử lý vi phạm hành chính đối với hoạt động của các doanh nghiệp trong khu công nghiệp theo thẩm quyền; xác minh, giải quyết khiếu nại, tố cáo trong lĩnh vực bảo vệ môi trường đối với các khu công nghiệp."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2785,
+        3058
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "5",
+      "node_id": "legal-00edf5072db991bc4377",
+      "order": 21,
+      "parent_id": "legal-3b2062817b773f0c72c5",
+      "raw_text": "5. Phối hợp với Ban Quản lý các KCN tỉnh, Sở Nông nghiệp và Phát triển nông thôn trong việc thẩm tra hồ sơ xin cấp giấy phép xả nước thải vào nguồn nước; Cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng khu công nghiệp, chủ đầu tư thứ cấp trong khu công nghiệp.",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": "Phối hợp với Ban Quản lý các KCN tỉnh, Sở Nông nghiệp và Phát triển nông thôn trong việc thẩm tra hồ sơ xin cấp giấy phép xả nước thải vào nguồn nước; Cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng khu công nghiệp, chủ đầu tư thứ cấp trong khu công nghiệp."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3060,
+        3266
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "9",
+      "node_id": "legal-d0c94fae2f0a5a4caf3d",
+      "order": 22,
+      "parent_id": "legal-3b2062817b773f0c72c5",
+      "raw_text": "9. Thực hiện ủy quyền cho Ban Quản lý các khu công nghiệp tỉnh xác nhận đăng ký kế hoạch bảo vệ môi trường đối với dự án đầu tư trong khu công nghiệp thuộc thẩm quyền xác nhận của Sở Tài nguyên Môi trường.\"",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": "Thực hiện ủy quyền cho Ban Quản lý các khu công nghiệp tỉnh xác nhận đăng ký kế hoạch bảo vệ môi trường đối với dự án đầu tư trong khu công nghiệp thuộc thẩm quyền xác nhận của Sở Tài nguyên Môi trường.\""
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "3. Khoản 1, Điều 8 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3268,
+        3317
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "3",
+      "node_id": "legal-f410ee388e7248b3fc0d",
+      "order": 23,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "3. Khoản 1, Điều 8 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": "Khoản 1, Điều 8 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3319,
+        3762
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-9886b8d2d191f45ee08e",
+      "order": 24,
+      "parent_id": "legal-f410ee388e7248b3fc0d",
+      "raw_text": "“1. Chủ trì, phối hợp với Sở Tài nguyên và Môi trường, Ban Quản lý các KCN tỉnh trong việc thẩm tra hồ sơ xin cấp phép xả nước thải vào các công trình thủy lợi; cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng KCN, các doanh nghiệp hoạt động trong các KCN trước khi trình Ủy ban nhân dân tỉnh giấy phép xả nước thải đã qua xử lý của khu công nghiệp vào nguồn tiếp nhận là kênh tiêu thủy lợi; cấp giấy phép thăm dò, khai thác nước.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "Chủ trì, phối hợp với Sở Tài nguyên và Môi trường, Ban Quản lý các KCN tỉnh trong việc thẩm tra hồ sơ xin cấp phép xả nước thải vào các công trình thủy lợi; cấp giấy phép thăm dò, khai thác nước của chủ đầu tư hạ tầng KCN, các doanh nghiệp hoạt động trong các KCN trước khi trình Ủy ban nhân dân tỉnh giấy phép xả nước thải đã qua xử lý của khu công nghiệp vào nguồn tiếp nhận là kênh tiêu thủy lợi; cấp giấy phép thăm dò, khai thác nước.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "4. Khoản 4, Điều 9 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3764,
+        3813
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "4",
+      "node_id": "legal-fa3f823dc7a9cfd83a44",
+      "order": 25,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "4. Khoản 4, Điều 9 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": "Khoản 4, Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3815,
+        3995
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-0cfa1b736252d599e8ff",
+      "order": 26,
+      "parent_id": "legal-fa3f823dc7a9cfd83a44",
+      "raw_text": "“4. Cử đại diện tham gia Hội đồng thẩm định báo cáo đánh giá tác động môi trường đối với các dự án đầu tư vào khu công nghiệp thuộc thẩm quyền quyết định của Ủy ban nhân dân tỉnh”.",
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": "Cử đại diện tham gia Hội đồng thẩm định báo cáo đánh giá tác động môi trường đối với các dự án đầu tư vào khu công nghiệp thuộc thẩm quyền quyết định của Ủy ban nhân dân tỉnh”."
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "5. Khoản 2, Điều 11 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3997,
+        4047
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "5",
+      "node_id": "legal-926cf30779ceb72192f4",
+      "order": 27,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "5. Khoản 2, Điều 11 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": "Khoản 2, Điều 11 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4049,
+        4303
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-b870b2c46cfc9e0e3e0e",
+      "order": 28,
+      "parent_id": "legal-926cf30779ceb72192f4",
+      "raw_text": "“2. Thực hiện ủy quyền cho Ban Quản lý các Khu công nghiệp tỉnh xác nhận kế hoạch bảo vệ môi trường thuộc thẩm quyền xác nhận của UBND cấp huyện đối với những dự án đầu tư vào các khu công nghiệp trên địa bàn quản lý đảm bảo sự thống nhất trong quản lý.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": "Thực hiện ủy quyền cho Ban Quản lý các Khu công nghiệp tỉnh xác nhận kế hoạch bảo vệ môi trường thuộc thẩm quyền xác nhận của UBND cấp huyện đối với những dự án đầu tư vào các khu công nghiệp trên địa bàn quản lý đảm bảo sự thống nhất trong quản lý.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "6. Điều 12 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4305,
+        4346
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "6",
+      "node_id": "legal-eba3b0f2182e1b38fa43",
+      "order": 29,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "6. Điều 12 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": "Điều 12 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4348,
+        4431
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "12",
+      "node_id": "legal-41385461ac2d45e7eb05",
+      "order": 30,
+      "parent_id": "legal-eba3b0f2182e1b38fa43",
+      "raw_text": "\"Điều 12. Trách nhiệm của chủ đầu tư xây dựng và kinh doanh hạ tầng khu công nghiệp",
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": "Trách nhiệm của chủ đầu tư xây dựng và kinh doanh hạ tầng khu công nghiệp"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4433,
+        4501
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-56951a1bc61528449e54",
+      "order": 31,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "1. Có bộ phận chuyên môn về bảo vệ môi trường đáp ứng điều kiện sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": "Có bộ phận chuyên môn về bảo vệ môi trường đáp ứng điều kiện sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4503,
+        4531
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-cecd4d06ab48136e9bfa",
+      "order": 32,
+      "parent_id": "legal-56951a1bc61528449e54",
+      "raw_text": "a) Có ít nhất ba (03) người;",
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": "Có ít nhất ba (03) người;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4533,
+        4792
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-fdbdb3cb99bfe45792d9",
+      "order": 33,
+      "parent_id": "legal-56951a1bc61528449e54",
+      "raw_text": "b) Người phụ trách về bảo vệ môi trường phải có trình độ đại học trở lên thuộc các chuyên ngành về quản lý môi trường; khoa học, công nghệ, kỹ thuật môi trường; hóa học; sinh học và có tối thiểu hai (02) năm kinh nghiệm làm việc trong các lĩnh vực môi trường.",
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": "Người phụ trách về bảo vệ môi trường phải có trình độ đại học trở lên thuộc các chuyên ngành về quản lý môi trường; khoa học, công nghệ, kỹ thuật môi trường; hóa học; sinh học và có tối thiểu hai (02) năm kinh nghiệm làm việc trong các lĩnh vực môi trường."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4794,
+        5010
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-aece842cb36ae35f1bcb",
+      "order": 34,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "2. Vận hành thường xuyên, liên tục công trình hạ tầng kỹ thuật bảo vệ môi trường khu công nghiệp, bảo đảm diện tích cây xanh trong phạm vi khu công nghiệp đạt tối thiểu 10% tổng diện tích của toàn bộ khu công nghiệp.",
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": "Vận hành thường xuyên, liên tục công trình hạ tầng kỹ thuật bảo vệ môi trường khu công nghiệp, bảo đảm diện tích cây xanh trong phạm vi khu công nghiệp đạt tối thiểu 10% tổng diện tích của toàn bộ khu công nghiệp."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5012,
+        5103
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-d14f6a75bb658aaeca0d",
+      "order": 35,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "3. Thực hiện chương trình quan trắc môi trường khu công nghiệp theo quy định của pháp luật.",
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": "Thực hiện chương trình quan trắc môi trường khu công nghiệp theo quy định của pháp luật."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5105,
+        5273
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-150d952511ca30f7ffcc",
+      "order": 36,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "4. Triển khai kịp thời các biện pháp ứng phó, khắc phục các sự cố môi trường trong khu công nghiệp và báo cáo kịp thời cho cơ quan có thẩm quyền để phối hợp giải quyết.",
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": "Triển khai kịp thời các biện pháp ứng phó, khắc phục các sự cố môi trường trong khu công nghiệp và báo cáo kịp thời cho cơ quan có thẩm quyền để phối hợp giải quyết."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5275,
+        5588
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "5",
+      "node_id": "legal-57d8810fc7669687bf54",
+      "order": 37,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "5. Tổng hợp, báo cáo kết quả quan trắc môi trường và công tác bảo vệ môi trường khu công nghiệp, các cơ sở sản xuất kinh doanh, dịch vụ trong khu công nghiệp theo mẫu quy định tại Phụ lục 6 Thông tư 35/2015/TT-BTNMT gửi Ban Quản lý các khu công nghiệp, Sở Tài nguyên và Môi trường trước ngày 31 tháng 12 hàng năm.",
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "title_raw": "Tổng hợp, báo cáo kết quả quan trắc môi trường và công tác bảo vệ môi trường khu công nghiệp, các cơ sở sản xuất kinh doanh, dịch vụ trong khu công nghiệp theo mẫu quy định tại Phụ lục 6 Thông tư 35/2015/TT-BTNMT gửi Ban Quản lý các khu công nghiệp, Sở Tài nguyên và Môi trường trước ngày 31 tháng 12 hàng năm."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5590,
+        5883
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "6",
+      "node_id": "legal-d7a9b9cd588d74ae46f8",
+      "order": 38,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "6. Thực hiện đầy đủ trách nhiệm bảo vệ môi trường trong thi công xây dựng công trình theo Điều 3 của Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng.",
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "title_raw": "Thực hiện đầy đủ trách nhiệm bảo vệ môi trường trong thi công xây dựng công trình theo Điều 3 của Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng quy định về bảo vệ môi trường trong thi công xây dựng công trình và chế độ báo cáo công tác bảo vệ môi trường ngành xây dựng."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5885,
+        6195
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "7",
+      "node_id": "legal-67366ead71ad154f7101",
+      "order": 39,
+      "parent_id": "legal-41385461ac2d45e7eb05",
+      "raw_text": "7. Tổng hợp, báo cáo công tác bảo vệ môi trường của các cơ sở sản xuất ngành xây dựng hoạt động trong khu công nghiệp theo mẫu tại phụ lục I, ban hành kèm theo Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng, gửi về Sở xây dựng trước ngày 31/12 hàng năm để báo cáo UBND tỉnh và Bộ Xây dựng.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "title_raw": "Tổng hợp, báo cáo công tác bảo vệ môi trường của các cơ sở sản xuất ngành xây dựng hoạt động trong khu công nghiệp theo mẫu tại phụ lục I, ban hành kèm theo Thông tư số 02/2018/TT-BXD ngày 6 tháng 2 năm 2018 của Bộ Xây dựng, gửi về Sở xây dựng trước ngày 31/12 hàng năm để báo cáo UBND tỉnh và Bộ Xây dựng.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "7. Khoản 1 và Khoản 5, Điều 13 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6197,
+        6258
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "7",
+      "node_id": "legal-086bb107c5e209b60bcc",
+      "order": 40,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "7. Khoản 1 và Khoản 5, Điều 13 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "title_raw": "Khoản 1 và Khoản 5, Điều 13 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6260,
+        6550
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-8fa7cff7ff0da0927968",
+      "order": 41,
+      "parent_id": "legal-086bb107c5e209b60bcc",
+      "raw_text": "“1. Sau khi được Ủy ban nhân dân tỉnh chấp thuận dự án đầu tư vào khu công nghiệp, chủ đầu tư thứ cấp có trách nhiệm lập, trình cơ quan có thẩm quyền phê duyệt báo cáo đánh giá tác động môi trường (ĐTM) hoặc xác nhận đăng ký kế hoạch bảo vệ môi trường theo quy định của pháp luật hiện hành.",
+      "scope_id": "main",
+      "source_block_indices": [
+        41
+      ],
+      "title_raw": "Sau khi được Ủy ban nhân dân tỉnh chấp thuận dự án đầu tư vào khu công nghiệp, chủ đầu tư thứ cấp có trách nhiệm lập, trình cơ quan có thẩm quyền phê duyệt báo cáo đánh giá tác động môi trường (ĐTM) hoặc xác nhận đăng ký kế hoạch bảo vệ môi trường theo quy định của pháp luật hiện hành."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6552,
+        6812
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "5",
+      "node_id": "legal-1cf89fbacb7f1b657925",
+      "order": 42,
+      "parent_id": "legal-086bb107c5e209b60bcc",
+      "raw_text": "5. Phải thực hiện thu gom, phân loại và hợp đồng với đơn vị có đủ chức năng để vận chuyển và xử lý đối với 100% chất thải rắn sinh hoạt và chất thải rắn công nghiệp thông thường, chất thải nguy hại phát sinh từ hoạt động sản xuất, kinh doanh của doanh nghiệp.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        42
+      ],
+      "title_raw": "Phải thực hiện thu gom, phân loại và hợp đồng với đơn vị có đủ chức năng để vận chuyển và xử lý đối với 100% chất thải rắn sinh hoạt và chất thải rắn công nghiệp thông thường, chất thải nguy hại phát sinh từ hoạt động sản xuất, kinh doanh của doanh nghiệp.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "8. Điều 16 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6814,
+        6855
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "8",
+      "node_id": "legal-53f1a8575ac3ab66b512",
+      "order": 43,
+      "parent_id": "legal-9d752adaa2ea7952bbb6",
+      "raw_text": "8. Điều 16 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        43
+      ],
+      "title_raw": "Điều 16 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6857,
+        7398
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "16",
+      "node_id": "legal-1ffb2cc312998387b70e",
+      "order": 44,
+      "parent_id": "legal-53f1a8575ac3ab66b512",
+      "raw_text": "“Điều 16: Các cơ quan nhà nước có thẩm quyền về thanh tra, kiểm tra công tác bảo vệ môi trường của các khu công nghiệp, các doanh nghiệp trong khu công nghiệp khi tiến hành cần thống nhất với Ban Quản lý các KCN tỉnh về kế hoạch, nội dung thanh tra, kiểm tra và có sự tham gia của Ban Quản lý các KCN tỉnh. Thực hiện quy định mỗi năm thanh tra không quá một lần đối với doanh nghiệp theo chỉ đạo của Chính phủ và kế hoạch thanh tra, kiểm tra của Ủy ban nhân dân tỉnh. Trừ trường hợp kiểm tra, thanh tra đột xuất theo quy định của pháp luật.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        44
+      ],
+      "title_raw": "Các cơ quan nhà nước có thẩm quyền về thanh tra, kiểm tra công tác bảo vệ môi trường của các khu công nghiệp, các doanh nghiệp trong khu công nghiệp khi tiến hành cần thống nhất với Ban Quản lý các KCN tỉnh về kế hoạch, nội dung thanh tra, kiểm tra và có sự tham gia của Ban Quản lý các KCN tỉnh. Thực hiện quy định mỗi năm thanh tra không quá một lần đối với doanh nghiệp theo chỉ đạo của Chính phủ và kế hoạch thanh tra, kiểm tra của Ủy ban nhân dân tỉnh. Trừ trường hợp kiểm tra, thanh tra đột xuất theo quy định của pháp luật.”"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7400,
+        7472
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-031073861472d969d485",
+      "order": 45,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực thi hành từ ngày 15 tháng 9 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        45
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành từ ngày 15 tháng 9 năm 2018."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7474,
+        7923
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-08d5287228e37820b40a",
+      "order": 46,
+      "parent_id": null,
+      "raw_text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Trưởng Ban Quản lý các Khu công nghiệp tỉnh; Giám đốc Sở Tài nguyên và Môi trường; Giám đốc Công an tỉnh; Thủ trưởng các đơn vị liên quan; Chủ tịch Ủy ban nhân dân huyện, thành phố nơi có Khu công nghiệp; Chủ đầu tư xây dựng, kinh doanh hạ tầng Khu công nghiệp; các cơ sở sản xuất, kinh doanh, dịch vụ trong Khu công nghiệp và các đơn vị, tổ chức có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        46
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân tỉnh; Trưởng Ban Quản lý các Khu công nghiệp tỉnh; Giám đốc Sở Tài nguyên và Môi trường; Giám đốc Công an tỉnh; Thủ trưởng các đơn vị liên quan; Chủ tịch Ủy ban nhân dân huyện, thành phố nơi có Khu công nghiệp; Chủ đầu tư xây dựng, kinh doanh hạ tầng Khu công nghiệp; các cơ sở sản xuất, kinh doanh, dịch vụ trong Khu công nghiệp và các đơn vị, tổ chức có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7925,
+        8275
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-54e9f9cde1e7dbcf40c5",
+      "order": 47,
+      "parent_id": "legal-08d5287228e37820b40a",
+      "raw_text": "[TABLE] [ROW] Nơi nhận: - Các Bộ: TN&MT, KH&ĐT, Xây dựng; - Cục kiểm tra VBQPPL- Bộ Tư pháp; - TTTU, TT HĐND tỉnh (để b/c); - Chủ tịch, các PCT UBND tỉnh; - Như Điều 3; - Báo Hà Nam, Đài PT-TH tỉnh, Cổng thông tin điện tử tỉnh; - VPUB: LĐVP(2), KT, TH, TN; - Lưu: VT, TH(H). LVH | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trương Quốc Huy",
+      "scope_id": "main",
+      "source_block_indices": [
+        47
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "002_e14d7eb6c5e74df4",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "64c59857d43834f5077adfbb4a090a460269dc506d0ddf1bad53c1d4d226a009"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

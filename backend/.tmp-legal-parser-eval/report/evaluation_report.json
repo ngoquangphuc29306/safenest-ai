@@ -1,0 +1,387 @@
+{
+  "aggregate_metrics": {},
+  "authoritative_metrics_available": false,
+  "documents": [
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "000_94a484092e689b21",
+      "gold_node_count": 20,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 20,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "001_41c18c9f662bd6a8",
+      "gold_node_count": 23,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 23,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "002_e14d7eb6c5e74df4",
+      "gold_node_count": 48,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 48,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "003_b4230de7337f97c3",
+      "gold_node_count": 553,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 553,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "004_7a4135b81f4726d6",
+      "gold_node_count": 77,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 77,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "005_d5aca6c1a8400458",
+      "gold_node_count": 103,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 103,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "006_0a9cfe962801c6ae",
+      "gold_node_count": 16,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 16,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "007_bb31077a3f9e81de",
+      "gold_node_count": 0,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 0,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "008_6f29f69277c9d243",
+      "gold_node_count": 64,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 64,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "009_2874235aadb544d7",
+      "gold_node_count": 41,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 41,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "010_9367e94e1963e65b",
+      "gold_node_count": 23,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 23,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "011_5f5e32a2bacedd78",
+      "gold_node_count": 190,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 190,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "012_23f7e24b4e356343",
+      "gold_node_count": 19,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 19,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "013_f36be574334be7c1",
+      "gold_node_count": 15,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 15,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "014_2e18f6fc8c038379",
+      "gold_node_count": 17,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 17,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "015_2f8ffef2a4edf5ae",
+      "gold_node_count": 43,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 43,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "016_b3a161cf9d2554a7",
+      "gold_node_count": 41,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 41,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "017_791b278201212a52",
+      "gold_node_count": 164,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 164,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "018_5b1caff3a17cc261",
+      "gold_node_count": 15,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 15,
+      "source_coverage_ratio": 1.0
+    },
+    {
+      "annotation_review_status": "draft",
+      "authoritative_metrics_available": false,
+      "document_id": "019_e078feb458b78e23",
+      "gold_node_count": 37,
+      "issues": [
+        {
+          "block_index": null,
+          "code": "draft_annotation_not_authoritative",
+          "message": "Draft annotation cannot produce authoritative accuracy metrics.",
+          "node_id": null,
+          "severity": "info"
+        }
+      ],
+      "matched_node_count": 0,
+      "metrics": {},
+      "prediction_node_count": 37,
+      "source_coverage_ratio": 1.0
+    }
+  ],
+  "evaluator_version": "legal-parser-evaluator-v1"
+}

@@ -59,17 +59,27 @@ Chỉ thay đổi phần thuộc nhiệm vụ; không refactor toàn bộ code �
   nằm trong phạm vi được yêu cầu; không tự xóa dữ liệu, đổi khóa hoặc đổi grants/RLS ngoài nhiệm vụ.
   Không tắt trigger/RLS hay mở rộng quyền để làm cho kiểm tra đạt.
 
+## OCR MVP theo quyết định D-16
+
+- Quyết định D-16 (2026-10-27) chọn Gemini Vision làm OCR provider cho MVP, giữ PyMuPDF
+  để trích xuất embedded PDF text và không triển khai self-hosted OCR model trong MVP.
+- Backend phải kiểm tra chất lượng extraction, không mặc định kết quả OCR là chính xác và
+  lấy model Gemini từ environment variables thay vì hardcode. Chi tiết quyết định nằm tại
+  [DECISION_LOG.md](docs/architecture/DECISION_LOG.md#d-16--gemini-vision-as-the-mvp-ocr-provider).
+
 ## Vector database: phải thống nhất với nhóm AI trước khi tạo schema
 
-- Quyết định D-16 (2026-10-27): `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều,
-  PostgreSQL + pgvector trên Supabase, semantic retrieval văn bản pháp luật tiếng Việt.
-  Không suy ra schema/vector đã triển khai chỉ vì backend đang dùng Supabase cloud.
+- `bkai-foundation-models/vietnamese-bi-encoder`, vector 768 chiều và PostgreSQL + pgvector
+  trên Supabase hiện là thiết kế đề xuất cho semantic retrieval văn bản pháp luật tiếng Việt;
+  đây không phải nội dung của D-16 và chưa phải quyết định kiến trúc đã được duyệt.
+- Không suy ra schema/vector đã triển khai chỉ vì backend đang dùng Supabase cloud. Cần một
+  quyết định kiến trúc riêng trước khi tạo schema hoặc triển khai vector database.
 - Cùng nhóm AI chốt revision, segmenter/version và pipeline tách từ thống nhất cho corpus/query,
   chunking, metadata, cách kết hợp keyword/vector, phép đo tương đồng và quyền truy cập trước khi triển khai.
   Thiết kế/migration nháp tại [LEGAL_VECTOR_STORAGE.md](docs/backend/LEGAL_VECTOR_STORAGE.md).
 - `dek21` là tên lịch sử chưa xác định nguồn; `dangvantuan/vietnamese-embedding` là baseline cũ,
-  không phải alias của model đã chốt. Giữ lịch sử tại D-16. Khi đổi checkpoint/pipeline phải
-  có kế hoạch version/re-embedding; không trộn vector không tương thích trong một index.
+  không phải alias của checkpoint BKAI đang được đề xuất. Khi đổi checkpoint/pipeline phải có
+  kế hoạch version/re-embedding; không trộn vector không tương thích trong một index.
 
 ## Rate limit cho API
 

@@ -1,0 +1,258 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "012_23f7e24b4e356343",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "Số: 32/2018/QĐ-UBND"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "Khánh Hòa, ngày 6 tháng 9 năm 2018"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "QUYẾT ĐỊNH Về việc bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh Khánh Hòa"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Căn cứ Nghị định số 68/2017/NĐ-CP ngày 25 tháng 5 năm 2017 của Chính phủ về quản lý, phát triển cụm công nghiệp;"
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "Theo đề nghị của Giám đốc Sở Công thương tại Tờ trình số 44/TTr-SCT ngày 31 tháng 8 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Điều 1. Bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh về việc ban hành Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh về việc sửa đổi, bổ sung một số điều của Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa ban hành kèm theo Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh Khánh Hòa."
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "Điều 2. Quyết định này có hiệu lực kể từ ngày 15 tháng 9 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0016",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "source_text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc các Sở: Công thương; Kế hoạch và Đầu tư, Tài chính, Xây dựng, Tài nguyên và Môi trường, Giao thông vận tải; Lao động - Thương binh và Xã hội; Khoa học và Công nghệ; Ủy ban nhân dân các huyện, thị xã, thành phố và Thủ trưởng các cơ quan, đơn vị và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "gold_node_id": "g-0017",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0016",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "source_text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH"
+    },
+    {
+      "gold_node_id": "g-0018",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0016",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "source_text": "(Đã ký)"
+    },
+    {
+      "gold_node_id": "g-0019",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0016",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "source_text": "Lê Đức Vinh"
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "d4a84d6157396942095c60fd0e83f6fae552eec937a11f21c990a26904b43c3c"
+}

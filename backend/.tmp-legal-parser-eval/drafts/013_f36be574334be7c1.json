@@ -1,0 +1,206 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "013_f36be574334be7c1",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "QUYẾT ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "Ban hành Quy chế phối hợp quản lý vật liệu nổ công nghiệp"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "trên địa bàn tỉnh Thừa Thiên Huế"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "_______________"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH THỪA THIÊN HUẾ"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "Căn cứ Luật Tổ chức chính quyền địa phương số 77/2015/QH13 ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật số 80/2015/QH13 ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "Căn cứ Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ số 14/2017/QH14 ngày 20 tháng 6 năm 2017;"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "Căn cứ Nghị định số 71/2018/NĐ-CP ngày 15 tháng 5 năm 2018 của Chính phủ quy định chi tiết một số Điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ về vật liệu nổ công nghiệp và tiền chất thuốc nổ;"
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "Căn cứ Thông tư số 13/2018/TT-BCT ngày 15 tháng 6 năm 2018 của Bộ Công Thương Quy định về quản lý, sử dụng vật liệu nổ công nghiệp, tiền chất thuốc nổ sử dụng để sản xuất vật liệu nổ công nghiệp;"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Theo đề nghị của Giám đốc Sở Công Thương tại Tờ trình số 1849/TTr-SCT ngày 24 tháng 10 năm 2018 về việc đề nghị ban hành Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "Điều 1. Ban hành kèm theo Quyết định này Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018; thay thế Quyết định số 72/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy chế quản lý hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế và Quyết định số 73/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy định về quản lý vận chuyển vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Công Thương; Giám đốc Công an tỉnh; Thủ trưởng các sở, ban, ngành cấp tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố Huế và các tổ chức, cá nhân có liên quan đến hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "6ee6534a7c1e2272052bf06fbecaeba7674c4735c3c2c849de739121432ac4e0"
+}

@@ -1,0 +1,1350 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "005_d5aca6c1a8400458",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "Số: 09/2019/QĐ-UBND"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "Phú Yên, ngày 18 tháng 4 năm 2019"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "QUYẾT ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "Ban hành Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "------------------------"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "UỶ BAN NHÂN DÂN TỈNH PHÚ YÊN"
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "Căn cứ Luật Ngân sách nhà nước ngày 25 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "Căn cứ Nghị định số 111/2015/NĐ-CP ngày 03 tháng 11 năm 2015 của Chính phủ về phát triển công nghiệp hỗ trợ;"
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Căn cứ Quyết định số 10/2017/QĐ-TTg ngày 03 tháng 4 năm 2017 của Thủ tướng Chính phủ ban hành Quy chế quản lý và thực hiện Chương trình phát triển công nghiệp hỗ trợ;"
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "Căn cứ Thông tư số 29 /201 8 /TT-BTC ngày 28 tháng 3 năm 201 8 của Bộ trưởng Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ ;"
+    },
+    {
+      "gold_node_id": "g-0016",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "source_text": "Theo đề nghị của Giám đốc Sở Tài chính tại Công văn số 638/STC-HCSN ngày 11 tháng 3 năm 2019."
+    },
+    {
+      "gold_node_id": "g-0017",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0018",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "source_text": "Điều 1. Ban hành kèm theo Quyết định này Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên."
+    },
+    {
+      "gold_node_id": "g-0019",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "source_text": "Điều 2. Quyết định này có hiệu lực từ ngày 02 tháng 5 năm 2019."
+    },
+    {
+      "gold_node_id": "g-0020",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "source_text": "Điều 3. Chánh Văn phòng UBND tỉnh; Giám đốc Sở Tài chính; Giám đốc Sở Công Thương; Thủ trưởng các sở, ban, ngành; Chủ tịch UBND các huyện, thị xã, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm tổ chức thực hiện Quyết định này./."
+    },
+    {
+      "gold_node_id": "g-0021",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0020",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "source_text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trần Hữu Thế"
+    },
+    {
+      "gold_node_id": "g-0022",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0020",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN"
+    },
+    {
+      "gold_node_id": "g-0023",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0020",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "source_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "gold_node_id": "g-0024",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0020",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "source_text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "gold_node_id": "g-0025",
+      "kind": "appendix",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        24
+      ],
+      "source_text": "QUY ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0026",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        25
+      ],
+      "source_text": "Nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ"
+    },
+    {
+      "gold_node_id": "g-0027",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        26
+      ],
+      "source_text": "trên địa bàn tỉnh Phú Yên"
+    },
+    {
+      "gold_node_id": "g-0028",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        27
+      ],
+      "source_text": "(Ban hành kèm theo Quyết định số 09/2019/QĐ-UBND"
+    },
+    {
+      "gold_node_id": "g-0029",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        28
+      ],
+      "source_text": "ngày 18 tháng 4 năm 2019 của UBND tỉnh Phú Yên)"
+    },
+    {
+      "gold_node_id": "g-0030",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        29
+      ],
+      "source_text": "---------------------------"
+    },
+    {
+      "gold_node_id": "g-0031",
+      "kind": "chapter",
+      "label": "I",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        30
+      ],
+      "source_text": "Chương I"
+    },
+    {
+      "gold_node_id": "g-0032",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        31
+      ],
+      "source_text": "NHỮNG QUY ĐỊNH CHUNG"
+    },
+    {
+      "gold_node_id": "g-0033",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0031",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        32
+      ],
+      "source_text": "Điều 1. Phạm vi điều chỉnh"
+    },
+    {
+      "gold_node_id": "g-0034",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0033",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        33
+      ],
+      "source_text": "Quy định này quy định nội dung và mức chi các hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên."
+    },
+    {
+      "gold_node_id": "g-0035",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0031",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        34
+      ],
+      "source_text": "Điều 2. Đối tượng áp dụng"
+    },
+    {
+      "gold_node_id": "g-0036",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0035",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        35
+      ],
+      "source_text": "Quy định này áp dụng đối với các cơ quan quản lý nhà nước, doanh nghiệp, tổ chức và cá nhân liên quan đến việc thực hiện các hoạt động công nghiệp hỗ trợ trên địa bàn tỉnh."
+    },
+    {
+      "gold_node_id": "g-0037",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0031",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        36
+      ],
+      "source_text": "Điều 3. Nguồn kinh phí"
+    },
+    {
+      "gold_node_id": "g-0038",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0037",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        37
+      ],
+      "source_text": "1. Ngân sách địa phương;"
+    },
+    {
+      "gold_node_id": "g-0039",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0037",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        38
+      ],
+      "source_text": "2. Nguồn tài trợ, đóng góp của các tổ chức, cá nhân trong nước, ngoài nước;"
+    },
+    {
+      "gold_node_id": "g-0040",
+      "kind": "clause",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0037",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        39
+      ],
+      "source_text": "3. Các nguồn vốn hợp pháp khác theo quy định của pháp luật."
+    },
+    {
+      "gold_node_id": "g-0041",
+      "kind": "chapter",
+      "label": "II",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        40
+      ],
+      "source_text": "Chương II"
+    },
+    {
+      "gold_node_id": "g-0042",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        41
+      ],
+      "source_text": "NỘI DUNG VÀ MỨC CHI"
+    },
+    {
+      "gold_node_id": "g-0043",
+      "kind": "article",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0041",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        42
+      ],
+      "source_text": "Điều 4. Kết nối, hỗ trợ doanh nghiệp công nghiệp hỗ trợ trở thành nhà cung ứng sản phẩm cho khách hàng trong và ngoài nước; xúc tiến thu hút đầu tư nước ngoài vào lĩnh vực công nghiệp hỗ trợ"
+    },
+    {
+      "gold_node_id": "g-0044",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0043",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        43
+      ],
+      "source_text": "1. Mức hỗ trợ 70% các khoản chi phí:"
+    },
+    {
+      "gold_node_id": "g-0045",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0044",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        44
+      ],
+      "source_text": "a) Tổ chức đánh giá, xác nhận năng lực doanh nghiệp công nghiệp hỗ trợ: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "gold_node_id": "g-0046",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0044",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        45
+      ],
+      "source_text": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp."
+    },
+    {
+      "gold_node_id": "g-0047",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0044",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        46
+      ],
+      "source_text": "b) Tư vấn, hỗ trợ kỹ thuật cho doanh nghiệp công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0048",
+      "kind": "point",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0044",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        47
+      ],
+      "source_text": "c) Tư vấn, hỗ trợ doanh nghiệp đầu tư vào lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0049",
+      "kind": "point",
+      "label": "d",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0044",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        48
+      ],
+      "source_text": "d) Đánh giá và công nhận các doanh nghiệp có trình độ và quy mô đáp ứng yêu cầu quốc tế: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "gold_node_id": "g-0050",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0044",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        49
+      ],
+      "source_text": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp (thuê chuyên gia trong nước)."
+    },
+    {
+      "gold_node_id": "g-0051",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0043",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        50
+      ],
+      "source_text": "2. Mức hỗ trợ 50% các khoản chi phí:"
+    },
+    {
+      "gold_node_id": "g-0052",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        51
+      ],
+      "source_text": "a) Tổ chức hội thảo xúc tiến thu hút đầu tư trong và ngoài nước vào lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0053",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        52
+      ],
+      "source_text": "b) Tổ chức hội chợ triển lãm kết nối công nghiệp hỗ trợ trong nước: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; dịch vụ phục vụ: Điện nước, vệ sinh, an ninh, bảo vệ (nếu chưa tính trong chi phí thuê mặt bằng và gian hàng); Chi phí quản lý của đơn vị tổ chức hội chợ triển lãm; trang trí chung của hội chợ triển lãm; tổ chức khai mạc, bế mạc: Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, thiết bị; các khoản chi khác (nếu có)."
+    },
+    {
+      "gold_node_id": "g-0054",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        53
+      ],
+      "source_text": "Mức hỗ trợ với nội dung này tối đa là 8 triệu đồng/1 đơn vị tham gia."
+    },
+    {
+      "gold_node_id": "g-0055",
+      "kind": "point",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        54
+      ],
+      "source_text": "c) Tổ chức, tham gia hội chợ triển lãm kết nối công nghiệp hỗ trợ tại nước ngoài: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; trang trí chung của khu vực Việt Nam (bao gồm cả gian hàng quốc gia nếu có); chi phí tổ chức khai mạc (nếu là hội chợ triển lãm riêng của Việt Nam): Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, trang thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả; trình diễn sản phẩm: Thuê địa điểm, thiết kế và trang trí sân khấu, âm thanh, ánh sáng, trang thiết bị, người trình diễn, người dẫn chương trình, phiên dịch; công tác phí cho cán bộ tổ chức Chương trình; các khoản chi khác (nếu có)."
+    },
+    {
+      "gold_node_id": "g-0056",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        55
+      ],
+      "source_text": "Mức hỗ trợ với nội dung này tối đa là 100 triệu đồng/1 đơn vị tham gia."
+    },
+    {
+      "gold_node_id": "g-0057",
+      "kind": "point",
+      "label": "d",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        56
+      ],
+      "source_text": "d) Chi tổ chức đoàn giao dịch, xúc tiến đầu tư tại nước ngoài: 01 vé máy bay khứ hồi/ 01 đơn vị tham gia; tổ chức hội thảo giao thương: Thuê hội trường, thiết bị, giấy mời, phiên dịch, tài liệu; tuyên truyền quảng bá, mời khách đến tham dự, giao dịch; công tác phí cho cán bộ tổ chức chương trình; các khoản chi khác (nếu có)."
+    },
+    {
+      "gold_node_id": "g-0058",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        57
+      ],
+      "source_text": "Mức hỗ trợ với nội dung này tối đa là: 20 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Á; 30 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Âu, Châu Phi, Châu Úc, Bắc Mỹ, Tây Á; 50 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Trung Mỹ, Mỹ La Tinh."
+    },
+    {
+      "gold_node_id": "g-0059",
+      "kind": "point",
+      "label": "đ",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        58
+      ],
+      "source_text": "đ) Hỗ trợ các doanh nghiệp quảng bá, đăng ký thương hiệu sản phẩm công nghiệp hỗ trợ: mức hỗ trợ tối đa 35 triệu đồng/thương hiệu."
+    },
+    {
+      "gold_node_id": "g-0060",
+      "kind": "point",
+      "label": "e",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0051",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        59
+      ],
+      "source_text": "e) Tuyên truyền, quảng bá trên các phương tiện thông tin đại chúng về hoạt động công nghiệp hỗ trợ trên báo giấy, báo điện tử, truyền thanh, truyền hình, ấn phẩm và các hình thức phổ biến thông tin khác: mức hỗ trợ tối đa 50 triệu đồng/01 chuyên đề tuyên truyền."
+    },
+    {
+      "gold_node_id": "g-0061",
+      "kind": "article",
+      "label": "5",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0041",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        60
+      ],
+      "source_text": "Điều 5. Hỗ trợ 70% cho doanh nghiệp áp dụng hệ thống quản lý đáp ứng yêu cầu của các chuỗi sản xuất toàn cầu trong quản trị doanh nghiệp, quản trị sản xuất"
+    },
+    {
+      "gold_node_id": "g-0062",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0061",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        61
+      ],
+      "source_text": "1. Đánh giá khả năng và nhu cầu áp dụng các tiêu chuẩn, hệ thống quản lý trong sản xuất tại các doanh nghiệp."
+    },
+    {
+      "gold_node_id": "g-0063",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0062",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        62
+      ],
+      "source_text": "a) Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá."
+    },
+    {
+      "gold_node_id": "g-0064",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0062",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        63
+      ],
+      "source_text": "b) Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp."
+    },
+    {
+      "gold_node_id": "g-0065",
+      "kind": "point",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0062",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        64
+      ],
+      "source_text": "c) Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "gold_node_id": "g-0066",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0061",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        65
+      ],
+      "source_text": "2. Xây dựng chương trình, tổ chức đào tạo cho các doanh nghiệp: Chi xây dựng chương trình; in ấn tài liệu, giáo trình trực tiếp phục vụ lớp học; văn phòng phẩm; nước uống; thuê phương tiện, hội trường, trang thiết bị phục vụ lớp học; vật tư thực hành lớp học (nếu có); chi bồi dưỡng cho giảng viên, hướng dẫn viên thực hành thao tác kỹ thuật, chi tiền đi lại, tiền ở, phiên dịch (nếu có); chi cho học viên: Hỗ trợ tiền ăn, đi lại, tiền ở (nếu có); Khai giảng, bế giảng, in chứng chỉ, tiền y tế cho lớp học, khen thưởng."
+    },
+    {
+      "gold_node_id": "g-0067",
+      "kind": "clause",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0061",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        66
+      ],
+      "source_text": "3. Đánh giá, công nhận hệ thống quản trị doanh nghiệp và quản trị sản xuất:"
+    },
+    {
+      "gold_node_id": "g-0068",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0067",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        67
+      ],
+      "source_text": "a) Đối với doanh nghiệp quy mô số lao động tham gia bảo hiểm xã hội bình quân năm không quá 200 người và đáp ứng một trong hai tiêu chí (tổng nguồn vốn không quá 100.000 triệu đồng hoặc tổng doanh thu của năm trước liền kề không quá 300.000 triệu đồng): Mức hỗ trợ tối đa 140 triệu đồng/doanh nghiệp."
+    },
+    {
+      "gold_node_id": "g-0069",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0067",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        68
+      ],
+      "source_text": "b) Đối với doanh nghiệp không thuộc doanh nghiệp quy định tại Điểm a Khoản 3 Điều này: Mức hỗ trợ tối đa 100 triệu đồng/doanh nghiệp."
+    },
+    {
+      "gold_node_id": "g-0070",
+      "kind": "article",
+      "label": "6",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0041",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        69
+      ],
+      "source_text": "Điều 6. Hỗ trợ 50% cho việc đào tạo nâng cao chất lượng nguồn nhân lực đáp ứng yêu cầu của các ngành sản xuất sản phẩm công nghiệp hỗ trợ"
+    },
+    {
+      "gold_node_id": "g-0071",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0070",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        70
+      ],
+      "source_text": "1. Nghiên cứu, đánh giá nhu cầu về nhân lực của doanh nghiệp công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0072",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0070",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        71
+      ],
+      "source_text": "2. Chi tổ chức các lớp bồi dưỡng, tập huấn, đào tạo."
+    },
+    {
+      "gold_node_id": "g-0073",
+      "kind": "article",
+      "label": "7",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0041",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        72
+      ],
+      "source_text": "Điều 7. Hỗ trợ nghiên cứu phát triển, ứng dụng chuyển giao và đổi mới công nghệ trong sản xuất thử nghiệm linh kiện, phụ tùng, nguyên liệu và vật liệu"
+    },
+    {
+      "gold_node_id": "g-0074",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0073",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        73
+      ],
+      "source_text": "1. Hỗ trợ 70% áp dụng cho các nội dung sau:"
+    },
+    {
+      "gold_node_id": "g-0075",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0074",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        74
+      ],
+      "source_text": "a) Chi xây dựng tiêu chuẩn, quy chuẩn: Chi công lao động thuê ngoài đối với các cán bộ, chuyên gia trực tiếp; thuê chuyên gia tư vấn; mua vật tư, nguyên- nhiện- vật liệu, tiêu chuẩn, quy trình, tài liệu kỹ thuật, bản quyền công nghệ, bằng sáng chế; hội thảo; dịch tài liệu; công tác khảo sát."
+    },
+    {
+      "gold_node_id": "g-0076",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0074",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        75
+      ],
+      "source_text": "b) Chi giới thiệu, phổ biến một số quy trình công nghệ sản xuất và yêu cầu kỹ thuật về sản phẩm công nghiệp hỗ trợ cho các doanh nghiệp công nghiệp hỗ trợ tại Việt Nam."
+    },
+    {
+      "gold_node_id": "g-0077",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0073",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        76
+      ],
+      "source_text": "2. Hỗ trợ 50% cho các nội dung sau:"
+    },
+    {
+      "gold_node_id": "g-0078",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0077",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        77
+      ],
+      "source_text": "a) Chi thuê chuyên gia trong và ngoài nước hỗ trợ trực tiếp cho các doanh nghiệp công nghiệp hỗ trợ trong nước."
+    },
+    {
+      "gold_node_id": "g-0079",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0077",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        78
+      ],
+      "source_text": "b) Chi hợp tác quốc tế trong đào tạo, nghiên cứu, chuyển giao công nghệ: Theo quy định hiện hành về chế độ công tác phí cho cán bộ, công chức nhà nước đi công tác ngắn hạn nước ngoài do ngân sách nhà nước bảo đảm kinh phí."
+    },
+    {
+      "gold_node_id": "g-0080",
+      "kind": "clause",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0073",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        79
+      ],
+      "source_text": "3. Hỗ trợ 35% cho các nội dung sau:"
+    },
+    {
+      "gold_node_id": "g-0081",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0080",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        80
+      ],
+      "source_text": "a) Hỗ trợ về nghiên cứu ứng dụng, sản xuất thử nghiệm, chuyển giao công nghệ cho các doanh nghiệp và các cơ sở nghiên cứu trong lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0082",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0080",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        81
+      ],
+      "source_text": "b) Hỗ trợ doanh nghiệp công nghiệp hỗ trợ hoàn thiện, đổi mới công nghệ và sản xuất thử nghiệm."
+    },
+    {
+      "gold_node_id": "g-0083",
+      "kind": "point",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0080",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        82
+      ],
+      "source_text": "c) Hỗ trợ doanh nghiệp tiếp nhận chuyển giao công nghệ tiến tiến, hiện đại; mua bản quyền, sáng chế, phần mềm; thuê chuyên gia nước ngoài và đào tạo nguồn nhân lực."
+    },
+    {
+      "gold_node_id": "g-0084",
+      "kind": "point",
+      "label": "d",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0080",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        83
+      ],
+      "source_text": "d) Hỗ trợ các dự án nghiên cứu và sản xuất thử nghiệm các sản phẩm công nghiệp hỗ trợ. Hỗ trợ một phần kinh phí nghiên cứu cho các tổ chức, cá nhân đã tự đầu tư nghiên cứu, phát triển và triển khai ứng dụng vào sản xuất có kết quả ứng dụng mang lại hiệu quả kinh tế."
+    },
+    {
+      "gold_node_id": "g-0085",
+      "kind": "point",
+      "label": "đ",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0080",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        84
+      ],
+      "source_text": "đ) Hỗ trợ xây dựng, hoàn thiện tiêu chí để đánh giá doanh nghiệp về công nghệ và sản phẩm công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0086",
+      "kind": "article",
+      "label": "8",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0041",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        85
+      ],
+      "source_text": "Điều 8. Hỗ trợ 70% cho việc xây dựng và công bố thông tin về công nghiệp hỗ trợ hàng năm"
+    },
+    {
+      "gold_node_id": "g-0087",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0086",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        86
+      ],
+      "source_text": "1. Chi khảo sát, xây dựng và cập nhật cơ sở dữ liệu doanh nghiệp sản xuất sản phẩm hoàn chỉnh và sản phẩm công nghiệp hỗ trợ trong các lĩnh vực dệt may, da giày, điện tử, sản xuất lắp ráp ô tô, cơ khí chế tạo (bao gồm cả các sản phẩm cơ khí trọng điểm), công nghiệp công nghệ cao."
+    },
+    {
+      "gold_node_id": "g-0088",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0086",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        87
+      ],
+      "source_text": "2. Chi nhập dữ liệu, tạo lập các trang siêu văn bản, tạo lập thông tin điện tử trên cơ sở các dữ liệu có sẵn, chỉ số hoá thông tin."
+    },
+    {
+      "gold_node_id": "g-0089",
+      "kind": "clause",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0086",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        88
+      ],
+      "source_text": "3. Chi mua cơ sở dữ liệu, cung cấp thông tin cung cầu về thị trường sản phẩm công nghiệp hỗ trợ và chính sách về công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0090",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0089",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        89
+      ],
+      "source_text": "a) Chi phí mua tư liệu."
+    },
+    {
+      "gold_node_id": "g-0091",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0089",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        90
+      ],
+      "source_text": "b) Chi phí điều tra, khảo sát và tổng hợp tư liệu."
+    },
+    {
+      "gold_node_id": "g-0092",
+      "kind": "point",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0089",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        91
+      ],
+      "source_text": "c) Chi phí xuất bản và phát hành."
+    },
+    {
+      "gold_node_id": "g-0093",
+      "kind": "point",
+      "label": "d",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0089",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        92
+      ],
+      "source_text": "d) Các khoản chi khác (nếu có)"
+    },
+    {
+      "gold_node_id": "g-0094",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0089",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        93
+      ],
+      "source_text": "Mức hỗ trợ đối với nội dung này tối đa 1,5 triệu đồng/1 đơn vị đăng ký và nhận thông tin."
+    },
+    {
+      "gold_node_id": "g-0095",
+      "kind": "clause",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0086",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        94
+      ],
+      "source_text": "4. Chi xuất bản các ấn phẩm về công nghiệp hỗ trợ, vận hành trang thông tin điện tử về công nghiệp hỗ trợ."
+    },
+    {
+      "gold_node_id": "g-0096",
+      "kind": "clause",
+      "label": "5",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0086",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        95
+      ],
+      "source_text": "5. Tổ chức hội thảo: Chi phí thuê hội trường, thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả."
+    },
+    {
+      "gold_node_id": "g-0097",
+      "kind": "article",
+      "label": "9",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0041",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        96
+      ],
+      "source_text": "Điều 9. Chi quản lý các hoạt động phát triển công nghiệp hỗ trợ"
+    },
+    {
+      "gold_node_id": "g-0098",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0097",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        97
+      ],
+      "source_text": "1. Cơ quan quản lý kinh phí công nghiệp hỗ trợ được sử dụng 1% kinh phí công nghiệp hỗ trợ do cấp thẩm quyền giao hàng năm để hỗ trợ xây dựng các chương trình, đề án, kiểm tra, giám sát, nghiệm thu: Thuê chuyên gia, lao động (nếu có); chi làm thêm giờ theo chế độ quy định; văn phòng phẩm, điện thoại, bưu chính, điện nước; chi công tác phí, xăng dầu, thuê xe đi kiểm tra (nếu có); chi thẩm định xét chọn, nghiệm thu chương trình, đề án công nghiệp hỗ trợ; chi khác (nếu có). Nội dung và kinh phí do cơ quan có thẩm quyền phê duyệt."
+    },
+    {
+      "gold_node_id": "g-0099",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0097",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        98
+      ],
+      "source_text": "2. Đối với tổ chức thực hiện hoạt động dịch vụ công nghiệp hỗ trợ: Đơn vị triển khai thực hiện đề án công nghiệp hỗ trợ được chi 2% dự toán đề án công nghiệp hỗ trợ (riêng đề án ở địa bàn có điều kiện kinh tế - xã hội khó khăn và đặc biệt khó khăn, huyện nghèo theo quy định của Chính phủ được chi không quá 3% dự toán) để chi công tác quản lý, chỉ đạo, kiểm tra, giám sát, chi khác (nếu có)."
+    },
+    {
+      "gold_node_id": "g-0100",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0099",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        99
+      ],
+      "source_text": "Các nội dung khác không nêu trong Quy định này được thực hiện theo Thông tư số 29/2018/TT-BTC ngày 28/3/2018 của Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ./."
+    },
+    {
+      "gold_node_id": "g-0101",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0099",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        100
+      ],
+      "source_text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    },
+    {
+      "gold_node_id": "g-0102",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0099",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        101
+      ],
+      "source_text": "(Đã ký)"
+    },
+    {
+      "gold_node_id": "g-0103",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0099",
+      "quoted": false,
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        102
+      ],
+      "source_text": "Trần Hữu Thế"
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "ed569103a57c4d13f745292ccca7b396859a1d885cbfb57d2917670c2af73bef"
+}

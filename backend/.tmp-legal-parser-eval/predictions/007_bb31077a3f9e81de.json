@@ -1,0 +1,33 @@
+{
+  "blocks": [],
+  "canonical_text": "",
+  "canonical_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "59c207d783b619063b943880bb0fad5ce0be37decf8a98d6cdeb7df7984734e6",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": null,
+      "code": "empty_source_content",
+      "message": "HTML has no meaningful visible text.",
+      "node_id": null,
+      "severity": "error"
+    }
+  ],
+  "nodes": [],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "007_bb31077a3f9e81de",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "227fe705b87309dc9af872221a49da126db17cfa4d3a307472ee5bb74ce01c79"
+  },
+  "status": "rejected",
+  "unassigned_block_indices": []
+}

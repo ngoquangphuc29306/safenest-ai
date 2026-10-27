@@ -1,0 +1,544 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "016_b3a161cf9d2554a7",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "QUYẾT ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "Quy định nội dung, mức chi bảo đảm hoạt động giám sát,"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "phản biện xã hội của Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "chính trị - xã hội các cấp trên địa bàn tỉnh Lạng Sơn"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "________________"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH LẠNG SƠN"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "Căn cứ Luật Ngân sách nhà nước ngày 25 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "Căn cứ Nghị định số 163/2016/NĐ-CP ngày 21 tháng 12 năm 2016 của Chính phủ quy định chi tiết thi hành một số điều của Luật Ngân sách Nhà nước;"
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "Căn cứ Thông tư số 33 7 /2016/TT-BTC ngày 28 tháng 12 năm 2016 của Bộ trưởng Bộ Tài chính Quy định về lập dự toán, quản lý, sử dụng và quyết toán kinh phí bảo đảm hoạt động giám sát, phản biện xã hội của Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội ;"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Căn cứ Nghị quyết số 60/2017/NQ-HĐND ngày 11 tháng 12 năm 2017 của Hội đồng nhân dân tỉnh Quy định nội dung, mức chi bảo đảm hoạt động giám sát, phản biện xã hội của Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội các cấp trên địa bàn tỉnh Lạng Sơn;"
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "Theo đề nghị của Giám đốc Sở Tài chính tại Tờ trình số 27/TTr-STC ngày 23 tháng 01 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Điều 1. Quy định nội dung, mức chi bảo đảm hoạt động giám sát, phản biện xã hội của Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội các cấp trên địa bàn tỉnh Lạng Sơn, như sau:"
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "clause",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "1. Phạm vi điều chỉnh"
+    },
+    {
+      "gold_node_id": "g-0016",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0015",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "source_text": "Quy định nội dung, mức chi bảo đảm hoạt động giám sát, phản biện xã hội của Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội các cấp trên địa bàn tỉnh Lạng Sơn."
+    },
+    {
+      "gold_node_id": "g-0017",
+      "kind": "clause",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "source_text": "2. Đối tượng áp dụng"
+    },
+    {
+      "gold_node_id": "g-0018",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0017",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "source_text": "Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội các cấp trên địa bàn tỉnh Lạng Sơn."
+    },
+    {
+      "gold_node_id": "g-0019",
+      "kind": "clause",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "source_text": "3. Nguồn kinh phí"
+    },
+    {
+      "gold_node_id": "g-0020",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0019",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "source_text": "Nguồn kinh phí đảm bảo chi cho hoạt động giám sát, phản biện xã hội của cấp nào do ngân sách cấp đó bảo đảm. Hằng năm, Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội các cấp xây dựng dự toán kinh phí hoạt động giám sát, phản biện xã hội và tổng hợp trong dự toán chi thường xuyên của cơ quan đơn vị gửi cơ quan tài chính cùng cấp để thẩm định, báo cáo cấp có thẩm quyền quyết định."
+    },
+    {
+      "gold_node_id": "g-0021",
+      "kind": "clause",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "source_text": "4. Nội dung, mức chi cho hoạt động giám sát, phản biện xã hội"
+    },
+    {
+      "gold_node_id": "g-0022",
+      "kind": "point",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "source_text": "a) Chi công tác phí cho các đoàn công tác chỉ đạo, kiểm tra, giám sát, khảo sát:"
+    },
+    {
+      "gold_node_id": "g-0023",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "source_text": "Thực hiện theo Nghị quyết của Hội đồng nhân dân tỉnh; Quyết định của Ủy ban nhân dân tỉnh Quy định chế độ công tác phí, chế độ chi hội nghị trên địa bàn tỉnh Lạng Sơn."
+    },
+    {
+      "gold_node_id": "g-0024",
+      "kind": "point",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "source_text": "b) Chi tổ chức hội nghị:"
+    },
+    {
+      "gold_node_id": "g-0025",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "source_text": "Thực hiện theo Nghị quyết của Hội đồng nhân dân tỉnh; Quyết định của Ủy ban nhân dân tỉnh Quy định chế độ công tác phí, chế độ chi hội nghị trên địa bàn tỉnh Lạng Sơn."
+    },
+    {
+      "gold_node_id": "g-0026",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "source_text": "Đối với chi hội nghị đối thoại, tọa đàm, hội thảo, ngoài các khoản chi theo quy định hiện hành tại Nghị quyết của Hội đồng nhân dân tỉnh, Quyết định của Ủy ban nhân dân tỉnh Quy định chế độ công tác phí, chế độ chi hội nghị trên địa bàn tỉnh Lạng Sơn, còn được chi một số khoản sau:"
+    },
+    {
+      "gold_node_id": "g-0027",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "source_text": "[TABLE] [ROW] STT | Nội dung | Mức chi (Việt Nam đồng) [ROW] Cấp tỉnh | Cấp huyện | Cấp xã [ROW] 1 | Chủ trì cuộc họp (Người/cuộc họp) | 150.000 | 100.000 | 80.000 [ROW] 2 | Thành viên tham dự cuộc họp (Người/cuộc họp) | 100.000 | 80.000 | 50.000 [ROW] 3 | Chi báo cáo tham luận theo đơn đặt hàng (Bài viết) | 400.000 | 300.000 | 200.000"
+    },
+    {
+      "gold_node_id": "g-0028",
+      "kind": "point",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "source_text": "c) Chi thuê chuyên gia thẩm định, chuyên gia tư vấn độc lập:"
+    },
+    {
+      "gold_node_id": "g-0029",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "source_text": "Trường hợp thực hiện hoạt động giám sát, phản biện xã hội có nội dung phức tạp, thuộc lĩnh vực chuyên môn sâu, cần lấy ý kiến tư vấn, phản biện của các chuyên gia độc lập, Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội cấp tỉnh quyết định việc thuê chuyên gia thẩm định, chuyên gia tư vấn độc lập nhưng phải có hợp đồng công việc, có sản phẩm chất lượng được Thủ trưởng đơn vị phê duyệt, số lượng chuyên gia do cơ quan chủ trì quyết định, nhưng tối đa không quá 03 chuyên gia cho nội dung cần thẩm định hoặc tư vấn trong hoạt động giám sát, phản biện xã hội. Mức chi:"
+    },
+    {
+      "gold_node_id": "g-0030",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "source_text": "- Cấp tỉnh: 1.000.000 đồng/báo cáo kết quả thẩm định hoặc tư vấn."
+    },
+    {
+      "gold_node_id": "g-0031",
+      "kind": "point",
+      "label": "d",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "source_text": "d) Chi bồi dưỡng thành viên tham gia đoàn giám sát, phản biện xã hội ngoài chế độ thanh toán công tác phí theo quy định:"
+    },
+    {
+      "gold_node_id": "g-0032",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "source_text": "[TABLE] [ROW] STT | Nội dung | Mức chi/người/ngày (Việt Nam đồng) [ROW] Cấp tỉnh | Cấp huyện | Cấp xã [ROW] 1 | Thành viên chính thức tham gia đoàn | 100.000 | 80.000 | 50.000 [ROW] 2 | Các thành viên khác | 70.000 | 50.000 | 30.000"
+    },
+    {
+      "gold_node_id": "g-0033",
+      "kind": "point",
+      "label": "đ",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "source_text": "đ) Chi xây dựng báo cáo kết quả giám sát, phản biện xã hội (báo cáo theo định kỳ, báo cáo kết quả giám sát, phản biện xã hội theo chuyên đề được giao); văn bản kiến nghị:"
+    },
+    {
+      "gold_node_id": "g-0034",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "source_text": "- Cấp tỉnh: 1.000.000 đồng/báo cáo hoặc văn bản (tính cho sản phẩm cuối cùng, bao gồm cả tiếp thu, chỉnh lý)."
+    },
+    {
+      "gold_node_id": "g-0035",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "source_text": "- Cấp huyện: 700.000 đồng/báo cáo hoặc văn bản (tính cho sản phẩm cuối cùng, bao gồm cả tiếp thu, chỉnh lý)."
+    },
+    {
+      "gold_node_id": "g-0036",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "source_text": "- Cấp xã: 400.000 đồng/báo cáo hoặc văn bản (tính cho sản phẩm cuối cùng, bao gồm cả tiếp thu, chỉnh lý)."
+    },
+    {
+      "gold_node_id": "g-0037",
+      "kind": "point",
+      "label": "e",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "source_text": "e) Các khoản chi khác: Trong phạm vi kinh phí phục vụ công tác giám sát, phản biện xã hội được cơ quan có thẩm quyền giao, căn cứ tình hình thực tế triển khai công việc, Thủ trưởng các cơ quan, đơn vị quyết định việc chi tiêu cho các nội dung công việc thực tế phát sinh, đảm bảo theo đúng các quy định của pháp luật hiện hành và đảm bảo tiết kiệm, hiệu quả."
+    },
+    {
+      "gold_node_id": "g-0038",
+      "kind": "clause",
+      "label": "5",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "source_text": "5. Mức chi quy định nêu trên là mức chi tối đa. Căn cứ vào nguồn dự toán kinh phí được giao hàng năm, Ủy ban Mặt trận Tổ quốc Việt Nam và các tổ chức chính trị - xã hội trên địa bàn tỉnh, quyết định mức chi cụ thể để thực hiện chi tiêu cho phù hợp và đảm bảo nhiệm vụ được giao."
+    },
+    {
+      "gold_node_id": "g-0039",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "source_text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 02 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0040",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "source_text": "Điều 3 . Giao Sở Tài chính chủ trì, phối hợp với các Sở, ngành, đơn vị có liên quan, Ủy ban nhân dân các huyện, thành phố triển khai, thực hiện Quyết định này."
+    },
+    {
+      "gold_node_id": "g-0041",
+      "kind": "article",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "source_text": "Điều 4 . Chánh Văn phòng Ủy ban nhân dân tỉnh, Thủ trưởng các Sở, Ban, ngành, Giám đốc Kho bạc nhà nước tỉnh, Chủ tịch Ủy ban nhân dân các huyện, thành phố; Thủ trưởng các đơn vị, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "3bff927e35dea6efedd4751fe6f16963849882266e524e5682bc1026f254b4c6"
+}

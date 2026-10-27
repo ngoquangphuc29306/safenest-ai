@@ -1,0 +1,3362 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        28
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        30,
+        64
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        66,
+        93
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        95,
+        114
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "Số: 09/2019/QĐ-UBND"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        116,
+        149
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Phú Yên, ngày 18 tháng 4 năm 2019"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        151,
+        161
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        163,
+        266
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "Ban hành Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        268,
+        292
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "------------------------"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        294,
+        322
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "UỶ BAN NHÂN DÂN TỈNH PHÚ YÊN"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        324,
+        392
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        394,
+        467
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        469,
+        525
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ngân sách nhà nước ngày 25 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        527,
+        635
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 111/2015/NĐ-CP ngày 03 tháng 11 năm 2015 của Chính phủ về phát triển công nghiệp hỗ trợ;"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        637,
+        803
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ Quyết định số 10/2017/QĐ-TTg ngày 03 tháng 4 năm 2017 của Thủ tướng Chính phủ ban hành Quy chế quản lý và thực hiện Chương trình phát triển công nghiệp hỗ trợ;"
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        805,
+        982
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 29 /201 8 /TT-BTC ngày 28 tháng 3 năm 201 8 của Bộ trưởng Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ ;"
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        984,
+        1077
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Tài chính tại Công văn số 638/STC-HCSN ngày 11 tháng 3 năm 2019."
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        1079,
+        1090
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        1092,
+        1228
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "Điều 1. Ban hành kèm theo Quyết định này Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên."
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        1230,
+        1293
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực từ ngày 02 tháng 5 năm 2019."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        1295,
+        1541
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "Điều 3. Chánh Văn phòng UBND tỉnh; Giám đốc Sở Tài chính; Giám đốc Sở Công Thương; Thủ trưởng các sở, ban, ngành; Chủ tịch UBND các huyện, thị xã, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm tổ chức thực hiện Quyết định này./."
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        1543,
+        1625
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[1]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trần Hữu Thế"
+            }
+          ],
+          "row_index": 0
+        }
+      ],
+      "text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trần Hữu Thế"
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        1627,
+        1655
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[3]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN"
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        1657,
+        1691
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[3]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        1693,
+        1720
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[3]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        1722,
+        1730
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "QUY ĐỊNH"
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        1732,
+        1791
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "Nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ"
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        1793,
+        1818
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "trên địa bàn tỉnh Phú Yên"
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        1820,
+        1868
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "(Ban hành kèm theo Quyết định số 09/2019/QĐ-UBND"
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        1870,
+        1917
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "ngày 18 tháng 4 năm 2019 của UBND tỉnh Phú Yên)"
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        1919,
+        1946
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "---------------------------"
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        1948,
+        1956
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "Chương I"
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        1958,
+        1978
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[29]",
+      "table_rows": null,
+      "text": "NHỮNG QUY ĐỊNH CHUNG"
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        1980,
+        2006
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[31]",
+      "table_rows": null,
+      "text": "Điều 1. Phạm vi điều chỉnh"
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        2008,
+        2120
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[32]",
+      "table_rows": null,
+      "text": "Quy định này quy định nội dung và mức chi các hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên."
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        2122,
+        2147
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[33]",
+      "table_rows": null,
+      "text": "Điều 2. Đối tượng áp dụng"
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        2149,
+        2321
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[34]",
+      "table_rows": null,
+      "text": "Quy định này áp dụng đối với các cơ quan quản lý nhà nước, doanh nghiệp, tổ chức và cá nhân liên quan đến việc thực hiện các hoạt động công nghiệp hỗ trợ trên địa bàn tỉnh."
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        2323,
+        2345
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[35]",
+      "table_rows": null,
+      "text": "Điều 3. Nguồn kinh phí"
+    },
+    {
+      "block_index": 37,
+      "canonical_text_span": [
+        2347,
+        2371
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[36]",
+      "table_rows": null,
+      "text": "1. Ngân sách địa phương;"
+    },
+    {
+      "block_index": 38,
+      "canonical_text_span": [
+        2373,
+        2448
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[37]",
+      "table_rows": null,
+      "text": "2. Nguồn tài trợ, đóng góp của các tổ chức, cá nhân trong nước, ngoài nước;"
+    },
+    {
+      "block_index": 39,
+      "canonical_text_span": [
+        2450,
+        2509
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[38]",
+      "table_rows": null,
+      "text": "3. Các nguồn vốn hợp pháp khác theo quy định của pháp luật."
+    },
+    {
+      "block_index": 40,
+      "canonical_text_span": [
+        2511,
+        2520
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[40]",
+      "table_rows": null,
+      "text": "Chương II"
+    },
+    {
+      "block_index": 41,
+      "canonical_text_span": [
+        2522,
+        2541
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[41]",
+      "table_rows": null,
+      "text": "NỘI DUNG VÀ MỨC CHI"
+    },
+    {
+      "block_index": 42,
+      "canonical_text_span": [
+        2543,
+        2733
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[43]",
+      "table_rows": null,
+      "text": "Điều 4. Kết nối, hỗ trợ doanh nghiệp công nghiệp hỗ trợ trở thành nhà cung ứng sản phẩm cho khách hàng trong và ngoài nước; xúc tiến thu hút đầu tư nước ngoài vào lĩnh vực công nghiệp hỗ trợ"
+    },
+    {
+      "block_index": 43,
+      "canonical_text_span": [
+        2735,
+        2771
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[44]",
+      "table_rows": null,
+      "text": "1. Mức hỗ trợ 70% các khoản chi phí:"
+    },
+    {
+      "block_index": 44,
+      "canonical_text_span": [
+        2773,
+        2936
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[45]",
+      "table_rows": null,
+      "text": "a) Tổ chức đánh giá, xác nhận năng lực doanh nghiệp công nghiệp hỗ trợ: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "block_index": 45,
+      "canonical_text_span": [
+        2938,
+        3018
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[46]",
+      "table_rows": null,
+      "text": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp."
+    },
+    {
+      "block_index": 46,
+      "canonical_text_span": [
+        3020,
+        3083
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[47]",
+      "table_rows": null,
+      "text": "b) Tư vấn, hỗ trợ kỹ thuật cho doanh nghiệp công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 47,
+      "canonical_text_span": [
+        3085,
+        3155
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[48]",
+      "table_rows": null,
+      "text": "c) Tư vấn, hỗ trợ doanh nghiệp đầu tư vào lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 48,
+      "canonical_text_span": [
+        3157,
+        3337
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[49]",
+      "table_rows": null,
+      "text": "d) Đánh giá và công nhận các doanh nghiệp có trình độ và quy mô đáp ứng yêu cầu quốc tế: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "block_index": 49,
+      "canonical_text_span": [
+        3339,
+        3448
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[50]",
+      "table_rows": null,
+      "text": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp (thuê chuyên gia trong nước)."
+    },
+    {
+      "block_index": 50,
+      "canonical_text_span": [
+        3450,
+        3486
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[51]",
+      "table_rows": null,
+      "text": "2. Mức hỗ trợ 50% các khoản chi phí:"
+    },
+    {
+      "block_index": 51,
+      "canonical_text_span": [
+        3488,
+        3584
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[52]",
+      "table_rows": null,
+      "text": "a) Tổ chức hội thảo xúc tiến thu hút đầu tư trong và ngoài nước vào lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 52,
+      "canonical_text_span": [
+        3586,
+        4063
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[53]",
+      "table_rows": null,
+      "text": "b) Tổ chức hội chợ triển lãm kết nối công nghiệp hỗ trợ trong nước: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; dịch vụ phục vụ: Điện nước, vệ sinh, an ninh, bảo vệ (nếu chưa tính trong chi phí thuê mặt bằng và gian hàng); Chi phí quản lý của đơn vị tổ chức hội chợ triển lãm; trang trí chung của hội chợ triển lãm; tổ chức khai mạc, bế mạc: Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, thiết bị; các khoản chi khác (nếu có)."
+    },
+    {
+      "block_index": 53,
+      "canonical_text_span": [
+        4065,
+        4134
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[54]",
+      "table_rows": null,
+      "text": "Mức hỗ trợ với nội dung này tối đa là 8 triệu đồng/1 đơn vị tham gia."
+    },
+    {
+      "block_index": 54,
+      "canonical_text_span": [
+        4136,
+        4847
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[55]",
+      "table_rows": null,
+      "text": "c) Tổ chức, tham gia hội chợ triển lãm kết nối công nghiệp hỗ trợ tại nước ngoài: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; trang trí chung của khu vực Việt Nam (bao gồm cả gian hàng quốc gia nếu có); chi phí tổ chức khai mạc (nếu là hội chợ triển lãm riêng của Việt Nam): Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, trang thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả; trình diễn sản phẩm: Thuê địa điểm, thiết kế và trang trí sân khấu, âm thanh, ánh sáng, trang thiết bị, người trình diễn, người dẫn chương trình, phiên dịch; công tác phí cho cán bộ tổ chức Chương trình; các khoản chi khác (nếu có)."
+    },
+    {
+      "block_index": 55,
+      "canonical_text_span": [
+        4849,
+        4920
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[56]",
+      "table_rows": null,
+      "text": "Mức hỗ trợ với nội dung này tối đa là 100 triệu đồng/1 đơn vị tham gia."
+    },
+    {
+      "block_index": 56,
+      "canonical_text_span": [
+        4922,
+        5248
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[57]",
+      "table_rows": null,
+      "text": "d) Chi tổ chức đoàn giao dịch, xúc tiến đầu tư tại nước ngoài: 01 vé máy bay khứ hồi/ 01 đơn vị tham gia; tổ chức hội thảo giao thương: Thuê hội trường, thiết bị, giấy mời, phiên dịch, tài liệu; tuyên truyền quảng bá, mời khách đến tham dự, giao dịch; công tác phí cho cán bộ tổ chức chương trình; các khoản chi khác (nếu có)."
+    },
+    {
+      "block_index": 57,
+      "canonical_text_span": [
+        5250,
+        5559
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[58]",
+      "table_rows": null,
+      "text": "Mức hỗ trợ với nội dung này tối đa là: 20 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Á; 30 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Âu, Châu Phi, Châu Úc, Bắc Mỹ, Tây Á; 50 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Trung Mỹ, Mỹ La Tinh."
+    },
+    {
+      "block_index": 58,
+      "canonical_text_span": [
+        5561,
+        5691
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[59]",
+      "table_rows": null,
+      "text": "đ) Hỗ trợ các doanh nghiệp quảng bá, đăng ký thương hiệu sản phẩm công nghiệp hỗ trợ: mức hỗ trợ tối đa 35 triệu đồng/thương hiệu."
+    },
+    {
+      "block_index": 59,
+      "canonical_text_span": [
+        5693,
+        5955
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[60]",
+      "table_rows": null,
+      "text": "e) Tuyên truyền, quảng bá trên các phương tiện thông tin đại chúng về hoạt động công nghiệp hỗ trợ trên báo giấy, báo điện tử, truyền thanh, truyền hình, ấn phẩm và các hình thức phổ biến thông tin khác: mức hỗ trợ tối đa 50 triệu đồng/01 chuyên đề tuyên truyền."
+    },
+    {
+      "block_index": 60,
+      "canonical_text_span": [
+        5957,
+        6112
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[61]",
+      "table_rows": null,
+      "text": "Điều 5. Hỗ trợ 70% cho doanh nghiệp áp dụng hệ thống quản lý đáp ứng yêu cầu của các chuỗi sản xuất toàn cầu trong quản trị doanh nghiệp, quản trị sản xuất"
+    },
+    {
+      "block_index": 61,
+      "canonical_text_span": [
+        6114,
+        6223
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[62]",
+      "table_rows": null,
+      "text": "1. Đánh giá khả năng và nhu cầu áp dụng các tiêu chuẩn, hệ thống quản lý trong sản xuất tại các doanh nghiệp."
+    },
+    {
+      "block_index": 62,
+      "canonical_text_span": [
+        6225,
+        6280
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[63]",
+      "table_rows": null,
+      "text": "a) Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá."
+    },
+    {
+      "block_index": 63,
+      "canonical_text_span": [
+        6282,
+        6365
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[64]",
+      "table_rows": null,
+      "text": "b) Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp."
+    },
+    {
+      "block_index": 64,
+      "canonical_text_span": [
+        6367,
+        6408
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[65]",
+      "table_rows": null,
+      "text": "c) Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "block_index": 65,
+      "canonical_text_span": [
+        6410,
+        6929
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[66]",
+      "table_rows": null,
+      "text": "2. Xây dựng chương trình, tổ chức đào tạo cho các doanh nghiệp: Chi xây dựng chương trình; in ấn tài liệu, giáo trình trực tiếp phục vụ lớp học; văn phòng phẩm; nước uống; thuê phương tiện, hội trường, trang thiết bị phục vụ lớp học; vật tư thực hành lớp học (nếu có); chi bồi dưỡng cho giảng viên, hướng dẫn viên thực hành thao tác kỹ thuật, chi tiền đi lại, tiền ở, phiên dịch (nếu có); chi cho học viên: Hỗ trợ tiền ăn, đi lại, tiền ở (nếu có); Khai giảng, bế giảng, in chứng chỉ, tiền y tế cho lớp học, khen thưởng."
+    },
+    {
+      "block_index": 66,
+      "canonical_text_span": [
+        6931,
+        7006
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[67]",
+      "table_rows": null,
+      "text": "3. Đánh giá, công nhận hệ thống quản trị doanh nghiệp và quản trị sản xuất:"
+    },
+    {
+      "block_index": 67,
+      "canonical_text_span": [
+        7008,
+        7308
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[68]",
+      "table_rows": null,
+      "text": "a) Đối với doanh nghiệp quy mô số lao động tham gia bảo hiểm xã hội bình quân năm không quá 200 người và đáp ứng một trong hai tiêu chí (tổng nguồn vốn không quá 100.000 triệu đồng hoặc tổng doanh thu của năm trước liền kề không quá 300.000 triệu đồng): Mức hỗ trợ tối đa 140 triệu đồng/doanh nghiệp."
+    },
+    {
+      "block_index": 68,
+      "canonical_text_span": [
+        7310,
+        7443
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[69]",
+      "table_rows": null,
+      "text": "b) Đối với doanh nghiệp không thuộc doanh nghiệp quy định tại Điểm a Khoản 3 Điều này: Mức hỗ trợ tối đa 100 triệu đồng/doanh nghiệp."
+    },
+    {
+      "block_index": 69,
+      "canonical_text_span": [
+        7445,
+        7582
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[70]",
+      "table_rows": null,
+      "text": "Điều 6. Hỗ trợ 50% cho việc đào tạo nâng cao chất lượng nguồn nhân lực đáp ứng yêu cầu của các ngành sản xuất sản phẩm công nghiệp hỗ trợ"
+    },
+    {
+      "block_index": 70,
+      "canonical_text_span": [
+        7584,
+        7664
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[71]",
+      "table_rows": null,
+      "text": "1. Nghiên cứu, đánh giá nhu cầu về nhân lực của doanh nghiệp công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 71,
+      "canonical_text_span": [
+        7666,
+        7718
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[72]",
+      "table_rows": null,
+      "text": "2. Chi tổ chức các lớp bồi dưỡng, tập huấn, đào tạo."
+    },
+    {
+      "block_index": 72,
+      "canonical_text_span": [
+        7720,
+        7870
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[73]",
+      "table_rows": null,
+      "text": "Điều 7. Hỗ trợ nghiên cứu phát triển, ứng dụng chuyển giao và đổi mới công nghệ trong sản xuất thử nghiệm linh kiện, phụ tùng, nguyên liệu và vật liệu"
+    },
+    {
+      "block_index": 73,
+      "canonical_text_span": [
+        7872,
+        7915
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[74]",
+      "table_rows": null,
+      "text": "1. Hỗ trợ 70% áp dụng cho các nội dung sau:"
+    },
+    {
+      "block_index": 74,
+      "canonical_text_span": [
+        7917,
+        8209
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[75]",
+      "table_rows": null,
+      "text": "a) Chi xây dựng tiêu chuẩn, quy chuẩn: Chi công lao động thuê ngoài đối với các cán bộ, chuyên gia trực tiếp; thuê chuyên gia tư vấn; mua vật tư, nguyên- nhiện- vật liệu, tiêu chuẩn, quy trình, tài liệu kỹ thuật, bản quyền công nghệ, bằng sáng chế; hội thảo; dịch tài liệu; công tác khảo sát."
+    },
+    {
+      "block_index": 75,
+      "canonical_text_span": [
+        8211,
+        8379
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[76]",
+      "table_rows": null,
+      "text": "b) Chi giới thiệu, phổ biến một số quy trình công nghệ sản xuất và yêu cầu kỹ thuật về sản phẩm công nghiệp hỗ trợ cho các doanh nghiệp công nghiệp hỗ trợ tại Việt Nam."
+    },
+    {
+      "block_index": 76,
+      "canonical_text_span": [
+        8381,
+        8416
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[77]",
+      "table_rows": null,
+      "text": "2. Hỗ trợ 50% cho các nội dung sau:"
+    },
+    {
+      "block_index": 77,
+      "canonical_text_span": [
+        8418,
+        8529
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[78]",
+      "table_rows": null,
+      "text": "a) Chi thuê chuyên gia trong và ngoài nước hỗ trợ trực tiếp cho các doanh nghiệp công nghiệp hỗ trợ trong nước."
+    },
+    {
+      "block_index": 78,
+      "canonical_text_span": [
+        8531,
+        8753
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[79]",
+      "table_rows": null,
+      "text": "b) Chi hợp tác quốc tế trong đào tạo, nghiên cứu, chuyển giao công nghệ: Theo quy định hiện hành về chế độ công tác phí cho cán bộ, công chức nhà nước đi công tác ngắn hạn nước ngoài do ngân sách nhà nước bảo đảm kinh phí."
+    },
+    {
+      "block_index": 79,
+      "canonical_text_span": [
+        8755,
+        8790
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[80]",
+      "table_rows": null,
+      "text": "3. Hỗ trợ 35% cho các nội dung sau:"
+    },
+    {
+      "block_index": 80,
+      "canonical_text_span": [
+        8792,
+        8948
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[81]",
+      "table_rows": null,
+      "text": "a) Hỗ trợ về nghiên cứu ứng dụng, sản xuất thử nghiệm, chuyển giao công nghệ cho các doanh nghiệp và các cơ sở nghiên cứu trong lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 81,
+      "canonical_text_span": [
+        8950,
+        9045
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[82]",
+      "table_rows": null,
+      "text": "b) Hỗ trợ doanh nghiệp công nghiệp hỗ trợ hoàn thiện, đổi mới công nghệ và sản xuất thử nghiệm."
+    },
+    {
+      "block_index": 82,
+      "canonical_text_span": [
+        9047,
+        9211
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[83]",
+      "table_rows": null,
+      "text": "c) Hỗ trợ doanh nghiệp tiếp nhận chuyển giao công nghệ tiến tiến, hiện đại; mua bản quyền, sáng chế, phần mềm; thuê chuyên gia nước ngoài và đào tạo nguồn nhân lực."
+    },
+    {
+      "block_index": 83,
+      "canonical_text_span": [
+        9213,
+        9479
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[84]",
+      "table_rows": null,
+      "text": "d) Hỗ trợ các dự án nghiên cứu và sản xuất thử nghiệm các sản phẩm công nghiệp hỗ trợ. Hỗ trợ một phần kinh phí nghiên cứu cho các tổ chức, cá nhân đã tự đầu tư nghiên cứu, phát triển và triển khai ứng dụng vào sản xuất có kết quả ứng dụng mang lại hiệu quả kinh tế."
+    },
+    {
+      "block_index": 84,
+      "canonical_text_span": [
+        9481,
+        9590
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[85]",
+      "table_rows": null,
+      "text": "đ) Hỗ trợ xây dựng, hoàn thiện tiêu chí để đánh giá doanh nghiệp về công nghệ và sản phẩm công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 85,
+      "canonical_text_span": [
+        9592,
+        9680
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[86]",
+      "table_rows": null,
+      "text": "Điều 8. Hỗ trợ 70% cho việc xây dựng và công bố thông tin về công nghiệp hỗ trợ hàng năm"
+    },
+    {
+      "block_index": 86,
+      "canonical_text_span": [
+        9682,
+        9962
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[87]",
+      "table_rows": null,
+      "text": "1. Chi khảo sát, xây dựng và cập nhật cơ sở dữ liệu doanh nghiệp sản xuất sản phẩm hoàn chỉnh và sản phẩm công nghiệp hỗ trợ trong các lĩnh vực dệt may, da giày, điện tử, sản xuất lắp ráp ô tô, cơ khí chế tạo (bao gồm cả các sản phẩm cơ khí trọng điểm), công nghiệp công nghệ cao."
+    },
+    {
+      "block_index": 87,
+      "canonical_text_span": [
+        9964,
+        10095
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[88]",
+      "table_rows": null,
+      "text": "2. Chi nhập dữ liệu, tạo lập các trang siêu văn bản, tạo lập thông tin điện tử trên cơ sở các dữ liệu có sẵn, chỉ số hoá thông tin."
+    },
+    {
+      "block_index": 88,
+      "canonical_text_span": [
+        10097,
+        10229
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[89]",
+      "table_rows": null,
+      "text": "3. Chi mua cơ sở dữ liệu, cung cấp thông tin cung cầu về thị trường sản phẩm công nghiệp hỗ trợ và chính sách về công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 89,
+      "canonical_text_span": [
+        10231,
+        10254
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[90]",
+      "table_rows": null,
+      "text": "a) Chi phí mua tư liệu."
+    },
+    {
+      "block_index": 90,
+      "canonical_text_span": [
+        10256,
+        10306
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[91]",
+      "table_rows": null,
+      "text": "b) Chi phí điều tra, khảo sát và tổng hợp tư liệu."
+    },
+    {
+      "block_index": 91,
+      "canonical_text_span": [
+        10308,
+        10341
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[92]",
+      "table_rows": null,
+      "text": "c) Chi phí xuất bản và phát hành."
+    },
+    {
+      "block_index": 92,
+      "canonical_text_span": [
+        10343,
+        10373
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[93]",
+      "table_rows": null,
+      "text": "d) Các khoản chi khác (nếu có)"
+    },
+    {
+      "block_index": 93,
+      "canonical_text_span": [
+        10375,
+        10464
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[94]",
+      "table_rows": null,
+      "text": "Mức hỗ trợ đối với nội dung này tối đa 1,5 triệu đồng/1 đơn vị đăng ký và nhận thông tin."
+    },
+    {
+      "block_index": 94,
+      "canonical_text_span": [
+        10466,
+        10572
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[95]",
+      "table_rows": null,
+      "text": "4. Chi xuất bản các ấn phẩm về công nghiệp hỗ trợ, vận hành trang thông tin điện tử về công nghiệp hỗ trợ."
+    },
+    {
+      "block_index": 95,
+      "canonical_text_span": [
+        10574,
+        10720
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[96]",
+      "table_rows": null,
+      "text": "5. Tổ chức hội thảo: Chi phí thuê hội trường, thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả."
+    },
+    {
+      "block_index": 96,
+      "canonical_text_span": [
+        10722,
+        10785
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[97]",
+      "table_rows": null,
+      "text": "Điều 9. Chi quản lý các hoạt động phát triển công nghiệp hỗ trợ"
+    },
+    {
+      "block_index": 97,
+      "canonical_text_span": [
+        10787,
+        11319
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[98]",
+      "table_rows": null,
+      "text": "1. Cơ quan quản lý kinh phí công nghiệp hỗ trợ được sử dụng 1% kinh phí công nghiệp hỗ trợ do cấp thẩm quyền giao hàng năm để hỗ trợ xây dựng các chương trình, đề án, kiểm tra, giám sát, nghiệm thu: Thuê chuyên gia, lao động (nếu có); chi làm thêm giờ theo chế độ quy định; văn phòng phẩm, điện thoại, bưu chính, điện nước; chi công tác phí, xăng dầu, thuê xe đi kiểm tra (nếu có); chi thẩm định xét chọn, nghiệm thu chương trình, đề án công nghiệp hỗ trợ; chi khác (nếu có). Nội dung và kinh phí do cơ quan có thẩm quyền phê duyệt."
+    },
+    {
+      "block_index": 98,
+      "canonical_text_span": [
+        11321,
+        11713
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[99]",
+      "table_rows": null,
+      "text": "2. Đối với tổ chức thực hiện hoạt động dịch vụ công nghiệp hỗ trợ: Đơn vị triển khai thực hiện đề án công nghiệp hỗ trợ được chi 2% dự toán đề án công nghiệp hỗ trợ (riêng đề án ở địa bàn có điều kiện kinh tế - xã hội khó khăn và đặc biệt khó khăn, huyện nghèo theo quy định của Chính phủ được chi không quá 3% dự toán) để chi công tác quản lý, chỉ đạo, kiểm tra, giám sát, chi khác (nếu có)."
+    },
+    {
+      "block_index": 99,
+      "canonical_text_span": [
+        11715,
+        11929
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[100]",
+      "table_rows": null,
+      "text": "Các nội dung khác không nêu trong Quy định này được thực hiện theo Thông tư số 29/2018/TT-BTC ngày 28/3/2018 của Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ./."
+    },
+    {
+      "block_index": 100,
+      "canonical_text_span": [
+        11931,
+        11976
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[4]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    },
+    {
+      "block_index": 101,
+      "canonical_text_span": [
+        11978,
+        11985
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[4]/div[1]/div[1]/div[2]",
+      "table_rows": null,
+      "text": "(Đã ký)"
+    },
+    {
+      "block_index": 102,
+      "canonical_text_span": [
+        11987,
+        11999
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[4]/div[1]/div[1]/div[3]",
+      "table_rows": null,
+      "text": "Trần Hữu Thế"
+    }
+  ],
+  "canonical_text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nĐộc lập – Tự do – Hạnh phúc\n\nSố: 09/2019/QĐ-UBND\n\nPhú Yên, ngày 18 tháng 4 năm 2019\n\nQUYẾT ĐỊNH\n\nBan hành Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên\n\n------------------------\n\nUỶ BAN NHÂN DÂN TỈNH PHÚ YÊN\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Luật Ngân sách nhà nước ngày 25 tháng 6 năm 2015;\n\nCăn cứ Nghị định số 111/2015/NĐ-CP ngày 03 tháng 11 năm 2015 của Chính phủ về phát triển công nghiệp hỗ trợ;\n\nCăn cứ Quyết định số 10/2017/QĐ-TTg ngày 03 tháng 4 năm 2017 của Thủ tướng Chính phủ ban hành Quy chế quản lý và thực hiện Chương trình phát triển công nghiệp hỗ trợ;\n\nCăn cứ Thông tư số 29 /201 8 /TT-BTC ngày 28 tháng 3 năm 201 8 của Bộ trưởng Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ ;\n\nTheo đề nghị của Giám đốc Sở Tài chính tại Công văn số 638/STC-HCSN ngày 11 tháng 3 năm 2019.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Ban hành kèm theo Quyết định này Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên.\n\nĐiều 2. Quyết định này có hiệu lực từ ngày 02 tháng 5 năm 2019.\n\nĐiều 3. Chánh Văn phòng UBND tỉnh; Giám đốc Sở Tài chính; Giám đốc Sở Công Thương; Thủ trưởng các sở, ban, ngành; Chủ tịch UBND các huyện, thị xã, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm tổ chức thực hiện Quyết định này./.\n\n[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trần Hữu Thế\n\nỦY BAN NHÂN DÂN TỈNH PHÚ YÊN\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nĐộc lập – Tự do – Hạnh phúc\n\nQUY ĐỊNH\n\nNội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ\n\ntrên địa bàn tỉnh Phú Yên\n\n(Ban hành kèm theo Quyết định số 09/2019/QĐ-UBND\n\nngày 18 tháng 4 năm 2019 của UBND tỉnh Phú Yên)\n\n---------------------------\n\nChương I\n\nNHỮNG QUY ĐỊNH CHUNG\n\nĐiều 1. Phạm vi điều chỉnh\n\nQuy định này quy định nội dung và mức chi các hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên.\n\nĐiều 2. Đối tượng áp dụng\n\nQuy định này áp dụng đối với các cơ quan quản lý nhà nước, doanh nghiệp, tổ chức và cá nhân liên quan đến việc thực hiện các hoạt động công nghiệp hỗ trợ trên địa bàn tỉnh.\n\nĐiều 3. Nguồn kinh phí\n\n1. Ngân sách địa phương;\n\n2. Nguồn tài trợ, đóng góp của các tổ chức, cá nhân trong nước, ngoài nước;\n\n3. Các nguồn vốn hợp pháp khác theo quy định của pháp luật.\n\nChương II\n\nNỘI DUNG VÀ MỨC CHI\n\nĐiều 4. Kết nối, hỗ trợ doanh nghiệp công nghiệp hỗ trợ trở thành nhà cung ứng sản phẩm cho khách hàng trong và ngoài nước; xúc tiến thu hút đầu tư nước ngoài vào lĩnh vực công nghiệp hỗ trợ\n\n1. Mức hỗ trợ 70% các khoản chi phí:\n\na) Tổ chức đánh giá, xác nhận năng lực doanh nghiệp công nghiệp hỗ trợ: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá.\n\nChi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp.\n\nb) Tư vấn, hỗ trợ kỹ thuật cho doanh nghiệp công nghiệp hỗ trợ.\n\nc) Tư vấn, hỗ trợ doanh nghiệp đầu tư vào lĩnh vực công nghiệp hỗ trợ.\n\nd) Đánh giá và công nhận các doanh nghiệp có trình độ và quy mô đáp ứng yêu cầu quốc tế: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá.\n\nChi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp (thuê chuyên gia trong nước).\n\n2. Mức hỗ trợ 50% các khoản chi phí:\n\na) Tổ chức hội thảo xúc tiến thu hút đầu tư trong và ngoài nước vào lĩnh vực công nghiệp hỗ trợ.\n\nb) Tổ chức hội chợ triển lãm kết nối công nghiệp hỗ trợ trong nước: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; dịch vụ phục vụ: Điện nước, vệ sinh, an ninh, bảo vệ (nếu chưa tính trong chi phí thuê mặt bằng và gian hàng); Chi phí quản lý của đơn vị tổ chức hội chợ triển lãm; trang trí chung của hội chợ triển lãm; tổ chức khai mạc, bế mạc: Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, thiết bị; các khoản chi khác (nếu có).\n\nMức hỗ trợ với nội dung này tối đa là 8 triệu đồng/1 đơn vị tham gia.\n\nc) Tổ chức, tham gia hội chợ triển lãm kết nối công nghiệp hỗ trợ tại nước ngoài: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; trang trí chung của khu vực Việt Nam (bao gồm cả gian hàng quốc gia nếu có); chi phí tổ chức khai mạc (nếu là hội chợ triển lãm riêng của Việt Nam): Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, trang thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả; trình diễn sản phẩm: Thuê địa điểm, thiết kế và trang trí sân khấu, âm thanh, ánh sáng, trang thiết bị, người trình diễn, người dẫn chương trình, phiên dịch; công tác phí cho cán bộ tổ chức Chương trình; các khoản chi khác (nếu có).\n\nMức hỗ trợ với nội dung này tối đa là 100 triệu đồng/1 đơn vị tham gia.\n\nd) Chi tổ chức đoàn giao dịch, xúc tiến đầu tư tại nước ngoài: 01 vé máy bay khứ hồi/ 01 đơn vị tham gia; tổ chức hội thảo giao thương: Thuê hội trường, thiết bị, giấy mời, phiên dịch, tài liệu; tuyên truyền quảng bá, mời khách đến tham dự, giao dịch; công tác phí cho cán bộ tổ chức chương trình; các khoản chi khác (nếu có).\n\nMức hỗ trợ với nội dung này tối đa là: 20 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Á; 30 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Âu, Châu Phi, Châu Úc, Bắc Mỹ, Tây Á; 50 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Trung Mỹ, Mỹ La Tinh.\n\nđ) Hỗ trợ các doanh nghiệp quảng bá, đăng ký thương hiệu sản phẩm công nghiệp hỗ trợ: mức hỗ trợ tối đa 35 triệu đồng/thương hiệu.\n\ne) Tuyên truyền, quảng bá trên các phương tiện thông tin đại chúng về hoạt động công nghiệp hỗ trợ trên báo giấy, báo điện tử, truyền thanh, truyền hình, ấn phẩm và các hình thức phổ biến thông tin khác: mức hỗ trợ tối đa 50 triệu đồng/01 chuyên đề tuyên truyền.\n\nĐiều 5. Hỗ trợ 70% cho doanh nghiệp áp dụng hệ thống quản lý đáp ứng yêu cầu của các chuỗi sản xuất toàn cầu trong quản trị doanh nghiệp, quản trị sản xuất\n\n1. Đánh giá khả năng và nhu cầu áp dụng các tiêu chuẩn, hệ thống quản lý trong sản xuất tại các doanh nghiệp.\n\na) Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá.\n\nb) Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp.\n\nc) Chi hội thảo công bố kết quả đánh giá.\n\n2. Xây dựng chương trình, tổ chức đào tạo cho các doanh nghiệp: Chi xây dựng chương trình; in ấn tài liệu, giáo trình trực tiếp phục vụ lớp học; văn phòng phẩm; nước uống; thuê phương tiện, hội trường, trang thiết bị phục vụ lớp học; vật tư thực hành lớp học (nếu có); chi bồi dưỡng cho giảng viên, hướng dẫn viên thực hành thao tác kỹ thuật, chi tiền đi lại, tiền ở, phiên dịch (nếu có); chi cho học viên: Hỗ trợ tiền ăn, đi lại, tiền ở (nếu có); Khai giảng, bế giảng, in chứng chỉ, tiền y tế cho lớp học, khen thưởng.\n\n3. Đánh giá, công nhận hệ thống quản trị doanh nghiệp và quản trị sản xuất:\n\na) Đối với doanh nghiệp quy mô số lao động tham gia bảo hiểm xã hội bình quân năm không quá 200 người và đáp ứng một trong hai tiêu chí (tổng nguồn vốn không quá 100.000 triệu đồng hoặc tổng doanh thu của năm trước liền kề không quá 300.000 triệu đồng): Mức hỗ trợ tối đa 140 triệu đồng/doanh nghiệp.\n\nb) Đối với doanh nghiệp không thuộc doanh nghiệp quy định tại Điểm a Khoản 3 Điều này: Mức hỗ trợ tối đa 100 triệu đồng/doanh nghiệp.\n\nĐiều 6. Hỗ trợ 50% cho việc đào tạo nâng cao chất lượng nguồn nhân lực đáp ứng yêu cầu của các ngành sản xuất sản phẩm công nghiệp hỗ trợ\n\n1. Nghiên cứu, đánh giá nhu cầu về nhân lực của doanh nghiệp công nghiệp hỗ trợ.\n\n2. Chi tổ chức các lớp bồi dưỡng, tập huấn, đào tạo.\n\nĐiều 7. Hỗ trợ nghiên cứu phát triển, ứng dụng chuyển giao và đổi mới công nghệ trong sản xuất thử nghiệm linh kiện, phụ tùng, nguyên liệu và vật liệu\n\n1. Hỗ trợ 70% áp dụng cho các nội dung sau:\n\na) Chi xây dựng tiêu chuẩn, quy chuẩn: Chi công lao động thuê ngoài đối với các cán bộ, chuyên gia trực tiếp; thuê chuyên gia tư vấn; mua vật tư, nguyên- nhiện- vật liệu, tiêu chuẩn, quy trình, tài liệu kỹ thuật, bản quyền công nghệ, bằng sáng chế; hội thảo; dịch tài liệu; công tác khảo sát.\n\nb) Chi giới thiệu, phổ biến một số quy trình công nghệ sản xuất và yêu cầu kỹ thuật về sản phẩm công nghiệp hỗ trợ cho các doanh nghiệp công nghiệp hỗ trợ tại Việt Nam.\n\n2. Hỗ trợ 50% cho các nội dung sau:\n\na) Chi thuê chuyên gia trong và ngoài nước hỗ trợ trực tiếp cho các doanh nghiệp công nghiệp hỗ trợ trong nước.\n\nb) Chi hợp tác quốc tế trong đào tạo, nghiên cứu, chuyển giao công nghệ: Theo quy định hiện hành về chế độ công tác phí cho cán bộ, công chức nhà nước đi công tác ngắn hạn nước ngoài do ngân sách nhà nước bảo đảm kinh phí.\n\n3. Hỗ trợ 35% cho các nội dung sau:\n\na) Hỗ trợ về nghiên cứu ứng dụng, sản xuất thử nghiệm, chuyển giao công nghệ cho các doanh nghiệp và các cơ sở nghiên cứu trong lĩnh vực công nghiệp hỗ trợ.\n\nb) Hỗ trợ doanh nghiệp công nghiệp hỗ trợ hoàn thiện, đổi mới công nghệ và sản xuất thử nghiệm.\n\nc) Hỗ trợ doanh nghiệp tiếp nhận chuyển giao công nghệ tiến tiến, hiện đại; mua bản quyền, sáng chế, phần mềm; thuê chuyên gia nước ngoài và đào tạo nguồn nhân lực.\n\nd) Hỗ trợ các dự án nghiên cứu và sản xuất thử nghiệm các sản phẩm công nghiệp hỗ trợ. Hỗ trợ một phần kinh phí nghiên cứu cho các tổ chức, cá nhân đã tự đầu tư nghiên cứu, phát triển và triển khai ứng dụng vào sản xuất có kết quả ứng dụng mang lại hiệu quả kinh tế.\n\nđ) Hỗ trợ xây dựng, hoàn thiện tiêu chí để đánh giá doanh nghiệp về công nghệ và sản phẩm công nghiệp hỗ trợ.\n\nĐiều 8. Hỗ trợ 70% cho việc xây dựng và công bố thông tin về công nghiệp hỗ trợ hàng năm\n\n1. Chi khảo sát, xây dựng và cập nhật cơ sở dữ liệu doanh nghiệp sản xuất sản phẩm hoàn chỉnh và sản phẩm công nghiệp hỗ trợ trong các lĩnh vực dệt may, da giày, điện tử, sản xuất lắp ráp ô tô, cơ khí chế tạo (bao gồm cả các sản phẩm cơ khí trọng điểm), công nghiệp công nghệ cao.\n\n2. Chi nhập dữ liệu, tạo lập các trang siêu văn bản, tạo lập thông tin điện tử trên cơ sở các dữ liệu có sẵn, chỉ số hoá thông tin.\n\n3. Chi mua cơ sở dữ liệu, cung cấp thông tin cung cầu về thị trường sản phẩm công nghiệp hỗ trợ và chính sách về công nghiệp hỗ trợ.\n\na) Chi phí mua tư liệu.\n\nb) Chi phí điều tra, khảo sát và tổng hợp tư liệu.\n\nc) Chi phí xuất bản và phát hành.\n\nd) Các khoản chi khác (nếu có)\n\nMức hỗ trợ đối với nội dung này tối đa 1,5 triệu đồng/1 đơn vị đăng ký và nhận thông tin.\n\n4. Chi xuất bản các ấn phẩm về công nghiệp hỗ trợ, vận hành trang thông tin điện tử về công nghiệp hỗ trợ.\n\n5. Tổ chức hội thảo: Chi phí thuê hội trường, thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả.\n\nĐiều 9. Chi quản lý các hoạt động phát triển công nghiệp hỗ trợ\n\n1. Cơ quan quản lý kinh phí công nghiệp hỗ trợ được sử dụng 1% kinh phí công nghiệp hỗ trợ do cấp thẩm quyền giao hàng năm để hỗ trợ xây dựng các chương trình, đề án, kiểm tra, giám sát, nghiệm thu: Thuê chuyên gia, lao động (nếu có); chi làm thêm giờ theo chế độ quy định; văn phòng phẩm, điện thoại, bưu chính, điện nước; chi công tác phí, xăng dầu, thuê xe đi kiểm tra (nếu có); chi thẩm định xét chọn, nghiệm thu chương trình, đề án công nghiệp hỗ trợ; chi khác (nếu có). Nội dung và kinh phí do cơ quan có thẩm quyền phê duyệt.\n\n2. Đối với tổ chức thực hiện hoạt động dịch vụ công nghiệp hỗ trợ: Đơn vị triển khai thực hiện đề án công nghiệp hỗ trợ được chi 2% dự toán đề án công nghiệp hỗ trợ (riêng đề án ở địa bàn có điều kiện kinh tế - xã hội khó khăn và đặc biệt khó khăn, huyện nghèo theo quy định của Chính phủ được chi không quá 3% dự toán) để chi công tác quản lý, chỉ đạo, kiểm tra, giám sát, chi khác (nếu có).\n\nCác nội dung khác không nêu trong Quy định này được thực hiện theo Thông tư số 29/2018/TT-BTC ngày 28/3/2018 của Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ./.\n\nTM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH\n\n(Đã ký)\n\nTrần Hữu Thế",
+  "canonical_text_sha256": "8c209ba7de5782d58a2fae478d697694af5fc07e94687a47c073334a89514e4b",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "fed82abb66481adb604c433165a3c65909abb04c1683d49a1d85a9ec76a90012",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 20,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 24,
+      "code": "multiple_document_scopes_detected",
+      "message": "An attached legal scope was detected.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        28
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-949b97c6b7bd10a91599",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        30,
+        64
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c895d55b8347d399b7ae",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        66,
+        93
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-04a18ebe5d61ce1bb7b9",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Độc lập – Tự do – Hạnh phúc",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        95,
+        114
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-0c598fe701813416476a",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "Số: 09/2019/QĐ-UBND",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        116,
+        149
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-fdfad072bc6f429812df",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Phú Yên, ngày 18 tháng 4 năm 2019",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        151,
+        161
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-27b51fac0032eb95164b",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        163,
+        266
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-52ed014f3c57a3aea1a2",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Ban hành Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        268,
+        292
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-507837293e401a20e1e7",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "------------------------",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        294,
+        322
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9e68ccf7bf693ca7ebf3",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "UỶ BAN NHÂN DÂN TỈNH PHÚ YÊN",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        324,
+        392
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-fb13746cf263a39df76c",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        394,
+        467
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-d05baf66da8d1923a09b",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        469,
+        525
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-72c06b5bad7300441020",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ngân sách nhà nước ngày 25 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        527,
+        635
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-32bb69b56ffa5d357d3c",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 111/2015/NĐ-CP ngày 03 tháng 11 năm 2015 của Chính phủ về phát triển công nghiệp hỗ trợ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        637,
+        803
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-578ec25219956d36dba6",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Căn cứ Quyết định số 10/2017/QĐ-TTg ngày 03 tháng 4 năm 2017 của Thủ tướng Chính phủ ban hành Quy chế quản lý và thực hiện Chương trình phát triển công nghiệp hỗ trợ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        805,
+        982
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-d968245288714641d93f",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 29 /201 8 /TT-BTC ngày 28 tháng 3 năm 201 8 của Bộ trưởng Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        984,
+        1077
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-6a6d8a9e6798d1454814",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Tài chính tại Công văn số 638/STC-HCSN ngày 11 tháng 3 năm 2019.",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1079,
+        1090
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b7369637574578809a53",
+      "order": 16,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1092,
+        1228
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-666c3bb513fb544f842b",
+      "order": 17,
+      "parent_id": null,
+      "raw_text": "Điều 1. Ban hành kèm theo Quyết định này Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên.",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Ban hành kèm theo Quyết định này Quy định nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1230,
+        1293
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-aa112e0cc649e9dd6bbf",
+      "order": 18,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực từ ngày 02 tháng 5 năm 2019.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Quyết định này có hiệu lực từ ngày 02 tháng 5 năm 2019."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1295,
+        1541
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-5b95a86ddafb04100d69",
+      "order": 19,
+      "parent_id": null,
+      "raw_text": "Điều 3. Chánh Văn phòng UBND tỉnh; Giám đốc Sở Tài chính; Giám đốc Sở Công Thương; Thủ trưởng các sở, ban, ngành; Chủ tịch UBND các huyện, thị xã, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm tổ chức thực hiện Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Chánh Văn phòng UBND tỉnh; Giám đốc Sở Tài chính; Giám đốc Sở Công Thương; Thủ trưởng các sở, ban, ngành; Chủ tịch UBND các huyện, thị xã, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm tổ chức thực hiện Quyết định này./."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1543,
+        1625
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-4b7e09f7406004a846a6",
+      "order": 20,
+      "parent_id": "legal-5b95a86ddafb04100d69",
+      "raw_text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Trần Hữu Thế",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1627,
+        1655
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-bcb07ad0d1f82c19e322",
+      "order": 21,
+      "parent_id": "legal-5b95a86ddafb04100d69",
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1657,
+        1691
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-b13038e568c927d12cdd",
+      "order": 22,
+      "parent_id": "legal-5b95a86ddafb04100d69",
+      "raw_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1693,
+        1720
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-bb5abee599610281ba2d",
+      "order": 23,
+      "parent_id": "legal-5b95a86ddafb04100d69",
+      "raw_text": "Độc lập – Tự do – Hạnh phúc",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1722,
+        1730
+      ],
+      "flags": [
+        "attached_scope_detected"
+      ],
+      "kind": "appendix",
+      "label_raw": null,
+      "node_id": "legal-3d8f5fd11d10f110951d",
+      "order": 24,
+      "parent_id": null,
+      "raw_text": "QUY ĐỊNH",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "QUY ĐỊNH"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1732,
+        1791
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-8f43827f3b1b9f428843",
+      "order": 25,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "Nội dung và mức chi hoạt động phát triển công nghiệp hỗ trợ",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1793,
+        1818
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-aad7e841ac8a4b6e8114",
+      "order": 26,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "trên địa bàn tỉnh Phú Yên",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1820,
+        1868
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-03cc97deee9657819b1c",
+      "order": 27,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "(Ban hành kèm theo Quyết định số 09/2019/QĐ-UBND",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1870,
+        1917
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ee167ef859ee21ac8bdc",
+      "order": 28,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "ngày 18 tháng 4 năm 2019 của UBND tỉnh Phú Yên)",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1919,
+        1946
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-2ef3e537887ab19e5bea",
+      "order": 29,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "---------------------------",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1948,
+        1956
+      ],
+      "flags": [],
+      "kind": "chapter",
+      "label_raw": "I",
+      "node_id": "legal-15c6e0ec1d6accc43b5d",
+      "order": 30,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "Chương I",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1958,
+        1978
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-05e9079af238bb622a3d",
+      "order": 31,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "NHỮNG QUY ĐỊNH CHUNG",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1980,
+        2006
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-ceddd544b4e5380953d8",
+      "order": 32,
+      "parent_id": "legal-15c6e0ec1d6accc43b5d",
+      "raw_text": "Điều 1. Phạm vi điều chỉnh",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": "Phạm vi điều chỉnh"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2008,
+        2120
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-ee516f74dda4646bc876",
+      "order": 33,
+      "parent_id": "legal-ceddd544b4e5380953d8",
+      "raw_text": "Quy định này quy định nội dung và mức chi các hoạt động phát triển công nghiệp hỗ trợ trên địa bàn tỉnh Phú Yên.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2122,
+        2147
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-06800eee04ece6fff8e0",
+      "order": 34,
+      "parent_id": "legal-15c6e0ec1d6accc43b5d",
+      "raw_text": "Điều 2. Đối tượng áp dụng",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": "Đối tượng áp dụng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2149,
+        2321
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-d617734234fd10fffb66",
+      "order": 35,
+      "parent_id": "legal-06800eee04ece6fff8e0",
+      "raw_text": "Quy định này áp dụng đối với các cơ quan quản lý nhà nước, doanh nghiệp, tổ chức và cá nhân liên quan đến việc thực hiện các hoạt động công nghiệp hỗ trợ trên địa bàn tỉnh.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2323,
+        2345
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-46939de25862670671c2",
+      "order": 36,
+      "parent_id": "legal-15c6e0ec1d6accc43b5d",
+      "raw_text": "Điều 3. Nguồn kinh phí",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": "Nguồn kinh phí"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2347,
+        2371
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-0e9ce0909e11ea5b957f",
+      "order": 37,
+      "parent_id": "legal-46939de25862670671c2",
+      "raw_text": "1. Ngân sách địa phương;",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        37
+      ],
+      "title_raw": "Ngân sách địa phương;"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2373,
+        2448
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-64dd4365b1e971cfbe04",
+      "order": 38,
+      "parent_id": "legal-46939de25862670671c2",
+      "raw_text": "2. Nguồn tài trợ, đóng góp của các tổ chức, cá nhân trong nước, ngoài nước;",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        38
+      ],
+      "title_raw": "Nguồn tài trợ, đóng góp của các tổ chức, cá nhân trong nước, ngoài nước;"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2450,
+        2509
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-43736cf5e9392efd5cc8",
+      "order": 39,
+      "parent_id": "legal-46939de25862670671c2",
+      "raw_text": "3. Các nguồn vốn hợp pháp khác theo quy định của pháp luật.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        39
+      ],
+      "title_raw": "Các nguồn vốn hợp pháp khác theo quy định của pháp luật."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2511,
+        2520
+      ],
+      "flags": [],
+      "kind": "chapter",
+      "label_raw": "II",
+      "node_id": "legal-ef4cc25c370a55413d09",
+      "order": 40,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "Chương II",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        40
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2522,
+        2541
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-8e6abbf7ed457c45be9b",
+      "order": 41,
+      "parent_id": "legal-3d8f5fd11d10f110951d",
+      "raw_text": "NỘI DUNG VÀ MỨC CHI",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        41
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2543,
+        2733
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "4",
+      "node_id": "legal-0afa4c003064be8dd9a5",
+      "order": 42,
+      "parent_id": "legal-ef4cc25c370a55413d09",
+      "raw_text": "Điều 4. Kết nối, hỗ trợ doanh nghiệp công nghiệp hỗ trợ trở thành nhà cung ứng sản phẩm cho khách hàng trong và ngoài nước; xúc tiến thu hút đầu tư nước ngoài vào lĩnh vực công nghiệp hỗ trợ",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        42
+      ],
+      "title_raw": "Kết nối, hỗ trợ doanh nghiệp công nghiệp hỗ trợ trở thành nhà cung ứng sản phẩm cho khách hàng trong và ngoài nước; xúc tiến thu hút đầu tư nước ngoài vào lĩnh vực công nghiệp hỗ trợ"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2735,
+        2771
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-a1ac493f49fe1af78f91",
+      "order": 43,
+      "parent_id": "legal-0afa4c003064be8dd9a5",
+      "raw_text": "1. Mức hỗ trợ 70% các khoản chi phí:",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        43
+      ],
+      "title_raw": "Mức hỗ trợ 70% các khoản chi phí:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2773,
+        2936
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-217b4fb843f7cc313c9a",
+      "order": 44,
+      "parent_id": "legal-a1ac493f49fe1af78f91",
+      "raw_text": "a) Tổ chức đánh giá, xác nhận năng lực doanh nghiệp công nghiệp hỗ trợ: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        44
+      ],
+      "title_raw": "Tổ chức đánh giá, xác nhận năng lực doanh nghiệp công nghiệp hỗ trợ: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2938,
+        3018
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-92325467eca2df1d57ca",
+      "order": 45,
+      "parent_id": "legal-a1ac493f49fe1af78f91",
+      "raw_text": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        45
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3020,
+        3083
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-14d68fdc95452a7f2854",
+      "order": 46,
+      "parent_id": "legal-a1ac493f49fe1af78f91",
+      "raw_text": "b) Tư vấn, hỗ trợ kỹ thuật cho doanh nghiệp công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        46
+      ],
+      "title_raw": "Tư vấn, hỗ trợ kỹ thuật cho doanh nghiệp công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3085,
+        3155
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-a2a0b507603278c54e73",
+      "order": 47,
+      "parent_id": "legal-a1ac493f49fe1af78f91",
+      "raw_text": "c) Tư vấn, hỗ trợ doanh nghiệp đầu tư vào lĩnh vực công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        47
+      ],
+      "title_raw": "Tư vấn, hỗ trợ doanh nghiệp đầu tư vào lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3157,
+        3337
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-b9d0d2f1d2cef14e8573",
+      "order": 48,
+      "parent_id": "legal-a1ac493f49fe1af78f91",
+      "raw_text": "d) Đánh giá và công nhận các doanh nghiệp có trình độ và quy mô đáp ứng yêu cầu quốc tế: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        48
+      ],
+      "title_raw": "Đánh giá và công nhận các doanh nghiệp có trình độ và quy mô đáp ứng yêu cầu quốc tế: Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá. Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3339,
+        3448
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-aeeab0deea240cdbd977",
+      "order": 49,
+      "parent_id": "legal-a1ac493f49fe1af78f91",
+      "raw_text": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp (thuê chuyên gia trong nước).",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        49
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3450,
+        3486
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-cad8a7799ec772766ed1",
+      "order": 50,
+      "parent_id": "legal-0afa4c003064be8dd9a5",
+      "raw_text": "2. Mức hỗ trợ 50% các khoản chi phí:",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        50
+      ],
+      "title_raw": "Mức hỗ trợ 50% các khoản chi phí:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3488,
+        3584
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-a193d426038caa7861b0",
+      "order": 51,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "a) Tổ chức hội thảo xúc tiến thu hút đầu tư trong và ngoài nước vào lĩnh vực công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        51
+      ],
+      "title_raw": "Tổ chức hội thảo xúc tiến thu hút đầu tư trong và ngoài nước vào lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3586,
+        4063
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-64c05fbe88c5b59e16dc",
+      "order": 52,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "b) Tổ chức hội chợ triển lãm kết nối công nghiệp hỗ trợ trong nước: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; dịch vụ phục vụ: Điện nước, vệ sinh, an ninh, bảo vệ (nếu chưa tính trong chi phí thuê mặt bằng và gian hàng); Chi phí quản lý của đơn vị tổ chức hội chợ triển lãm; trang trí chung của hội chợ triển lãm; tổ chức khai mạc, bế mạc: Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, thiết bị; các khoản chi khác (nếu có).",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        52
+      ],
+      "title_raw": "Tổ chức hội chợ triển lãm kết nối công nghiệp hỗ trợ trong nước: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; dịch vụ phục vụ: Điện nước, vệ sinh, an ninh, bảo vệ (nếu chưa tính trong chi phí thuê mặt bằng và gian hàng); Chi phí quản lý của đơn vị tổ chức hội chợ triển lãm; trang trí chung của hội chợ triển lãm; tổ chức khai mạc, bế mạc: Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, thiết bị; các khoản chi khác (nếu có)."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4065,
+        4134
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-d8d6d05f51964493991e",
+      "order": 53,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "Mức hỗ trợ với nội dung này tối đa là 8 triệu đồng/1 đơn vị tham gia.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        53
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4136,
+        4847
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-9b09305f6101219ac48a",
+      "order": 54,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "c) Tổ chức, tham gia hội chợ triển lãm kết nối công nghiệp hỗ trợ tại nước ngoài: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; trang trí chung của khu vực Việt Nam (bao gồm cả gian hàng quốc gia nếu có); chi phí tổ chức khai mạc (nếu là hội chợ triển lãm riêng của Việt Nam): Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, trang thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả; trình diễn sản phẩm: Thuê địa điểm, thiết kế và trang trí sân khấu, âm thanh, ánh sáng, trang thiết bị, người trình diễn, người dẫn chương trình, phiên dịch; công tác phí cho cán bộ tổ chức Chương trình; các khoản chi khác (nếu có).",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        54
+      ],
+      "title_raw": "Tổ chức, tham gia hội chợ triển lãm kết nối công nghiệp hỗ trợ tại nước ngoài: Thuê mặt bằng và thiết kế, dàn dựng gian hàng; trang trí chung của khu vực Việt Nam (bao gồm cả gian hàng quốc gia nếu có); chi phí tổ chức khai mạc (nếu là hội chợ triển lãm riêng của Việt Nam): Giấy mời, đón tiếp, trang trí, âm thanh, ánh sáng; tổ chức hội thảo: Chi phí thuê hội trường, trang thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả; trình diễn sản phẩm: Thuê địa điểm, thiết kế và trang trí sân khấu, âm thanh, ánh sáng, trang thiết bị, người trình diễn, người dẫn chương trình, phiên dịch; công tác phí cho cán bộ tổ chức Chương trình; các khoản chi khác (nếu có)."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4849,
+        4920
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-2180da05cbaeddaea747",
+      "order": 55,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "Mức hỗ trợ với nội dung này tối đa là 100 triệu đồng/1 đơn vị tham gia.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        55
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4922,
+        5248
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-cb721663dc32e8a13756",
+      "order": 56,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "d) Chi tổ chức đoàn giao dịch, xúc tiến đầu tư tại nước ngoài: 01 vé máy bay khứ hồi/ 01 đơn vị tham gia; tổ chức hội thảo giao thương: Thuê hội trường, thiết bị, giấy mời, phiên dịch, tài liệu; tuyên truyền quảng bá, mời khách đến tham dự, giao dịch; công tác phí cho cán bộ tổ chức chương trình; các khoản chi khác (nếu có).",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        56
+      ],
+      "title_raw": "Chi tổ chức đoàn giao dịch, xúc tiến đầu tư tại nước ngoài: 01 vé máy bay khứ hồi/ 01 đơn vị tham gia; tổ chức hội thảo giao thương: Thuê hội trường, thiết bị, giấy mời, phiên dịch, tài liệu; tuyên truyền quảng bá, mời khách đến tham dự, giao dịch; công tác phí cho cán bộ tổ chức chương trình; các khoản chi khác (nếu có)."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5250,
+        5559
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-cfa055520b68f4f2930e",
+      "order": 57,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "Mức hỗ trợ với nội dung này tối đa là: 20 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Á; 30 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Châu Âu, Châu Phi, Châu Úc, Bắc Mỹ, Tây Á; 50 triệu đồng/01 đơn vị tham gia giao dịch thương mại tại khu vực Trung Mỹ, Mỹ La Tinh.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        57
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5561,
+        5691
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "đ",
+      "node_id": "legal-251432fe4a1ad5b747b9",
+      "order": 58,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "đ) Hỗ trợ các doanh nghiệp quảng bá, đăng ký thương hiệu sản phẩm công nghiệp hỗ trợ: mức hỗ trợ tối đa 35 triệu đồng/thương hiệu.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        58
+      ],
+      "title_raw": "Hỗ trợ các doanh nghiệp quảng bá, đăng ký thương hiệu sản phẩm công nghiệp hỗ trợ: mức hỗ trợ tối đa 35 triệu đồng/thương hiệu."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5693,
+        5955
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "e",
+      "node_id": "legal-7af7d382526d4ac9707c",
+      "order": 59,
+      "parent_id": "legal-cad8a7799ec772766ed1",
+      "raw_text": "e) Tuyên truyền, quảng bá trên các phương tiện thông tin đại chúng về hoạt động công nghiệp hỗ trợ trên báo giấy, báo điện tử, truyền thanh, truyền hình, ấn phẩm và các hình thức phổ biến thông tin khác: mức hỗ trợ tối đa 50 triệu đồng/01 chuyên đề tuyên truyền.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        59
+      ],
+      "title_raw": "Tuyên truyền, quảng bá trên các phương tiện thông tin đại chúng về hoạt động công nghiệp hỗ trợ trên báo giấy, báo điện tử, truyền thanh, truyền hình, ấn phẩm và các hình thức phổ biến thông tin khác: mức hỗ trợ tối đa 50 triệu đồng/01 chuyên đề tuyên truyền."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5957,
+        6112
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "5",
+      "node_id": "legal-076010328daaa2f12a02",
+      "order": 60,
+      "parent_id": "legal-ef4cc25c370a55413d09",
+      "raw_text": "Điều 5. Hỗ trợ 70% cho doanh nghiệp áp dụng hệ thống quản lý đáp ứng yêu cầu của các chuỗi sản xuất toàn cầu trong quản trị doanh nghiệp, quản trị sản xuất",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        60
+      ],
+      "title_raw": "Hỗ trợ 70% cho doanh nghiệp áp dụng hệ thống quản lý đáp ứng yêu cầu của các chuỗi sản xuất toàn cầu trong quản trị doanh nghiệp, quản trị sản xuất"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6114,
+        6223
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-1334af22fd2ee5f98903",
+      "order": 61,
+      "parent_id": "legal-076010328daaa2f12a02",
+      "raw_text": "1. Đánh giá khả năng và nhu cầu áp dụng các tiêu chuẩn, hệ thống quản lý trong sản xuất tại các doanh nghiệp.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        61
+      ],
+      "title_raw": "Đánh giá khả năng và nhu cầu áp dụng các tiêu chuẩn, hệ thống quản lý trong sản xuất tại các doanh nghiệp."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6225,
+        6280
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-75a49474fc1ab189b691",
+      "order": 62,
+      "parent_id": "legal-1334af22fd2ee5f98903",
+      "raw_text": "a) Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        62
+      ],
+      "title_raw": "Chi nghiên cứu xây dựng tiêu chí, chỉ tiêu đánh giá."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6282,
+        6365
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-9c27428b5037d524d6f3",
+      "order": 63,
+      "parent_id": "legal-1334af22fd2ee5f98903",
+      "raw_text": "b) Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        63
+      ],
+      "title_raw": "Chi đánh giá năng lực doanh nghiệp: Mức hỗ trợ tối đa 5 triệu đồng/doanh nghiệp."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6367,
+        6408
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-6e6dad64d0d495a7db34",
+      "order": 64,
+      "parent_id": "legal-1334af22fd2ee5f98903",
+      "raw_text": "c) Chi hội thảo công bố kết quả đánh giá.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        64
+      ],
+      "title_raw": "Chi hội thảo công bố kết quả đánh giá."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6410,
+        6929
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-a4f44b273ca8303e495b",
+      "order": 65,
+      "parent_id": "legal-076010328daaa2f12a02",
+      "raw_text": "2. Xây dựng chương trình, tổ chức đào tạo cho các doanh nghiệp: Chi xây dựng chương trình; in ấn tài liệu, giáo trình trực tiếp phục vụ lớp học; văn phòng phẩm; nước uống; thuê phương tiện, hội trường, trang thiết bị phục vụ lớp học; vật tư thực hành lớp học (nếu có); chi bồi dưỡng cho giảng viên, hướng dẫn viên thực hành thao tác kỹ thuật, chi tiền đi lại, tiền ở, phiên dịch (nếu có); chi cho học viên: Hỗ trợ tiền ăn, đi lại, tiền ở (nếu có); Khai giảng, bế giảng, in chứng chỉ, tiền y tế cho lớp học, khen thưởng.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        65
+      ],
+      "title_raw": "Xây dựng chương trình, tổ chức đào tạo cho các doanh nghiệp: Chi xây dựng chương trình; in ấn tài liệu, giáo trình trực tiếp phục vụ lớp học; văn phòng phẩm; nước uống; thuê phương tiện, hội trường, trang thiết bị phục vụ lớp học; vật tư thực hành lớp học (nếu có); chi bồi dưỡng cho giảng viên, hướng dẫn viên thực hành thao tác kỹ thuật, chi tiền đi lại, tiền ở, phiên dịch (nếu có); chi cho học viên: Hỗ trợ tiền ăn, đi lại, tiền ở (nếu có); Khai giảng, bế giảng, in chứng chỉ, tiền y tế cho lớp học, khen thưởng."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6931,
+        7006
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-cee65a57cf56decb1107",
+      "order": 66,
+      "parent_id": "legal-076010328daaa2f12a02",
+      "raw_text": "3. Đánh giá, công nhận hệ thống quản trị doanh nghiệp và quản trị sản xuất:",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        66
+      ],
+      "title_raw": "Đánh giá, công nhận hệ thống quản trị doanh nghiệp và quản trị sản xuất:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7008,
+        7308
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-77c0fb7c541ce6f6302f",
+      "order": 67,
+      "parent_id": "legal-cee65a57cf56decb1107",
+      "raw_text": "a) Đối với doanh nghiệp quy mô số lao động tham gia bảo hiểm xã hội bình quân năm không quá 200 người và đáp ứng một trong hai tiêu chí (tổng nguồn vốn không quá 100.000 triệu đồng hoặc tổng doanh thu của năm trước liền kề không quá 300.000 triệu đồng): Mức hỗ trợ tối đa 140 triệu đồng/doanh nghiệp.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        67
+      ],
+      "title_raw": "Đối với doanh nghiệp quy mô số lao động tham gia bảo hiểm xã hội bình quân năm không quá 200 người và đáp ứng một trong hai tiêu chí (tổng nguồn vốn không quá 100.000 triệu đồng hoặc tổng doanh thu của năm trước liền kề không quá 300.000 triệu đồng): Mức hỗ trợ tối đa 140 triệu đồng/doanh nghiệp."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7310,
+        7443
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-7d3dd5dd336efb5071e9",
+      "order": 68,
+      "parent_id": "legal-cee65a57cf56decb1107",
+      "raw_text": "b) Đối với doanh nghiệp không thuộc doanh nghiệp quy định tại Điểm a Khoản 3 Điều này: Mức hỗ trợ tối đa 100 triệu đồng/doanh nghiệp.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        68
+      ],
+      "title_raw": "Đối với doanh nghiệp không thuộc doanh nghiệp quy định tại Điểm a Khoản 3 Điều này: Mức hỗ trợ tối đa 100 triệu đồng/doanh nghiệp."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7445,
+        7582
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "6",
+      "node_id": "legal-3b5624723bfe5f108842",
+      "order": 69,
+      "parent_id": "legal-ef4cc25c370a55413d09",
+      "raw_text": "Điều 6. Hỗ trợ 50% cho việc đào tạo nâng cao chất lượng nguồn nhân lực đáp ứng yêu cầu của các ngành sản xuất sản phẩm công nghiệp hỗ trợ",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        69
+      ],
+      "title_raw": "Hỗ trợ 50% cho việc đào tạo nâng cao chất lượng nguồn nhân lực đáp ứng yêu cầu của các ngành sản xuất sản phẩm công nghiệp hỗ trợ"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7584,
+        7664
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-327af32251bd280a255a",
+      "order": 70,
+      "parent_id": "legal-3b5624723bfe5f108842",
+      "raw_text": "1. Nghiên cứu, đánh giá nhu cầu về nhân lực của doanh nghiệp công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        70
+      ],
+      "title_raw": "Nghiên cứu, đánh giá nhu cầu về nhân lực của doanh nghiệp công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7666,
+        7718
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-e68b85184d1401b7bc3c",
+      "order": 71,
+      "parent_id": "legal-3b5624723bfe5f108842",
+      "raw_text": "2. Chi tổ chức các lớp bồi dưỡng, tập huấn, đào tạo.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        71
+      ],
+      "title_raw": "Chi tổ chức các lớp bồi dưỡng, tập huấn, đào tạo."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7720,
+        7870
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "7",
+      "node_id": "legal-ce5f356c96ea5b7989fd",
+      "order": 72,
+      "parent_id": "legal-ef4cc25c370a55413d09",
+      "raw_text": "Điều 7. Hỗ trợ nghiên cứu phát triển, ứng dụng chuyển giao và đổi mới công nghệ trong sản xuất thử nghiệm linh kiện, phụ tùng, nguyên liệu và vật liệu",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        72
+      ],
+      "title_raw": "Hỗ trợ nghiên cứu phát triển, ứng dụng chuyển giao và đổi mới công nghệ trong sản xuất thử nghiệm linh kiện, phụ tùng, nguyên liệu và vật liệu"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7872,
+        7915
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-8dae2236e9f5e7ff98d0",
+      "order": 73,
+      "parent_id": "legal-ce5f356c96ea5b7989fd",
+      "raw_text": "1. Hỗ trợ 70% áp dụng cho các nội dung sau:",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        73
+      ],
+      "title_raw": "Hỗ trợ 70% áp dụng cho các nội dung sau:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7917,
+        8209
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-a19c1d966e32f2d1950a",
+      "order": 74,
+      "parent_id": "legal-8dae2236e9f5e7ff98d0",
+      "raw_text": "a) Chi xây dựng tiêu chuẩn, quy chuẩn: Chi công lao động thuê ngoài đối với các cán bộ, chuyên gia trực tiếp; thuê chuyên gia tư vấn; mua vật tư, nguyên- nhiện- vật liệu, tiêu chuẩn, quy trình, tài liệu kỹ thuật, bản quyền công nghệ, bằng sáng chế; hội thảo; dịch tài liệu; công tác khảo sát.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        74
+      ],
+      "title_raw": "Chi xây dựng tiêu chuẩn, quy chuẩn: Chi công lao động thuê ngoài đối với các cán bộ, chuyên gia trực tiếp; thuê chuyên gia tư vấn; mua vật tư, nguyên- nhiện- vật liệu, tiêu chuẩn, quy trình, tài liệu kỹ thuật, bản quyền công nghệ, bằng sáng chế; hội thảo; dịch tài liệu; công tác khảo sát."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8211,
+        8379
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-7e74c657188a32af0683",
+      "order": 75,
+      "parent_id": "legal-8dae2236e9f5e7ff98d0",
+      "raw_text": "b) Chi giới thiệu, phổ biến một số quy trình công nghệ sản xuất và yêu cầu kỹ thuật về sản phẩm công nghiệp hỗ trợ cho các doanh nghiệp công nghiệp hỗ trợ tại Việt Nam.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        75
+      ],
+      "title_raw": "Chi giới thiệu, phổ biến một số quy trình công nghệ sản xuất và yêu cầu kỹ thuật về sản phẩm công nghiệp hỗ trợ cho các doanh nghiệp công nghiệp hỗ trợ tại Việt Nam."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8381,
+        8416
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-260fab1e8aab409c8548",
+      "order": 76,
+      "parent_id": "legal-ce5f356c96ea5b7989fd",
+      "raw_text": "2. Hỗ trợ 50% cho các nội dung sau:",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        76
+      ],
+      "title_raw": "Hỗ trợ 50% cho các nội dung sau:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8418,
+        8529
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-b655f04b74194586aeac",
+      "order": 77,
+      "parent_id": "legal-260fab1e8aab409c8548",
+      "raw_text": "a) Chi thuê chuyên gia trong và ngoài nước hỗ trợ trực tiếp cho các doanh nghiệp công nghiệp hỗ trợ trong nước.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        77
+      ],
+      "title_raw": "Chi thuê chuyên gia trong và ngoài nước hỗ trợ trực tiếp cho các doanh nghiệp công nghiệp hỗ trợ trong nước."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8531,
+        8753
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-bbd52ee0c59b8506a16b",
+      "order": 78,
+      "parent_id": "legal-260fab1e8aab409c8548",
+      "raw_text": "b) Chi hợp tác quốc tế trong đào tạo, nghiên cứu, chuyển giao công nghệ: Theo quy định hiện hành về chế độ công tác phí cho cán bộ, công chức nhà nước đi công tác ngắn hạn nước ngoài do ngân sách nhà nước bảo đảm kinh phí.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        78
+      ],
+      "title_raw": "Chi hợp tác quốc tế trong đào tạo, nghiên cứu, chuyển giao công nghệ: Theo quy định hiện hành về chế độ công tác phí cho cán bộ, công chức nhà nước đi công tác ngắn hạn nước ngoài do ngân sách nhà nước bảo đảm kinh phí."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8755,
+        8790
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-336637b48a1c3944fbc0",
+      "order": 79,
+      "parent_id": "legal-ce5f356c96ea5b7989fd",
+      "raw_text": "3. Hỗ trợ 35% cho các nội dung sau:",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        79
+      ],
+      "title_raw": "Hỗ trợ 35% cho các nội dung sau:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8792,
+        8948
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-c4687ab5ab54c6dabd76",
+      "order": 80,
+      "parent_id": "legal-336637b48a1c3944fbc0",
+      "raw_text": "a) Hỗ trợ về nghiên cứu ứng dụng, sản xuất thử nghiệm, chuyển giao công nghệ cho các doanh nghiệp và các cơ sở nghiên cứu trong lĩnh vực công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        80
+      ],
+      "title_raw": "Hỗ trợ về nghiên cứu ứng dụng, sản xuất thử nghiệm, chuyển giao công nghệ cho các doanh nghiệp và các cơ sở nghiên cứu trong lĩnh vực công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8950,
+        9045
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-71c9bff3d157e8b8c054",
+      "order": 81,
+      "parent_id": "legal-336637b48a1c3944fbc0",
+      "raw_text": "b) Hỗ trợ doanh nghiệp công nghiệp hỗ trợ hoàn thiện, đổi mới công nghệ và sản xuất thử nghiệm.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        81
+      ],
+      "title_raw": "Hỗ trợ doanh nghiệp công nghiệp hỗ trợ hoàn thiện, đổi mới công nghệ và sản xuất thử nghiệm."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9047,
+        9211
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-5b173e6bd0ee16325f1a",
+      "order": 82,
+      "parent_id": "legal-336637b48a1c3944fbc0",
+      "raw_text": "c) Hỗ trợ doanh nghiệp tiếp nhận chuyển giao công nghệ tiến tiến, hiện đại; mua bản quyền, sáng chế, phần mềm; thuê chuyên gia nước ngoài và đào tạo nguồn nhân lực.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        82
+      ],
+      "title_raw": "Hỗ trợ doanh nghiệp tiếp nhận chuyển giao công nghệ tiến tiến, hiện đại; mua bản quyền, sáng chế, phần mềm; thuê chuyên gia nước ngoài và đào tạo nguồn nhân lực."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9213,
+        9479
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-945bc5c0ba4fca9e7894",
+      "order": 83,
+      "parent_id": "legal-336637b48a1c3944fbc0",
+      "raw_text": "d) Hỗ trợ các dự án nghiên cứu và sản xuất thử nghiệm các sản phẩm công nghiệp hỗ trợ. Hỗ trợ một phần kinh phí nghiên cứu cho các tổ chức, cá nhân đã tự đầu tư nghiên cứu, phát triển và triển khai ứng dụng vào sản xuất có kết quả ứng dụng mang lại hiệu quả kinh tế.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        83
+      ],
+      "title_raw": "Hỗ trợ các dự án nghiên cứu và sản xuất thử nghiệm các sản phẩm công nghiệp hỗ trợ. Hỗ trợ một phần kinh phí nghiên cứu cho các tổ chức, cá nhân đã tự đầu tư nghiên cứu, phát triển và triển khai ứng dụng vào sản xuất có kết quả ứng dụng mang lại hiệu quả kinh tế."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9481,
+        9590
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "đ",
+      "node_id": "legal-f8713a5059280a8d35c3",
+      "order": 84,
+      "parent_id": "legal-336637b48a1c3944fbc0",
+      "raw_text": "đ) Hỗ trợ xây dựng, hoàn thiện tiêu chí để đánh giá doanh nghiệp về công nghệ và sản phẩm công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        84
+      ],
+      "title_raw": "Hỗ trợ xây dựng, hoàn thiện tiêu chí để đánh giá doanh nghiệp về công nghệ và sản phẩm công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9592,
+        9680
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "8",
+      "node_id": "legal-52a81092c70c26ecefbf",
+      "order": 85,
+      "parent_id": "legal-ef4cc25c370a55413d09",
+      "raw_text": "Điều 8. Hỗ trợ 70% cho việc xây dựng và công bố thông tin về công nghiệp hỗ trợ hàng năm",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        85
+      ],
+      "title_raw": "Hỗ trợ 70% cho việc xây dựng và công bố thông tin về công nghiệp hỗ trợ hàng năm"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9682,
+        9962
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-8df6bf2105ce522181be",
+      "order": 86,
+      "parent_id": "legal-52a81092c70c26ecefbf",
+      "raw_text": "1. Chi khảo sát, xây dựng và cập nhật cơ sở dữ liệu doanh nghiệp sản xuất sản phẩm hoàn chỉnh và sản phẩm công nghiệp hỗ trợ trong các lĩnh vực dệt may, da giày, điện tử, sản xuất lắp ráp ô tô, cơ khí chế tạo (bao gồm cả các sản phẩm cơ khí trọng điểm), công nghiệp công nghệ cao.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        86
+      ],
+      "title_raw": "Chi khảo sát, xây dựng và cập nhật cơ sở dữ liệu doanh nghiệp sản xuất sản phẩm hoàn chỉnh và sản phẩm công nghiệp hỗ trợ trong các lĩnh vực dệt may, da giày, điện tử, sản xuất lắp ráp ô tô, cơ khí chế tạo (bao gồm cả các sản phẩm cơ khí trọng điểm), công nghiệp công nghệ cao."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9964,
+        10095
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-5e003ab8a860e9498fa9",
+      "order": 87,
+      "parent_id": "legal-52a81092c70c26ecefbf",
+      "raw_text": "2. Chi nhập dữ liệu, tạo lập các trang siêu văn bản, tạo lập thông tin điện tử trên cơ sở các dữ liệu có sẵn, chỉ số hoá thông tin.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        87
+      ],
+      "title_raw": "Chi nhập dữ liệu, tạo lập các trang siêu văn bản, tạo lập thông tin điện tử trên cơ sở các dữ liệu có sẵn, chỉ số hoá thông tin."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10097,
+        10229
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-ab23d83f91ad6b23a80b",
+      "order": 88,
+      "parent_id": "legal-52a81092c70c26ecefbf",
+      "raw_text": "3. Chi mua cơ sở dữ liệu, cung cấp thông tin cung cầu về thị trường sản phẩm công nghiệp hỗ trợ và chính sách về công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        88
+      ],
+      "title_raw": "Chi mua cơ sở dữ liệu, cung cấp thông tin cung cầu về thị trường sản phẩm công nghiệp hỗ trợ và chính sách về công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10231,
+        10254
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-cf400b6225bf3d129b81",
+      "order": 89,
+      "parent_id": "legal-ab23d83f91ad6b23a80b",
+      "raw_text": "a) Chi phí mua tư liệu.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        89
+      ],
+      "title_raw": "Chi phí mua tư liệu."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10256,
+        10306
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-80fbeed48c0ff44929a8",
+      "order": 90,
+      "parent_id": "legal-ab23d83f91ad6b23a80b",
+      "raw_text": "b) Chi phí điều tra, khảo sát và tổng hợp tư liệu.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        90
+      ],
+      "title_raw": "Chi phí điều tra, khảo sát và tổng hợp tư liệu."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10308,
+        10341
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-d0e841a5258b64bb2b08",
+      "order": 91,
+      "parent_id": "legal-ab23d83f91ad6b23a80b",
+      "raw_text": "c) Chi phí xuất bản và phát hành.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        91
+      ],
+      "title_raw": "Chi phí xuất bản và phát hành."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10343,
+        10373
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-af35560412fcc802de45",
+      "order": 92,
+      "parent_id": "legal-ab23d83f91ad6b23a80b",
+      "raw_text": "d) Các khoản chi khác (nếu có)",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        92
+      ],
+      "title_raw": "Các khoản chi khác (nếu có)"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10375,
+        10464
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-a0a00cb7db5b79c07ffe",
+      "order": 93,
+      "parent_id": "legal-ab23d83f91ad6b23a80b",
+      "raw_text": "Mức hỗ trợ đối với nội dung này tối đa 1,5 triệu đồng/1 đơn vị đăng ký và nhận thông tin.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        93
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10466,
+        10572
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-9963168e1e3208614aeb",
+      "order": 94,
+      "parent_id": "legal-52a81092c70c26ecefbf",
+      "raw_text": "4. Chi xuất bản các ấn phẩm về công nghiệp hỗ trợ, vận hành trang thông tin điện tử về công nghiệp hỗ trợ.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        94
+      ],
+      "title_raw": "Chi xuất bản các ấn phẩm về công nghiệp hỗ trợ, vận hành trang thông tin điện tử về công nghiệp hỗ trợ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10574,
+        10720
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "5",
+      "node_id": "legal-8cd684ca7eda1aa70d6c",
+      "order": 95,
+      "parent_id": "legal-52a81092c70c26ecefbf",
+      "raw_text": "5. Tổ chức hội thảo: Chi phí thuê hội trường, thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        95
+      ],
+      "title_raw": "Tổ chức hội thảo: Chi phí thuê hội trường, thiết bị, trang trí, âm thanh, ánh sáng, phiên dịch, an ninh, lễ tân, nước uống, tài liệu, diễn giả."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10722,
+        10785
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "9",
+      "node_id": "legal-5f9b3f468b2d327bfaa5",
+      "order": 96,
+      "parent_id": "legal-ef4cc25c370a55413d09",
+      "raw_text": "Điều 9. Chi quản lý các hoạt động phát triển công nghiệp hỗ trợ",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        96
+      ],
+      "title_raw": "Chi quản lý các hoạt động phát triển công nghiệp hỗ trợ"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10787,
+        11319
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-c8a70cc3bfa741e8cc20",
+      "order": 97,
+      "parent_id": "legal-5f9b3f468b2d327bfaa5",
+      "raw_text": "1. Cơ quan quản lý kinh phí công nghiệp hỗ trợ được sử dụng 1% kinh phí công nghiệp hỗ trợ do cấp thẩm quyền giao hàng năm để hỗ trợ xây dựng các chương trình, đề án, kiểm tra, giám sát, nghiệm thu: Thuê chuyên gia, lao động (nếu có); chi làm thêm giờ theo chế độ quy định; văn phòng phẩm, điện thoại, bưu chính, điện nước; chi công tác phí, xăng dầu, thuê xe đi kiểm tra (nếu có); chi thẩm định xét chọn, nghiệm thu chương trình, đề án công nghiệp hỗ trợ; chi khác (nếu có). Nội dung và kinh phí do cơ quan có thẩm quyền phê duyệt.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        97
+      ],
+      "title_raw": "Cơ quan quản lý kinh phí công nghiệp hỗ trợ được sử dụng 1% kinh phí công nghiệp hỗ trợ do cấp thẩm quyền giao hàng năm để hỗ trợ xây dựng các chương trình, đề án, kiểm tra, giám sát, nghiệm thu: Thuê chuyên gia, lao động (nếu có); chi làm thêm giờ theo chế độ quy định; văn phòng phẩm, điện thoại, bưu chính, điện nước; chi công tác phí, xăng dầu, thuê xe đi kiểm tra (nếu có); chi thẩm định xét chọn, nghiệm thu chương trình, đề án công nghiệp hỗ trợ; chi khác (nếu có). Nội dung và kinh phí do cơ quan có thẩm quyền phê duyệt."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11321,
+        11713
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-39efe2dfd3c8d4bbb19f",
+      "order": 98,
+      "parent_id": "legal-5f9b3f468b2d327bfaa5",
+      "raw_text": "2. Đối với tổ chức thực hiện hoạt động dịch vụ công nghiệp hỗ trợ: Đơn vị triển khai thực hiện đề án công nghiệp hỗ trợ được chi 2% dự toán đề án công nghiệp hỗ trợ (riêng đề án ở địa bàn có điều kiện kinh tế - xã hội khó khăn và đặc biệt khó khăn, huyện nghèo theo quy định của Chính phủ được chi không quá 3% dự toán) để chi công tác quản lý, chỉ đạo, kiểm tra, giám sát, chi khác (nếu có).",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        98
+      ],
+      "title_raw": "Đối với tổ chức thực hiện hoạt động dịch vụ công nghiệp hỗ trợ: Đơn vị triển khai thực hiện đề án công nghiệp hỗ trợ được chi 2% dự toán đề án công nghiệp hỗ trợ (riêng đề án ở địa bàn có điều kiện kinh tế - xã hội khó khăn và đặc biệt khó khăn, huyện nghèo theo quy định của Chính phủ được chi không quá 3% dự toán) để chi công tác quản lý, chỉ đạo, kiểm tra, giám sát, chi khác (nếu có)."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11715,
+        11929
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-d11bbd3cada0482ee22f",
+      "order": 99,
+      "parent_id": "legal-39efe2dfd3c8d4bbb19f",
+      "raw_text": "Các nội dung khác không nêu trong Quy định này được thực hiện theo Thông tư số 29/2018/TT-BTC ngày 28/3/2018 của Bộ Tài chính hướng dẫn lập, quản lý và sử dụng kinh phí Chương trình phát triển công nghiệp hỗ trợ./.",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        99
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11931,
+        11976
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-b102f7079eafc1a1b12a",
+      "order": 100,
+      "parent_id": "legal-39efe2dfd3c8d4bbb19f",
+      "raw_text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        100
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11978,
+        11985
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-860ef0feab8c412d5520",
+      "order": 101,
+      "parent_id": "legal-39efe2dfd3c8d4bbb19f",
+      "raw_text": "(Đã ký)",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        101
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11987,
+        11999
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-b53bcf58788061e5ea96",
+      "order": 102,
+      "parent_id": "legal-39efe2dfd3c8d4bbb19f",
+      "raw_text": "Trần Hữu Thế",
+      "scope_id": "attached_00024",
+      "source_block_indices": [
+        102
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "005_d5aca6c1a8400458",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "ed569103a57c4d13f745292ccca7b396859a1d885cbfb57d2917670c2af73bef"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

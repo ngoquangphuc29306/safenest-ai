@@ -1,0 +1,1355 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        12,
+        156
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        158,
+        186
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "____________________________"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        188,
+        215
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH SƠN LA"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        217,
+        285
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        287,
+        360
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        362,
+        403
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Giá ngày 20 tháng 6 năm 2012;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        405,
+        457
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Phí và Lệ phí ngày 25 tháng 11 năm 2015;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        459,
+        708
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 149/2016/NĐ-CP ngày 11 tháng 11 năm 2016 của Chính phủ về việc sửa đổi, bổ sung một số điều của Nghị định số 177/2013/NĐ-CP ngày 14 tháng 11 năm 2013 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Giá;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        710,
+        849
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 25/2014/TT-BTC ngày 17 tháng 02 năm 2014 của Bộ Tài chính Quy định phương pháp định giá chung đối với hàng hóa, dịch vụ;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        851,
+        934
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Sở Tài chính tại Tờ trình số 167/TTr-STC ngày 24 tháng 4 năm 2018."
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        936,
+        947
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        949,
+        1119
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Đi ều 1. Quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La, cụ thể như sau:"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1121,
+        1141
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "1. Đối tượng áp dụng"
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1143,
+        1449
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "Các cơ quan, đơn vị, tổ chức, doanh nghiệp, cơ sở sản xuất kinh doanh, cá nhân, hộ gia đình được cung ứng dịch vụ thu gom, vận chuyển rác thải sinh hoạt; cơ quan quản lý Nhà nước và các tổ chức, đơn vị có liên quan đến việc thực hiện dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn tỉnh Sơn La."
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        1451,
+        1472
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "2. Phạm vi điều chỉnh"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        1474,
+        1754
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "Quyết định này quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các khu vực đô thị, khu dân cư nông thôn tập trung được cung ứng dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La."
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        1756,
+        1943
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "3. Mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước được quy định chi tiết cho từng đối tượng (có Phụ lục chi tiết kèm theo)."
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        1945,
+        2023
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "Mức thu giá được nêu trong phụ lục đã bao gồm thuế giá trị gia tăng (VAT) 10%."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        2025,
+        2202
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "4. Đối với cá nhân, hộ gia đình không kinh doanh thuộc một hoặc đồng thời nhiều trường hợp quy định tại các Điểm a, b và c dưới đây, mức thu được tính bằng 50% mức giá quy định:"
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        2204,
+        2501
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "a) Hộ nghèo, hộ cận nghèo theo quy định tại Khoản 1, Điều 2, Thông tư số 17/2016/TT-BLĐTBXH ngày 28 tháng 6 năm 2016 của Bộ Lao động thương binh và Xã hội về việc hướng dẫn quy trình rà soát hộ nghèo, hộ cận nghèo hàng năm theo tiêu chuẩn nghèo tiếp cận đa chiều áp dụng cho giai đoạn 2016 - 2020."
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        2503,
+        2693
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "b) Người cao tuổi theo quy định tại Khoản 5, Điều 5, Nghị định số 136/2013/NĐ-CP ngày 21 tháng 10 năm 2013 của Chính phủ quy định chính sách trợ giúp xã hội đối với đối tượng bảo trợ xã hội."
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        2695,
+        2812
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "c) Người khuyết tật đặc biệt nặng và người khuyết tật nặng đã được Chủ tịch UBND cấp xã cấp Giấy xác nhận khuyết tật."
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        2814,
+        2841
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "Đi ều 2 . Tổ chức thực hiện"
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        2843,
+        3131
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "1. Giao Sở Tài chính, chủ trì, phối hợp với Cục Thuế tỉnh tổ chức hướng dẫn UBND các huyện, thành phố, các đơn vị thu gom, vận chuyển rác thải sinh hoạt thực hiện thu và quản lý, sử dụng nguồn thu từ giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước."
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        3133,
+        3153
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "2. Giao Sở Xây dựng:"
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        3155,
+        3364
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[29]",
+      "table_rows": null,
+      "text": "- Phối hợp với Sở Kế hoạch và Đầu tư, UBND các huyện, thành phố trong việc xây dựng kế hoạch, chỉ tiêu và cơ chế chính sách khuyến khích đầu tư quản lý thu gom, vận chuyển rác thải sinh hoạt trên địa bàn tỉnh."
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        3366,
+        3484
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[30]",
+      "table_rows": null,
+      "text": "- Phối hợp trong việc hướng dẫn, kiểm tra, triển khai và quản lý quy hoạch xử lý rác thải sinh hoạt trên địa bàn tỉnh."
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        3486,
+        3520
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[31]",
+      "table_rows": null,
+      "text": "3. Giao UBND các huyện, thành phố:"
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        3522,
+        3825
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[32]",
+      "table_rows": null,
+      "text": "a) Chỉ đạo UBND các xã, phường, thị trấn phối hợp với các đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải trên địa bàn trong việc thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các cơ quan, đơn vị, tổ chức, doanh nghiệp, cá nhân, hộ gia đình, cơ sở sản xuất kinh doanh trên địa bàn."
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        3827,
+        4006
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[33]",
+      "table_rows": null,
+      "text": "b) Tổ chức lựa chọn, ký kết hợp đồng với đơn vị thu gom, vận chuyển rác thải để thực hiện thu gom, vận chuyển rác thải sinh hoạt trên địa bàn theo quy định hiện hành của nhà nước."
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        4008,
+        4152
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[34]",
+      "table_rows": null,
+      "text": "c) Tổ chức phổ biến, tuyên truyền, hướng dẫn, vận động nhân dân giữ gìn vệ sinh môi trường, nộp giá dịch vụ thu gom, vận chuyển rác thải đầy đủ."
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        4154,
+        4268
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[35]",
+      "table_rows": null,
+      "text": "d) Có trách nhiệm giám sát, đôn đốc quá trình thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn."
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        4270,
+        4326
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[36]",
+      "table_rows": null,
+      "text": "4. Đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải:"
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        4328,
+        4555
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[37]",
+      "table_rows": null,
+      "text": "a) Niêm yết, công khai nội dung thu, mức thu, thực hiện thu giá dịch vụ nhưng không vượt mức giá tối đa quy định tại Khoản 3, Điều 1 Quyết định này; đăng ký, kê khai và thực hiện các nghĩa vụ về thuế với Nhà nước theo quy định."
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        4557,
+        4659
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[38]",
+      "table_rows": null,
+      "text": "b) Tổ chức thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt tại các địa bàn được giao thực hiện."
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        4661,
+        4821
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[39]",
+      "table_rows": null,
+      "text": "c) Tổng hợp, báo cáo kết quả thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt, hàng quý gửi UBND các huyện, thành phố, Sở Tài chính để theo dõi, kiểm tra."
+    },
+    {
+      "block_index": 37,
+      "canonical_text_span": [
+        4823,
+        4848
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[40]",
+      "table_rows": null,
+      "text": "Điều 3. Hiệu lực thi hành"
+    },
+    {
+      "block_index": 38,
+      "canonical_text_span": [
+        4850,
+        4917
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[41]",
+      "table_rows": null,
+      "text": "1. Quyết định này có hiệu lực thi hành từ ngày 30 tháng 5 năm 2018."
+    },
+    {
+      "block_index": 39,
+      "canonical_text_span": [
+        4919,
+        5168
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[42]",
+      "table_rows": null,
+      "text": "2. Quyết định này thay thế Quyết định số 40/2017/QĐ-UBND ngày 30 tháng 11 năm 2017 của UBND tỉnh Sơn La về việc quy định giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La."
+    },
+    {
+      "block_index": 40,
+      "canonical_text_span": [
+        5170,
+        5487
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[43]",
+      "table_rows": null,
+      "text": "3. Chánh Văn phòng UBND tỉnh; Giám đốc các sở: Kế hoạch và Đầu tư, Tài chính, Nông nghiệp và Phát triển nông thôn, Xây dựng, Tài nguyên và Môi trường; Cục trưởng Cục Thuế tỉnh; Chủ tịch UBND các huyện, thành phố; Thủ trưởng các ngành, đơn vị, tổ chức, các nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "canonical_text": "QUYẾT ĐỊNH\n\nQuy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La\n\n____________________________\n\nỦY BAN NHÂN DÂN TỈNH SƠN LA\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Luật Giá ngày 20 tháng 6 năm 2012;\n\nCăn cứ Luật Phí và Lệ phí ngày 25 tháng 11 năm 2015;\n\nCăn cứ Nghị định số 149/2016/NĐ-CP ngày 11 tháng 11 năm 2016 của Chính phủ về việc sửa đổi, bổ sung một số điều của Nghị định số 177/2013/NĐ-CP ngày 14 tháng 11 năm 2013 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Giá;\n\nCăn cứ Thông tư số 25/2014/TT-BTC ngày 17 tháng 02 năm 2014 của Bộ Tài chính Quy định phương pháp định giá chung đối với hàng hóa, dịch vụ;\n\nTheo đề nghị của Sở Tài chính tại Tờ trình số 167/TTr-STC ngày 24 tháng 4 năm 2018.\n\nQUYẾT ĐỊNH:\n\nĐi ều 1. Quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La, cụ thể như sau:\n\n1. Đối tượng áp dụng\n\nCác cơ quan, đơn vị, tổ chức, doanh nghiệp, cơ sở sản xuất kinh doanh, cá nhân, hộ gia đình được cung ứng dịch vụ thu gom, vận chuyển rác thải sinh hoạt; cơ quan quản lý Nhà nước và các tổ chức, đơn vị có liên quan đến việc thực hiện dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn tỉnh Sơn La.\n\n2. Phạm vi điều chỉnh\n\nQuyết định này quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các khu vực đô thị, khu dân cư nông thôn tập trung được cung ứng dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La.\n\n3. Mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước được quy định chi tiết cho từng đối tượng (có Phụ lục chi tiết kèm theo).\n\nMức thu giá được nêu trong phụ lục đã bao gồm thuế giá trị gia tăng (VAT) 10%.\n\n4. Đối với cá nhân, hộ gia đình không kinh doanh thuộc một hoặc đồng thời nhiều trường hợp quy định tại các Điểm a, b và c dưới đây, mức thu được tính bằng 50% mức giá quy định:\n\na) Hộ nghèo, hộ cận nghèo theo quy định tại Khoản 1, Điều 2, Thông tư số 17/2016/TT-BLĐTBXH ngày 28 tháng 6 năm 2016 của Bộ Lao động thương binh và Xã hội về việc hướng dẫn quy trình rà soát hộ nghèo, hộ cận nghèo hàng năm theo tiêu chuẩn nghèo tiếp cận đa chiều áp dụng cho giai đoạn 2016 - 2020.\n\nb) Người cao tuổi theo quy định tại Khoản 5, Điều 5, Nghị định số 136/2013/NĐ-CP ngày 21 tháng 10 năm 2013 của Chính phủ quy định chính sách trợ giúp xã hội đối với đối tượng bảo trợ xã hội.\n\nc) Người khuyết tật đặc biệt nặng và người khuyết tật nặng đã được Chủ tịch UBND cấp xã cấp Giấy xác nhận khuyết tật.\n\nĐi ều 2 . Tổ chức thực hiện\n\n1. Giao Sở Tài chính, chủ trì, phối hợp với Cục Thuế tỉnh tổ chức hướng dẫn UBND các huyện, thành phố, các đơn vị thu gom, vận chuyển rác thải sinh hoạt thực hiện thu và quản lý, sử dụng nguồn thu từ giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước.\n\n2. Giao Sở Xây dựng:\n\n- Phối hợp với Sở Kế hoạch và Đầu tư, UBND các huyện, thành phố trong việc xây dựng kế hoạch, chỉ tiêu và cơ chế chính sách khuyến khích đầu tư quản lý thu gom, vận chuyển rác thải sinh hoạt trên địa bàn tỉnh.\n\n- Phối hợp trong việc hướng dẫn, kiểm tra, triển khai và quản lý quy hoạch xử lý rác thải sinh hoạt trên địa bàn tỉnh.\n\n3. Giao UBND các huyện, thành phố:\n\na) Chỉ đạo UBND các xã, phường, thị trấn phối hợp với các đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải trên địa bàn trong việc thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các cơ quan, đơn vị, tổ chức, doanh nghiệp, cá nhân, hộ gia đình, cơ sở sản xuất kinh doanh trên địa bàn.\n\nb) Tổ chức lựa chọn, ký kết hợp đồng với đơn vị thu gom, vận chuyển rác thải để thực hiện thu gom, vận chuyển rác thải sinh hoạt trên địa bàn theo quy định hiện hành của nhà nước.\n\nc) Tổ chức phổ biến, tuyên truyền, hướng dẫn, vận động nhân dân giữ gìn vệ sinh môi trường, nộp giá dịch vụ thu gom, vận chuyển rác thải đầy đủ.\n\nd) Có trách nhiệm giám sát, đôn đốc quá trình thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn.\n\n4. Đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải:\n\na) Niêm yết, công khai nội dung thu, mức thu, thực hiện thu giá dịch vụ nhưng không vượt mức giá tối đa quy định tại Khoản 3, Điều 1 Quyết định này; đăng ký, kê khai và thực hiện các nghĩa vụ về thuế với Nhà nước theo quy định.\n\nb) Tổ chức thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt tại các địa bàn được giao thực hiện.\n\nc) Tổng hợp, báo cáo kết quả thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt, hàng quý gửi UBND các huyện, thành phố, Sở Tài chính để theo dõi, kiểm tra.\n\nĐiều 3. Hiệu lực thi hành\n\n1. Quyết định này có hiệu lực thi hành từ ngày 30 tháng 5 năm 2018.\n\n2. Quyết định này thay thế Quyết định số 40/2017/QĐ-UBND ngày 30 tháng 11 năm 2017 của UBND tỉnh Sơn La về việc quy định giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La.\n\n3. Chánh Văn phòng UBND tỉnh; Giám đốc các sở: Kế hoạch và Đầu tư, Tài chính, Nông nghiệp và Phát triển nông thôn, Xây dựng, Tài nguyên và Môi trường; Cục trưởng Cục Thuế tỉnh; Chủ tịch UBND các huyện, thành phố; Thủ trưởng các ngành, đơn vị, tổ chức, các nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+  "canonical_text_sha256": "32b1979c6b0feefbca777109abc4bdee86a344eb9f71e08d935589c1bfaf8464",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "64efe1ec44b3f790d05ec0123acc374c63ceec59366a8e233a2df4dcce487739",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-93918a9a3c0d99499b25",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12,
+        156
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-6a4763e264974a01abe8",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "Quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        158,
+        186
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ec0bc45389e80aa9b1a5",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "____________________________",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        188,
+        215
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-485fe6df18852fb2f2fb",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH SƠN LA",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        217,
+        285
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-386ecfdf4f543535dc87",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        287,
+        360
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-77797abbf92c0c134cc8",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        362,
+        403
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1f19e778b397f9944dac",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Giá ngày 20 tháng 6 năm 2012;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        405,
+        457
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-8413dbd9701598d8e098",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Phí và Lệ phí ngày 25 tháng 11 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        459,
+        708
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-0b4cc1b7ee4eff323eb6",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 149/2016/NĐ-CP ngày 11 tháng 11 năm 2016 của Chính phủ về việc sửa đổi, bổ sung một số điều của Nghị định số 177/2013/NĐ-CP ngày 14 tháng 11 năm 2013 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Giá;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        710,
+        849
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-2c240a31c8d16e91fee8",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 25/2014/TT-BTC ngày 17 tháng 02 năm 2014 của Bộ Tài chính Quy định phương pháp định giá chung đối với hàng hóa, dịch vụ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        851,
+        934
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f32351f1859c59a4b3ef",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Sở Tài chính tại Tờ trình số 167/TTr-STC ngày 24 tháng 4 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        936,
+        947
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1b8f9110ec992f7ad43f",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        949,
+        1119
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-db18539e679461c955b2",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Đi ều 1. Quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La, cụ thể như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1121,
+        1141
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-77a47c27f19da4457939",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "1. Đối tượng áp dụng",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Đối tượng áp dụng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1143,
+        1449
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-f6cf99827618b194d0ec",
+      "order": 14,
+      "parent_id": "legal-77a47c27f19da4457939",
+      "raw_text": "Các cơ quan, đơn vị, tổ chức, doanh nghiệp, cơ sở sản xuất kinh doanh, cá nhân, hộ gia đình được cung ứng dịch vụ thu gom, vận chuyển rác thải sinh hoạt; cơ quan quản lý Nhà nước và các tổ chức, đơn vị có liên quan đến việc thực hiện dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn tỉnh Sơn La.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1451,
+        1472
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-06e5d96e377bfbfa54e9",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "2. Phạm vi điều chỉnh",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": "Phạm vi điều chỉnh"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1474,
+        1754
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-7c868fc726dd1c84821a",
+      "order": 16,
+      "parent_id": "legal-06e5d96e377bfbfa54e9",
+      "raw_text": "Quyết định này quy định mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các khu vực đô thị, khu dân cư nông thôn tập trung được cung ứng dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La.",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1756,
+        1943
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "3",
+      "node_id": "legal-ea89957a03a0d94dd41f",
+      "order": 17,
+      "parent_id": null,
+      "raw_text": "3. Mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước được quy định chi tiết cho từng đối tượng (có Phụ lục chi tiết kèm theo).",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Mức thu giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước được quy định chi tiết cho từng đối tượng (có Phụ lục chi tiết kèm theo)."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1945,
+        2023
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-b82e0c2d3b38a7080fd0",
+      "order": 18,
+      "parent_id": "legal-ea89957a03a0d94dd41f",
+      "raw_text": "Mức thu giá được nêu trong phụ lục đã bao gồm thuế giá trị gia tăng (VAT) 10%.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2025,
+        2202
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "4",
+      "node_id": "legal-db9d1c14348110594617",
+      "order": 19,
+      "parent_id": null,
+      "raw_text": "4. Đối với cá nhân, hộ gia đình không kinh doanh thuộc một hoặc đồng thời nhiều trường hợp quy định tại các Điểm a, b và c dưới đây, mức thu được tính bằng 50% mức giá quy định:",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Đối với cá nhân, hộ gia đình không kinh doanh thuộc một hoặc đồng thời nhiều trường hợp quy định tại các Điểm a, b và c dưới đây, mức thu được tính bằng 50% mức giá quy định:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2204,
+        2501
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-888a3ffc6ea8d1d9483c",
+      "order": 20,
+      "parent_id": "legal-db9d1c14348110594617",
+      "raw_text": "a) Hộ nghèo, hộ cận nghèo theo quy định tại Khoản 1, Điều 2, Thông tư số 17/2016/TT-BLĐTBXH ngày 28 tháng 6 năm 2016 của Bộ Lao động thương binh và Xã hội về việc hướng dẫn quy trình rà soát hộ nghèo, hộ cận nghèo hàng năm theo tiêu chuẩn nghèo tiếp cận đa chiều áp dụng cho giai đoạn 2016 - 2020.",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": "Hộ nghèo, hộ cận nghèo theo quy định tại Khoản 1, Điều 2, Thông tư số 17/2016/TT-BLĐTBXH ngày 28 tháng 6 năm 2016 của Bộ Lao động thương binh và Xã hội về việc hướng dẫn quy trình rà soát hộ nghèo, hộ cận nghèo hàng năm theo tiêu chuẩn nghèo tiếp cận đa chiều áp dụng cho giai đoạn 2016 - 2020."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2503,
+        2693
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-a417d0a885bfbd6cfa9c",
+      "order": 21,
+      "parent_id": "legal-db9d1c14348110594617",
+      "raw_text": "b) Người cao tuổi theo quy định tại Khoản 5, Điều 5, Nghị định số 136/2013/NĐ-CP ngày 21 tháng 10 năm 2013 của Chính phủ quy định chính sách trợ giúp xã hội đối với đối tượng bảo trợ xã hội.",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": "Người cao tuổi theo quy định tại Khoản 5, Điều 5, Nghị định số 136/2013/NĐ-CP ngày 21 tháng 10 năm 2013 của Chính phủ quy định chính sách trợ giúp xã hội đối với đối tượng bảo trợ xã hội."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2695,
+        2812
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-aa5d88e30ac3cc41609b",
+      "order": 22,
+      "parent_id": "legal-db9d1c14348110594617",
+      "raw_text": "c) Người khuyết tật đặc biệt nặng và người khuyết tật nặng đã được Chủ tịch UBND cấp xã cấp Giấy xác nhận khuyết tật.",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": "Người khuyết tật đặc biệt nặng và người khuyết tật nặng đã được Chủ tịch UBND cấp xã cấp Giấy xác nhận khuyết tật."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2814,
+        2841
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-f43be4075a9789f30c2d",
+      "order": 23,
+      "parent_id": "legal-db9d1c14348110594617",
+      "raw_text": "Đi ều 2 . Tổ chức thực hiện",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2843,
+        3131
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-de89cbcbade4aaa9fec3",
+      "order": 24,
+      "parent_id": null,
+      "raw_text": "1. Giao Sở Tài chính, chủ trì, phối hợp với Cục Thuế tỉnh tổ chức hướng dẫn UBND các huyện, thành phố, các đơn vị thu gom, vận chuyển rác thải sinh hoạt thực hiện thu và quản lý, sử dụng nguồn thu từ giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước.",
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "Giao Sở Tài chính, chủ trì, phối hợp với Cục Thuế tỉnh tổ chức hướng dẫn UBND các huyện, thành phố, các đơn vị thu gom, vận chuyển rác thải sinh hoạt thực hiện thu và quản lý, sử dụng nguồn thu từ giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3133,
+        3153
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-5726994b757de0f7e55a",
+      "order": 25,
+      "parent_id": null,
+      "raw_text": "2. Giao Sở Xây dựng:",
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": "Giao Sở Xây dựng:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3155,
+        3364
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-00176898d35a60b6cf6c",
+      "order": 26,
+      "parent_id": "legal-5726994b757de0f7e55a",
+      "raw_text": "- Phối hợp với Sở Kế hoạch và Đầu tư, UBND các huyện, thành phố trong việc xây dựng kế hoạch, chỉ tiêu và cơ chế chính sách khuyến khích đầu tư quản lý thu gom, vận chuyển rác thải sinh hoạt trên địa bàn tỉnh.",
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3366,
+        3484
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-e75c29141d6ce112fb5e",
+      "order": 27,
+      "parent_id": "legal-5726994b757de0f7e55a",
+      "raw_text": "- Phối hợp trong việc hướng dẫn, kiểm tra, triển khai và quản lý quy hoạch xử lý rác thải sinh hoạt trên địa bàn tỉnh.",
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3486,
+        3520
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "3",
+      "node_id": "legal-e5531d0d8449a98a86d0",
+      "order": 28,
+      "parent_id": null,
+      "raw_text": "3. Giao UBND các huyện, thành phố:",
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": "Giao UBND các huyện, thành phố:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3522,
+        3825
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-294054cbdf345042fa74",
+      "order": 29,
+      "parent_id": "legal-e5531d0d8449a98a86d0",
+      "raw_text": "a) Chỉ đạo UBND các xã, phường, thị trấn phối hợp với các đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải trên địa bàn trong việc thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các cơ quan, đơn vị, tổ chức, doanh nghiệp, cá nhân, hộ gia đình, cơ sở sản xuất kinh doanh trên địa bàn.",
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": "Chỉ đạo UBND các xã, phường, thị trấn phối hợp với các đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải trên địa bàn trong việc thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt đối với các cơ quan, đơn vị, tổ chức, doanh nghiệp, cá nhân, hộ gia đình, cơ sở sản xuất kinh doanh trên địa bàn."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3827,
+        4006
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-c3c2b6988f75f1c969bb",
+      "order": 30,
+      "parent_id": "legal-e5531d0d8449a98a86d0",
+      "raw_text": "b) Tổ chức lựa chọn, ký kết hợp đồng với đơn vị thu gom, vận chuyển rác thải để thực hiện thu gom, vận chuyển rác thải sinh hoạt trên địa bàn theo quy định hiện hành của nhà nước.",
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": "Tổ chức lựa chọn, ký kết hợp đồng với đơn vị thu gom, vận chuyển rác thải để thực hiện thu gom, vận chuyển rác thải sinh hoạt trên địa bàn theo quy định hiện hành của nhà nước."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4008,
+        4152
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-3d56f2846976a95fb3b8",
+      "order": 31,
+      "parent_id": "legal-e5531d0d8449a98a86d0",
+      "raw_text": "c) Tổ chức phổ biến, tuyên truyền, hướng dẫn, vận động nhân dân giữ gìn vệ sinh môi trường, nộp giá dịch vụ thu gom, vận chuyển rác thải đầy đủ.",
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": "Tổ chức phổ biến, tuyên truyền, hướng dẫn, vận động nhân dân giữ gìn vệ sinh môi trường, nộp giá dịch vụ thu gom, vận chuyển rác thải đầy đủ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4154,
+        4268
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-d6f4a92c3d38c6ee2029",
+      "order": 32,
+      "parent_id": "legal-e5531d0d8449a98a86d0",
+      "raw_text": "d) Có trách nhiệm giám sát, đôn đốc quá trình thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn.",
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": "Có trách nhiệm giám sát, đôn đốc quá trình thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt trên địa bàn."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4270,
+        4326
+      ],
+      "flags": [
+        "orphan_clause"
+      ],
+      "kind": "unknown",
+      "label_raw": "4",
+      "node_id": "legal-2b43acc5b442cec936f3",
+      "order": 33,
+      "parent_id": null,
+      "raw_text": "4. Đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải:",
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": "Đơn vị cung cấp dịch vụ thu gom, vận chuyển rác thải:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4328,
+        4555
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-f20ba62cc032431327da",
+      "order": 34,
+      "parent_id": "legal-2b43acc5b442cec936f3",
+      "raw_text": "a) Niêm yết, công khai nội dung thu, mức thu, thực hiện thu giá dịch vụ nhưng không vượt mức giá tối đa quy định tại Khoản 3, Điều 1 Quyết định này; đăng ký, kê khai và thực hiện các nghĩa vụ về thuế với Nhà nước theo quy định.",
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": "Niêm yết, công khai nội dung thu, mức thu, thực hiện thu giá dịch vụ nhưng không vượt mức giá tối đa quy định tại Khoản 3, Điều 1 Quyết định này; đăng ký, kê khai và thực hiện các nghĩa vụ về thuế với Nhà nước theo quy định."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4557,
+        4659
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-5d8c12a6a484a9397d54",
+      "order": 35,
+      "parent_id": "legal-2b43acc5b442cec936f3",
+      "raw_text": "b) Tổ chức thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt tại các địa bàn được giao thực hiện.",
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": "Tổ chức thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt tại các địa bàn được giao thực hiện."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4661,
+        4821
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-abe7f6e76d09bb467f83",
+      "order": 36,
+      "parent_id": "legal-2b43acc5b442cec936f3",
+      "raw_text": "c) Tổng hợp, báo cáo kết quả thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt, hàng quý gửi UBND các huyện, thành phố, Sở Tài chính để theo dõi, kiểm tra.",
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": "Tổng hợp, báo cáo kết quả thu giá dịch vụ thu gom, vận chuyển rác thải sinh hoạt, hàng quý gửi UBND các huyện, thành phố, Sở Tài chính để theo dõi, kiểm tra."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4823,
+        4848
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-9757b6c1180e2cd95b13",
+      "order": 37,
+      "parent_id": null,
+      "raw_text": "Điều 3. Hiệu lực thi hành",
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "title_raw": "Hiệu lực thi hành"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4850,
+        4917
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-484067783814a7bfcb95",
+      "order": 38,
+      "parent_id": "legal-9757b6c1180e2cd95b13",
+      "raw_text": "1. Quyết định này có hiệu lực thi hành từ ngày 30 tháng 5 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành từ ngày 30 tháng 5 năm 2018."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4919,
+        5168
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-d99921e074e7df8279af",
+      "order": 39,
+      "parent_id": "legal-9757b6c1180e2cd95b13",
+      "raw_text": "2. Quyết định này thay thế Quyết định số 40/2017/QĐ-UBND ngày 30 tháng 11 năm 2017 của UBND tỉnh Sơn La về việc quy định giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La.",
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "title_raw": "Quyết định này thay thế Quyết định số 40/2017/QĐ-UBND ngày 30 tháng 11 năm 2017 của UBND tỉnh Sơn La về việc quy định giá tối đa đối với dịch vụ thu gom, vận chuyển rác thải sinh hoạt sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Sơn La."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5170,
+        5487
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-3a02b1dc1dafaafa0939",
+      "order": 40,
+      "parent_id": "legal-9757b6c1180e2cd95b13",
+      "raw_text": "3. Chánh Văn phòng UBND tỉnh; Giám đốc các sở: Kế hoạch và Đầu tư, Tài chính, Nông nghiệp và Phát triển nông thôn, Xây dựng, Tài nguyên và Môi trường; Cục trưởng Cục Thuế tỉnh; Chủ tịch UBND các huyện, thành phố; Thủ trưởng các ngành, đơn vị, tổ chức, các nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "title_raw": "Chánh Văn phòng UBND tỉnh; Giám đốc các sở: Kế hoạch và Đầu tư, Tài chính, Nông nghiệp và Phát triển nông thôn, Xây dựng, Tài nguyên và Môi trường; Cục trưởng Cục Thuế tỉnh; Chủ tịch UBND các huyện, thành phố; Thủ trưởng các ngành, đơn vị, tổ chức, các nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "009_2874235aadb544d7",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "32673c6dd6fa0062297acbb48e922acb53481719fb7ed2b10565caa7fc9f74ea"
+  },
+  "status": "accepted_for_chunking",
+  "unassigned_block_indices": []
+}

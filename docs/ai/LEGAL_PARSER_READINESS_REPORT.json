@@ -1,0 +1,618 @@
+{
+  "report_version": "legal-parser-readiness-v1",
+  "documents": [
+    {
+      "document_id": "000_94a484092e689b21",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "quoted_point_parent_unresolved"
+        }
+      ],
+      "source_hash": "189d312f943d437af2892b30cb90033206baeb1f3372f295feffdf23e2003ebf",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 20,
+      "node_count": 20,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "001_41c18c9f662bd6a8",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "0512c4b1be7f7996eba3f7a566fddf439fdef9ff5c9bd88203f0207f83d7cc6d",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 23,
+      "node_count": 23,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "002_e14d7eb6c5e74df4",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "64c59857d43834f5077adfbb4a090a460269dc506d0ddf1bad53c1d4d226a009",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 48,
+      "node_count": 48,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "003_b4230de7337f97c3",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "multiple_document_scopes_detected"
+        }
+      ],
+      "source_hash": "d5f41b5b8e8da546f02c7df8e64e72f45e49bb741a5e90062f6a119158155f1b",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 553,
+      "node_count": 553,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "004_7a4135b81f4726d6",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "unclosed_amendment_quote"
+        }
+      ],
+      "source_hash": "a35e8d04900c06f2f8509be777be7c624114281d7e02e6663166cb9fd54a6122",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 77,
+      "node_count": 77,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "005_d5aca6c1a8400458",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "multiple_document_scopes_detected"
+        }
+      ],
+      "source_hash": "ed569103a57c4d13f745292ccca7b396859a1d885cbfb57d2917670c2af73bef",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 103,
+      "node_count": 103,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "006_0a9cfe962801c6ae",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "37762a1c8b3dc08e96de8adfd8e057a41c48847ba4d8367bd4765173bdb9f2fa",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 16,
+      "node_count": 16,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "007_bb31077a3f9e81de",
+      "assessment": "REJECTED",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "EMPTY_SOURCE_OR_AST"
+        },
+        {
+          "code": "PARSER_ERROR",
+          "detail": "empty_source_content"
+        }
+      ],
+      "warnings": [],
+      "source_hash": "227fe705b87309dc9af872221a49da126db17cfa4d3a307472ee5bb74ce01c79",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 0,
+      "node_count": 0,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "008_6f29f69277c9d243",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "c4f0c27739d342490e61bcc73ff251822c563029869fe2029b682dada1ffd8e3",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 64,
+      "node_count": 64,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "009_2874235aadb544d7",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "32673c6dd6fa0062297acbb48e922acb53481719fb7ed2b10565caa7fc9f74ea",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 41,
+      "node_count": 41,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "010_9367e94e1963e65b",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "40484e6543b51ce52fc95497195b1068487fdbd8c042e4c6d3066049ad4f9e7d",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 23,
+      "node_count": 23,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "011_5f5e32a2bacedd78",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "duplicate_article_number_within_scope"
+        },
+        {
+          "code": "duplicate_article_number_within_scope"
+        },
+        {
+          "code": "duplicate_article_number_within_scope"
+        },
+        {
+          "code": "duplicate_article_number_within_scope"
+        }
+      ],
+      "source_hash": "5059ed0a4416e555dbc8e7e1b86bd030d3979e5cbd2feb123a0de67989ec4deb",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 190,
+      "node_count": 190,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "012_23f7e24b4e356343",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "d4a84d6157396942095c60fd0e83f6fae552eec937a11f21c990a26904b43c3c",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 19,
+      "node_count": 19,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "013_f36be574334be7c1",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "6ee6534a7c1e2272052bf06fbecaeba7674c4735c3c2c849de739121432ac4e0",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 15,
+      "node_count": 15,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "014_2e18f6fc8c038379",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "4c6246378dc91cc2280294b8eefbad169c1b295c2b963c726c8f3dc71f487765",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 17,
+      "node_count": 17,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "015_2f8ffef2a4edf5ae",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "4028eddd51f4d3e24118714c0cec9137c63719d4578945c10eea26b789b5c12d",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 43,
+      "node_count": 43,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "016_b3a161cf9d2554a7",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "3bff927e35dea6efedd4751fe6f16963849882266e524e5682bc1026f254b4c6",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 41,
+      "node_count": 41,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "017_791b278201212a52",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "quoted_point_parent_unresolved"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "inferred_quote_boundary_before_new_amendment"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "d7d0c02b6ac63a4c3b05b2d5c5da8a57a8513d61ccd5dcce4545f390223d2788",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 164,
+      "node_count": 164,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "018_5b1caff3a17cc261",
+      "assessment": "STRUCTURALLY_ACCEPTED",
+      "ready_for_experimental_chunking": true,
+      "blocking_errors": [],
+      "warnings": [],
+      "source_hash": "be10ff46ebd5c5af3cbddf6213fff0462ea40c3546626d6f83d64f2ab379a62b",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 15,
+      "node_count": 15,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    },
+    {
+      "document_id": "019_e078feb458b78e23",
+      "assessment": "NEEDS_REVIEW",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [],
+      "warnings": [
+        {
+          "code": "table_parse_uncertain"
+        },
+        {
+          "code": "table_parse_uncertain"
+        }
+      ],
+      "source_hash": "bd4f9bba8b5e20570eb13977fcde2a43c34be72aa575aee6069db5780f771159",
+      "parser_version": "legal-html-evaluation-v0.4",
+      "serializer_version": "legal-blocks-v1",
+      "block_count": 37,
+      "node_count": 37,
+      "source_coverage_ratio": 1.0,
+      "content_fidelity_verified": false,
+      "human_review_status": "not_recorded",
+      "legal_corpus_approved": false,
+      "legal_status": "unverified"
+    }
+  ],
+  "priority_cases": [
+    {
+      "document_id": "132934",
+      "assessment": "INSUFFICIENT_EVIDENCE",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "SOURCE_AST_MAPPING_MISSING"
+        }
+      ],
+      "warnings": [],
+      "audit_question": "amendment instruction, quoted clause and quoted points",
+      "legal_corpus_approved": false
+    },
+    {
+      "document_id": "130974",
+      "assessment": "INSUFFICIENT_EVIDENCE",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "SOURCE_AST_MAPPING_MISSING"
+        }
+      ],
+      "warnings": [],
+      "audit_question": "sequential amendment instructions and quote boundaries",
+      "legal_corpus_approved": false
+    },
+    {
+      "document_id": "134516",
+      "assessment": "INSUFFICIENT_EVIDENCE",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "SOURCE_AST_MAPPING_MISSING"
+        }
+      ],
+      "warnings": [],
+      "audit_question": "decision and attached regulation scopes",
+      "legal_corpus_approved": false
+    },
+    {
+      "document_id": "135139",
+      "assessment": "INSUFFICIENT_EVIDENCE",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "SOURCE_AST_MAPPING_MISSING"
+        }
+      ],
+      "warnings": [],
+      "audit_question": "empty HTML source",
+      "legal_corpus_approved": false
+    },
+    {
+      "document_id": "137463",
+      "assessment": "INSUFFICIENT_EVIDENCE",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "SOURCE_AST_MAPPING_MISSING"
+        }
+      ],
+      "warnings": [],
+      "audit_question": "duplicate Article 22",
+      "legal_corpus_approved": false
+    },
+    {
+      "document_id": "129591",
+      "assessment": "INSUFFICIENT_EVIDENCE",
+      "ready_for_experimental_chunking": false,
+      "blocking_errors": [
+        {
+          "code": "SOURCE_AST_MAPPING_MISSING"
+        }
+      ],
+      "warnings": [],
+      "audit_question": "unresolved amendment quote boundary",
+      "legal_corpus_approved": false
+    }
+  ],
+  "summary": {
+    "NEEDS_REVIEW": 12,
+    "REJECTED": 1,
+    "STRUCTURALLY_ACCEPTED": 7
+  },
+  "source_fidelity_verified": false,
+  "human_ground_truth_available": false,
+  "legal_corpus_approved": false
+}

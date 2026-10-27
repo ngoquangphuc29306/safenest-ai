@@ -1,0 +1,763 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        29
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH HÀ GIANG"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        31,
+        65
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        67,
+        94
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        96,
+        115
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "Số: 28/2018/QĐ-UBND"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        117,
+        152
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Hà Giang, ngày 01 tháng 10 năm 2018"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        154,
+        164
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        166,
+        228
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Về việc bãi bỏ Quyết định số 08/2015 /QĐ-UBND ngày 24/7/ 20 15"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        230,
+        277
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "và Quyết định số 14/2016/QĐ-UBND ngày 27/7/2016"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        279,
+        312
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "của Ủy ban nhân dân tỉnh Hà Giang"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        314,
+        334
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "____________________"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        336,
+        365
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH HÀ GIANG"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        367,
+        435
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        437,
+        510
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        512,
+        678
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;"
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        680,
+        813
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Lao động – Thương binh và Xã hội tỉnh Hà Giang tại Tờ trình số 109/TTr-SLĐTBXH ngày 21 tháng 9 năm 2018,"
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        815,
+        826
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        828,
+        1229
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Điều 1. Bãi bỏ Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang và Quyết định số 14/2016/QĐ-UBND ngày 27 tháng 7 năm 2016 về sửa đổi, bổ sung Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang."
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        1231,
+        1270
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Lý do: Không còn phù hợp với thực tiễn."
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        1272,
+        1348
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 31 tháng 10 năm 2018."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        1350,
+        1641
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Lao động - Thương binh và Xã hội, Giám đốc Sở Tài chính, Giám đốc Sở Tư pháp; Thủ trưởng các sở, ban, ngành; Chủ tịch Ủy ban nhân dân các huyện, thành phố; các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        1643,
+        1671
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH"
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        1673,
+        1680
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[2]",
+      "table_rows": null,
+      "text": "(Đã ký)"
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        1682,
+        1696
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[3]",
+      "table_rows": null,
+      "text": "Nguyễn Văn Sơn"
+    }
+  ],
+  "canonical_text": "ỦY BAN NHÂN DÂN TỈNH HÀ GIANG\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nĐộc lập – Tự do – Hạnh phúc\n\nSố: 28/2018/QĐ-UBND\n\nHà Giang, ngày 01 tháng 10 năm 2018\n\nQUYẾT ĐỊNH\n\nVề việc bãi bỏ Quyết định số 08/2015 /QĐ-UBND ngày 24/7/ 20 15\n\nvà Quyết định số 14/2016/QĐ-UBND ngày 27/7/2016\n\ncủa Ủy ban nhân dân tỉnh Hà Giang\n\n____________________\n\nỦY BAN NHÂN DÂN TỈNH HÀ GIANG\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;\n\nTheo đề nghị của Giám đốc Sở Lao động – Thương binh và Xã hội tỉnh Hà Giang tại Tờ trình số 109/TTr-SLĐTBXH ngày 21 tháng 9 năm 2018,\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Bãi bỏ Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang và Quyết định số 14/2016/QĐ-UBND ngày 27 tháng 7 năm 2016 về sửa đổi, bổ sung Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang.\n\nLý do: Không còn phù hợp với thực tiễn.\n\nĐiều 2. Quyết định này có hiệu lực thi hành kể từ ngày 31 tháng 10 năm 2018.\n\nĐiều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Lao động - Thương binh và Xã hội, Giám đốc Sở Tài chính, Giám đốc Sở Tư pháp; Thủ trưởng các sở, ban, ngành; Chủ tịch Ủy ban nhân dân các huyện, thành phố; các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.\n\nTM. ỦY BAN NHÂN DÂN CHỦ TỊCH\n\n(Đã ký)\n\nNguyễn Văn Sơn",
+  "canonical_text_sha256": "72153c30c3dc18d9f39258e955beaf8f2af90eb653385bb3a38ffade74fb18cc",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "99869e392fd93ff4eb184016af731ac87ca4a11ca83311cbde0ef787237f078b",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        29
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-80c85ce222e18b6ce1db",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH HÀ GIANG",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        31,
+        65
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-a5b8dbf03adf90507714",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        67,
+        94
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-07fd28c6efddc97298cf",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Độc lập – Tự do – Hạnh phúc",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        96,
+        115
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c8a1e30ea2780689e06a",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "Số: 28/2018/QĐ-UBND",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        117,
+        152
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ad2f98311ca4f6aaf455",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Hà Giang, ngày 01 tháng 10 năm 2018",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        154,
+        164
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b11ab867e9f1f90a5cb4",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        166,
+        228
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3cfeea6fdd286de11d23",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Về việc bãi bỏ Quyết định số 08/2015 /QĐ-UBND ngày 24/7/ 20 15",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        230,
+        277
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-034e3c9744f99b2a8fd6",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "và Quyết định số 14/2016/QĐ-UBND ngày 27/7/2016",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        279,
+        312
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3e20de975557747d8b50",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "của Ủy ban nhân dân tỉnh Hà Giang",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        314,
+        334
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9cab01f68d67f38e899f",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "____________________",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        336,
+        365
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-0204b07b0bfa00aeccdc",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH HÀ GIANG",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        367,
+        435
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9962e3e21395ba6695ac",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        437,
+        510
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-23f98e6e6e7773a48a16",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        512,
+        678
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c7a71f602c90308bedf3",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        680,
+        813
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-28422fefbfdee096d32f",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Lao động – Thương binh và Xã hội tỉnh Hà Giang tại Tờ trình số 109/TTr-SLĐTBXH ngày 21 tháng 9 năm 2018,",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        815,
+        826
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-5b07ee570739cbba729d",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        828,
+        1229
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-4552e2fab472df21dd33",
+      "order": 16,
+      "parent_id": null,
+      "raw_text": "Điều 1. Bãi bỏ Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang và Quyết định số 14/2016/QĐ-UBND ngày 27 tháng 7 năm 2016 về sửa đổi, bổ sung Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang.",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": "Bãi bỏ Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang và Quyết định số 14/2016/QĐ-UBND ngày 27 tháng 7 năm 2016 về sửa đổi, bổ sung Quyết định số 08/2015/QĐ-UBND ngày 24 tháng 7 năm 2015 của Ủy ban nhân dân tỉnh Hà Giang ban hành mức trợ cấp, trợ giúp xã hội trên địa bàn tỉnh Hà Giang."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1231,
+        1270
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-2095ef15ce97974f8461",
+      "order": 17,
+      "parent_id": "legal-4552e2fab472df21dd33",
+      "raw_text": "Lý do: Không còn phù hợp với thực tiễn.",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1272,
+        1348
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-93e1087b26e2566d5a1f",
+      "order": 18,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 31 tháng 10 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành kể từ ngày 31 tháng 10 năm 2018."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1350,
+        1641
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-51730a69261b80c0363c",
+      "order": 19,
+      "parent_id": null,
+      "raw_text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Lao động - Thương binh và Xã hội, Giám đốc Sở Tài chính, Giám đốc Sở Tư pháp; Thủ trưởng các sở, ban, ngành; Chủ tịch Ủy ban nhân dân các huyện, thành phố; các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Lao động - Thương binh và Xã hội, Giám đốc Sở Tài chính, Giám đốc Sở Tư pháp; Thủ trưởng các sở, ban, ngành; Chủ tịch Ủy ban nhân dân các huyện, thành phố; các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1643,
+        1671
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-9a4367459b9de8a9dbf0",
+      "order": 20,
+      "parent_id": "legal-51730a69261b80c0363c",
+      "raw_text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1673,
+        1680
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-5642e2fe0c945d0c08fd",
+      "order": 21,
+      "parent_id": "legal-51730a69261b80c0363c",
+      "raw_text": "(Đã ký)",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1682,
+        1696
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-8a694b558e2c7e8fedab",
+      "order": 22,
+      "parent_id": "legal-51730a69261b80c0363c",
+      "raw_text": "Nguyễn Văn Sơn",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "001_41c18c9f662bd6a8",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "0512c4b1be7f7996eba3f7a566fddf439fdef9ff5c9bd88203f0207f83d7cc6d"
+  },
+  "status": "accepted_for_chunking",
+  "unassigned_block_indices": []
+}

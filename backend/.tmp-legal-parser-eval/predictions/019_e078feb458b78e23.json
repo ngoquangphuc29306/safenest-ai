@@ -1,0 +1,2466 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        28
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH NGHỆ AN"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        30,
+        64
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        66,
+        93
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        95,
+        114
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "Số: 71/2017/QĐ-UBND"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        116,
+        150
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Nghệ An, ngày 28 tháng 11 năm 2017"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        152,
+        162
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        164,
+        221
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Quy định giá tính lệ phí trước bạ đối với nhà khi đăng ký"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        223,
+        276
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        278,
+        297
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "-------------------"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        299,
+        327
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH NGHỆ AN"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        329,
+        387
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19/6/2015;"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        389,
+        505
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Quản lý thuế ngày 29/11/2006 và Luật sửa đổi, bổ sung một số điều của Luật Quản lý thuế ngày 20/11/2012;"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        507,
+        549
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật phí và lệ phí ngày 25/11/2015;"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        551,
+        635
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ;"
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        637,
+        744
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 301/2016/TT-BTC ngày 15/11/2016 của Bộ trưởng Bộ Tài chính hướng dẫn về lệ phí trước bạ;"
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        746,
+        839
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Tài chính tại Tờ trình số 2724/TTr-STC ngày 11 tháng 9 năm 2017,"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        841,
+        852
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        854,
+        899
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Điều 1. Phạm vi điều chỉnh, đối tượng áp dụng"
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        901,
+        1102
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "1. Phạm vi điều chỉnh Quyết định này quy định giá 01 (một) m2 nhà, tỷ lệ phần trăm (%) chất lượng còn lại của nhà chịu lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        1104,
+        1124
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "2. Đối tượng áp dụng"
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        1126,
+        1365
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "a) Các tổ chức, cá nhân khi đăng ký quyền sở hữu, quyền sử dụng nhà trên địa bàn tỉnh (trừ các trường hợp thuộc diện được miễn lệ phí trước bạ theo quy định tại Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ);"
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        1367,
+        1442
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "b) Cơ quan Thuế thực hiện thu lệ phí trước bạ đối với các tổ chức, cá nhân."
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        1444,
+        1470
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "Điều 2. Mức giá một m2 nhà"
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        1472,
+        1718
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "1. Những loại nhà đã được UBND tỉnh Nghệ An quy định tại Quyết định ban hành giá xây dựng mới nhà, công trình làm cơ sở xác định giá trị bồi thường, hỗ trợ, tái định cư khi nhà nước thu hồi đất thì áp dụng theo mức giá đó để tính lệ phí trước bạ."
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        1720,
+        1807
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "2. Những loại nhà chưa được quy định tại khoản 1 điều này thì áp dụng theo mức giá sau:"
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        1809,
+        2823
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[1]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "TT"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Loại công trình"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Đơn vị"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Mức giá (đồng)"
+            }
+          ],
+          "row_index": 0
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "1."
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "Nhà chung cư"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 1
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "Số tầng ≤ 5 tầng"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "6.230.000"
+            }
+          ],
+          "row_index": 2
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "5 < số tầng ≤ 7"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "8.060.000"
+            }
+          ],
+          "row_index": 3
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "7 < số tầng ≤ 10"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "8.300.000"
+            }
+          ],
+          "row_index": 4
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "10 < số tầng ≤ 15"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "8.690.000"
+            }
+          ],
+          "row_index": 5
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "15 < số tầng ≤ 18"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "9.320.000"
+            }
+          ],
+          "row_index": 6
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "18 < số tầng ≤ 20"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "9.710.000"
+            }
+          ],
+          "row_index": 7
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 8,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 8,
+              "rowspan": 1,
+              "text": "20 < số tầng ≤ 25"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 8,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 8,
+              "rowspan": 1,
+              "text": "10.810.000"
+            }
+          ],
+          "row_index": 8
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 9,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 9,
+              "rowspan": 1,
+              "text": "25 < số tầng ≤ 30"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 9,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 9,
+              "rowspan": 1,
+              "text": "11.350.000"
+            }
+          ],
+          "row_index": 9
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 10,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 10,
+              "rowspan": 1,
+              "text": "30 < số tầng ≤ 35"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 10,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 10,
+              "rowspan": 1,
+              "text": "12.410.000"
+            }
+          ],
+          "row_index": 10
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 11,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 11,
+              "rowspan": 1,
+              "text": "35 < số tầng ≤ 40"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 11,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 11,
+              "rowspan": 1,
+              "text": "13.340.000"
+            }
+          ],
+          "row_index": 11
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 12,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 12,
+              "rowspan": 1,
+              "text": "40 < số tầng ≤ 45"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 12,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 12,
+              "rowspan": 1,
+              "text": "14.260.000"
+            }
+          ],
+          "row_index": 12
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 13,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 13,
+              "rowspan": 1,
+              "text": "45 < số tầng ≤ 50"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 13,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 13,
+              "rowspan": 1,
+              "text": "15.190.000"
+            }
+          ],
+          "row_index": 13
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 14,
+              "rowspan": 1,
+              "text": "2"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 14,
+              "rowspan": 1,
+              "text": "Nhà khác"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 14,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 14,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 14
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 15,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 15,
+              "rowspan": 1,
+              "text": "Nhà cấp III"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 15,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 15,
+              "rowspan": 1,
+              "text": "7.145.000"
+            }
+          ],
+          "row_index": 15
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 16,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 16,
+              "rowspan": 1,
+              "text": "Nhà cấp II"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 16,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 16,
+              "rowspan": 1,
+              "text": "9.005.000"
+            }
+          ],
+          "row_index": 16
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 17,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 17,
+              "rowspan": 1,
+              "text": "Nhà cấp I"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 17,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 17,
+              "rowspan": 1,
+              "text": "13.000.000"
+            }
+          ],
+          "row_index": 17
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 18,
+              "rowspan": 1,
+              "text": "3."
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 18,
+              "rowspan": 1,
+              "text": "Biệt thự"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 18,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 18,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 18
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 19,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 19,
+              "rowspan": 1,
+              "text": "Biệt thự song đôi"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 19,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 19,
+              "rowspan": 1,
+              "text": "6.230.000"
+            }
+          ],
+          "row_index": 19
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 20,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 20,
+              "rowspan": 1,
+              "text": "Biệt thự riêng biệt"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 20,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 20,
+              "rowspan": 1,
+              "text": "6.810.000"
+            }
+          ],
+          "row_index": 20
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 21,
+              "rowspan": 1,
+              "text": "-"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 21,
+              "rowspan": 1,
+              "text": "Biệt thự cao cấp"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 21,
+              "rowspan": 1,
+              "text": "M 2 sàn"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 21,
+              "rowspan": 1,
+              "text": "8.560.000"
+            }
+          ],
+          "row_index": 21
+        }
+      ],
+      "text": "[TABLE] [ROW] TT | Loại công trình | Đơn vị | Mức giá (đồng) [ROW] 1. | Nhà chung cư | | [ROW] - | Số tầng ≤ 5 tầng | M 2 sàn | 6.230.000 [ROW] - | 5 < số tầng ≤ 7 | M 2 sàn | 8.060.000 [ROW] - | 7 < số tầng ≤ 10 | M 2 sàn | 8.300.000 [ROW] - | 10 < số tầng ≤ 15 | M 2 sàn | 8.690.000 [ROW] - | 15 < số tầng ≤ 18 | M 2 sàn | 9.320.000 [ROW] - | 18 < số tầng ≤ 20 | M 2 sàn | 9.710.000 [ROW] - | 20 < số tầng ≤ 25 | M 2 sàn | 10.810.000 [ROW] - | 25 < số tầng ≤ 30 | M 2 sàn | 11.350.000 [ROW] - | 30 < số tầng ≤ 35 | M 2 sàn | 12.410.000 [ROW] | 35 < số tầng ≤ 40 | M 2 sàn | 13.340.000 [ROW] | 40 < số tầng ≤ 45 | M 2 sàn | 14.260.000 [ROW] - | 45 < số tầng ≤ 50 | M 2 sàn | 15.190.000 [ROW] 2 | Nhà khác | | [ROW] - | Nhà cấp III | M 2 sàn | 7.145.000 [ROW] - | Nhà cấp II | M 2 sàn | 9.005.000 [ROW] - | Nhà cấp I | M 2 sàn | 13.000.000 [ROW] 3. | Biệt thự | | [ROW] - | Biệt thự song đôi | M 2 sàn | 6.230.000 [ROW] - | Biệt thự riêng biệt | M 2 sàn | 6.810.000 [ROW] - | Biệt thự cao cấp | M 2 sàn | 8.560.000"
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        2825,
+        3055
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "3. Trường hợp giá nhà tại hợp đồng chuyển quyền sử dụng nhà, hợp đồng mua bán nhà cao hơn mức giá quy định tại Quyết định này thì giá tính lệ phí trước bạ đối với nhà là giá tại hợp đồng chuyển quyền sử dụng, hợp đồng mua bán nhà."
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        3057,
+        3148
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "Điều 3. Tỷ lệ % (phần trăm) chất lượng còn lại của nhà để xác định giá tính lệ phí trước bạ"
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        3150,
+        3712
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[2]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Loại nhà Thời gian sử dụng"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Nhà biệt thự cao cấp, nhà cấp đặc biệt"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Nhà biệt thự riêng biệt, nhà cấp I"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Nhà biệt thự song đôi, nhà cấp II"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Nhà cấp III"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "Nhà cấp IV"
+            }
+          ],
+          "row_index": 0
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "- Dưới 5 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "95%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "90%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "90%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "80%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "80%"
+            }
+          ],
+          "row_index": 1
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "- Từ 5 đến 10 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "85%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "80%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "80%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "65%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 2,
+              "rowspan": 1,
+              "text": "60%"
+            }
+          ],
+          "row_index": 2
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "- Trên 10 năm đến 20 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "70%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "60%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "55%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "40%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 3,
+              "rowspan": 1,
+              "text": "30%"
+            }
+          ],
+          "row_index": 3
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "- Trên 20 năm đến 30 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "60%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "50%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "45%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": "35%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 4,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 4
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "- Trên 30 năm đến 40 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "50%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "40%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "35%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": "30%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 5,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 5
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "- Trên 40 năm đến 50 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "40%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "30%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "30%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": "25%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 6,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 6
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "- Trên 50 năm"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "30%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 2,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "25%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 3,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "25%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 4,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": "20%"
+            },
+            {
+              "colspan": 1,
+              "column_index": 5,
+              "is_header": false,
+              "row_index": 7,
+              "rowspan": 1,
+              "text": ""
+            }
+          ],
+          "row_index": 7
+        }
+      ],
+      "text": "[TABLE] [ROW] Loại nhà Thời gian sử dụng | Nhà biệt thự cao cấp, nhà cấp đặc biệt | Nhà biệt thự riêng biệt, nhà cấp I | Nhà biệt thự song đôi, nhà cấp II | Nhà cấp III | Nhà cấp IV [ROW] - Dưới 5 năm | 95% | 90% | 90% | 80% | 80% [ROW] - Từ 5 đến 10 năm | 85% | 80% | 80% | 65% | 60% [ROW] - Trên 10 năm đến 20 năm | 70% | 60% | 55% | 40% | 30% [ROW] - Trên 20 năm đến 30 năm | 60% | 50% | 45% | 35% | [ROW] - Trên 30 năm đến 40 năm | 50% | 40% | 35% | 30% | [ROW] - Trên 40 năm đến 50 năm | 40% | 30% | 30% | 25% | [ROW] - Trên 50 năm | 30% | 25% | 25% | 20% |"
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        3714,
+        3960
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "1. Thời gian sử dụng của nhà được tính từ thời điểm (năm) xây dựng hoàn thành bàn giao nhà (hoặc đưa vào sử dụng) đến năm kê khai, nộp lệ phí trước bạ. Trường hợp hồ sơ không đủ căn cứ xác định năm xây dựng nhà thì theo năm mua hoặc năm nhận nhà."
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        3962,
+        4291
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "2. Loại nhà, cấp công trình áp dụng theo quy định tại Quy chuẩn kỹ thuật quốc gia về nguyên tắc phân loại, phân cấp công trình dân dụng, công nghiệp và hạ tầng kỹ thuật đô thị QCVN 03:2012/BXD ban hành kèm theo Thông tư số 12/2012/TT-BXD ngày 28 tháng 12 năm 2012 của Bộ Trưởng Bộ Xây dựng và các văn bản sửa đổi, bổ sung nếu có."
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        4293,
+        4318
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "Điều 4. Hiệu lực thi hành"
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        4320,
+        4592
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "Quyết định này có hiệu lực kể từ ngày 10 tháng 12 năm 2017, bãi bỏ Quyết định số 06/2012/QĐ-UBND ngày 16 tháng 01 năm 2012 của UBND tỉnh ban hành đơn giá tối thiểu xây dựng nhà dùng để tính lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An."
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        4594,
+        4622
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "Điều 5. Trách nhiệm thi hành"
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        4624,
+        4880
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "Chánh Văn phòng UBND tỉnh; Cục trưởng Cục Thuế; Giám đốc Kho bạc Nhà nước tỉnh; Giám đốc các Sở, Thủ trưởng các ban, ngành cấp tỉnh; Chủ tịch UBND các huyện, thành phố, thị xã và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        4882,
+        4927
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH"
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        4929,
+        4940
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[2]",
+      "table_rows": null,
+      "text": "Lê Xuân Đại"
+    }
+  ],
+  "canonical_text": "ỦY BAN NHÂN DÂN TỈNH NGHỆ AN\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nĐộc lập – Tự do – Hạnh phúc\n\nSố: 71/2017/QĐ-UBND\n\nNghệ An, ngày 28 tháng 11 năm 2017\n\nQUYẾT ĐỊNH\n\nQuy định giá tính lệ phí trước bạ đối với nhà khi đăng ký\n\nquyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An\n\n-------------------\n\nỦY BAN NHÂN DÂN TỈNH NGHỆ AN\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19/6/2015;\n\nCăn cứ Luật Quản lý thuế ngày 29/11/2006 và Luật sửa đổi, bổ sung một số điều của Luật Quản lý thuế ngày 20/11/2012;\n\nCăn cứ Luật phí và lệ phí ngày 25/11/2015;\n\nCăn cứ Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ;\n\nCăn cứ Thông tư số 301/2016/TT-BTC ngày 15/11/2016 của Bộ trưởng Bộ Tài chính hướng dẫn về lệ phí trước bạ;\n\nTheo đề nghị của Giám đốc Sở Tài chính tại Tờ trình số 2724/TTr-STC ngày 11 tháng 9 năm 2017,\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Phạm vi điều chỉnh, đối tượng áp dụng\n\n1. Phạm vi điều chỉnh Quyết định này quy định giá 01 (một) m2 nhà, tỷ lệ phần trăm (%) chất lượng còn lại của nhà chịu lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An.\n\n2. Đối tượng áp dụng\n\na) Các tổ chức, cá nhân khi đăng ký quyền sở hữu, quyền sử dụng nhà trên địa bàn tỉnh (trừ các trường hợp thuộc diện được miễn lệ phí trước bạ theo quy định tại Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ);\n\nb) Cơ quan Thuế thực hiện thu lệ phí trước bạ đối với các tổ chức, cá nhân.\n\nĐiều 2. Mức giá một m2 nhà\n\n1. Những loại nhà đã được UBND tỉnh Nghệ An quy định tại Quyết định ban hành giá xây dựng mới nhà, công trình làm cơ sở xác định giá trị bồi thường, hỗ trợ, tái định cư khi nhà nước thu hồi đất thì áp dụng theo mức giá đó để tính lệ phí trước bạ.\n\n2. Những loại nhà chưa được quy định tại khoản 1 điều này thì áp dụng theo mức giá sau:\n\n[TABLE] [ROW] TT | Loại công trình | Đơn vị | Mức giá (đồng) [ROW] 1. | Nhà chung cư | | [ROW] - | Số tầng ≤ 5 tầng | M 2 sàn | 6.230.000 [ROW] - | 5 < số tầng ≤ 7 | M 2 sàn | 8.060.000 [ROW] - | 7 < số tầng ≤ 10 | M 2 sàn | 8.300.000 [ROW] - | 10 < số tầng ≤ 15 | M 2 sàn | 8.690.000 [ROW] - | 15 < số tầng ≤ 18 | M 2 sàn | 9.320.000 [ROW] - | 18 < số tầng ≤ 20 | M 2 sàn | 9.710.000 [ROW] - | 20 < số tầng ≤ 25 | M 2 sàn | 10.810.000 [ROW] - | 25 < số tầng ≤ 30 | M 2 sàn | 11.350.000 [ROW] - | 30 < số tầng ≤ 35 | M 2 sàn | 12.410.000 [ROW] | 35 < số tầng ≤ 40 | M 2 sàn | 13.340.000 [ROW] | 40 < số tầng ≤ 45 | M 2 sàn | 14.260.000 [ROW] - | 45 < số tầng ≤ 50 | M 2 sàn | 15.190.000 [ROW] 2 | Nhà khác | | [ROW] - | Nhà cấp III | M 2 sàn | 7.145.000 [ROW] - | Nhà cấp II | M 2 sàn | 9.005.000 [ROW] - | Nhà cấp I | M 2 sàn | 13.000.000 [ROW] 3. | Biệt thự | | [ROW] - | Biệt thự song đôi | M 2 sàn | 6.230.000 [ROW] - | Biệt thự riêng biệt | M 2 sàn | 6.810.000 [ROW] - | Biệt thự cao cấp | M 2 sàn | 8.560.000\n\n3. Trường hợp giá nhà tại hợp đồng chuyển quyền sử dụng nhà, hợp đồng mua bán nhà cao hơn mức giá quy định tại Quyết định này thì giá tính lệ phí trước bạ đối với nhà là giá tại hợp đồng chuyển quyền sử dụng, hợp đồng mua bán nhà.\n\nĐiều 3. Tỷ lệ % (phần trăm) chất lượng còn lại của nhà để xác định giá tính lệ phí trước bạ\n\n[TABLE] [ROW] Loại nhà Thời gian sử dụng | Nhà biệt thự cao cấp, nhà cấp đặc biệt | Nhà biệt thự riêng biệt, nhà cấp I | Nhà biệt thự song đôi, nhà cấp II | Nhà cấp III | Nhà cấp IV [ROW] - Dưới 5 năm | 95% | 90% | 90% | 80% | 80% [ROW] - Từ 5 đến 10 năm | 85% | 80% | 80% | 65% | 60% [ROW] - Trên 10 năm đến 20 năm | 70% | 60% | 55% | 40% | 30% [ROW] - Trên 20 năm đến 30 năm | 60% | 50% | 45% | 35% | [ROW] - Trên 30 năm đến 40 năm | 50% | 40% | 35% | 30% | [ROW] - Trên 40 năm đến 50 năm | 40% | 30% | 30% | 25% | [ROW] - Trên 50 năm | 30% | 25% | 25% | 20% |\n\n1. Thời gian sử dụng của nhà được tính từ thời điểm (năm) xây dựng hoàn thành bàn giao nhà (hoặc đưa vào sử dụng) đến năm kê khai, nộp lệ phí trước bạ. Trường hợp hồ sơ không đủ căn cứ xác định năm xây dựng nhà thì theo năm mua hoặc năm nhận nhà.\n\n2. Loại nhà, cấp công trình áp dụng theo quy định tại Quy chuẩn kỹ thuật quốc gia về nguyên tắc phân loại, phân cấp công trình dân dụng, công nghiệp và hạ tầng kỹ thuật đô thị QCVN 03:2012/BXD ban hành kèm theo Thông tư số 12/2012/TT-BXD ngày 28 tháng 12 năm 2012 của Bộ Trưởng Bộ Xây dựng và các văn bản sửa đổi, bổ sung nếu có.\n\nĐiều 4. Hiệu lực thi hành\n\nQuyết định này có hiệu lực kể từ ngày 10 tháng 12 năm 2017, bãi bỏ Quyết định số 06/2012/QĐ-UBND ngày 16 tháng 01 năm 2012 của UBND tỉnh ban hành đơn giá tối thiểu xây dựng nhà dùng để tính lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An.\n\nĐiều 5. Trách nhiệm thi hành\n\nChánh Văn phòng UBND tỉnh; Cục trưởng Cục Thuế; Giám đốc Kho bạc Nhà nước tỉnh; Giám đốc các Sở, Thủ trưởng các ban, ngành cấp tỉnh; Chủ tịch UBND các huyện, thành phố, thị xã và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.\n\nTM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH\n\nLê Xuân Đại",
+  "canonical_text_sha256": "05bf5642c9ea1df2e7070b06af616994cc92cd6426d4420cffc3ce93ae66ed9c",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "6e8e149d67afefdb0103e098d0b103e3802c06969b1a17fffacc334b172f4610",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 25,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 28,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        28
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-129e320f790c596631c6",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH NGHỆ AN",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        30,
+        64
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3dc014e49f2f933dad94",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        66,
+        93
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-eaf510177a6410c6896a",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Độc lập – Tự do – Hạnh phúc",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        95,
+        114
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-cbc24de13557e7c45af8",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "Số: 71/2017/QĐ-UBND",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        116,
+        150
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3d85b8b04fa4545a9c6f",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Nghệ An, ngày 28 tháng 11 năm 2017",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        152,
+        162
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-5f36966381a86048e5fc",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        164,
+        221
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-bc25153ddeb73c715e10",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Quy định giá tính lệ phí trước bạ đối với nhà khi đăng ký",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        223,
+        276
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-8bd73d7e6efa948a8fb7",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        278,
+        297
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f594ee7551de6dea1508",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "-------------------",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        299,
+        327
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-0ac798b901f223afb213",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH NGHỆ AN",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        329,
+        387
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-19177f32dfc62e8d9966",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19/6/2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        389,
+        505
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-75824fe0a978e56f3e85",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Quản lý thuế ngày 29/11/2006 và Luật sửa đổi, bổ sung một số điều của Luật Quản lý thuế ngày 20/11/2012;",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        507,
+        549
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ce4544d2dee88e7af5cb",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật phí và lệ phí ngày 25/11/2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        551,
+        635
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-da21c9c0f3f8b7a45b37",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        637,
+        744
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3e6925c702c91f1f5990",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 301/2016/TT-BTC ngày 15/11/2016 của Bộ trưởng Bộ Tài chính hướng dẫn về lệ phí trước bạ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        746,
+        839
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-42bc56977cc9b4dd56f0",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Tài chính tại Tờ trình số 2724/TTr-STC ngày 11 tháng 9 năm 2017,",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        841,
+        852
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-6bbb4a83077f6f9d3c23",
+      "order": 16,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        854,
+        899
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-d38d6c835225d6f2e10d",
+      "order": 17,
+      "parent_id": null,
+      "raw_text": "Điều 1. Phạm vi điều chỉnh, đối tượng áp dụng",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Phạm vi điều chỉnh, đối tượng áp dụng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        901,
+        1102
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-99f8ad5fa60b5d1b108f",
+      "order": 18,
+      "parent_id": "legal-d38d6c835225d6f2e10d",
+      "raw_text": "1. Phạm vi điều chỉnh Quyết định này quy định giá 01 (một) m2 nhà, tỷ lệ phần trăm (%) chất lượng còn lại của nhà chịu lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Phạm vi điều chỉnh Quyết định này quy định giá 01 (một) m2 nhà, tỷ lệ phần trăm (%) chất lượng còn lại của nhà chịu lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1104,
+        1124
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-0fa20a7af7d270c336aa",
+      "order": 19,
+      "parent_id": "legal-d38d6c835225d6f2e10d",
+      "raw_text": "2. Đối tượng áp dụng",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Đối tượng áp dụng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1126,
+        1365
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-bc4d9bf7ed5af85493d8",
+      "order": 20,
+      "parent_id": "legal-0fa20a7af7d270c336aa",
+      "raw_text": "a) Các tổ chức, cá nhân khi đăng ký quyền sở hữu, quyền sử dụng nhà trên địa bàn tỉnh (trừ các trường hợp thuộc diện được miễn lệ phí trước bạ theo quy định tại Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ);",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": "Các tổ chức, cá nhân khi đăng ký quyền sở hữu, quyền sử dụng nhà trên địa bàn tỉnh (trừ các trường hợp thuộc diện được miễn lệ phí trước bạ theo quy định tại Nghị định số 140/2016/NĐ-CP ngày 10/10/2016 của Chính phủ về lệ phí trước bạ);"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1367,
+        1442
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-2241fc79cb9e99507a16",
+      "order": 21,
+      "parent_id": "legal-0fa20a7af7d270c336aa",
+      "raw_text": "b) Cơ quan Thuế thực hiện thu lệ phí trước bạ đối với các tổ chức, cá nhân.",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": "Cơ quan Thuế thực hiện thu lệ phí trước bạ đối với các tổ chức, cá nhân."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1444,
+        1470
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-c4d7ef06bcd287964f66",
+      "order": 22,
+      "parent_id": null,
+      "raw_text": "Điều 2. Mức giá một m2 nhà",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": "Mức giá một m2 nhà"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1472,
+        1718
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-0be77086b5a252d8de77",
+      "order": 23,
+      "parent_id": "legal-c4d7ef06bcd287964f66",
+      "raw_text": "1. Những loại nhà đã được UBND tỉnh Nghệ An quy định tại Quyết định ban hành giá xây dựng mới nhà, công trình làm cơ sở xác định giá trị bồi thường, hỗ trợ, tái định cư khi nhà nước thu hồi đất thì áp dụng theo mức giá đó để tính lệ phí trước bạ.",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": "Những loại nhà đã được UBND tỉnh Nghệ An quy định tại Quyết định ban hành giá xây dựng mới nhà, công trình làm cơ sở xác định giá trị bồi thường, hỗ trợ, tái định cư khi nhà nước thu hồi đất thì áp dụng theo mức giá đó để tính lệ phí trước bạ."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1720,
+        1807
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-0ef1f4aac59714cff23a",
+      "order": 24,
+      "parent_id": "legal-c4d7ef06bcd287964f66",
+      "raw_text": "2. Những loại nhà chưa được quy định tại khoản 1 điều này thì áp dụng theo mức giá sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "Những loại nhà chưa được quy định tại khoản 1 điều này thì áp dụng theo mức giá sau:"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1809,
+        2823
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-e723612e8ca7118ea0f0",
+      "order": 25,
+      "parent_id": "legal-0ef1f4aac59714cff23a",
+      "raw_text": "[TABLE] [ROW] TT | Loại công trình | Đơn vị | Mức giá (đồng) [ROW] 1. | Nhà chung cư | | [ROW] - | Số tầng ≤ 5 tầng | M 2 sàn | 6.230.000 [ROW] - | 5 < số tầng ≤ 7 | M 2 sàn | 8.060.000 [ROW] - | 7 < số tầng ≤ 10 | M 2 sàn | 8.300.000 [ROW] - | 10 < số tầng ≤ 15 | M 2 sàn | 8.690.000 [ROW] - | 15 < số tầng ≤ 18 | M 2 sàn | 9.320.000 [ROW] - | 18 < số tầng ≤ 20 | M 2 sàn | 9.710.000 [ROW] - | 20 < số tầng ≤ 25 | M 2 sàn | 10.810.000 [ROW] - | 25 < số tầng ≤ 30 | M 2 sàn | 11.350.000 [ROW] - | 30 < số tầng ≤ 35 | M 2 sàn | 12.410.000 [ROW] | 35 < số tầng ≤ 40 | M 2 sàn | 13.340.000 [ROW] | 40 < số tầng ≤ 45 | M 2 sàn | 14.260.000 [ROW] - | 45 < số tầng ≤ 50 | M 2 sàn | 15.190.000 [ROW] 2 | Nhà khác | | [ROW] - | Nhà cấp III | M 2 sàn | 7.145.000 [ROW] - | Nhà cấp II | M 2 sàn | 9.005.000 [ROW] - | Nhà cấp I | M 2 sàn | 13.000.000 [ROW] 3. | Biệt thự | | [ROW] - | Biệt thự song đôi | M 2 sàn | 6.230.000 [ROW] - | Biệt thự riêng biệt | M 2 sàn | 6.810.000 [ROW] - | Biệt thự cao cấp | M 2 sàn | 8.560.000",
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2825,
+        3055
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-f59780338d48bb73699d",
+      "order": 26,
+      "parent_id": "legal-c4d7ef06bcd287964f66",
+      "raw_text": "3. Trường hợp giá nhà tại hợp đồng chuyển quyền sử dụng nhà, hợp đồng mua bán nhà cao hơn mức giá quy định tại Quyết định này thì giá tính lệ phí trước bạ đối với nhà là giá tại hợp đồng chuyển quyền sử dụng, hợp đồng mua bán nhà.",
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": "Trường hợp giá nhà tại hợp đồng chuyển quyền sử dụng nhà, hợp đồng mua bán nhà cao hơn mức giá quy định tại Quyết định này thì giá tính lệ phí trước bạ đối với nhà là giá tại hợp đồng chuyển quyền sử dụng, hợp đồng mua bán nhà."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3057,
+        3148
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-061d1067864acdca89d7",
+      "order": 27,
+      "parent_id": null,
+      "raw_text": "Điều 3. Tỷ lệ % (phần trăm) chất lượng còn lại của nhà để xác định giá tính lệ phí trước bạ",
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": "Tỷ lệ % (phần trăm) chất lượng còn lại của nhà để xác định giá tính lệ phí trước bạ"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3150,
+        3712
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-c0ff3aae14aa8365ad2e",
+      "order": 28,
+      "parent_id": "legal-061d1067864acdca89d7",
+      "raw_text": "[TABLE] [ROW] Loại nhà Thời gian sử dụng | Nhà biệt thự cao cấp, nhà cấp đặc biệt | Nhà biệt thự riêng biệt, nhà cấp I | Nhà biệt thự song đôi, nhà cấp II | Nhà cấp III | Nhà cấp IV [ROW] - Dưới 5 năm | 95% | 90% | 90% | 80% | 80% [ROW] - Từ 5 đến 10 năm | 85% | 80% | 80% | 65% | 60% [ROW] - Trên 10 năm đến 20 năm | 70% | 60% | 55% | 40% | 30% [ROW] - Trên 20 năm đến 30 năm | 60% | 50% | 45% | 35% | [ROW] - Trên 30 năm đến 40 năm | 50% | 40% | 35% | 30% | [ROW] - Trên 40 năm đến 50 năm | 40% | 30% | 30% | 25% | [ROW] - Trên 50 năm | 30% | 25% | 25% | 20% |",
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3714,
+        3960
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-edeb8b78dbb868eafb85",
+      "order": 29,
+      "parent_id": "legal-061d1067864acdca89d7",
+      "raw_text": "1. Thời gian sử dụng của nhà được tính từ thời điểm (năm) xây dựng hoàn thành bàn giao nhà (hoặc đưa vào sử dụng) đến năm kê khai, nộp lệ phí trước bạ. Trường hợp hồ sơ không đủ căn cứ xác định năm xây dựng nhà thì theo năm mua hoặc năm nhận nhà.",
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": "Thời gian sử dụng của nhà được tính từ thời điểm (năm) xây dựng hoàn thành bàn giao nhà (hoặc đưa vào sử dụng) đến năm kê khai, nộp lệ phí trước bạ. Trường hợp hồ sơ không đủ căn cứ xác định năm xây dựng nhà thì theo năm mua hoặc năm nhận nhà."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3962,
+        4291
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-8f321487d9ae0b37401b",
+      "order": 30,
+      "parent_id": "legal-061d1067864acdca89d7",
+      "raw_text": "2. Loại nhà, cấp công trình áp dụng theo quy định tại Quy chuẩn kỹ thuật quốc gia về nguyên tắc phân loại, phân cấp công trình dân dụng, công nghiệp và hạ tầng kỹ thuật đô thị QCVN 03:2012/BXD ban hành kèm theo Thông tư số 12/2012/TT-BXD ngày 28 tháng 12 năm 2012 của Bộ Trưởng Bộ Xây dựng và các văn bản sửa đổi, bổ sung nếu có.",
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": "Loại nhà, cấp công trình áp dụng theo quy định tại Quy chuẩn kỹ thuật quốc gia về nguyên tắc phân loại, phân cấp công trình dân dụng, công nghiệp và hạ tầng kỹ thuật đô thị QCVN 03:2012/BXD ban hành kèm theo Thông tư số 12/2012/TT-BXD ngày 28 tháng 12 năm 2012 của Bộ Trưởng Bộ Xây dựng và các văn bản sửa đổi, bổ sung nếu có."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4293,
+        4318
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "4",
+      "node_id": "legal-b3acf973cb1c76c8f117",
+      "order": 31,
+      "parent_id": null,
+      "raw_text": "Điều 4. Hiệu lực thi hành",
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": "Hiệu lực thi hành"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4320,
+        4592
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-80342eaac4b39899ecc8",
+      "order": 32,
+      "parent_id": "legal-b3acf973cb1c76c8f117",
+      "raw_text": "Quyết định này có hiệu lực kể từ ngày 10 tháng 12 năm 2017, bãi bỏ Quyết định số 06/2012/QĐ-UBND ngày 16 tháng 01 năm 2012 của UBND tỉnh ban hành đơn giá tối thiểu xây dựng nhà dùng để tính lệ phí trước bạ khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An.",
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4594,
+        4622
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "5",
+      "node_id": "legal-706e8138830e7353967a",
+      "order": 33,
+      "parent_id": null,
+      "raw_text": "Điều 5. Trách nhiệm thi hành",
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": "Trách nhiệm thi hành"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4624,
+        4880
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-340edd3d208a6cd4fc81",
+      "order": 34,
+      "parent_id": "legal-706e8138830e7353967a",
+      "raw_text": "Chánh Văn phòng UBND tỉnh; Cục trưởng Cục Thuế; Giám đốc Kho bạc Nhà nước tỉnh; Giám đốc các Sở, Thủ trưởng các ban, ngành cấp tỉnh; Chủ tịch UBND các huyện, thành phố, thị xã và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4882,
+        4927
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-9267c875d6a2f5eee35d",
+      "order": 35,
+      "parent_id": "legal-706e8138830e7353967a",
+      "raw_text": "TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH",
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4929,
+        4940
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-cf4fdc7e709f3a4896ff",
+      "order": 36,
+      "parent_id": "legal-706e8138830e7353967a",
+      "raw_text": "Lê Xuân Đại",
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "019_e078feb458b78e23",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "bd4f9bba8b5e20570eb13977fcde2a43c34be72aa575aee6069db5780f771159"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

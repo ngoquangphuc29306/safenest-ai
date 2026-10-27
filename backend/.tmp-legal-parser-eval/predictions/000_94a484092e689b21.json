@@ -1,0 +1,675 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        12,
+        350
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA QUY ĐỊNH ĐIỀU KIỆN, TIÊU CHUẨN, CHỨC DANH TRƯỞNG, PHÓ CÁC PHÒNG CHUYÊN MÔN, ĐƠN VỊ THUỘC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG; TRƯỞNG, PHÓ PHÒNG TÀI NGUYÊN VÀ MÔI TRƯỜNG THUỘC ỦY BAN NHÂN DÂN HUYỆN, THÀNH PHỐ BAN HÀNH KÈM THEO QUYẾT ĐỊNH SỐ 27/2016/QĐ-UBND NGÀY 07 THÁNG 9 NĂM 2016 CỦA ỦY BAN NHÂN DÂN TỈNH BẮC KẠN"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        352,
+        380
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH BẮC KẠN"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        382,
+        450
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        452,
+        578
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 24/2010/NĐ-CP ngày 15 tháng 3 năm 2010 của Chính phủ quy định về tuyển dụng, sử dụng và quản lý công chức;"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        580,
+        697
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 29/2012/NĐ-CP ngày 12 tháng 4 năm 2012 của Chính phủ về tuyển dụng, sử dụng và quản lý viên chức;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        699,
+        894
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Quyết định số 27/2003/QĐ-TTg ngày 19 tháng 02 năm 2003 của Thủ tướng Chính phủ về việc ban hành Quy chế bổ nhiệm, bổ nhiệm lại, luân chuyển, từ chức, miễn nhiệm cán bộ, công chức lãnh đạo;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        896,
+        1265
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư liên tịch số 50/2014/TTLT-BTNMT-BNV ngày 28 tháng 8 năm 2014 của Bộ Tài nguyên và Môi trường và Bộ Nội vụ hướng dẫn chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Sở Tài nguyên và Môi trường thuộc Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương, Phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        1267,
+        1377
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Tài nguyên và Môi trường tại Tờ trình số 321/TTr-STNMT ngày 02 tháng 11 năm 2018."
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        1379,
+        1390
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        1392,
+        1728
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy định điều kiện, tiêu chuẩn chức danh Trưởng, Phó các phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường; Trưởng, Phó phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, thành phố ban hành kèm theo Quyết định số 27/2016/QĐ-UBND ngày 07/9/2016 của Ủy ban nhân dân tỉnh Bắc Kạn:"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        1730,
+        1778
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "1. Khoản 6 Điều 4 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1780,
+        1798
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "“6. Tuổi bổ nhiệm:"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1800,
+        1984
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "a) Các chức vụ Trưởng phòng, Phó trưởng phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường, tuổi bổ nhiệm lần đầu không quá 55 tuổi đối với nam và không quá 50 tuổi đối với nữ;"
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1986,
+        2142
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "b) Các chức vụ Trưởng phòng, Phó trưởng phòng Tài nguyên và Môi trường các huyện, thành phố, tuổi bổ nhiệm lần đầu không quá 45 tuổi (đối với cả nam và nữ);"
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        2144,
+        2354
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "c) Trường hợp công chức, viên chức đã thôi giữ chức vụ lãnh đạo, sau một thời gian công tác nếu được xem xét để bổ nhiệm giữ chức vụ lãnh đạo, thì điều kiện về tuổi thực hiện như quy định khi bổ nhiệm lần đầu.”"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        2356,
+        2398
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "2. Sửa đổi, bổ sung điểm e Điều 5 như sau:"
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        2400,
+        2456
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "“e) Có trình độ lý luận chính trị cao cấp hoặc cử nhân.”"
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        2458,
+        2694
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "Điều 2. Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Giám đốc Sở Tài nguyên và Môi trường, Chủ tịch Ủy ban nhân dân các huyện, thành phố, thủ trưởng các cơ quan, đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        2696,
+        2762
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "Điều 3. Quyết định này có hiệu lực từ ngày 10 tháng 12 năm 2018./."
+    }
+  ],
+  "canonical_text": "QUYẾT ĐỊNH\n\nSỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA QUY ĐỊNH ĐIỀU KIỆN, TIÊU CHUẨN, CHỨC DANH TRƯỞNG, PHÓ CÁC PHÒNG CHUYÊN MÔN, ĐƠN VỊ THUỘC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG; TRƯỞNG, PHÓ PHÒNG TÀI NGUYÊN VÀ MÔI TRƯỜNG THUỘC ỦY BAN NHÂN DÂN HUYỆN, THÀNH PHỐ BAN HÀNH KÈM THEO QUYẾT ĐỊNH SỐ 27/2016/QĐ-UBND NGÀY 07 THÁNG 9 NĂM 2016 CỦA ỦY BAN NHÂN DÂN TỈNH BẮC KẠN\n\nỦY BAN NHÂN DÂN TỈNH BẮC KẠN\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Nghị định số 24/2010/NĐ-CP ngày 15 tháng 3 năm 2010 của Chính phủ quy định về tuyển dụng, sử dụng và quản lý công chức;\n\nCăn cứ Nghị định số 29/2012/NĐ-CP ngày 12 tháng 4 năm 2012 của Chính phủ về tuyển dụng, sử dụng và quản lý viên chức;\n\nCăn cứ Quyết định số 27/2003/QĐ-TTg ngày 19 tháng 02 năm 2003 của Thủ tướng Chính phủ về việc ban hành Quy chế bổ nhiệm, bổ nhiệm lại, luân chuyển, từ chức, miễn nhiệm cán bộ, công chức lãnh đạo;\n\nCăn cứ Thông tư liên tịch số 50/2014/TTLT-BTNMT-BNV ngày 28 tháng 8 năm 2014 của Bộ Tài nguyên và Môi trường và Bộ Nội vụ hướng dẫn chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Sở Tài nguyên và Môi trường thuộc Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương, Phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh;\n\nTheo đề nghị của Giám đốc Sở Tài nguyên và Môi trường tại Tờ trình số 321/TTr-STNMT ngày 02 tháng 11 năm 2018.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Sửa đổi, bổ sung một số điều của Quy định điều kiện, tiêu chuẩn chức danh Trưởng, Phó các phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường; Trưởng, Phó phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, thành phố ban hành kèm theo Quyết định số 27/2016/QĐ-UBND ngày 07/9/2016 của Ủy ban nhân dân tỉnh Bắc Kạn:\n\n1. Khoản 6 Điều 4 được sửa đổi, bổ sung như sau:\n\n“6. Tuổi bổ nhiệm:\n\na) Các chức vụ Trưởng phòng, Phó trưởng phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường, tuổi bổ nhiệm lần đầu không quá 55 tuổi đối với nam và không quá 50 tuổi đối với nữ;\n\nb) Các chức vụ Trưởng phòng, Phó trưởng phòng Tài nguyên và Môi trường các huyện, thành phố, tuổi bổ nhiệm lần đầu không quá 45 tuổi (đối với cả nam và nữ);\n\nc) Trường hợp công chức, viên chức đã thôi giữ chức vụ lãnh đạo, sau một thời gian công tác nếu được xem xét để bổ nhiệm giữ chức vụ lãnh đạo, thì điều kiện về tuổi thực hiện như quy định khi bổ nhiệm lần đầu.”\n\n2. Sửa đổi, bổ sung điểm e Điều 5 như sau:\n\n“e) Có trình độ lý luận chính trị cao cấp hoặc cử nhân.”\n\nĐiều 2. Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Giám đốc Sở Tài nguyên và Môi trường, Chủ tịch Ủy ban nhân dân các huyện, thành phố, thủ trưởng các cơ quan, đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này.\n\nĐiều 3. Quyết định này có hiệu lực từ ngày 10 tháng 12 năm 2018./.",
+  "canonical_text_sha256": "9497825f8a8315ab32b0989fbc16cb3f9863a2269a3a0908c4e8966a5834bd15",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "12015db7e34fc77d1f5e8a7454a7a737acdf5d3da13d0c5b6b18ec79400ef490",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 17,
+      "code": "quoted_point_parent_unresolved",
+      "message": "Quoted point has no quoted clause parent.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-a85a6f118fa9ab64dc04",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12,
+        350
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9b1cb6a23cfb6e47aba2",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA QUY ĐỊNH ĐIỀU KIỆN, TIÊU CHUẨN, CHỨC DANH TRƯỞNG, PHÓ CÁC PHÒNG CHUYÊN MÔN, ĐƠN VỊ THUỘC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG; TRƯỞNG, PHÓ PHÒNG TÀI NGUYÊN VÀ MÔI TRƯỜNG THUỘC ỦY BAN NHÂN DÂN HUYỆN, THÀNH PHỐ BAN HÀNH KÈM THEO QUYẾT ĐỊNH SỐ 27/2016/QĐ-UBND NGÀY 07 THÁNG 9 NĂM 2016 CỦA ỦY BAN NHÂN DÂN TỈNH BẮC KẠN",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        352,
+        380
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b3f998c49bc01a5f0bb3",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH BẮC KẠN",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        382,
+        450
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-e67d9f0d4b646d56a23b",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        452,
+        578
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3de5b9339d58167c3aa5",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 24/2010/NĐ-CP ngày 15 tháng 3 năm 2010 của Chính phủ quy định về tuyển dụng, sử dụng và quản lý công chức;",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        580,
+        697
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ab0af407910eccdb8a25",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 29/2012/NĐ-CP ngày 12 tháng 4 năm 2012 của Chính phủ về tuyển dụng, sử dụng và quản lý viên chức;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        699,
+        894
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-98d3d1ebc9b5d7a23407",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Quyết định số 27/2003/QĐ-TTg ngày 19 tháng 02 năm 2003 của Thủ tướng Chính phủ về việc ban hành Quy chế bổ nhiệm, bổ nhiệm lại, luân chuyển, từ chức, miễn nhiệm cán bộ, công chức lãnh đạo;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        896,
+        1265
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-e82520f5527d30b4716f",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư liên tịch số 50/2014/TTLT-BTNMT-BNV ngày 28 tháng 8 năm 2014 của Bộ Tài nguyên và Môi trường và Bộ Nội vụ hướng dẫn chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Sở Tài nguyên và Môi trường thuộc Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương, Phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1267,
+        1377
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-4b2cfcea543aba29749e",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Tài nguyên và Môi trường tại Tờ trình số 321/TTr-STNMT ngày 02 tháng 11 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1379,
+        1390
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7684a0414db7e43d5f28",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1392,
+        1728
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-839f5960f99c528d53aa",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy định điều kiện, tiêu chuẩn chức danh Trưởng, Phó các phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường; Trưởng, Phó phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, thành phố ban hành kèm theo Quyết định số 27/2016/QĐ-UBND ngày 07/9/2016 của Ủy ban nhân dân tỉnh Bắc Kạn:",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số điều của Quy định điều kiện, tiêu chuẩn chức danh Trưởng, Phó các phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường; Trưởng, Phó phòng Tài nguyên và Môi trường thuộc Ủy ban nhân dân huyện, thành phố ban hành kèm theo Quyết định số 27/2016/QĐ-UBND ngày 07/9/2016 của Ủy ban nhân dân tỉnh Bắc Kạn:"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Khoản 6 Điều 4 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1730,
+        1778
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-780dec7e63ced655a909",
+      "order": 11,
+      "parent_id": "legal-839f5960f99c528d53aa",
+      "raw_text": "1. Khoản 6 Điều 4 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": "Khoản 6 Điều 4 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1780,
+        1798
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "6",
+      "node_id": "legal-4f03ecfeb975712dbfd3",
+      "order": 12,
+      "parent_id": "legal-780dec7e63ced655a909",
+      "raw_text": "“6. Tuổi bổ nhiệm:",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": "Tuổi bổ nhiệm:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1800,
+        1984
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-bf7a65ba93ba0722031f",
+      "order": 13,
+      "parent_id": "legal-4f03ecfeb975712dbfd3",
+      "raw_text": "a) Các chức vụ Trưởng phòng, Phó trưởng phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường, tuổi bổ nhiệm lần đầu không quá 55 tuổi đối với nam và không quá 50 tuổi đối với nữ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Các chức vụ Trưởng phòng, Phó trưởng phòng chuyên môn, đơn vị thuộc Sở Tài nguyên và Môi trường, tuổi bổ nhiệm lần đầu không quá 55 tuổi đối với nam và không quá 50 tuổi đối với nữ;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1986,
+        2142
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-23e3f0c635cae9cb5a38",
+      "order": 14,
+      "parent_id": "legal-4f03ecfeb975712dbfd3",
+      "raw_text": "b) Các chức vụ Trưởng phòng, Phó trưởng phòng Tài nguyên và Môi trường các huyện, thành phố, tuổi bổ nhiệm lần đầu không quá 45 tuổi (đối với cả nam và nữ);",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": "Các chức vụ Trưởng phòng, Phó trưởng phòng Tài nguyên và Môi trường các huyện, thành phố, tuổi bổ nhiệm lần đầu không quá 45 tuổi (đối với cả nam và nữ);"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2144,
+        2354
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-ae5d68501cd823b13b05",
+      "order": 15,
+      "parent_id": "legal-4f03ecfeb975712dbfd3",
+      "raw_text": "c) Trường hợp công chức, viên chức đã thôi giữ chức vụ lãnh đạo, sau một thời gian công tác nếu được xem xét để bổ nhiệm giữ chức vụ lãnh đạo, thì điều kiện về tuổi thực hiện như quy định khi bổ nhiệm lần đầu.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": "Trường hợp công chức, viên chức đã thôi giữ chức vụ lãnh đạo, sau một thời gian công tác nếu được xem xét để bổ nhiệm giữ chức vụ lãnh đạo, thì điều kiện về tuổi thực hiện như quy định khi bổ nhiệm lần đầu.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Sửa đổi, bổ sung điểm e Điều 5 như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2356,
+        2398
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-121ab19e87b1ba9b91a1",
+      "order": 16,
+      "parent_id": "legal-839f5960f99c528d53aa",
+      "raw_text": "2. Sửa đổi, bổ sung điểm e Điều 5 như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": "Sửa đổi, bổ sung điểm e Điều 5 như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2400,
+        2456
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "e",
+      "node_id": "legal-fdadfa587f8d480e7929",
+      "order": 17,
+      "parent_id": "legal-121ab19e87b1ba9b91a1",
+      "raw_text": "“e) Có trình độ lý luận chính trị cao cấp hoặc cử nhân.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Có trình độ lý luận chính trị cao cấp hoặc cử nhân.”"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2458,
+        2694
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-412bb1335971064a7fe0",
+      "order": 18,
+      "parent_id": null,
+      "raw_text": "Điều 2. Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Giám đốc Sở Tài nguyên và Môi trường, Chủ tịch Ủy ban nhân dân các huyện, thành phố, thủ trưởng các cơ quan, đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Giám đốc Sở Tài nguyên và Môi trường, Chủ tịch Ủy ban nhân dân các huyện, thành phố, thủ trưởng các cơ quan, đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2696,
+        2762
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-ee2ee130a7088021d327",
+      "order": 19,
+      "parent_id": null,
+      "raw_text": "Điều 3. Quyết định này có hiệu lực từ ngày 10 tháng 12 năm 2018./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Quyết định này có hiệu lực từ ngày 10 tháng 12 năm 2018./."
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "000_94a484092e689b21",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "189d312f943d437af2892b30cb90033206baeb1f3372f295feffdf23e2003ebf"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

@@ -1,0 +1,507 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        12,
+        69
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Ban hành Quy chế phối hợp quản lý vật liệu nổ công nghiệp"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        71,
+        103
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "trên địa bàn tỉnh Thừa Thiên Huế"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        105,
+        120
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "_______________"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        122,
+        157
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH THỪA THIÊN HUẾ"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        159,
+        243
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương số 77/2015/QH13 ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        245,
+        334
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật số 80/2015/QH13 ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        336,
+        444
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ số 14/2017/QH14 ngày 20 tháng 6 năm 2017;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        446,
+        662
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 71/2018/NĐ-CP ngày 15 tháng 5 năm 2018 của Chính phủ quy định chi tiết một số Điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ về vật liệu nổ công nghiệp và tiền chất thuốc nổ;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        664,
+        859
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 13/2018/TT-BCT ngày 15 tháng 6 năm 2018 của Bộ Công Thương Quy định về quản lý, sử dụng vật liệu nổ công nghiệp, tiền chất thuốc nổ sử dụng để sản xuất vật liệu nổ công nghiệp;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        861,
+        1055
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Công Thương tại Tờ trình số 1849/TTr-SCT ngày 24 tháng 10 năm 2018 về việc đề nghị ban hành Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        1057,
+        1068
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1070,
+        1184
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Điều 1. Ban hành kèm theo Quyết định này Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1186,
+        1656
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018; thay thế Quyết định số 72/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy chế quản lý hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế và Quyết định số 73/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy định về quản lý vận chuyển vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1658,
+        1986
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Công Thương; Giám đốc Công an tỉnh; Thủ trưởng các sở, ban, ngành cấp tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố Huế và các tổ chức, cá nhân có liên quan đến hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "canonical_text": "QUYẾT ĐỊNH\n\nBan hành Quy chế phối hợp quản lý vật liệu nổ công nghiệp\n\ntrên địa bàn tỉnh Thừa Thiên Huế\n\n_______________\n\nỦY BAN NHÂN DÂN TỈNH THỪA THIÊN HUẾ\n\nCăn cứ Luật Tổ chức chính quyền địa phương số 77/2015/QH13 ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật số 80/2015/QH13 ngày 22 tháng 6 năm 2015;\n\nCăn cứ Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ số 14/2017/QH14 ngày 20 tháng 6 năm 2017;\n\nCăn cứ Nghị định số 71/2018/NĐ-CP ngày 15 tháng 5 năm 2018 của Chính phủ quy định chi tiết một số Điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ về vật liệu nổ công nghiệp và tiền chất thuốc nổ;\n\nCăn cứ Thông tư số 13/2018/TT-BCT ngày 15 tháng 6 năm 2018 của Bộ Công Thương Quy định về quản lý, sử dụng vật liệu nổ công nghiệp, tiền chất thuốc nổ sử dụng để sản xuất vật liệu nổ công nghiệp;\n\nTheo đề nghị của Giám đốc Sở Công Thương tại Tờ trình số 1849/TTr-SCT ngày 24 tháng 10 năm 2018 về việc đề nghị ban hành Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Ban hành kèm theo Quyết định này Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế.\n\nĐiều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018; thay thế Quyết định số 72/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy chế quản lý hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế và Quyết định số 73/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy định về quản lý vận chuyển vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế.\n\nĐiều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Công Thương; Giám đốc Công an tỉnh; Thủ trưởng các sở, ban, ngành cấp tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố Huế và các tổ chức, cá nhân có liên quan đến hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh chịu trách nhiệm thi hành Quyết định này./.",
+  "canonical_text_sha256": "e57f2beb60871fc1a07e59817cc1aa91e2bae25dd036b10e7cfd51aefbad30ad",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "2d5fc21821e7c4b9600c6fee065298011b1a53dda6186cdf16746a3f58b6ee54",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7f12779a90118b50158e",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12,
+        69
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c3d2c83116a53e518995",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "Ban hành Quy chế phối hợp quản lý vật liệu nổ công nghiệp",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        71,
+        103
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-22e9fb9e5b63d62fce54",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "trên địa bàn tỉnh Thừa Thiên Huế",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        105,
+        120
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3c315cb364a316bf65ac",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "_______________",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        122,
+        157
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9095143222bc30b4cfa1",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH THỪA THIÊN HUẾ",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        159,
+        243
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b8ef03261c2890013766",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương số 77/2015/QH13 ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        245,
+        334
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c90d07da8829e0abfdcc",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật số 80/2015/QH13 ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        336,
+        444
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9e216161f8eada561df2",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ số 14/2017/QH14 ngày 20 tháng 6 năm 2017;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        446,
+        662
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-fb7582053a26fda8e9c4",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 71/2018/NĐ-CP ngày 15 tháng 5 năm 2018 của Chính phủ quy định chi tiết một số Điều của Luật Quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ về vật liệu nổ công nghiệp và tiền chất thuốc nổ;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        664,
+        859
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-41d3f3dfe0ee52553449",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 13/2018/TT-BCT ngày 15 tháng 6 năm 2018 của Bộ Công Thương Quy định về quản lý, sử dụng vật liệu nổ công nghiệp, tiền chất thuốc nổ sử dụng để sản xuất vật liệu nổ công nghiệp;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        861,
+        1055
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-e6657784182ec94251dc",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Công Thương tại Tờ trình số 1849/TTr-SCT ngày 24 tháng 10 năm 2018 về việc đề nghị ban hành Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế.",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1057,
+        1068
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-57d2b1575d437e7440c3",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1070,
+        1184
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-42e1db55393c44bc41eb",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Điều 1. Ban hành kèm theo Quyết định này Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế.",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": "Ban hành kèm theo Quyết định này Quy chế quản lý vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1186,
+        1656
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-4440c24be6262c4121fa",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018; thay thế Quyết định số 72/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy chế quản lý hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế và Quyết định số 73/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy định về quản lý vận chuyển vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 12 năm 2018; thay thế Quyết định số 72/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy chế quản lý hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế và Quyết định số 73/2016/QĐ-UBND ngày 14 tháng 10 năm 2016 của Ủy ban nhân dân tỉnh Thừa Thiên Huế ban hành Quy định về quản lý vận chuyển vật liệu nổ công nghiệp trên địa bàn tỉnh Thừa Thiên Huế."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1658,
+        1986
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-c51af6081a3d8cd42b28",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Công Thương; Giám đốc Công an tỉnh; Thủ trưởng các sở, ban, ngành cấp tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố Huế và các tổ chức, cá nhân có liên quan đến hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc Sở Công Thương; Giám đốc Công an tỉnh; Thủ trưởng các sở, ban, ngành cấp tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố Huế và các tổ chức, cá nhân có liên quan đến hoạt động vật liệu nổ công nghiệp trên địa bàn tỉnh chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "013_f36be574334be7c1",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "6ee6534a7c1e2272052bf06fbecaeba7674c4735c3c2c849de739121432ac4e0"
+  },
+  "status": "accepted_for_chunking",
+  "unassigned_block_indices": []
+}

@@ -1,0 +1,570 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "015_2f8ffef2a4edf5ae",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "QUYẾT ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh Cà Mau"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "___________________"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH CÀ MAU"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "Căn cứ Luật tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "Căn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "Căn cứ Nghị định số 63/2010/NĐ-CP ngày 08 tháng 6 năm 2010 của Chính phủ về kiểm soát thủ tục hành chính;"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "Căn cứ Nghị định số 92/2017/NĐ-CP ngày 07 tháng 8 năm 2017 của Chính phủ sửa đổi, bổ sung một số điều của các Nghị định liên quan đến kiểm soát thủ tục hành chính;"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "Căn cứ Nghị định số 61/2018/NĐ-CP ngày 23 tháng 4 năm 2018 của Chính phủ về thực hiện cơ chế một cửa, một cửa liên thông trong giải quyết thủ tục hành chính;"
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "Căn cứ Quyết định số 45/2016/QĐ-TTg ngày 19 tháng 10 năm 2016 của Thủ tướng Chính phủ về việc tiếp nhận hồ sơ, trả kết quả giải quyết thủ tục hành chính qua dịch vụ bưu chính công ích;"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Căn cứ Thông tư số 02/2017/TT-VPCP ngày 31 tháng 10 năm 2017 của Bộ trưởng, Chủ nhiệm Văn phòng Chính phủ hướng dẫn nghiệp vụ về kiểm soát thủ tục hành chính;"
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "Theo đề nghị của Chánh Văn phòng Ủy ban nhân dân tỉnh tại Tờ trình số 1160/TTr-VP ngày 23 tháng 11 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh"
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "amendment_instruction",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "1. Điều 1 được sửa đổi, bổ sung, như sau:"
+    },
+    {
+      "gold_node_id": "g-0016",
+      "kind": "quoted_provision",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0015",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "source_text": "“ Điều 1. Phạm vi, đối tượng áp dụng"
+    },
+    {
+      "gold_node_id": "g-0017",
+      "kind": "quoted_provision",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0016",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "source_text": "1. Quy chế này quy định cơ cấu, nhiệm vụ, quyền hạn, chế độ làm việc và hoạt động của cán bộ, công chức làm đầu mối thực hiện các nhiệm vụ kiểm soát thủ tục hành chính; trách nhiệm của đơn vị, cá nhân có liên quan trong việc tổ chức hoạt động của cán bộ, công chức đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau (trừ các cơ quan Trung ương được tổ chức theo hệ thống ngành dọc tại địa phương)."
+    },
+    {
+      "gold_node_id": "g-0018",
+      "kind": "quoted_provision",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0016",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "source_text": "2. Hệ thống cán bộ, công chức làm đầu mối thực hiện nhiệm vụ kiểm soát thủ tục hành chính (sau đây viết tắt là cán bộ đầu mối) của tỉnh bao gồm: Cán bộ đầu mối tại các sở, ban, ngành tỉnh (sau đây viết tắt là cán bộ đầu mối cấp tỉnh), cán bộ đầu mối tại Ủy ban nhân dân các huyện, thành phố Cà Mau (sau đây viết tắt là cán bộ đầu mối cấp huyện) và cán bộ đầu mối tại Ủy ban nhân dân các xã, phường, thị trấn (sau đây viết tắt là cán bộ đầu mối cấp xã).”"
+    },
+    {
+      "gold_node_id": "g-0019",
+      "kind": "amendment_instruction",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "source_text": "2. Điều 3 được sửa đổi, bổ sung, như sau:"
+    },
+    {
+      "gold_node_id": "g-0020",
+      "kind": "quoted_provision",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0019",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "source_text": "“Điều 3. C ơ cấu tổ chức hoạt động của cán bộ đầu mối"
+    },
+    {
+      "gold_node_id": "g-0021",
+      "kind": "quoted_provision",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0020",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "source_text": "1. Cơ cấu, số lượng cán bộ đầu mối"
+    },
+    {
+      "gold_node_id": "g-0022",
+      "kind": "quoted_provision",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "source_text": "a) Cấp tỉnh: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương. Riêng Sở Ngoại vụ, Ban Dân tộc tỉnh, Thanh tra tỉnh bố trí 02 cán bộ, gồm 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương;"
+    },
+    {
+      "gold_node_id": "g-0023",
+      "kind": "quoted_provision",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "source_text": "b) Cấp huyện: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo đơn vị và 01 lãnh đạo Văn phòng;"
+    },
+    {
+      "gold_node_id": "g-0024",
+      "kind": "quoted_provision",
+      "label": "c",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0021",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "source_text": "c) Cấp xã: Bố trí 01 công chức Văn phòng - Thống kê."
+    },
+    {
+      "gold_node_id": "g-0025",
+      "kind": "quoted_provision",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0020",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "source_text": "2. Thẩm quyền phê duyệt danh sách cán bộ đầu mối"
+    },
+    {
+      "gold_node_id": "g-0026",
+      "kind": "quoted_provision",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "source_text": "a) Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã quyết định phê duyệt danh sách cán bộ đầu mối của cơ quan, đơn vị trong phạm vi quản lý đảm bảo cơ cấu, số lượng theo quy định tại Khoản 1 Điều này;"
+    },
+    {
+      "gold_node_id": "g-0027",
+      "kind": "quoted_provision",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0025",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "source_text": "b) Quyết định phê duyệt danh sách cán bộ đầu mối cấp tỉnh, cấp huyện (Ủy ban nhân dân cấp huyện tổng hợp danh sách cán bộ đầu mối cấp xã đã được phê duyệt) gửi đến Ủy ban nhân dân tỉnh (qua Văn phòng Ủy ban nhân dân tỉnh) để theo dõi.”"
+    },
+    {
+      "gold_node_id": "g-0028",
+      "kind": "amendment_instruction",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "source_text": "3. Khoản 3 và Khoản 4 Điều 5 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "gold_node_id": "g-0029",
+      "kind": "quoted_provision",
+      "label": "5",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0028",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "source_text": "“ Điều 5. Hoạt động cụ thể của cán bộ đầu mối cấp tỉnh tham mưu, giúp Thủ trưởng cơ quan, đơn vị"
+    },
+    {
+      "gold_node_id": "g-0030",
+      "kind": "quoted_provision",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0029",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "source_text": "3. Hướng dẫn, tham gia ý kiến về nội dung quy định thủ tục hành chính đối với đề nghị xây dựng văn bản quy phạm pháp luật và dự thảo văn bản quy phạm pháp luật thuộc thẩm quyền ban hành của Hội đồng nhân dân tỉnh, Ủy ban nhân dân tỉnh."
+    },
+    {
+      "gold_node_id": "g-0031",
+      "kind": "quoted_provision",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0029",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "source_text": "4. Triển khai, thực hiện việc rà soát, đánh giá các quy định thủ tục hành chính, nhóm thủ tục hành chính thuộc thẩm quyền giải quyết của đơn vị mình và phối hợp xây dựng phương án kiến nghị đơn giản hóa các quy định thủ tục hành chính theo kế hoạch hàng năm của Chủ tịch Ủy ban nhân dân tỉnh phê duyệt.”"
+    },
+    {
+      "gold_node_id": "g-0032",
+      "kind": "amendment_instruction",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "source_text": "4. Điều 8 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "gold_node_id": "g-0033",
+      "kind": "quoted_provision",
+      "label": "8",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0032",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "source_text": "“ Điều 8. Chế độ báo cáo"
+    },
+    {
+      "gold_node_id": "g-0034",
+      "kind": "quoted_provision",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0033",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "source_text": "Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã có trách nhiệm thực hiện báo cáo tình hình, kết quả thực hiện kiểm soát thủ tục hành chính theo quy định của pháp luật hiện hành.”"
+    },
+    {
+      "gold_node_id": "g-0035",
+      "kind": "amendment_instruction",
+      "label": "5",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0014",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "source_text": "5. Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "gold_node_id": "g-0036",
+      "kind": "quoted_provision",
+      "label": "9",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0035",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "source_text": "“Điều 9. Trách nhiệm thi hành"
+    },
+    {
+      "gold_node_id": "g-0037",
+      "kind": "quoted_provision",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0036",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "source_text": "1. Văn phòng Ủy ban nhân dân tỉnh"
+    },
+    {
+      "gold_node_id": "g-0038",
+      "kind": "quoted_provision",
+      "label": "a",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0037",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "source_text": "a) Tổ chức tập huấn, phối hợp, hỗ trợ, hướng dẫn chuyên môn, nghiệp vụ về kiểm soát thủ tục hành chính cho đội ngũ cán bộ đầu mối các cấp;"
+    },
+    {
+      "gold_node_id": "g-0039",
+      "kind": "quoted_provision",
+      "label": "b",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0037",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "source_text": "b) Thiết lập, chia sẻ thông tin giữa Văn phòng Ủy ban nhân dân tỉnh với cán bộ đầu mối các cấp để kịp thời tháo gỡ những khó khăn, vướng mắc; chia sẻ sáng kiến, kinh nghiệm, cách làm hiệu quả để nhân rộng trong quá trình thực hiện."
+    },
+    {
+      "gold_node_id": "g-0040",
+      "kind": "quoted_provision",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0036",
+      "quoted": true,
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "source_text": "2. Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã tạo điều kiện thuận lợi cho cán bộ làm đầu mối thực hiện hoàn thành tốt nhiệm vụ theo quy định tại Quy chế này.”"
+    },
+    {
+      "gold_node_id": "g-0041",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "source_text": "Điều 2. Thay thế cụm từ “Sở Tư pháp” thành “Văn phòng Ủy ban nhân dân tỉnh” trong Quy chế."
+    },
+    {
+      "gold_node_id": "g-0042",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        41
+      ],
+      "source_text": "Điều 3 . Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2019."
+    },
+    {
+      "gold_node_id": "g-0043",
+      "kind": "article",
+      "label": "4",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        42
+      ],
+      "source_text": "Điều 4 . Chánh Văn phòng Ủy ban nhân dân tỉnh; Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thành phố Cà Mau; Chủ tịch Ủy ban nhân dân các xã, phường, thị trấn và tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "4028eddd51f4d3e24118714c0cec9137c63719d4578945c10eea26b789b5c12d"
+}

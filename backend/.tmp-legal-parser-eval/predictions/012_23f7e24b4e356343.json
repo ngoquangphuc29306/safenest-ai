@@ -1,0 +1,635 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        30
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        32,
+        66
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        68,
+        95
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Độc lập – Tự do – Hạnh phúc"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        97,
+        116
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[1]",
+      "table_rows": null,
+      "text": "Số: 32/2018/QĐ-UBND"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        118,
+        152
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[2]/div[2]",
+      "table_rows": null,
+      "text": "Khánh Hòa, ngày 6 tháng 9 năm 2018"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        154,
+        327
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH Về việc bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh Khánh Hòa"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        329,
+        359
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        361,
+        429
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        431,
+        504
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        506,
+        672
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        674,
+        786
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 68/2017/NĐ-CP ngày 25 tháng 5 năm 2017 của Chính phủ về quản lý, phát triển cụm công nghiệp;"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        788,
+        881
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Công thương tại Tờ trình số 44/TTr-SCT ngày 31 tháng 8 năm 2018."
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        883,
+        894
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        896,
+        1366
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Điều 1. Bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh về việc ban hành Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh về việc sửa đổi, bổ sung một số điều của Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa ban hành kèm theo Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh Khánh Hòa."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1368,
+        1434
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực kể từ ngày 15 tháng 9 năm 2018."
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        1436,
+        1815
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc các Sở: Công thương; Kế hoạch và Đầu tư, Tài chính, Xây dựng, Tài nguyên và Môi trường, Giao thông vận tải; Lao động - Thương binh và Xã hội; Khoa học và Công nghệ; Ủy ban nhân dân các huyện, thị xã, thành phố và Thủ trưởng các cơ quan, đơn vị và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        1817,
+        1845
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[1]",
+      "table_rows": null,
+      "text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH"
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        1847,
+        1854
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[2]",
+      "table_rows": null,
+      "text": "(Đã ký)"
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        1856,
+        1867
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[2]/div[1]/div[1]/div[3]",
+      "table_rows": null,
+      "text": "Lê Đức Vinh"
+    }
+  ],
+  "canonical_text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA\n\nCỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n\nĐộc lập – Tự do – Hạnh phúc\n\nSố: 32/2018/QĐ-UBND\n\nKhánh Hòa, ngày 6 tháng 9 năm 2018\n\nQUYẾT ĐỊNH Về việc bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh Khánh Hòa\n\nỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;\n\nCăn cứ Nghị định số 68/2017/NĐ-CP ngày 25 tháng 5 năm 2017 của Chính phủ về quản lý, phát triển cụm công nghiệp;\n\nTheo đề nghị của Giám đốc Sở Công thương tại Tờ trình số 44/TTr-SCT ngày 31 tháng 8 năm 2018.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh về việc ban hành Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh về việc sửa đổi, bổ sung một số điều của Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa ban hành kèm theo Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh Khánh Hòa.\n\nĐiều 2. Quyết định này có hiệu lực kể từ ngày 15 tháng 9 năm 2018.\n\nĐiều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc các Sở: Công thương; Kế hoạch và Đầu tư, Tài chính, Xây dựng, Tài nguyên và Môi trường, Giao thông vận tải; Lao động - Thương binh và Xã hội; Khoa học và Công nghệ; Ủy ban nhân dân các huyện, thị xã, thành phố và Thủ trưởng các cơ quan, đơn vị và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.\n\nTM. ỦY BAN NHÂN DÂN CHỦ TỊCH\n\n(Đã ký)\n\nLê Đức Vinh",
+  "canonical_text_sha256": "0d1d20a4a2d04a2936930f49c52395b569266e4fad25c9f5518868c4cf492502",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "ba203aa52253f933962aae5501724591e3e23a0e71dd9a87f7385792ba552d0c",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        30
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-d0f5553b72c9ae787f42",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        32,
+        66
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b7d0c27d852267351e41",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        68,
+        95
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-890b3eb9079012167506",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Độc lập – Tự do – Hạnh phúc",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        97,
+        116
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7c842d4da34363c78779",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "Số: 32/2018/QĐ-UBND",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        118,
+        152
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1c206a38782480c4e020",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Khánh Hòa, ngày 6 tháng 9 năm 2018",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        154,
+        327
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-126a6bf6a6db12bbf527",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH Về việc bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh Khánh Hòa",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        329,
+        359
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-774b970a9c1b5a715c6d",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH KHÁNH HÒA",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        361,
+        429
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-51b5a7c4af51cdc77d89",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        431,
+        504
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-cb91540e630ff820e4a7",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        506,
+        672
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-58432729a55f75169c2c",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        674,
+        786
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-4427954ae06664a353d2",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 68/2017/NĐ-CP ngày 25 tháng 5 năm 2017 của Chính phủ về quản lý, phát triển cụm công nghiệp;",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        788,
+        881
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-4e62707c242585f56a2d",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Công thương tại Tờ trình số 44/TTr-SCT ngày 31 tháng 8 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        883,
+        894
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f061cfb166ed8358f4ad",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        896,
+        1366
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-fa47fcaae7036c5e05e6",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Điều 1. Bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh về việc ban hành Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh về việc sửa đổi, bổ sung một số điều của Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa ban hành kèm theo Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh Khánh Hòa.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Bãi bỏ Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh về việc ban hành Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa và Quyết định số 25/2007/QĐ-UBND ngày 04 tháng 6 năm 2007 của Ủy ban nhân dân tỉnh về việc sửa đổi, bổ sung một số điều của Quy chế khu công nghiệp vừa và nhỏ trên địa bàn tỉnh Khánh Hòa ban hành kèm theo Quyết định số 21/2006/QĐ-UBND ngày 03 tháng 4 năm 2006 của Ủy ban nhân dân tỉnh Khánh Hòa."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1368,
+        1434
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-dcf3c93902e6ff0154d9",
+      "order": 14,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực kể từ ngày 15 tháng 9 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": "Quyết định này có hiệu lực kể từ ngày 15 tháng 9 năm 2018."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1436,
+        1815
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-cb18325d3e80a51900ac",
+      "order": 15,
+      "parent_id": null,
+      "raw_text": "Điều 3. Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc các Sở: Công thương; Kế hoạch và Đầu tư, Tài chính, Xây dựng, Tài nguyên và Môi trường, Giao thông vận tải; Lao động - Thương binh và Xã hội; Khoa học và Công nghệ; Ủy ban nhân dân các huyện, thị xã, thành phố và Thủ trưởng các cơ quan, đơn vị và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân tỉnh; Giám đốc các Sở: Công thương; Kế hoạch và Đầu tư, Tài chính, Xây dựng, Tài nguyên và Môi trường, Giao thông vận tải; Lao động - Thương binh và Xã hội; Khoa học và Công nghệ; Ủy ban nhân dân các huyện, thị xã, thành phố và Thủ trưởng các cơ quan, đơn vị và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1817,
+        1845
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-e92f865ca1d685013914",
+      "order": 16,
+      "parent_id": "legal-cb18325d3e80a51900ac",
+      "raw_text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1847,
+        1854
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-baea98963df2769073c9",
+      "order": 17,
+      "parent_id": "legal-cb18325d3e80a51900ac",
+      "raw_text": "(Đã ký)",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1856,
+        1867
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-7328157404422184f465",
+      "order": 18,
+      "parent_id": "legal-cb18325d3e80a51900ac",
+      "raw_text": "Lê Đức Vinh",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "012_23f7e24b4e356343",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "d4a84d6157396942095c60fd0e83f6fae552eec937a11f21c990a26904b43c3c"
+  },
+  "status": "accepted_for_chunking",
+  "unassigned_block_indices": []
+}

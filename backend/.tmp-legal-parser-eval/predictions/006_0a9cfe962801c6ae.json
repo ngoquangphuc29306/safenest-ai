@@ -1,0 +1,619 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        197
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[1]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "ỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ -------"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ---------------"
+            }
+          ],
+          "row_index": 0
+        },
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "Số: 21/2018/QĐ-UBND"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 1,
+              "rowspan": 1,
+              "text": "Quảng Trị, ngày 20 tháng 9 năm 2018"
+            }
+          ],
+          "row_index": 1
+        }
+      ],
+      "text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ ------- | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc --------------- [ROW] Số: 21/2018/QĐ-UBND | Quảng Trị, ngày 20 tháng 9 năm 2018"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        199,
+        209
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        211,
+        277
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[1]",
+      "table_rows": null,
+      "text": "Về việc bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18/7/2012 của Ủy"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        279,
+        421
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/div[1]/p[2]",
+      "table_rows": null,
+      "text": "ban nhân dân tỉnh ban hành quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        423,
+        453
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        455,
+        523
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        525,
+        598
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        600,
+        766
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        768,
+        930
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 04/2015/NĐ-CP ngày 09/01/2015 của Chính phủ về thực hiện dân chủ trong hoạt động của cơ quan hành chính nhà nước và đơn vị sự nghiệp công lập;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        932,
+        968
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Giám đốc Sở Nội vụ."
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        970,
+        981
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        983,
+        1213
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Điều 1. Bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18 tháng 7 năm 2012 của Ủy ban nhân dân tỉnh Quảng Trị Ban hành Quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị."
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1215,
+        1452
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Lý do: Các căn cứ pháp lý ban hành Quyết định đã hết hiệu lực thi hành và Chính phủ đã ban hành Nghị định số 04/2015/NĐ-CP ngày 09/01/2015 về thực hiện dân chủ trong hoạt động của cơ quan hành chính nhà nước và đơn vị sự nghiệp công lập."
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1454,
+        1530
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 10 năm 2018."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1532,
+        1807
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các cơ quan chuyên môn, cơ quan thuộc Ủy ban nhân dân tỉnh, Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố và Chủ tịch Ủy ban nhân dân xã, phường, thị trấn chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        1809,
+        1878
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[2]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Đức Chính"
+            }
+          ],
+          "row_index": 0
+        }
+      ],
+      "text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Đức Chính"
+    }
+  ],
+  "canonical_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ ------- | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc --------------- [ROW] Số: 21/2018/QĐ-UBND | Quảng Trị, ngày 20 tháng 9 năm 2018\n\nQUYẾT ĐỊNH\n\nVề việc bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18/7/2012 của Ủy\n\nban nhân dân tỉnh ban hành quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị\n\nỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;\n\nCăn cứ Nghị định số 04/2015/NĐ-CP ngày 09/01/2015 của Chính phủ về thực hiện dân chủ trong hoạt động của cơ quan hành chính nhà nước và đơn vị sự nghiệp công lập;\n\nTheo đề nghị của Giám đốc Sở Nội vụ.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18 tháng 7 năm 2012 của Ủy ban nhân dân tỉnh Quảng Trị Ban hành Quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị.\n\nLý do: Các căn cứ pháp lý ban hành Quyết định đã hết hiệu lực thi hành và Chính phủ đã ban hành Nghị định số 04/2015/NĐ-CP ngày 09/01/2015 về thực hiện dân chủ trong hoạt động của cơ quan hành chính nhà nước và đơn vị sự nghiệp công lập.\n\nĐiều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 10 năm 2018.\n\nChánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các cơ quan chuyên môn, cơ quan thuộc Ủy ban nhân dân tỉnh, Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố và Chủ tịch Ủy ban nhân dân xã, phường, thị trấn chịu trách nhiệm thi hành Quyết định này./.\n\n[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Đức Chính",
+  "canonical_text_sha256": "e3face3970a1da3f935ba4c50e044f224ebc8b09ed4ac323582df953747ff142",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "dfbd1de63a190404173c25d4e5a181e1a390cdf9b0fa1c8619530a6bf43e5fe0",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 0,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 15,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        197
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-90fd3f2de9b55fbdde71",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ ------- | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc --------------- [ROW] Số: 21/2018/QĐ-UBND | Quảng Trị, ngày 20 tháng 9 năm 2018",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        199,
+        209
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-608a8cdf05ac3c93996a",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        211,
+        277
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f6d319e96d7594a2b0a6",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Về việc bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18/7/2012 của Ủy",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        279,
+        421
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f89661f468d311eb8821",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "ban nhân dân tỉnh ban hành quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        423,
+        453
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9bd3525de33f52c8a82c",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH QUẢNG TRỊ",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        455,
+        523
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-8b7899ff5cdce273a89b",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        525,
+        598
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f214bdb3c2843d76ae81",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        600,
+        766
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-19dbc3e19535a6d4212b",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        768,
+        930
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-b453f10c9cbe4ae6cce1",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 04/2015/NĐ-CP ngày 09/01/2015 của Chính phủ về thực hiện dân chủ trong hoạt động của cơ quan hành chính nhà nước và đơn vị sự nghiệp công lập;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        932,
+        968
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-bf63b9e14d563204d81d",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Giám đốc Sở Nội vụ.",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        970,
+        981
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3889c03d54ae6abb5c13",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        983,
+        1213
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-58700cae9fc77cb8957a",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Điều 1. Bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18 tháng 7 năm 2012 của Ủy ban nhân dân tỉnh Quảng Trị Ban hành Quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị.",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": "Bãi bỏ Quyết định số 10/2012/QĐ-UBND ngày 18 tháng 7 năm 2012 của Ủy ban nhân dân tỉnh Quảng Trị Ban hành Quy định tạm thời về thực hiện dân chủ trong hoạt động của cơ quan xã, phường, thị trấn trên địa bàn tỉnh Quảng Trị."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1215,
+        1452
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-c8ecf7c2d448b98f3c49",
+      "order": 12,
+      "parent_id": "legal-58700cae9fc77cb8957a",
+      "raw_text": "Lý do: Các căn cứ pháp lý ban hành Quyết định đã hết hiệu lực thi hành và Chính phủ đã ban hành Nghị định số 04/2015/NĐ-CP ngày 09/01/2015 về thực hiện dân chủ trong hoạt động của cơ quan hành chính nhà nước và đơn vị sự nghiệp công lập.",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1454,
+        1530
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-c3a8c91d18b03d5a2b2c",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Điều 2. Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 10 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 10 năm 2018."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1532,
+        1807
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-d03cbae74db8e90917e6",
+      "order": 14,
+      "parent_id": "legal-c3a8c91d18b03d5a2b2c",
+      "raw_text": "Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Nội vụ, Thủ trưởng các cơ quan chuyên môn, cơ quan thuộc Ủy ban nhân dân tỉnh, Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố và Chủ tịch Ủy ban nhân dân xã, phường, thị trấn chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1809,
+        1878
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-08138cbd1288ca5f2fbb",
+      "order": 15,
+      "parent_id": "legal-c3a8c91d18b03d5a2b2c",
+      "raw_text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Đức Chính",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "006_0a9cfe962801c6ae",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "37762a1c8b3dc08e96de8adfd8e057a41c48847ba4d8367bd4765173bdb9f2fa"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

@@ -1,0 +1,2134 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        235
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[1]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG ------------------------ Số: 36 /2018/QĐ-UBND"
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "CỘNG HOÀ XÃ HỘI CHÚ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ------------------------------------- Hải Phòng, ngày 11 tháng 12 năm 2018"
+            }
+          ],
+          "row_index": 0
+        }
+      ],
+      "text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG ------------------------ Số: 36 /2018/QĐ-UBND | CỘNG HOÀ XÃ HỘI CHÚ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ------------------------------------- Hải Phòng, ngày 11 tháng 12 năm 2018"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        237,
+        247
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        249,
+        387
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        389,
+        410
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "---------------------"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        412,
+        447
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[4]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        449,
+        1278
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015; Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015; Cân cử Luật Viễn thông ngày 23 tháng 11 năm 2009; Căn cứ Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng: Căn cứ Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng; Theo đề nghị của Giám đốc Sở Thông tin và Truyền thông tại Tờ trình số 59/TTr-STTTT ngày 02 tháng 11 năm 2018 và Công văn số 1924/STTTT-BCVT ngày 27 tháng 11 năm 2018, của Sở Tư pháp tại Bảo cáo thẩm định số 71/BCTĐ-STP ngày 02 tháng 11 năm 2018."
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        1280,
+        1291
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[6]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        1293,
+        1319
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[7]",
+      "table_rows": null,
+      "text": "Điều 1. Phạm vi điều chỉnh"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        1321,
+        1478
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "1. Quyết định này quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện từ công cộng trên địa bàn thành phố Hải Phòng."
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        1480,
+        2145
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "2. Những quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố không quy định tại Quyết định này thì thực hiện theo quy định tại Luật Viễn thông năm 2009, Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 72/2013/NĐ-CP) và Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 27/2018/NĐ-CP)."
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        2147,
+        2172
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Điều 2. Đối tượng áp dụng"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        2174,
+        2585
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Quyết định này áp dụng đối với chủ điểm truy nhập Internet công cộng, chủ điểm cung cấp dịch vụ trò chơi điện tử công cộng, doanh nghiệp cung cấp dịch vụ Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện từ công cộng (sau đây gọi tắt là doanh nghiệp cung cấp dịch vụ Internet); các sở, ngành liên quan; Ủy ban nhân dân các quận, huyện, và các tổ chức, cá nhân có liên quan."
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        2587,
+        2671
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Điều 3. Quyền và nghĩa vụ của đại lý Internet, chủ điểm truy nhập Internet công cộng"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        2673,
+        2780
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "1. Đại lý Internet có quyền và nghĩa vụ được quy định tại Điểm a Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP."
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        2782,
+        2928
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "2. Chủ điểm truy nhập Internet công cộng của doanh nghiệp có quyền và nghĩa vụ được quy định tại Điểm b Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP."
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        2930,
+        3059
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "3. Đại lý Internet không cung cấp dịch vụ trò chơi điện tử công cộng: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau."
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        3061,
+        3198
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "4. Điểm truy nhập Internet công cộng không cung cấp dịch vụ trò chơi điện tử: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau."
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        3200,
+        3464
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "5. Chủ điểm truy nhập Internet công cộng tại khách sạn, nhà hàng, săn bay, bến tảu, bến xe, quán cà phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet có thu cước có quyền và nghĩa vụ được quy định tại Khoản 3 Điều 9 Nghị định số 72/2013/NĐ-CP."
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        3466,
+        3731
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "6. Chủ điểm truy nhập Internet công cộng lại khách s sạn, nhà hàng, sân bay, bến tàu, bến xe, quân cả phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet không thu cước có quyền và nghĩa vụ được quy định Khoản 4 Điều 9 Nghị định số 72/2013/NĐ-CP."
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        3733,
+        3852
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "7. Chủ điểm truy nhập Internet công cộng phải niêm yết công khai giá cước dịch vụ và thời gian hoạt động theo quy định."
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        3854,
+        3922
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "Điều 4. Quyền và nghĩa vụ của doanh nghiệp cung cấp dịch vụ Internet"
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        3924,
+        4120
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "Ngoài việc tuân thủ các quy định tại Khoản 1 Điều 14; Điều 26 Luật Viễn thông và Điều 7, Điều 44 Nghị định số 72/2013/NĐ-CP các doanh nghiệp cung cấp dịch vụ Internet có quyền và nghĩa vụ như sau:"
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        4122,
+        4330
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "1. Cung cấp đầy đủ thông tin về dịch vụ truy nhập Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng khi thực hiện việc ký hợp đồng cung cấp dịch vụ Internet."
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        4332,
+        4616
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "2. Hằng năm tổ chức tuyên truyền, phổ biến các quy định của pháp luật về Internet và đào tạo, tập huấn nghiệp vụ cho các chủ điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng do doanh nghiệp ký hợp đồng cung cấp dịch vụ Internet ít nhất 01 (một) lần."
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        4618,
+        5138
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "3. Thực hiện việc quản lý, kiểm tra các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng của doanh nghiệp và của các tổ chức, cá nhân đã ký hợp đồng sử dụng dịch vụ Internet với doanh nghiệp trên địa bàn thành phố; định kỳ hàng năm (trước ngày 05 tháng 12 hàng năm) báo cáo tình hình hoạt động của điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố về Sở Thông tin và Truyền thông để tổng hợp báo cáo Ủy ban nhân dân thành phố."
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        5140,
+        5374
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "4. Phối hợp cung cấp các cơ sở dữ liệu để phục vụ cho công tác thanh tra, kiểm tra và tạo điều kiện thuận lợi để các ngành chức năng, các cấp chính quyền thực hiện công tác thanh tra, kiểm tra về quản lý dịch vụ Internet trên địa bàn."
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        5376,
+        5496
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "Điều 5. Áp dụng điều kiện về diện tích phòng máy, quyền và nghĩa vụ của điểm cung cấp dịch vụ trò chơi điện tử công cộng"
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        5498,
+        5829
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "1. Áp dụng điều kiện về diện tích phòng máy của điểm cung cấp dịch vụ trò chơi điện tử công cộng theo quy định tại điểm d Khoản 2 Điều 35 Nghị định số 72/2013/NĐ-CP được sửa đổi tại Khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP như sau: tổng diện tích các phòng máy của điểm cung cấp dịch vụ trò chơi điện từ công cộng tối thiểu 50m²,"
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        5831,
+        6003
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "2. Điểm cung cấp dịch vụ trò chơi điện tử công cộng có quyền và nghĩa vụ được quy định tại Điều 36 Nghị định số 72/2013/NĐ-CP và Khoản 41 Điều 1 Nghị định số 27/2018/NĐ-CP."
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        6005,
+        6157
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[29]",
+      "table_rows": null,
+      "text": "Điều 6. Cơ quan cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng"
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        6159,
+        6429
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[30]",
+      "table_rows": null,
+      "text": "1. Ủy ban nhân dân các quận, huyện thực hiện chức năng Cơ quan cấp Giấy chứng nhận đủ điều kiện để chủ trì việc cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn quản lý."
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        6431,
+        6758
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[31]",
+      "table_rows": null,
+      "text": "2. Phòng Văn hóa và Thông tin thuộc Ủy ban nhân dân quận, huyện có trách nhiệm thẩm định hồ sơ, kiểm tra thực tế và trình Chủ tịch Ủy ban nhân dân quận, huyện phê duyệt cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản quản lý."
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        6760,
+        6812
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[32]",
+      "table_rows": null,
+      "text": "Điều 7. Trách nhiệm của Sở Thông tin và Truyền thông"
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        6814,
+        7224
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[33]",
+      "table_rows": null,
+      "text": "1. Là cơ quan chuyên môn giúp Ủy ban nhân dân thành phố thực hiện công tác quản lý Nhà nước về quản lý, cung cấp, sử dụng dịch vụ Internet trên địa bàn thành phố; có nhiệm vụ làm đầu mối phối hợp với các sở, ngành, Ủy ban nhân dân các quận, huyện và các cơ quan chức năng có liên quan trong công tác quản lý hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng."
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        7226,
+        7517
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[34]",
+      "table_rows": null,
+      "text": "2. Thực hiện trách nhiệm quy định tại mục ở điểm 4 khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP. Hướng dẫn cơ quan chuyên môn của các quận, huyện về công tác quản lý, phối hợp quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn phụ trách."
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        7519,
+        7569
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[35]",
+      "table_rows": null,
+      "text": "Điều 8. Trách nhiệm của các Sở, ngành có liên quan"
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        7571,
+        7591
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[36]",
+      "table_rows": null,
+      "text": "1. Công an thành phố"
+    },
+    {
+      "block_index": 37,
+      "canonical_text_span": [
+        7593,
+        7786
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[37]",
+      "table_rows": null,
+      "text": "a) Chủ trì, phối hợp với Sở Thông tin và Truyền thông và các cơ quan chức năng đảm bảo an toàn đường truyền, an ninh thông tin trong hoạt động Internet trên địa bàn theo quy định của pháp luật."
+    },
+    {
+      "block_index": 38,
+      "canonical_text_span": [
+        7788,
+        8190
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[38]",
+      "table_rows": null,
+      "text": "b) Chỉ đạo, hướng dẫn các đơn vị nghiệp vụ, công an quận, huyện hướng dẫn, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng chấp hành các quy định về bảo đảm an ninh, trật tự. Chủ động tham gia phối hợp với các đơn vị liên quan trong thanh tra, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng."
+    },
+    {
+      "block_index": 39,
+      "canonical_text_span": [
+        8192,
+        8414
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[39]",
+      "table_rows": null,
+      "text": "c) Phối hợp với Sở Thông tin và Truyền thông, Ủy ban nhân dân quận, huyện trong công tác thanh tra, kiểm tra các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố."
+    },
+    {
+      "block_index": 40,
+      "canonical_text_span": [
+        8416,
+        8711
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[40]",
+      "table_rows": null,
+      "text": "d) Phát hiện, xử lý các tổ chức, cá nhân (Việt Nam và nước ngoài) lợi dụng mạng Internet để tổ chức đánh bạc, lấy cấp thông tin cá nhân; trộm cắp qua tái khoản; truyền bá các tài liệu có nội dung phản động, đồi trụy; các trò chơi có tính khiêu dâm, bạo lực và các hành vi vi phạm pháp luật khác."
+    },
+    {
+      "block_index": 41,
+      "canonical_text_span": [
+        8713,
+        8969
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[41]",
+      "table_rows": null,
+      "text": "đ) Chủ trì, phối hợp các Sở, ngành có liên quan hướng dẫn, kiểm tra việc thực hiện các quy định của pháp luật về phòng cháy, chữa cháy tại các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố."
+    },
+    {
+      "block_index": 42,
+      "canonical_text_span": [
+        8971,
+        8995
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[42]",
+      "table_rows": null,
+      "text": "2. Sở Kế hoạch và Đầu tư"
+    },
+    {
+      "block_index": 43,
+      "canonical_text_span": [
+        8997,
+        9212
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[43]",
+      "table_rows": null,
+      "text": "a) Hướng dẫn thủ tục, cấp và thu hồi Giấy chứng nhận đăng ký kinh doanh cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền."
+    },
+    {
+      "block_index": 44,
+      "canonical_text_span": [
+        9214,
+        9487
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[44]",
+      "table_rows": null,
+      "text": "b) Chủ trì, phối hợp với các ngành chức năng, Ủy ban nhân dân quận, huyện trong việc thu hồi Giấy chứng nhận đăng ký doanh nghiệp cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền."
+    },
+    {
+      "block_index": 45,
+      "canonical_text_span": [
+        9489,
+        9514
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[45]",
+      "table_rows": null,
+      "text": "3. Sở Giáo dục và Đào tạo"
+    },
+    {
+      "block_index": 46,
+      "canonical_text_span": [
+        9516,
+        9862
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[46]",
+      "table_rows": null,
+      "text": "a) Chủ trì, phối hợp với các Sở, ban, ngành liên quan tổ chức tuyên truyền, tập huấn, hướng dẫn pháp luật về truy nhập Internet và trò chơi điện tử cho học sinh, sinh viên; hướng dẫn, tạo điều kiện, định hướng cho học sinh, sinh viên sử dụng dịch vụ Internet vào các hoạt động có ích, thiết thực trong học tập, cuộc sống của bản thân và gia đình."
+    },
+    {
+      "block_index": 47,
+      "canonical_text_span": [
+        9864,
+        10041
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[47]",
+      "table_rows": null,
+      "text": "b) Triển khai các biện pháp cảnh bảo, giám sát học sinh, sinh viên để tránh khỏi các tác động tiêu cực của nội dung thông tin, ứng dụng có hại trên Internet và trò chơi điện tử."
+    },
+    {
+      "block_index": 48,
+      "canonical_text_span": [
+        10043,
+        10058
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[48]",
+      "table_rows": null,
+      "text": "4. Sở Tài chính"
+    },
+    {
+      "block_index": 49,
+      "canonical_text_span": [
+        10060,
+        10350
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[49]",
+      "table_rows": null,
+      "text": "Chủ trì, phối hợp các sở, ngành có liên quan tham mưu trình Ủy ban nhân dân thành phố bố trí kinh phí ngân sách địa phương thực hiện công tác quản lý Nhà nước đối với điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo quy định."
+    },
+    {
+      "block_index": 50,
+      "canonical_text_span": [
+        10352,
+        10403
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[50]",
+      "table_rows": null,
+      "text": "Điều 9. Trách nhiệm của Ủy ban nhân dân quận, huyện"
+    },
+    {
+      "block_index": 51,
+      "canonical_text_span": [
+        10405,
+        10580
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[51]",
+      "table_rows": null,
+      "text": "1. Chịu trách nhiệm quản lý Nhà nước về hoạt động của các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng tại địa phương theo thẩm quyền."
+    },
+    {
+      "block_index": 52,
+      "canonical_text_span": [
+        10582,
+        11098
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[52]",
+      "table_rows": null,
+      "text": "2. Công khai trên Cổng Thông tin điện tử của quận, huyện danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản được cấp và bị thu bồi Giấy chứng nhận đủ điều kiện điểm cung cấp dịch vụ trò chơi điện tử công cộng. Định kỳ 6 tháng (vào ngày 05 tháng 6 và ngày 05 tháng 12 hàng năm) tổ chức rà soát, cập nhật mới danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên Cổng Thông tin điện tử của quận, huyện"
+    },
+    {
+      "block_index": 53,
+      "canonical_text_span": [
+        11100,
+        11304
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[53]",
+      "table_rows": null,
+      "text": "3. Tổ chức kiểm tra, phát hiện và xử lý các hành vi vi phạm trong hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tửcông cộng trên địa bàn theo quy định hiện hành."
+    },
+    {
+      "block_index": 54,
+      "canonical_text_span": [
+        11306,
+        11521
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[54]",
+      "table_rows": null,
+      "text": "4. Tổ chức tuyên truyền, phổ biến các quy định của Nhà nước trong quản lý, cung cấp, sử dụng dịch vụ Internet, dịch vụ trò chơi điện tử công cộng và Quyết định này đến các tổ chức, cá nhân và người dân trên địa bàn."
+    },
+    {
+      "block_index": 55,
+      "canonical_text_span": [
+        11523,
+        11810
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[55]",
+      "table_rows": null,
+      "text": "5. Định kỳ cuối năm (vào ngày 05 tháng 12 hàng năm) báo cáo Ủy ban nhân dân thành phố (qua Sở Thông tin và Truyền thông) các nội dung theo Mẫu số 14 tại Phụ lục I ban hành kèm theo Nghị định số 27/2018/NĐ-CP để Sở Thông tin và Truyền thông tổng hợp, báo cáo Bộ Thông tin và Truyền thông."
+    },
+    {
+      "block_index": 56,
+      "canonical_text_span": [
+        11812,
+        11886
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[56]",
+      "table_rows": null,
+      "text": "Điều 10. Các tổ chức chính trị xã hội, tổ chức đoàn thể phối hợp thực hiện"
+    },
+    {
+      "block_index": 57,
+      "canonical_text_span": [
+        11888,
+        12112
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[57]",
+      "table_rows": null,
+      "text": "1. Chỉ đạo các cấp hội vận động hội viên, đoàn viên thanh niên, phụ nữ, công đoàn gương mẫu thực hiện tốt các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sử dụng dịch vụ truy nhập Internet, trò chơi điện tử."
+    },
+    {
+      "block_index": 58,
+      "canonical_text_span": [
+        12114,
+        12387
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[58]",
+      "table_rows": null,
+      "text": "2. Đoàn Thanh niên Cộng sản Hồ Chí Minh, Hội Liên hiệp Phụ nữ và Tổ chức Công đoàn các cấp tăng cường công tác quản lý đoàn viên, hội viên thực hiện nghiêm các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sửdụng dịch vụ truy nhập Internet, trò chơi điện tử."
+    },
+    {
+      "block_index": 59,
+      "canonical_text_span": [
+        12389,
+        12700
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[59]",
+      "table_rows": null,
+      "text": "3. Phối hợp với các sở, ban, ngành, nhà trường và hội phụ huynh học sinh ở địa phương trong công tác tuyên truyền giáo dục, quản lý ngăn chận học sinh, sinh viên sử dụng dịch vụ truy nhập Internet, trò chơi điện tử trái quy định của pháp luật ảnh hưởng đến học tập, đạo đức, lối sống và gây ra hậu quả tiêu cực."
+    },
+    {
+      "block_index": 60,
+      "canonical_text_span": [
+        12702,
+        12730
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[60]",
+      "table_rows": null,
+      "text": "Điều 11. Điều khoản thi hành"
+    },
+    {
+      "block_index": 61,
+      "canonical_text_span": [
+        12732,
+        13013
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[61]",
+      "table_rows": null,
+      "text": "1. Quyết định này có hiệu lực kể từ ngày 20/12/2018 và thay thế Quyết định số 2539/2014/QĐ-UBND ngày 18/11/2014 của Ủy ban nhân dân thành phố quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng."
+    },
+    {
+      "block_index": 62,
+      "canonical_text_span": [
+        13015,
+        13328
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[62]",
+      "table_rows": null,
+      "text": "2. Chánh Văn phòng Ủy ban nhân dân thành phố; Giám đốc các Sở: Thông tin và Truyền thông, Giáo dục và Đào tạo, Công an thành phố, Kế hoạch và Đầu tư, Tài chính; Chủ tịch Ủy ban nhân dân các quận, huyện; Thủ trưởng các Sở, ban, ngành, tổ chức và các cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "block_index": 63,
+      "canonical_text_span": [
+        13330,
+        13398
+      ],
+      "kind": "table",
+      "source_dom_path": "html[1]/body[1]/table[2]",
+      "table_rows": [
+        {
+          "cells": [
+            {
+              "colspan": 1,
+              "column_index": 0,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": ""
+            },
+            {
+              "colspan": 1,
+              "column_index": 1,
+              "is_header": false,
+              "row_index": 0,
+              "rowspan": 1,
+              "text": "TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Văn Tùng"
+            }
+          ],
+          "row_index": 0
+        }
+      ],
+      "text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Văn Tùng"
+    }
+  ],
+  "canonical_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG ------------------------ Số: 36 /2018/QĐ-UBND | CỘNG HOÀ XÃ HỘI CHÚ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ------------------------------------- Hải Phòng, ngày 11 tháng 12 năm 2018\n\nQUYẾT ĐỊNH\n\nQuy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng\n\n---------------------\n\nỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG\n\nCăn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015; Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015; Cân cử Luật Viễn thông ngày 23 tháng 11 năm 2009; Căn cứ Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng: Căn cứ Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng; Theo đề nghị của Giám đốc Sở Thông tin và Truyền thông tại Tờ trình số 59/TTr-STTTT ngày 02 tháng 11 năm 2018 và Công văn số 1924/STTTT-BCVT ngày 27 tháng 11 năm 2018, của Sở Tư pháp tại Bảo cáo thẩm định số 71/BCTĐ-STP ngày 02 tháng 11 năm 2018.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Phạm vi điều chỉnh\n\n1. Quyết định này quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện từ công cộng trên địa bàn thành phố Hải Phòng.\n\n2. Những quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố không quy định tại Quyết định này thì thực hiện theo quy định tại Luật Viễn thông năm 2009, Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 72/2013/NĐ-CP) và Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 27/2018/NĐ-CP).\n\nĐiều 2. Đối tượng áp dụng\n\nQuyết định này áp dụng đối với chủ điểm truy nhập Internet công cộng, chủ điểm cung cấp dịch vụ trò chơi điện tử công cộng, doanh nghiệp cung cấp dịch vụ Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện từ công cộng (sau đây gọi tắt là doanh nghiệp cung cấp dịch vụ Internet); các sở, ngành liên quan; Ủy ban nhân dân các quận, huyện, và các tổ chức, cá nhân có liên quan.\n\nĐiều 3. Quyền và nghĩa vụ của đại lý Internet, chủ điểm truy nhập Internet công cộng\n\n1. Đại lý Internet có quyền và nghĩa vụ được quy định tại Điểm a Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP.\n\n2. Chủ điểm truy nhập Internet công cộng của doanh nghiệp có quyền và nghĩa vụ được quy định tại Điểm b Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP.\n\n3. Đại lý Internet không cung cấp dịch vụ trò chơi điện tử công cộng: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau.\n\n4. Điểm truy nhập Internet công cộng không cung cấp dịch vụ trò chơi điện tử: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau.\n\n5. Chủ điểm truy nhập Internet công cộng tại khách sạn, nhà hàng, săn bay, bến tảu, bến xe, quán cà phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet có thu cước có quyền và nghĩa vụ được quy định tại Khoản 3 Điều 9 Nghị định số 72/2013/NĐ-CP.\n\n6. Chủ điểm truy nhập Internet công cộng lại khách s sạn, nhà hàng, sân bay, bến tàu, bến xe, quân cả phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet không thu cước có quyền và nghĩa vụ được quy định Khoản 4 Điều 9 Nghị định số 72/2013/NĐ-CP.\n\n7. Chủ điểm truy nhập Internet công cộng phải niêm yết công khai giá cước dịch vụ và thời gian hoạt động theo quy định.\n\nĐiều 4. Quyền và nghĩa vụ của doanh nghiệp cung cấp dịch vụ Internet\n\nNgoài việc tuân thủ các quy định tại Khoản 1 Điều 14; Điều 26 Luật Viễn thông và Điều 7, Điều 44 Nghị định số 72/2013/NĐ-CP các doanh nghiệp cung cấp dịch vụ Internet có quyền và nghĩa vụ như sau:\n\n1. Cung cấp đầy đủ thông tin về dịch vụ truy nhập Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng khi thực hiện việc ký hợp đồng cung cấp dịch vụ Internet.\n\n2. Hằng năm tổ chức tuyên truyền, phổ biến các quy định của pháp luật về Internet và đào tạo, tập huấn nghiệp vụ cho các chủ điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng do doanh nghiệp ký hợp đồng cung cấp dịch vụ Internet ít nhất 01 (một) lần.\n\n3. Thực hiện việc quản lý, kiểm tra các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng của doanh nghiệp và của các tổ chức, cá nhân đã ký hợp đồng sử dụng dịch vụ Internet với doanh nghiệp trên địa bàn thành phố; định kỳ hàng năm (trước ngày 05 tháng 12 hàng năm) báo cáo tình hình hoạt động của điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố về Sở Thông tin và Truyền thông để tổng hợp báo cáo Ủy ban nhân dân thành phố.\n\n4. Phối hợp cung cấp các cơ sở dữ liệu để phục vụ cho công tác thanh tra, kiểm tra và tạo điều kiện thuận lợi để các ngành chức năng, các cấp chính quyền thực hiện công tác thanh tra, kiểm tra về quản lý dịch vụ Internet trên địa bàn.\n\nĐiều 5. Áp dụng điều kiện về diện tích phòng máy, quyền và nghĩa vụ của điểm cung cấp dịch vụ trò chơi điện tử công cộng\n\n1. Áp dụng điều kiện về diện tích phòng máy của điểm cung cấp dịch vụ trò chơi điện tử công cộng theo quy định tại điểm d Khoản 2 Điều 35 Nghị định số 72/2013/NĐ-CP được sửa đổi tại Khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP như sau: tổng diện tích các phòng máy của điểm cung cấp dịch vụ trò chơi điện từ công cộng tối thiểu 50m²,\n\n2. Điểm cung cấp dịch vụ trò chơi điện tử công cộng có quyền và nghĩa vụ được quy định tại Điều 36 Nghị định số 72/2013/NĐ-CP và Khoản 41 Điều 1 Nghị định số 27/2018/NĐ-CP.\n\nĐiều 6. Cơ quan cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng\n\n1. Ủy ban nhân dân các quận, huyện thực hiện chức năng Cơ quan cấp Giấy chứng nhận đủ điều kiện để chủ trì việc cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn quản lý.\n\n2. Phòng Văn hóa và Thông tin thuộc Ủy ban nhân dân quận, huyện có trách nhiệm thẩm định hồ sơ, kiểm tra thực tế và trình Chủ tịch Ủy ban nhân dân quận, huyện phê duyệt cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản quản lý.\n\nĐiều 7. Trách nhiệm của Sở Thông tin và Truyền thông\n\n1. Là cơ quan chuyên môn giúp Ủy ban nhân dân thành phố thực hiện công tác quản lý Nhà nước về quản lý, cung cấp, sử dụng dịch vụ Internet trên địa bàn thành phố; có nhiệm vụ làm đầu mối phối hợp với các sở, ngành, Ủy ban nhân dân các quận, huyện và các cơ quan chức năng có liên quan trong công tác quản lý hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng.\n\n2. Thực hiện trách nhiệm quy định tại mục ở điểm 4 khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP. Hướng dẫn cơ quan chuyên môn của các quận, huyện về công tác quản lý, phối hợp quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn phụ trách.\n\nĐiều 8. Trách nhiệm của các Sở, ngành có liên quan\n\n1. Công an thành phố\n\na) Chủ trì, phối hợp với Sở Thông tin và Truyền thông và các cơ quan chức năng đảm bảo an toàn đường truyền, an ninh thông tin trong hoạt động Internet trên địa bàn theo quy định của pháp luật.\n\nb) Chỉ đạo, hướng dẫn các đơn vị nghiệp vụ, công an quận, huyện hướng dẫn, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng chấp hành các quy định về bảo đảm an ninh, trật tự. Chủ động tham gia phối hợp với các đơn vị liên quan trong thanh tra, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng.\n\nc) Phối hợp với Sở Thông tin và Truyền thông, Ủy ban nhân dân quận, huyện trong công tác thanh tra, kiểm tra các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố.\n\nd) Phát hiện, xử lý các tổ chức, cá nhân (Việt Nam và nước ngoài) lợi dụng mạng Internet để tổ chức đánh bạc, lấy cấp thông tin cá nhân; trộm cắp qua tái khoản; truyền bá các tài liệu có nội dung phản động, đồi trụy; các trò chơi có tính khiêu dâm, bạo lực và các hành vi vi phạm pháp luật khác.\n\nđ) Chủ trì, phối hợp các Sở, ngành có liên quan hướng dẫn, kiểm tra việc thực hiện các quy định của pháp luật về phòng cháy, chữa cháy tại các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố.\n\n2. Sở Kế hoạch và Đầu tư\n\na) Hướng dẫn thủ tục, cấp và thu hồi Giấy chứng nhận đăng ký kinh doanh cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền.\n\nb) Chủ trì, phối hợp với các ngành chức năng, Ủy ban nhân dân quận, huyện trong việc thu hồi Giấy chứng nhận đăng ký doanh nghiệp cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền.\n\n3. Sở Giáo dục và Đào tạo\n\na) Chủ trì, phối hợp với các Sở, ban, ngành liên quan tổ chức tuyên truyền, tập huấn, hướng dẫn pháp luật về truy nhập Internet và trò chơi điện tử cho học sinh, sinh viên; hướng dẫn, tạo điều kiện, định hướng cho học sinh, sinh viên sử dụng dịch vụ Internet vào các hoạt động có ích, thiết thực trong học tập, cuộc sống của bản thân và gia đình.\n\nb) Triển khai các biện pháp cảnh bảo, giám sát học sinh, sinh viên để tránh khỏi các tác động tiêu cực của nội dung thông tin, ứng dụng có hại trên Internet và trò chơi điện tử.\n\n4. Sở Tài chính\n\nChủ trì, phối hợp các sở, ngành có liên quan tham mưu trình Ủy ban nhân dân thành phố bố trí kinh phí ngân sách địa phương thực hiện công tác quản lý Nhà nước đối với điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo quy định.\n\nĐiều 9. Trách nhiệm của Ủy ban nhân dân quận, huyện\n\n1. Chịu trách nhiệm quản lý Nhà nước về hoạt động của các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng tại địa phương theo thẩm quyền.\n\n2. Công khai trên Cổng Thông tin điện tử của quận, huyện danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản được cấp và bị thu bồi Giấy chứng nhận đủ điều kiện điểm cung cấp dịch vụ trò chơi điện tử công cộng. Định kỳ 6 tháng (vào ngày 05 tháng 6 và ngày 05 tháng 12 hàng năm) tổ chức rà soát, cập nhật mới danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên Cổng Thông tin điện tử của quận, huyện\n\n3. Tổ chức kiểm tra, phát hiện và xử lý các hành vi vi phạm trong hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tửcông cộng trên địa bàn theo quy định hiện hành.\n\n4. Tổ chức tuyên truyền, phổ biến các quy định của Nhà nước trong quản lý, cung cấp, sử dụng dịch vụ Internet, dịch vụ trò chơi điện tử công cộng và Quyết định này đến các tổ chức, cá nhân và người dân trên địa bàn.\n\n5. Định kỳ cuối năm (vào ngày 05 tháng 12 hàng năm) báo cáo Ủy ban nhân dân thành phố (qua Sở Thông tin và Truyền thông) các nội dung theo Mẫu số 14 tại Phụ lục I ban hành kèm theo Nghị định số 27/2018/NĐ-CP để Sở Thông tin và Truyền thông tổng hợp, báo cáo Bộ Thông tin và Truyền thông.\n\nĐiều 10. Các tổ chức chính trị xã hội, tổ chức đoàn thể phối hợp thực hiện\n\n1. Chỉ đạo các cấp hội vận động hội viên, đoàn viên thanh niên, phụ nữ, công đoàn gương mẫu thực hiện tốt các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sử dụng dịch vụ truy nhập Internet, trò chơi điện tử.\n\n2. Đoàn Thanh niên Cộng sản Hồ Chí Minh, Hội Liên hiệp Phụ nữ và Tổ chức Công đoàn các cấp tăng cường công tác quản lý đoàn viên, hội viên thực hiện nghiêm các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sửdụng dịch vụ truy nhập Internet, trò chơi điện tử.\n\n3. Phối hợp với các sở, ban, ngành, nhà trường và hội phụ huynh học sinh ở địa phương trong công tác tuyên truyền giáo dục, quản lý ngăn chận học sinh, sinh viên sử dụng dịch vụ truy nhập Internet, trò chơi điện tử trái quy định của pháp luật ảnh hưởng đến học tập, đạo đức, lối sống và gây ra hậu quả tiêu cực.\n\nĐiều 11. Điều khoản thi hành\n\n1. Quyết định này có hiệu lực kể từ ngày 20/12/2018 và thay thế Quyết định số 2539/2014/QĐ-UBND ngày 18/11/2014 của Ủy ban nhân dân thành phố quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng.\n\n2. Chánh Văn phòng Ủy ban nhân dân thành phố; Giám đốc các Sở: Thông tin và Truyền thông, Giáo dục và Đào tạo, Công an thành phố, Kế hoạch và Đầu tư, Tài chính; Chủ tịch Ủy ban nhân dân các quận, huyện; Thủ trưởng các Sở, ban, ngành, tổ chức và các cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.\n\n[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Văn Tùng",
+  "canonical_text_sha256": "c38306be3a6db8e728104b2fffa90f3590ce67eb96800e1a19285187ca27ccd2",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "127c3f88c5c7812e51da637d50891c4261b7beaebe04f757c286e00773dbd900",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [
+    {
+      "block_index": 0,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    },
+    {
+      "block_index": 63,
+      "code": "table_parse_uncertain",
+      "message": "Table structure is retained and requires review.",
+      "node_id": null,
+      "severity": "warning"
+    }
+  ],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        235
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-748e4ff7e062736a258d",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG ------------------------ Số: 36 /2018/QĐ-UBND | CỘNG HOÀ XÃ HỘI CHÚ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc ------------------------------------- Hải Phòng, ngày 11 tháng 12 năm 2018",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        237,
+        247
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-9ce620db00ae6d0ab016",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        249,
+        387
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-99ab8afc60293f3514cb",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "Quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        389,
+        410
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-363fbb555cbe85c6e055",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "---------------------",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        412,
+        447
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-055169c120cc21206e45",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        449,
+        1278
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-ee2125c8339bac032838",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015; Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015; Cân cử Luật Viễn thông ngày 23 tháng 11 năm 2009; Căn cứ Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng: Căn cứ Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng; Theo đề nghị của Giám đốc Sở Thông tin và Truyền thông tại Tờ trình số 59/TTr-STTTT ngày 02 tháng 11 năm 2018 và Công văn số 1924/STTTT-BCVT ngày 27 tháng 11 năm 2018, của Sở Tư pháp tại Bảo cáo thẩm định số 71/BCTĐ-STP ngày 02 tháng 11 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1280,
+        1291
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-c23b216fb3ade6826bc0",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1293,
+        1319
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-0b8657f39ad3d49d9e5a",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Điều 1. Phạm vi điều chỉnh",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": "Phạm vi điều chỉnh"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1321,
+        1478
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-a787d7726c8b00148541",
+      "order": 8,
+      "parent_id": "legal-0b8657f39ad3d49d9e5a",
+      "raw_text": "1. Quyết định này quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện từ công cộng trên địa bàn thành phố Hải Phòng.",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": "Quyết định này quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện từ công cộng trên địa bàn thành phố Hải Phòng."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1480,
+        2145
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-79756bb9659cac386be2",
+      "order": 9,
+      "parent_id": "legal-0b8657f39ad3d49d9e5a",
+      "raw_text": "2. Những quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố không quy định tại Quyết định này thì thực hiện theo quy định tại Luật Viễn thông năm 2009, Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 72/2013/NĐ-CP) và Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 27/2018/NĐ-CP).",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": "Những quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố không quy định tại Quyết định này thì thực hiện theo quy định tại Luật Viễn thông năm 2009, Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 72/2013/NĐ-CP) và Nghị định số 27/2018/NĐ-CP ngày 01 tháng 3 năm 2018 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 72/2013/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ về quản lý, cung cấp, sử dụng dịch vụ Internet và thông tin trên mạng (Nghị định số 27/2018/NĐ-CP)."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2147,
+        2172
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-7572d34f002bcd583718",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Điều 2. Đối tượng áp dụng",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": "Đối tượng áp dụng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2174,
+        2585
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-872282ec8b39b9a02603",
+      "order": 11,
+      "parent_id": "legal-7572d34f002bcd583718",
+      "raw_text": "Quyết định này áp dụng đối với chủ điểm truy nhập Internet công cộng, chủ điểm cung cấp dịch vụ trò chơi điện tử công cộng, doanh nghiệp cung cấp dịch vụ Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện từ công cộng (sau đây gọi tắt là doanh nghiệp cung cấp dịch vụ Internet); các sở, ngành liên quan; Ủy ban nhân dân các quận, huyện, và các tổ chức, cá nhân có liên quan.",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2587,
+        2671
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-860e62cb4149ce8d37c4",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "Điều 3. Quyền và nghĩa vụ của đại lý Internet, chủ điểm truy nhập Internet công cộng",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": "Quyền và nghĩa vụ của đại lý Internet, chủ điểm truy nhập Internet công cộng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2673,
+        2780
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-611901d59ebaae79dc79",
+      "order": 13,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "1. Đại lý Internet có quyền và nghĩa vụ được quy định tại Điểm a Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP.",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Đại lý Internet có quyền và nghĩa vụ được quy định tại Điểm a Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2782,
+        2928
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-a67dbaf28f783041f801",
+      "order": 14,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "2. Chủ điểm truy nhập Internet công cộng của doanh nghiệp có quyền và nghĩa vụ được quy định tại Điểm b Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP.",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": "Chủ điểm truy nhập Internet công cộng của doanh nghiệp có quyền và nghĩa vụ được quy định tại Điểm b Khoản 2 Điều 1 Nghị định số 27/2018/NĐ-CP."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2930,
+        3059
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-04517da253d6a50b2318",
+      "order": 15,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "3. Đại lý Internet không cung cấp dịch vụ trò chơi điện tử công cộng: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau.",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": "Đại lý Internet không cung cấp dịch vụ trò chơi điện tử công cộng: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3061,
+        3198
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-afcad8f97b9792f71d51",
+      "order": 16,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "4. Điểm truy nhập Internet công cộng không cung cấp dịch vụ trò chơi điện tử: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau.",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": "Điểm truy nhập Internet công cộng không cung cấp dịch vụ trò chơi điện tử: không được hoạt động từ 22 giờ đêm đến 08 giờ sáng hôm sau."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3200,
+        3464
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "5",
+      "node_id": "legal-d46739ead8197f31332d",
+      "order": 17,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "5. Chủ điểm truy nhập Internet công cộng tại khách sạn, nhà hàng, săn bay, bến tảu, bến xe, quán cà phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet có thu cước có quyền và nghĩa vụ được quy định tại Khoản 3 Điều 9 Nghị định số 72/2013/NĐ-CP.",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Chủ điểm truy nhập Internet công cộng tại khách sạn, nhà hàng, săn bay, bến tảu, bến xe, quán cà phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet có thu cước có quyền và nghĩa vụ được quy định tại Khoản 3 Điều 9 Nghị định số 72/2013/NĐ-CP."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3466,
+        3731
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "6",
+      "node_id": "legal-bcd0b7ec761f0fe51db5",
+      "order": 18,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "6. Chủ điểm truy nhập Internet công cộng lại khách s sạn, nhà hàng, sân bay, bến tàu, bến xe, quân cả phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet không thu cước có quyền và nghĩa vụ được quy định Khoản 4 Điều 9 Nghị định số 72/2013/NĐ-CP.",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Chủ điểm truy nhập Internet công cộng lại khách s sạn, nhà hàng, sân bay, bến tàu, bến xe, quân cả phê và các điểm công cộng khác khi cung cấp dịch vụ truy nhập Internet không thu cước có quyền và nghĩa vụ được quy định Khoản 4 Điều 9 Nghị định số 72/2013/NĐ-CP."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3733,
+        3852
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "7",
+      "node_id": "legal-5adae0d2f15895d279c7",
+      "order": 19,
+      "parent_id": "legal-860e62cb4149ce8d37c4",
+      "raw_text": "7. Chủ điểm truy nhập Internet công cộng phải niêm yết công khai giá cước dịch vụ và thời gian hoạt động theo quy định.",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "Chủ điểm truy nhập Internet công cộng phải niêm yết công khai giá cước dịch vụ và thời gian hoạt động theo quy định."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3854,
+        3922
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "4",
+      "node_id": "legal-25872c84b0f2160f1f02",
+      "order": 20,
+      "parent_id": null,
+      "raw_text": "Điều 4. Quyền và nghĩa vụ của doanh nghiệp cung cấp dịch vụ Internet",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": "Quyền và nghĩa vụ của doanh nghiệp cung cấp dịch vụ Internet"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3924,
+        4120
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-faea484e8f03d1d07034",
+      "order": 21,
+      "parent_id": "legal-25872c84b0f2160f1f02",
+      "raw_text": "Ngoài việc tuân thủ các quy định tại Khoản 1 Điều 14; Điều 26 Luật Viễn thông và Điều 7, Điều 44 Nghị định số 72/2013/NĐ-CP các doanh nghiệp cung cấp dịch vụ Internet có quyền và nghĩa vụ như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4122,
+        4330
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-3dab542f1e4ebb36a084",
+      "order": 22,
+      "parent_id": "legal-25872c84b0f2160f1f02",
+      "raw_text": "1. Cung cấp đầy đủ thông tin về dịch vụ truy nhập Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng khi thực hiện việc ký hợp đồng cung cấp dịch vụ Internet.",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": "Cung cấp đầy đủ thông tin về dịch vụ truy nhập Internet cho các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng khi thực hiện việc ký hợp đồng cung cấp dịch vụ Internet."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4332,
+        4616
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-5bc4585cd04a2b42aff0",
+      "order": 23,
+      "parent_id": "legal-25872c84b0f2160f1f02",
+      "raw_text": "2. Hằng năm tổ chức tuyên truyền, phổ biến các quy định của pháp luật về Internet và đào tạo, tập huấn nghiệp vụ cho các chủ điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng do doanh nghiệp ký hợp đồng cung cấp dịch vụ Internet ít nhất 01 (một) lần.",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": "Hằng năm tổ chức tuyên truyền, phổ biến các quy định của pháp luật về Internet và đào tạo, tập huấn nghiệp vụ cho các chủ điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng do doanh nghiệp ký hợp đồng cung cấp dịch vụ Internet ít nhất 01 (một) lần."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4618,
+        5138
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-06d9b6e55bdca68b75af",
+      "order": 24,
+      "parent_id": "legal-25872c84b0f2160f1f02",
+      "raw_text": "3. Thực hiện việc quản lý, kiểm tra các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng của doanh nghiệp và của các tổ chức, cá nhân đã ký hợp đồng sử dụng dịch vụ Internet với doanh nghiệp trên địa bàn thành phố; định kỳ hàng năm (trước ngày 05 tháng 12 hàng năm) báo cáo tình hình hoạt động của điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố về Sở Thông tin và Truyền thông để tổng hợp báo cáo Ủy ban nhân dân thành phố.",
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "Thực hiện việc quản lý, kiểm tra các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng của doanh nghiệp và của các tổ chức, cá nhân đã ký hợp đồng sử dụng dịch vụ Internet với doanh nghiệp trên địa bàn thành phố; định kỳ hàng năm (trước ngày 05 tháng 12 hàng năm) báo cáo tình hình hoạt động của điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố về Sở Thông tin và Truyền thông để tổng hợp báo cáo Ủy ban nhân dân thành phố."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5140,
+        5374
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-a7558d1eb067fea371aa",
+      "order": 25,
+      "parent_id": "legal-25872c84b0f2160f1f02",
+      "raw_text": "4. Phối hợp cung cấp các cơ sở dữ liệu để phục vụ cho công tác thanh tra, kiểm tra và tạo điều kiện thuận lợi để các ngành chức năng, các cấp chính quyền thực hiện công tác thanh tra, kiểm tra về quản lý dịch vụ Internet trên địa bàn.",
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": "Phối hợp cung cấp các cơ sở dữ liệu để phục vụ cho công tác thanh tra, kiểm tra và tạo điều kiện thuận lợi để các ngành chức năng, các cấp chính quyền thực hiện công tác thanh tra, kiểm tra về quản lý dịch vụ Internet trên địa bàn."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5376,
+        5496
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "5",
+      "node_id": "legal-d915ef92fdd844db4c76",
+      "order": 26,
+      "parent_id": null,
+      "raw_text": "Điều 5. Áp dụng điều kiện về diện tích phòng máy, quyền và nghĩa vụ của điểm cung cấp dịch vụ trò chơi điện tử công cộng",
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": "Áp dụng điều kiện về diện tích phòng máy, quyền và nghĩa vụ của điểm cung cấp dịch vụ trò chơi điện tử công cộng"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Áp dụng điều kiện về diện tích phòng máy của điểm cung cấp dịch vụ trò chơi điện tử công cộng theo quy định tại điểm d Khoản 2 Điều 35 Nghị định số 72/2013/NĐ-CP được sửa đổi tại Khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP như sau: tổng diện tích các phòng máy của điểm cung cấp dịch vụ trò chơi điện từ công cộng tối thiểu 50m²,",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5498,
+        5829
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-29462be05810f866f70e",
+      "order": 27,
+      "parent_id": "legal-d915ef92fdd844db4c76",
+      "raw_text": "1. Áp dụng điều kiện về diện tích phòng máy của điểm cung cấp dịch vụ trò chơi điện tử công cộng theo quy định tại điểm d Khoản 2 Điều 35 Nghị định số 72/2013/NĐ-CP được sửa đổi tại Khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP như sau: tổng diện tích các phòng máy của điểm cung cấp dịch vụ trò chơi điện từ công cộng tối thiểu 50m²,",
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": "Áp dụng điều kiện về diện tích phòng máy của điểm cung cấp dịch vụ trò chơi điện tử công cộng theo quy định tại điểm d Khoản 2 Điều 35 Nghị định số 72/2013/NĐ-CP được sửa đổi tại Khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP như sau: tổng diện tích các phòng máy của điểm cung cấp dịch vụ trò chơi điện từ công cộng tối thiểu 50m²,"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5831,
+        6003
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-cbe7ea7d42ac8cee70d5",
+      "order": 28,
+      "parent_id": "legal-d915ef92fdd844db4c76",
+      "raw_text": "2. Điểm cung cấp dịch vụ trò chơi điện tử công cộng có quyền và nghĩa vụ được quy định tại Điều 36 Nghị định số 72/2013/NĐ-CP và Khoản 41 Điều 1 Nghị định số 27/2018/NĐ-CP.",
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": "Điểm cung cấp dịch vụ trò chơi điện tử công cộng có quyền và nghĩa vụ được quy định tại Điều 36 Nghị định số 72/2013/NĐ-CP và Khoản 41 Điều 1 Nghị định số 27/2018/NĐ-CP."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6005,
+        6157
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "6",
+      "node_id": "legal-78405b3fb1724a43b9c4",
+      "order": 29,
+      "parent_id": null,
+      "raw_text": "Điều 6. Cơ quan cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng",
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": "Cơ quan cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6159,
+        6429
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-793b650cc8ef2a4e6219",
+      "order": 30,
+      "parent_id": "legal-78405b3fb1724a43b9c4",
+      "raw_text": "1. Ủy ban nhân dân các quận, huyện thực hiện chức năng Cơ quan cấp Giấy chứng nhận đủ điều kiện để chủ trì việc cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn quản lý.",
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": "Ủy ban nhân dân các quận, huyện thực hiện chức năng Cơ quan cấp Giấy chứng nhận đủ điều kiện để chủ trì việc cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn quản lý."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6431,
+        6758
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-6a74342cf3560e184b1c",
+      "order": 31,
+      "parent_id": "legal-78405b3fb1724a43b9c4",
+      "raw_text": "2. Phòng Văn hóa và Thông tin thuộc Ủy ban nhân dân quận, huyện có trách nhiệm thẩm định hồ sơ, kiểm tra thực tế và trình Chủ tịch Ủy ban nhân dân quận, huyện phê duyệt cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản quản lý.",
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": "Phòng Văn hóa và Thông tin thuộc Ủy ban nhân dân quận, huyện có trách nhiệm thẩm định hồ sơ, kiểm tra thực tế và trình Chủ tịch Ủy ban nhân dân quận, huyện phê duyệt cấp, sửa đổi, bổ sung, gia hạn, cấp lại, thu hồi Giấy chứng nhận đủ điều kiện hoạt động điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản quản lý."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6760,
+        6812
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "7",
+      "node_id": "legal-1e38fb5432c33039cf78",
+      "order": 32,
+      "parent_id": null,
+      "raw_text": "Điều 7. Trách nhiệm của Sở Thông tin và Truyền thông",
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": "Trách nhiệm của Sở Thông tin và Truyền thông"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        6814,
+        7224
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-51b85db6843d1f01e5dc",
+      "order": 33,
+      "parent_id": "legal-1e38fb5432c33039cf78",
+      "raw_text": "1. Là cơ quan chuyên môn giúp Ủy ban nhân dân thành phố thực hiện công tác quản lý Nhà nước về quản lý, cung cấp, sử dụng dịch vụ Internet trên địa bàn thành phố; có nhiệm vụ làm đầu mối phối hợp với các sở, ngành, Ủy ban nhân dân các quận, huyện và các cơ quan chức năng có liên quan trong công tác quản lý hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng.",
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": "Là cơ quan chuyên môn giúp Ủy ban nhân dân thành phố thực hiện công tác quản lý Nhà nước về quản lý, cung cấp, sử dụng dịch vụ Internet trên địa bàn thành phố; có nhiệm vụ làm đầu mối phối hợp với các sở, ngành, Ủy ban nhân dân các quận, huyện và các cơ quan chức năng có liên quan trong công tác quản lý hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tử công cộng."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7226,
+        7517
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-5ee63b0ea528d72e994e",
+      "order": 34,
+      "parent_id": "legal-1e38fb5432c33039cf78",
+      "raw_text": "2. Thực hiện trách nhiệm quy định tại mục ở điểm 4 khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP. Hướng dẫn cơ quan chuyên môn của các quận, huyện về công tác quản lý, phối hợp quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn phụ trách.",
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": "Thực hiện trách nhiệm quy định tại mục ở điểm 4 khoản 35 Điều 1 Nghị định số 27/2018/NĐ-CP. Hướng dẫn cơ quan chuyên môn của các quận, huyện về công tác quản lý, phối hợp quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn phụ trách."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7519,
+        7569
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "8",
+      "node_id": "legal-216b72bcd8fbfe573120",
+      "order": 35,
+      "parent_id": null,
+      "raw_text": "Điều 8. Trách nhiệm của các Sở, ngành có liên quan",
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": "Trách nhiệm của các Sở, ngành có liên quan"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7571,
+        7591
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-68f4d06e5c95eadf8339",
+      "order": 36,
+      "parent_id": "legal-216b72bcd8fbfe573120",
+      "raw_text": "1. Công an thành phố",
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": "Công an thành phố"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7593,
+        7786
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-a926312b6f2d951c3dd3",
+      "order": 37,
+      "parent_id": "legal-68f4d06e5c95eadf8339",
+      "raw_text": "a) Chủ trì, phối hợp với Sở Thông tin và Truyền thông và các cơ quan chức năng đảm bảo an toàn đường truyền, an ninh thông tin trong hoạt động Internet trên địa bàn theo quy định của pháp luật.",
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "title_raw": "Chủ trì, phối hợp với Sở Thông tin và Truyền thông và các cơ quan chức năng đảm bảo an toàn đường truyền, an ninh thông tin trong hoạt động Internet trên địa bàn theo quy định của pháp luật."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        7788,
+        8190
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-37f29a7f09063f452792",
+      "order": 38,
+      "parent_id": "legal-68f4d06e5c95eadf8339",
+      "raw_text": "b) Chỉ đạo, hướng dẫn các đơn vị nghiệp vụ, công an quận, huyện hướng dẫn, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng chấp hành các quy định về bảo đảm an ninh, trật tự. Chủ động tham gia phối hợp với các đơn vị liên quan trong thanh tra, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng.",
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "title_raw": "Chỉ đạo, hướng dẫn các đơn vị nghiệp vụ, công an quận, huyện hướng dẫn, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng chấp hành các quy định về bảo đảm an ninh, trật tự. Chủ động tham gia phối hợp với các đơn vị liên quan trong thanh tra, kiểm tra các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8192,
+        8414
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-3b3868f1a3fe01346c7c",
+      "order": 39,
+      "parent_id": "legal-68f4d06e5c95eadf8339",
+      "raw_text": "c) Phối hợp với Sở Thông tin và Truyền thông, Ủy ban nhân dân quận, huyện trong công tác thanh tra, kiểm tra các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố.",
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "title_raw": "Phối hợp với Sở Thông tin và Truyền thông, Ủy ban nhân dân quận, huyện trong công tác thanh tra, kiểm tra các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8416,
+        8711
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "d",
+      "node_id": "legal-f41caa18fa40ed9d7918",
+      "order": 40,
+      "parent_id": "legal-68f4d06e5c95eadf8339",
+      "raw_text": "d) Phát hiện, xử lý các tổ chức, cá nhân (Việt Nam và nước ngoài) lợi dụng mạng Internet để tổ chức đánh bạc, lấy cấp thông tin cá nhân; trộm cắp qua tái khoản; truyền bá các tài liệu có nội dung phản động, đồi trụy; các trò chơi có tính khiêu dâm, bạo lực và các hành vi vi phạm pháp luật khác.",
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "title_raw": "Phát hiện, xử lý các tổ chức, cá nhân (Việt Nam và nước ngoài) lợi dụng mạng Internet để tổ chức đánh bạc, lấy cấp thông tin cá nhân; trộm cắp qua tái khoản; truyền bá các tài liệu có nội dung phản động, đồi trụy; các trò chơi có tính khiêu dâm, bạo lực và các hành vi vi phạm pháp luật khác."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8713,
+        8969
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "đ",
+      "node_id": "legal-b6e2e5e9d1a55ef53cb9",
+      "order": 41,
+      "parent_id": "legal-68f4d06e5c95eadf8339",
+      "raw_text": "đ) Chủ trì, phối hợp các Sở, ngành có liên quan hướng dẫn, kiểm tra việc thực hiện các quy định của pháp luật về phòng cháy, chữa cháy tại các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố.",
+      "scope_id": "main",
+      "source_block_indices": [
+        41
+      ],
+      "title_raw": "Chủ trì, phối hợp các Sở, ngành có liên quan hướng dẫn, kiểm tra việc thực hiện các quy định của pháp luật về phòng cháy, chữa cháy tại các điểm truy nhập Internet công cộng và các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8971,
+        8995
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-3859626f50c689ad1af7",
+      "order": 42,
+      "parent_id": "legal-216b72bcd8fbfe573120",
+      "raw_text": "2. Sở Kế hoạch và Đầu tư",
+      "scope_id": "main",
+      "source_block_indices": [
+        42
+      ],
+      "title_raw": "Sở Kế hoạch và Đầu tư"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        8997,
+        9212
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-85eaf5350f1c5e7f1ff2",
+      "order": 43,
+      "parent_id": "legal-3859626f50c689ad1af7",
+      "raw_text": "a) Hướng dẫn thủ tục, cấp và thu hồi Giấy chứng nhận đăng ký kinh doanh cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền.",
+      "scope_id": "main",
+      "source_block_indices": [
+        43
+      ],
+      "title_raw": "Hướng dẫn thủ tục, cấp và thu hồi Giấy chứng nhận đăng ký kinh doanh cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9214,
+        9487
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-943d29757e1901a07ddf",
+      "order": 44,
+      "parent_id": "legal-3859626f50c689ad1af7",
+      "raw_text": "b) Chủ trì, phối hợp với các ngành chức năng, Ủy ban nhân dân quận, huyện trong việc thu hồi Giấy chứng nhận đăng ký doanh nghiệp cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền.",
+      "scope_id": "main",
+      "source_block_indices": [
+        44
+      ],
+      "title_raw": "Chủ trì, phối hợp với các ngành chức năng, Ủy ban nhân dân quận, huyện trong việc thu hồi Giấy chứng nhận đăng ký doanh nghiệp cho doanh nghiệp hoạt động trong lĩnh vực cung cấp dịch vụ Internet, dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo thẩm quyền."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9489,
+        9514
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-817a6d2ea15aa5c70902",
+      "order": 45,
+      "parent_id": "legal-216b72bcd8fbfe573120",
+      "raw_text": "3. Sở Giáo dục và Đào tạo",
+      "scope_id": "main",
+      "source_block_indices": [
+        45
+      ],
+      "title_raw": "Sở Giáo dục và Đào tạo"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9516,
+        9862
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-273bc009c03e30a5be63",
+      "order": 46,
+      "parent_id": "legal-817a6d2ea15aa5c70902",
+      "raw_text": "a) Chủ trì, phối hợp với các Sở, ban, ngành liên quan tổ chức tuyên truyền, tập huấn, hướng dẫn pháp luật về truy nhập Internet và trò chơi điện tử cho học sinh, sinh viên; hướng dẫn, tạo điều kiện, định hướng cho học sinh, sinh viên sử dụng dịch vụ Internet vào các hoạt động có ích, thiết thực trong học tập, cuộc sống của bản thân và gia đình.",
+      "scope_id": "main",
+      "source_block_indices": [
+        46
+      ],
+      "title_raw": "Chủ trì, phối hợp với các Sở, ban, ngành liên quan tổ chức tuyên truyền, tập huấn, hướng dẫn pháp luật về truy nhập Internet và trò chơi điện tử cho học sinh, sinh viên; hướng dẫn, tạo điều kiện, định hướng cho học sinh, sinh viên sử dụng dịch vụ Internet vào các hoạt động có ích, thiết thực trong học tập, cuộc sống của bản thân và gia đình."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        9864,
+        10041
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-b33916321ae7e99aca0a",
+      "order": 47,
+      "parent_id": "legal-817a6d2ea15aa5c70902",
+      "raw_text": "b) Triển khai các biện pháp cảnh bảo, giám sát học sinh, sinh viên để tránh khỏi các tác động tiêu cực của nội dung thông tin, ứng dụng có hại trên Internet và trò chơi điện tử.",
+      "scope_id": "main",
+      "source_block_indices": [
+        47
+      ],
+      "title_raw": "Triển khai các biện pháp cảnh bảo, giám sát học sinh, sinh viên để tránh khỏi các tác động tiêu cực của nội dung thông tin, ứng dụng có hại trên Internet và trò chơi điện tử."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10043,
+        10058
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-e83a0843ae25ae0f8db9",
+      "order": 48,
+      "parent_id": "legal-216b72bcd8fbfe573120",
+      "raw_text": "4. Sở Tài chính",
+      "scope_id": "main",
+      "source_block_indices": [
+        48
+      ],
+      "title_raw": "Sở Tài chính"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10060,
+        10350
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-c212653e30dbba3bbf6f",
+      "order": 49,
+      "parent_id": "legal-e83a0843ae25ae0f8db9",
+      "raw_text": "Chủ trì, phối hợp các sở, ngành có liên quan tham mưu trình Ủy ban nhân dân thành phố bố trí kinh phí ngân sách địa phương thực hiện công tác quản lý Nhà nước đối với điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố theo quy định.",
+      "scope_id": "main",
+      "source_block_indices": [
+        49
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10352,
+        10403
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "9",
+      "node_id": "legal-57cefb68868feace98a7",
+      "order": 50,
+      "parent_id": null,
+      "raw_text": "Điều 9. Trách nhiệm của Ủy ban nhân dân quận, huyện",
+      "scope_id": "main",
+      "source_block_indices": [
+        50
+      ],
+      "title_raw": "Trách nhiệm của Ủy ban nhân dân quận, huyện"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10405,
+        10580
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-2201136de65d22d8fde8",
+      "order": 51,
+      "parent_id": "legal-57cefb68868feace98a7",
+      "raw_text": "1. Chịu trách nhiệm quản lý Nhà nước về hoạt động của các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng tại địa phương theo thẩm quyền.",
+      "scope_id": "main",
+      "source_block_indices": [
+        51
+      ],
+      "title_raw": "Chịu trách nhiệm quản lý Nhà nước về hoạt động của các điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng tại địa phương theo thẩm quyền."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        10582,
+        11098
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-f320f98b0ce8323ee179",
+      "order": 52,
+      "parent_id": "legal-57cefb68868feace98a7",
+      "raw_text": "2. Công khai trên Cổng Thông tin điện tử của quận, huyện danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản được cấp và bị thu bồi Giấy chứng nhận đủ điều kiện điểm cung cấp dịch vụ trò chơi điện tử công cộng. Định kỳ 6 tháng (vào ngày 05 tháng 6 và ngày 05 tháng 12 hàng năm) tổ chức rà soát, cập nhật mới danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên Cổng Thông tin điện tử của quận, huyện",
+      "scope_id": "main",
+      "source_block_indices": [
+        52
+      ],
+      "title_raw": "Công khai trên Cổng Thông tin điện tử của quận, huyện danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bản được cấp và bị thu bồi Giấy chứng nhận đủ điều kiện điểm cung cấp dịch vụ trò chơi điện tử công cộng. Định kỳ 6 tháng (vào ngày 05 tháng 6 và ngày 05 tháng 12 hàng năm) tổ chức rà soát, cập nhật mới danh sách các điểm truy nhập Internet công cộng, các điểm cung cấp dịch vụ trò chơi điện tử công cộng trên Cổng Thông tin điện tử của quận, huyện"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11100,
+        11304
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-f0a636940e4adeeabd6f",
+      "order": 53,
+      "parent_id": "legal-57cefb68868feace98a7",
+      "raw_text": "3. Tổ chức kiểm tra, phát hiện và xử lý các hành vi vi phạm trong hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tửcông cộng trên địa bàn theo quy định hiện hành.",
+      "scope_id": "main",
+      "source_block_indices": [
+        53
+      ],
+      "title_raw": "Tổ chức kiểm tra, phát hiện và xử lý các hành vi vi phạm trong hoạt động của các điểm truy nhập Internet công cộng, điểm cung cấp dịch vụ trò chơi điện tửcông cộng trên địa bàn theo quy định hiện hành."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11306,
+        11521
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-4c836f72c72432693845",
+      "order": 54,
+      "parent_id": "legal-57cefb68868feace98a7",
+      "raw_text": "4. Tổ chức tuyên truyền, phổ biến các quy định của Nhà nước trong quản lý, cung cấp, sử dụng dịch vụ Internet, dịch vụ trò chơi điện tử công cộng và Quyết định này đến các tổ chức, cá nhân và người dân trên địa bàn.",
+      "scope_id": "main",
+      "source_block_indices": [
+        54
+      ],
+      "title_raw": "Tổ chức tuyên truyền, phổ biến các quy định của Nhà nước trong quản lý, cung cấp, sử dụng dịch vụ Internet, dịch vụ trò chơi điện tử công cộng và Quyết định này đến các tổ chức, cá nhân và người dân trên địa bàn."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11523,
+        11810
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "5",
+      "node_id": "legal-5caa79a3e73477ef47d7",
+      "order": 55,
+      "parent_id": "legal-57cefb68868feace98a7",
+      "raw_text": "5. Định kỳ cuối năm (vào ngày 05 tháng 12 hàng năm) báo cáo Ủy ban nhân dân thành phố (qua Sở Thông tin và Truyền thông) các nội dung theo Mẫu số 14 tại Phụ lục I ban hành kèm theo Nghị định số 27/2018/NĐ-CP để Sở Thông tin và Truyền thông tổng hợp, báo cáo Bộ Thông tin và Truyền thông.",
+      "scope_id": "main",
+      "source_block_indices": [
+        55
+      ],
+      "title_raw": "Định kỳ cuối năm (vào ngày 05 tháng 12 hàng năm) báo cáo Ủy ban nhân dân thành phố (qua Sở Thông tin và Truyền thông) các nội dung theo Mẫu số 14 tại Phụ lục I ban hành kèm theo Nghị định số 27/2018/NĐ-CP để Sở Thông tin và Truyền thông tổng hợp, báo cáo Bộ Thông tin và Truyền thông."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11812,
+        11886
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "10",
+      "node_id": "legal-1647d3227b297bb0698b",
+      "order": 56,
+      "parent_id": null,
+      "raw_text": "Điều 10. Các tổ chức chính trị xã hội, tổ chức đoàn thể phối hợp thực hiện",
+      "scope_id": "main",
+      "source_block_indices": [
+        56
+      ],
+      "title_raw": "Các tổ chức chính trị xã hội, tổ chức đoàn thể phối hợp thực hiện"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        11888,
+        12112
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-84ee0ae75d578d59feba",
+      "order": 57,
+      "parent_id": "legal-1647d3227b297bb0698b",
+      "raw_text": "1. Chỉ đạo các cấp hội vận động hội viên, đoàn viên thanh niên, phụ nữ, công đoàn gương mẫu thực hiện tốt các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sử dụng dịch vụ truy nhập Internet, trò chơi điện tử.",
+      "scope_id": "main",
+      "source_block_indices": [
+        57
+      ],
+      "title_raw": "Chỉ đạo các cấp hội vận động hội viên, đoàn viên thanh niên, phụ nữ, công đoàn gương mẫu thực hiện tốt các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sử dụng dịch vụ truy nhập Internet, trò chơi điện tử."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12114,
+        12387
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-772582ddd8668be31b87",
+      "order": 58,
+      "parent_id": "legal-1647d3227b297bb0698b",
+      "raw_text": "2. Đoàn Thanh niên Cộng sản Hồ Chí Minh, Hội Liên hiệp Phụ nữ và Tổ chức Công đoàn các cấp tăng cường công tác quản lý đoàn viên, hội viên thực hiện nghiêm các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sửdụng dịch vụ truy nhập Internet, trò chơi điện tử.",
+      "scope_id": "main",
+      "source_block_indices": [
+        58
+      ],
+      "title_raw": "Đoàn Thanh niên Cộng sản Hồ Chí Minh, Hội Liên hiệp Phụ nữ và Tổ chức Công đoàn các cấp tăng cường công tác quản lý đoàn viên, hội viên thực hiện nghiêm các quy định của Nhà nước về các hoạt động cung cấp, kinh doanh, sửdụng dịch vụ truy nhập Internet, trò chơi điện tử."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12389,
+        12700
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-46acfae1937fb10711db",
+      "order": 59,
+      "parent_id": "legal-1647d3227b297bb0698b",
+      "raw_text": "3. Phối hợp với các sở, ban, ngành, nhà trường và hội phụ huynh học sinh ở địa phương trong công tác tuyên truyền giáo dục, quản lý ngăn chận học sinh, sinh viên sử dụng dịch vụ truy nhập Internet, trò chơi điện tử trái quy định của pháp luật ảnh hưởng đến học tập, đạo đức, lối sống và gây ra hậu quả tiêu cực.",
+      "scope_id": "main",
+      "source_block_indices": [
+        59
+      ],
+      "title_raw": "Phối hợp với các sở, ban, ngành, nhà trường và hội phụ huynh học sinh ở địa phương trong công tác tuyên truyền giáo dục, quản lý ngăn chận học sinh, sinh viên sử dụng dịch vụ truy nhập Internet, trò chơi điện tử trái quy định của pháp luật ảnh hưởng đến học tập, đạo đức, lối sống và gây ra hậu quả tiêu cực."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12702,
+        12730
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "11",
+      "node_id": "legal-dbcbb5ac95ae3feda359",
+      "order": 60,
+      "parent_id": null,
+      "raw_text": "Điều 11. Điều khoản thi hành",
+      "scope_id": "main",
+      "source_block_indices": [
+        60
+      ],
+      "title_raw": "Điều khoản thi hành"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12732,
+        13013
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-10293c473e2ac1b34196",
+      "order": 61,
+      "parent_id": "legal-dbcbb5ac95ae3feda359",
+      "raw_text": "1. Quyết định này có hiệu lực kể từ ngày 20/12/2018 và thay thế Quyết định số 2539/2014/QĐ-UBND ngày 18/11/2014 của Ủy ban nhân dân thành phố quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng.",
+      "scope_id": "main",
+      "source_block_indices": [
+        61
+      ],
+      "title_raw": "Quyết định này có hiệu lực kể từ ngày 20/12/2018 và thay thế Quyết định số 2539/2014/QĐ-UBND ngày 18/11/2014 của Ủy ban nhân dân thành phố quy định về quản lý điểm truy nhập Internet công cộng và điểm cung cấp dịch vụ trò chơi điện tử công cộng trên địa bàn thành phố Hải Phòng."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        13015,
+        13328
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-7f5de0b0e933a3a9d6f2",
+      "order": 62,
+      "parent_id": "legal-dbcbb5ac95ae3feda359",
+      "raw_text": "2. Chánh Văn phòng Ủy ban nhân dân thành phố; Giám đốc các Sở: Thông tin và Truyền thông, Giáo dục và Đào tạo, Công an thành phố, Kế hoạch và Đầu tư, Tài chính; Chủ tịch Ủy ban nhân dân các quận, huyện; Thủ trưởng các Sở, ban, ngành, tổ chức và các cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        62
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân thành phố; Giám đốc các Sở: Thông tin và Truyền thông, Giáo dục và Đào tạo, Công an thành phố, Kế hoạch và Đầu tư, Tài chính; Chủ tịch Ủy ban nhân dân các quận, huyện; Thủ trưởng các Sở, ban, ngành, tổ chức và các cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        13330,
+        13398
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-46306747adcc5e424044",
+      "order": 63,
+      "parent_id": "legal-7f5de0b0e933a3a9d6f2",
+      "raw_text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN CHỦ TỊCH (Đã ký) Nguyễn Văn Tùng",
+      "scope_id": "main",
+      "source_block_indices": [
+        63
+      ],
+      "title_raw": null
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "008_6f29f69277c9d243",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "c4f0c27739d342490e61bcc73ff251822c563029869fe2029b682dada1ffd8e3"
+  },
+  "status": "needs_review",
+  "unassigned_block_indices": []
+}

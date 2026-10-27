@@ -1,0 +1,232 @@
+{
+  "annotation_version": "1.0",
+  "annotator": "PENDING_HUMAN",
+  "document_id": "014_2e18f6fc8c038379",
+  "nodes": [
+    {
+      "gold_node_id": "g-0001",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "source_text": "[TABLE] [ROW] ỦY BAN NHÂN DÂN TỈNH BÀ RỊA-VŨNG TÀU _______ | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc _______________________ [ROW] Số: 24/2018/QĐ-UBND | Bà Rịa-Vũng Tàu, ngày 16 tháng 8 năm 2018"
+    },
+    {
+      "gold_node_id": "g-0002",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "source_text": "QUYẾT ĐỊNH"
+    },
+    {
+      "gold_node_id": "g-0003",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "source_text": "Bãi bỏ Quyết định số 59/2011/QĐ-UBND ngày 27 tháng 9 năm 2011 của Ủy ban nhân dân tỉnh Bà Rịa - Vũng Tàu về việc phê duyệt quy hoạch phát triển công nghiệp tỉnh Bà Rịa – Vũng Tàu giai đoạn 2011-2020, xét đến năm 2025"
+    },
+    {
+      "gold_node_id": "g-0004",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "source_text": "______________"
+    },
+    {
+      "gold_node_id": "g-0005",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "source_text": "ỦY BAN NHÂN DÂN TỈNH BÀ RỊA - VŨNG TÀU"
+    },
+    {
+      "gold_node_id": "g-0006",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "source_text": "Căn cứ Luật Tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0007",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "source_text": "Căn cứ Luật Ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "gold_node_id": "g-0008",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "source_text": "Căn cứ Nghị định số 34/2016/NĐ-CP ngày 14 tháng 5 năm 2016 của Chính phủ quy định chi tiết một số điều và biện pháp thi hành Luật Ban hành văn bản quy phạm pháp luật;"
+    },
+    {
+      "gold_node_id": "g-0009",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "source_text": "Theo đề nghị của Giám đốc Công Thương tại Tờ trình số 45/TTr-SCT ngày 01 tháng 8 năm 2018 đề nghị ban hành Quyết định bãi bỏ Quyết định số 59/2011/QĐ-UBND ngày 27 tháng 9 năm 2011 của Ủy ban nhân dân tỉnh Bà Rịa – Vũng Tàu về việc phê duyệt quy hoạch phát triển công nghiệp tỉnh Bà Rịa – Vũng Tàu giai đoạn 2011-2020, xét đến năm 2025."
+    },
+    {
+      "gold_node_id": "g-0010",
+      "kind": "preamble",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "source_text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "gold_node_id": "g-0011",
+      "kind": "article",
+      "label": "1",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "source_text": "Điều 1. Bãi bỏ Quyết định số 59/2011/QĐ-UBND ngày 27 tháng 9 năm 2011 của Ủy ban nhân dân tỉnh Bà Rịa – Vũng Tàu về việc phê duyệt quy hoạch phát triển công nghiệp tỉnh Bà Rịa – Vũng Tàu giai đoạn 2011-2020, xét đến năm 2025."
+    },
+    {
+      "gold_node_id": "g-0012",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0011",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "source_text": "Lý do bãi bỏ: Nội dung quy hoạch tại Quyết định số 59/2011/QĐ-UBND ngày 27 tháng 9 năm 2011 của Ủy ban nhân dân tỉnh Bà Rịa – Vũng Tàu về việc phê duyệt quy hoạch phát triển công nghiệp tỉnh Bà Rịa – Vũng Tàu giai đoạn 2011-2020, xét đến năm 2025 không còn phù hợp với quy hoạch tổng thể phát triển ngành công nghiệp Việt Nam đến năm 2020, tầm nhìn đến năm 2030 của Thủ tướng Chính phủ và tình hình thực tế tại địa phương."
+    },
+    {
+      "gold_node_id": "g-0013",
+      "kind": "article",
+      "label": "2",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "source_text": "Điều 2. Hiệu lực thi hành"
+    },
+    {
+      "gold_node_id": "g-0014",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0013",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "source_text": "Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 9 năm 2018."
+    },
+    {
+      "gold_node_id": "g-0015",
+      "kind": "article",
+      "label": "3",
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": null,
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "source_text": "Điều 3. Tổ chức thực hiện"
+    },
+    {
+      "gold_node_id": "g-0016",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0015",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "source_text": "Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Công Thương, Thủ trưởng các sở, ban, ngành thuộc tỉnh, Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố và Thủ trưởng các cơ quan, đơn vị liên quan chịu trách nhiệm thi hành Quyết định này./."
+    },
+    {
+      "gold_node_id": "g-0017",
+      "kind": "unknown",
+      "label": null,
+      "notes": "Generated draft: human review required before metrics are authoritative.",
+      "parent_gold_node_id": "g-0015",
+      "quoted": false,
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "source_text": "[TABLE] [ROW] | TM. ỦY BAN NHÂN DÂN KT. CHỦ TỊCH PHÓ CHỦ TỊCH (Đã ký) Lê Tuấn Quốc"
+    }
+  ],
+  "review_status": "draft",
+  "reviewed_at": null,
+  "reviewed_by": null,
+  "source_sha256": "4c6246378dc91cc2280294b8eefbad169c1b295c2b963c726c8f3dc71f487765"
+}

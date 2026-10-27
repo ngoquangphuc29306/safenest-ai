@@ -1,0 +1,1403 @@
+{
+  "blocks": [
+    {
+      "block_index": 0,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[1]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH"
+    },
+    {
+      "block_index": 1,
+      "canonical_text_span": [
+        12,
+        240
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[2]",
+      "table_rows": null,
+      "text": "Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh Cà Mau"
+    },
+    {
+      "block_index": 2,
+      "canonical_text_span": [
+        242,
+        261
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[3]",
+      "table_rows": null,
+      "text": "___________________"
+    },
+    {
+      "block_index": 3,
+      "canonical_text_span": [
+        263,
+        290
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[5]",
+      "table_rows": null,
+      "text": "ỦY BAN NHÂN DÂN TỈNH CÀ MAU"
+    },
+    {
+      "block_index": 4,
+      "canonical_text_span": [
+        292,
+        360
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[8]",
+      "table_rows": null,
+      "text": "Căn cứ Luật tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 5,
+      "canonical_text_span": [
+        362,
+        435
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[9]",
+      "table_rows": null,
+      "text": "Căn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;"
+    },
+    {
+      "block_index": 6,
+      "canonical_text_span": [
+        437,
+        542
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[10]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 63/2010/NĐ-CP ngày 08 tháng 6 năm 2010 của Chính phủ về kiểm soát thủ tục hành chính;"
+    },
+    {
+      "block_index": 7,
+      "canonical_text_span": [
+        544,
+        707
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[11]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 92/2017/NĐ-CP ngày 07 tháng 8 năm 2017 của Chính phủ sửa đổi, bổ sung một số điều của các Nghị định liên quan đến kiểm soát thủ tục hành chính;"
+    },
+    {
+      "block_index": 8,
+      "canonical_text_span": [
+        709,
+        866
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[12]",
+      "table_rows": null,
+      "text": "Căn cứ Nghị định số 61/2018/NĐ-CP ngày 23 tháng 4 năm 2018 của Chính phủ về thực hiện cơ chế một cửa, một cửa liên thông trong giải quyết thủ tục hành chính;"
+    },
+    {
+      "block_index": 9,
+      "canonical_text_span": [
+        868,
+        1052
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[13]",
+      "table_rows": null,
+      "text": "Căn cứ Quyết định số 45/2016/QĐ-TTg ngày 19 tháng 10 năm 2016 của Thủ tướng Chính phủ về việc tiếp nhận hồ sơ, trả kết quả giải quyết thủ tục hành chính qua dịch vụ bưu chính công ích;"
+    },
+    {
+      "block_index": 10,
+      "canonical_text_span": [
+        1054,
+        1212
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[14]",
+      "table_rows": null,
+      "text": "Căn cứ Thông tư số 02/2017/TT-VPCP ngày 31 tháng 10 năm 2017 của Bộ trưởng, Chủ nhiệm Văn phòng Chính phủ hướng dẫn nghiệp vụ về kiểm soát thủ tục hành chính;"
+    },
+    {
+      "block_index": 11,
+      "canonical_text_span": [
+        1214,
+        1322
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[15]",
+      "table_rows": null,
+      "text": "Theo đề nghị của Chánh Văn phòng Ủy ban nhân dân tỉnh tại Tờ trình số 1160/TTr-VP ngày 23 tháng 11 năm 2018."
+    },
+    {
+      "block_index": 12,
+      "canonical_text_span": [
+        1324,
+        1335
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[16]",
+      "table_rows": null,
+      "text": "QUYẾT ĐỊNH:"
+    },
+    {
+      "block_index": 13,
+      "canonical_text_span": [
+        1337,
+        1566
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[17]",
+      "table_rows": null,
+      "text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh"
+    },
+    {
+      "block_index": 14,
+      "canonical_text_span": [
+        1568,
+        1609
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[18]",
+      "table_rows": null,
+      "text": "1. Điều 1 được sửa đổi, bổ sung, như sau:"
+    },
+    {
+      "block_index": 15,
+      "canonical_text_span": [
+        1611,
+        1647
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[19]",
+      "table_rows": null,
+      "text": "“ Điều 1. Phạm vi, đối tượng áp dụng"
+    },
+    {
+      "block_index": 16,
+      "canonical_text_span": [
+        1649,
+        2057
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[20]",
+      "table_rows": null,
+      "text": "1. Quy chế này quy định cơ cấu, nhiệm vụ, quyền hạn, chế độ làm việc và hoạt động của cán bộ, công chức làm đầu mối thực hiện các nhiệm vụ kiểm soát thủ tục hành chính; trách nhiệm của đơn vị, cá nhân có liên quan trong việc tổ chức hoạt động của cán bộ, công chức đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau (trừ các cơ quan Trung ương được tổ chức theo hệ thống ngành dọc tại địa phương)."
+    },
+    {
+      "block_index": 17,
+      "canonical_text_span": [
+        2059,
+        2512
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[21]",
+      "table_rows": null,
+      "text": "2. Hệ thống cán bộ, công chức làm đầu mối thực hiện nhiệm vụ kiểm soát thủ tục hành chính (sau đây viết tắt là cán bộ đầu mối) của tỉnh bao gồm: Cán bộ đầu mối tại các sở, ban, ngành tỉnh (sau đây viết tắt là cán bộ đầu mối cấp tỉnh), cán bộ đầu mối tại Ủy ban nhân dân các huyện, thành phố Cà Mau (sau đây viết tắt là cán bộ đầu mối cấp huyện) và cán bộ đầu mối tại Ủy ban nhân dân các xã, phường, thị trấn (sau đây viết tắt là cán bộ đầu mối cấp xã).”"
+    },
+    {
+      "block_index": 18,
+      "canonical_text_span": [
+        2514,
+        2555
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[22]",
+      "table_rows": null,
+      "text": "2. Điều 3 được sửa đổi, bổ sung, như sau:"
+    },
+    {
+      "block_index": 19,
+      "canonical_text_span": [
+        2557,
+        2610
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[23]",
+      "table_rows": null,
+      "text": "“Điều 3. C ơ cấu tổ chức hoạt động của cán bộ đầu mối"
+    },
+    {
+      "block_index": 20,
+      "canonical_text_span": [
+        2612,
+        2646
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[24]",
+      "table_rows": null,
+      "text": "1. Cơ cấu, số lượng cán bộ đầu mối"
+    },
+    {
+      "block_index": 21,
+      "canonical_text_span": [
+        2648,
+        2905
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[25]",
+      "table_rows": null,
+      "text": "a) Cấp tỉnh: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương. Riêng Sở Ngoại vụ, Ban Dân tộc tỉnh, Thanh tra tỉnh bố trí 02 cán bộ, gồm 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương;"
+    },
+    {
+      "block_index": 22,
+      "canonical_text_span": [
+        2907,
+        3010
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[26]",
+      "table_rows": null,
+      "text": "b) Cấp huyện: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo đơn vị và 01 lãnh đạo Văn phòng;"
+    },
+    {
+      "block_index": 23,
+      "canonical_text_span": [
+        3012,
+        3064
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[27]",
+      "table_rows": null,
+      "text": "c) Cấp xã: Bố trí 01 công chức Văn phòng - Thống kê."
+    },
+    {
+      "block_index": 24,
+      "canonical_text_span": [
+        3066,
+        3114
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[28]",
+      "table_rows": null,
+      "text": "2. Thẩm quyền phê duyệt danh sách cán bộ đầu mối"
+    },
+    {
+      "block_index": 25,
+      "canonical_text_span": [
+        3116,
+        3371
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[29]",
+      "table_rows": null,
+      "text": "a) Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã quyết định phê duyệt danh sách cán bộ đầu mối của cơ quan, đơn vị trong phạm vi quản lý đảm bảo cơ cấu, số lượng theo quy định tại Khoản 1 Điều này;"
+    },
+    {
+      "block_index": 26,
+      "canonical_text_span": [
+        3373,
+        3608
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[30]",
+      "table_rows": null,
+      "text": "b) Quyết định phê duyệt danh sách cán bộ đầu mối cấp tỉnh, cấp huyện (Ủy ban nhân dân cấp huyện tổng hợp danh sách cán bộ đầu mối cấp xã đã được phê duyệt) gửi đến Ủy ban nhân dân tỉnh (qua Văn phòng Ủy ban nhân dân tỉnh) để theo dõi.”"
+    },
+    {
+      "block_index": 27,
+      "canonical_text_span": [
+        3610,
+        3669
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[31]",
+      "table_rows": null,
+      "text": "3. Khoản 3 và Khoản 4 Điều 5 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 28,
+      "canonical_text_span": [
+        3671,
+        3767
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[32]",
+      "table_rows": null,
+      "text": "“ Điều 5. Hoạt động cụ thể của cán bộ đầu mối cấp tỉnh tham mưu, giúp Thủ trưởng cơ quan, đơn vị"
+    },
+    {
+      "block_index": 29,
+      "canonical_text_span": [
+        3769,
+        4004
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[33]",
+      "table_rows": null,
+      "text": "3. Hướng dẫn, tham gia ý kiến về nội dung quy định thủ tục hành chính đối với đề nghị xây dựng văn bản quy phạm pháp luật và dự thảo văn bản quy phạm pháp luật thuộc thẩm quyền ban hành của Hội đồng nhân dân tỉnh, Ủy ban nhân dân tỉnh."
+    },
+    {
+      "block_index": 30,
+      "canonical_text_span": [
+        4006,
+        4309
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[34]",
+      "table_rows": null,
+      "text": "4. Triển khai, thực hiện việc rà soát, đánh giá các quy định thủ tục hành chính, nhóm thủ tục hành chính thuộc thẩm quyền giải quyết của đơn vị mình và phối hợp xây dựng phương án kiến nghị đơn giản hóa các quy định thủ tục hành chính theo kế hoạch hàng năm của Chủ tịch Ủy ban nhân dân tỉnh phê duyệt.”"
+    },
+    {
+      "block_index": 31,
+      "canonical_text_span": [
+        4311,
+        4351
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[35]",
+      "table_rows": null,
+      "text": "4. Điều 8 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 32,
+      "canonical_text_span": [
+        4353,
+        4377
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[36]",
+      "table_rows": null,
+      "text": "“ Điều 8. Chế độ báo cáo"
+    },
+    {
+      "block_index": 33,
+      "canonical_text_span": [
+        4379,
+        4613
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[37]",
+      "table_rows": null,
+      "text": "Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã có trách nhiệm thực hiện báo cáo tình hình, kết quả thực hiện kiểm soát thủ tục hành chính theo quy định của pháp luật hiện hành.”"
+    },
+    {
+      "block_index": 34,
+      "canonical_text_span": [
+        4615,
+        4655
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[38]",
+      "table_rows": null,
+      "text": "5. Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "block_index": 35,
+      "canonical_text_span": [
+        4657,
+        4686
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[39]",
+      "table_rows": null,
+      "text": "“Điều 9. Trách nhiệm thi hành"
+    },
+    {
+      "block_index": 36,
+      "canonical_text_span": [
+        4688,
+        4721
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[40]",
+      "table_rows": null,
+      "text": "1. Văn phòng Ủy ban nhân dân tỉnh"
+    },
+    {
+      "block_index": 37,
+      "canonical_text_span": [
+        4723,
+        4861
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[41]",
+      "table_rows": null,
+      "text": "a) Tổ chức tập huấn, phối hợp, hỗ trợ, hướng dẫn chuyên môn, nghiệp vụ về kiểm soát thủ tục hành chính cho đội ngũ cán bộ đầu mối các cấp;"
+    },
+    {
+      "block_index": 38,
+      "canonical_text_span": [
+        4863,
+        5094
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[42]",
+      "table_rows": null,
+      "text": "b) Thiết lập, chia sẻ thông tin giữa Văn phòng Ủy ban nhân dân tỉnh với cán bộ đầu mối các cấp để kịp thời tháo gỡ những khó khăn, vướng mắc; chia sẻ sáng kiến, kinh nghiệm, cách làm hiệu quả để nhân rộng trong quá trình thực hiện."
+    },
+    {
+      "block_index": 39,
+      "canonical_text_span": [
+        5096,
+        5315
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[43]",
+      "table_rows": null,
+      "text": "2. Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã tạo điều kiện thuận lợi cho cán bộ làm đầu mối thực hiện hoàn thành tốt nhiệm vụ theo quy định tại Quy chế này.”"
+    },
+    {
+      "block_index": 40,
+      "canonical_text_span": [
+        5317,
+        5407
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[44]",
+      "table_rows": null,
+      "text": "Điều 2. Thay thế cụm từ “Sở Tư pháp” thành “Văn phòng Ủy ban nhân dân tỉnh” trong Quy chế."
+    },
+    {
+      "block_index": 41,
+      "canonical_text_span": [
+        5409,
+        5486
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[45]",
+      "table_rows": null,
+      "text": "Điều 3 . Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2019."
+    },
+    {
+      "block_index": 42,
+      "canonical_text_span": [
+        5488,
+        5751
+      ],
+      "kind": "text",
+      "source_dom_path": "html[1]/body[1]/p[46]",
+      "table_rows": null,
+      "text": "Điều 4 . Chánh Văn phòng Ủy ban nhân dân tỉnh; Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thành phố Cà Mau; Chủ tịch Ủy ban nhân dân các xã, phường, thị trấn và tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "canonical_text": "QUYẾT ĐỊNH\n\nSửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh Cà Mau\n\n___________________\n\nỦY BAN NHÂN DÂN TỈNH CÀ MAU\n\nCăn cứ Luật tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;\n\nCăn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;\n\nCăn cứ Nghị định số 63/2010/NĐ-CP ngày 08 tháng 6 năm 2010 của Chính phủ về kiểm soát thủ tục hành chính;\n\nCăn cứ Nghị định số 92/2017/NĐ-CP ngày 07 tháng 8 năm 2017 của Chính phủ sửa đổi, bổ sung một số điều của các Nghị định liên quan đến kiểm soát thủ tục hành chính;\n\nCăn cứ Nghị định số 61/2018/NĐ-CP ngày 23 tháng 4 năm 2018 của Chính phủ về thực hiện cơ chế một cửa, một cửa liên thông trong giải quyết thủ tục hành chính;\n\nCăn cứ Quyết định số 45/2016/QĐ-TTg ngày 19 tháng 10 năm 2016 của Thủ tướng Chính phủ về việc tiếp nhận hồ sơ, trả kết quả giải quyết thủ tục hành chính qua dịch vụ bưu chính công ích;\n\nCăn cứ Thông tư số 02/2017/TT-VPCP ngày 31 tháng 10 năm 2017 của Bộ trưởng, Chủ nhiệm Văn phòng Chính phủ hướng dẫn nghiệp vụ về kiểm soát thủ tục hành chính;\n\nTheo đề nghị của Chánh Văn phòng Ủy ban nhân dân tỉnh tại Tờ trình số 1160/TTr-VP ngày 23 tháng 11 năm 2018.\n\nQUYẾT ĐỊNH:\n\nĐiều 1. Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh\n\n1. Điều 1 được sửa đổi, bổ sung, như sau:\n\n“ Điều 1. Phạm vi, đối tượng áp dụng\n\n1. Quy chế này quy định cơ cấu, nhiệm vụ, quyền hạn, chế độ làm việc và hoạt động của cán bộ, công chức làm đầu mối thực hiện các nhiệm vụ kiểm soát thủ tục hành chính; trách nhiệm của đơn vị, cá nhân có liên quan trong việc tổ chức hoạt động của cán bộ, công chức đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau (trừ các cơ quan Trung ương được tổ chức theo hệ thống ngành dọc tại địa phương).\n\n2. Hệ thống cán bộ, công chức làm đầu mối thực hiện nhiệm vụ kiểm soát thủ tục hành chính (sau đây viết tắt là cán bộ đầu mối) của tỉnh bao gồm: Cán bộ đầu mối tại các sở, ban, ngành tỉnh (sau đây viết tắt là cán bộ đầu mối cấp tỉnh), cán bộ đầu mối tại Ủy ban nhân dân các huyện, thành phố Cà Mau (sau đây viết tắt là cán bộ đầu mối cấp huyện) và cán bộ đầu mối tại Ủy ban nhân dân các xã, phường, thị trấn (sau đây viết tắt là cán bộ đầu mối cấp xã).”\n\n2. Điều 3 được sửa đổi, bổ sung, như sau:\n\n“Điều 3. C ơ cấu tổ chức hoạt động của cán bộ đầu mối\n\n1. Cơ cấu, số lượng cán bộ đầu mối\n\na) Cấp tỉnh: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương. Riêng Sở Ngoại vụ, Ban Dân tộc tỉnh, Thanh tra tỉnh bố trí 02 cán bộ, gồm 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương;\n\nb) Cấp huyện: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo đơn vị và 01 lãnh đạo Văn phòng;\n\nc) Cấp xã: Bố trí 01 công chức Văn phòng - Thống kê.\n\n2. Thẩm quyền phê duyệt danh sách cán bộ đầu mối\n\na) Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã quyết định phê duyệt danh sách cán bộ đầu mối của cơ quan, đơn vị trong phạm vi quản lý đảm bảo cơ cấu, số lượng theo quy định tại Khoản 1 Điều này;\n\nb) Quyết định phê duyệt danh sách cán bộ đầu mối cấp tỉnh, cấp huyện (Ủy ban nhân dân cấp huyện tổng hợp danh sách cán bộ đầu mối cấp xã đã được phê duyệt) gửi đến Ủy ban nhân dân tỉnh (qua Văn phòng Ủy ban nhân dân tỉnh) để theo dõi.”\n\n3. Khoản 3 và Khoản 4 Điều 5 được sửa đổi, bổ sung như sau:\n\n“ Điều 5. Hoạt động cụ thể của cán bộ đầu mối cấp tỉnh tham mưu, giúp Thủ trưởng cơ quan, đơn vị\n\n3. Hướng dẫn, tham gia ý kiến về nội dung quy định thủ tục hành chính đối với đề nghị xây dựng văn bản quy phạm pháp luật và dự thảo văn bản quy phạm pháp luật thuộc thẩm quyền ban hành của Hội đồng nhân dân tỉnh, Ủy ban nhân dân tỉnh.\n\n4. Triển khai, thực hiện việc rà soát, đánh giá các quy định thủ tục hành chính, nhóm thủ tục hành chính thuộc thẩm quyền giải quyết của đơn vị mình và phối hợp xây dựng phương án kiến nghị đơn giản hóa các quy định thủ tục hành chính theo kế hoạch hàng năm của Chủ tịch Ủy ban nhân dân tỉnh phê duyệt.”\n\n4. Điều 8 được sửa đổi, bổ sung như sau:\n\n“ Điều 8. Chế độ báo cáo\n\nThủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã có trách nhiệm thực hiện báo cáo tình hình, kết quả thực hiện kiểm soát thủ tục hành chính theo quy định của pháp luật hiện hành.”\n\n5. Điều 9 được sửa đổi, bổ sung như sau:\n\n“Điều 9. Trách nhiệm thi hành\n\n1. Văn phòng Ủy ban nhân dân tỉnh\n\na) Tổ chức tập huấn, phối hợp, hỗ trợ, hướng dẫn chuyên môn, nghiệp vụ về kiểm soát thủ tục hành chính cho đội ngũ cán bộ đầu mối các cấp;\n\nb) Thiết lập, chia sẻ thông tin giữa Văn phòng Ủy ban nhân dân tỉnh với cán bộ đầu mối các cấp để kịp thời tháo gỡ những khó khăn, vướng mắc; chia sẻ sáng kiến, kinh nghiệm, cách làm hiệu quả để nhân rộng trong quá trình thực hiện.\n\n2. Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã tạo điều kiện thuận lợi cho cán bộ làm đầu mối thực hiện hoàn thành tốt nhiệm vụ theo quy định tại Quy chế này.”\n\nĐiều 2. Thay thế cụm từ “Sở Tư pháp” thành “Văn phòng Ủy ban nhân dân tỉnh” trong Quy chế.\n\nĐiều 3 . Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2019.\n\nĐiều 4 . Chánh Văn phòng Ủy ban nhân dân tỉnh; Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thành phố Cà Mau; Chủ tịch Ủy ban nhân dân các xã, phường, thị trấn và tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+  "canonical_text_sha256": "66b286a025f331cd1e98116fc7f19545d7bcd431ba79c963632f37c71c4257c5",
+  "citation_ready": false,
+  "integrity": {
+    "deterministic_artifact_sha256": "7dd9f1380446ee78b838c28e368e6e75996c8112001c366979b68f35c2605b44",
+    "duplicate_block_indices": [],
+    "missing_block_indices": [],
+    "source_coverage_ratio": 1.0
+  },
+  "issues": [],
+  "nodes": [
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        0,
+        10
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-dd1fb88a2f83bd0da356",
+      "order": 0,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH",
+      "scope_id": "main",
+      "source_block_indices": [
+        0
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        12,
+        240
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-0009796fc3c2a7879fc5",
+      "order": 1,
+      "parent_id": null,
+      "raw_text": "Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh Cà Mau",
+      "scope_id": "main",
+      "source_block_indices": [
+        1
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        242,
+        261
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-f5c8c207c70f321343e9",
+      "order": 2,
+      "parent_id": null,
+      "raw_text": "___________________",
+      "scope_id": "main",
+      "source_block_indices": [
+        2
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        263,
+        290
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-3ef85518bc4fd7c932ba",
+      "order": 3,
+      "parent_id": null,
+      "raw_text": "ỦY BAN NHÂN DÂN TỈNH CÀ MAU",
+      "scope_id": "main",
+      "source_block_indices": [
+        3
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        292,
+        360
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-352d381f9f2dd2db6471",
+      "order": 4,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật tổ chức chính quyền địa phương ngày 19 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        4
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        362,
+        435
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-bec589f8718c1bea7b11",
+      "order": 5,
+      "parent_id": null,
+      "raw_text": "Căn cứ Luật ban hành văn bản quy phạm pháp luật ngày 22 tháng 6 năm 2015;",
+      "scope_id": "main",
+      "source_block_indices": [
+        5
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        437,
+        542
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-cc47da4f4a458e1ca533",
+      "order": 6,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 63/2010/NĐ-CP ngày 08 tháng 6 năm 2010 của Chính phủ về kiểm soát thủ tục hành chính;",
+      "scope_id": "main",
+      "source_block_indices": [
+        6
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        544,
+        707
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7f37a086bed851e411b2",
+      "order": 7,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 92/2017/NĐ-CP ngày 07 tháng 8 năm 2017 của Chính phủ sửa đổi, bổ sung một số điều của các Nghị định liên quan đến kiểm soát thủ tục hành chính;",
+      "scope_id": "main",
+      "source_block_indices": [
+        7
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        709,
+        866
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-2c2c40d0bcd438e54c01",
+      "order": 8,
+      "parent_id": null,
+      "raw_text": "Căn cứ Nghị định số 61/2018/NĐ-CP ngày 23 tháng 4 năm 2018 của Chính phủ về thực hiện cơ chế một cửa, một cửa liên thông trong giải quyết thủ tục hành chính;",
+      "scope_id": "main",
+      "source_block_indices": [
+        8
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        868,
+        1052
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-790306cf9c878f1c7dc1",
+      "order": 9,
+      "parent_id": null,
+      "raw_text": "Căn cứ Quyết định số 45/2016/QĐ-TTg ngày 19 tháng 10 năm 2016 của Thủ tướng Chính phủ về việc tiếp nhận hồ sơ, trả kết quả giải quyết thủ tục hành chính qua dịch vụ bưu chính công ích;",
+      "scope_id": "main",
+      "source_block_indices": [
+        9
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1054,
+        1212
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-7b2aae7e89e8cdd01fc8",
+      "order": 10,
+      "parent_id": null,
+      "raw_text": "Căn cứ Thông tư số 02/2017/TT-VPCP ngày 31 tháng 10 năm 2017 của Bộ trưởng, Chủ nhiệm Văn phòng Chính phủ hướng dẫn nghiệp vụ về kiểm soát thủ tục hành chính;",
+      "scope_id": "main",
+      "source_block_indices": [
+        10
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1214,
+        1322
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-1f41f94673fbe9486156",
+      "order": 11,
+      "parent_id": null,
+      "raw_text": "Theo đề nghị của Chánh Văn phòng Ủy ban nhân dân tỉnh tại Tờ trình số 1160/TTr-VP ngày 23 tháng 11 năm 2018.",
+      "scope_id": "main",
+      "source_block_indices": [
+        11
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1324,
+        1335
+      ],
+      "flags": [],
+      "kind": "preamble",
+      "label_raw": null,
+      "node_id": "legal-be1681fc20746d2af682",
+      "order": 12,
+      "parent_id": null,
+      "raw_text": "QUYẾT ĐỊNH:",
+      "scope_id": "main",
+      "source_block_indices": [
+        12
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1337,
+        1566
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-0454a885b07b0c18b174",
+      "order": 13,
+      "parent_id": null,
+      "raw_text": "Điều 1. Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh",
+      "scope_id": "main",
+      "source_block_indices": [
+        13
+      ],
+      "title_raw": "Sửa đổi, bổ sung một số điều của Quy chế hoạt động của cán bộ đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau ban hành kèm theo Quyết định số 16/2014/QĐ-UBND ngày 10 tháng 6 năm 2014 của Ủy ban nhân dân tỉnh"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "1. Điều 1 được sửa đổi, bổ sung, như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1568,
+        1609
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "1",
+      "node_id": "legal-dc80626f96b39f58491d",
+      "order": 14,
+      "parent_id": "legal-0454a885b07b0c18b174",
+      "raw_text": "1. Điều 1 được sửa đổi, bổ sung, như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        14
+      ],
+      "title_raw": "Điều 1 được sửa đổi, bổ sung, như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1611,
+        1647
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "1",
+      "node_id": "legal-07f0f6eac853e2261990",
+      "order": 15,
+      "parent_id": "legal-dc80626f96b39f58491d",
+      "raw_text": "“ Điều 1. Phạm vi, đối tượng áp dụng",
+      "scope_id": "main",
+      "source_block_indices": [
+        15
+      ],
+      "title_raw": "Phạm vi, đối tượng áp dụng"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        1649,
+        2057
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-527cb9a674607249f19a",
+      "order": 16,
+      "parent_id": "legal-07f0f6eac853e2261990",
+      "raw_text": "1. Quy chế này quy định cơ cấu, nhiệm vụ, quyền hạn, chế độ làm việc và hoạt động của cán bộ, công chức làm đầu mối thực hiện các nhiệm vụ kiểm soát thủ tục hành chính; trách nhiệm của đơn vị, cá nhân có liên quan trong việc tổ chức hoạt động của cán bộ, công chức đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau (trừ các cơ quan Trung ương được tổ chức theo hệ thống ngành dọc tại địa phương).",
+      "scope_id": "main",
+      "source_block_indices": [
+        16
+      ],
+      "title_raw": "Quy chế này quy định cơ cấu, nhiệm vụ, quyền hạn, chế độ làm việc và hoạt động của cán bộ, công chức làm đầu mối thực hiện các nhiệm vụ kiểm soát thủ tục hành chính; trách nhiệm của đơn vị, cá nhân có liên quan trong việc tổ chức hoạt động của cán bộ, công chức đầu mối kiểm soát thủ tục hành chính trên địa bàn tỉnh Cà Mau (trừ các cơ quan Trung ương được tổ chức theo hệ thống ngành dọc tại địa phương)."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2059,
+        2512
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-db5903794a22886ed268",
+      "order": 17,
+      "parent_id": "legal-07f0f6eac853e2261990",
+      "raw_text": "2. Hệ thống cán bộ, công chức làm đầu mối thực hiện nhiệm vụ kiểm soát thủ tục hành chính (sau đây viết tắt là cán bộ đầu mối) của tỉnh bao gồm: Cán bộ đầu mối tại các sở, ban, ngành tỉnh (sau đây viết tắt là cán bộ đầu mối cấp tỉnh), cán bộ đầu mối tại Ủy ban nhân dân các huyện, thành phố Cà Mau (sau đây viết tắt là cán bộ đầu mối cấp huyện) và cán bộ đầu mối tại Ủy ban nhân dân các xã, phường, thị trấn (sau đây viết tắt là cán bộ đầu mối cấp xã).”",
+      "scope_id": "main",
+      "source_block_indices": [
+        17
+      ],
+      "title_raw": "Hệ thống cán bộ, công chức làm đầu mối thực hiện nhiệm vụ kiểm soát thủ tục hành chính (sau đây viết tắt là cán bộ đầu mối) của tỉnh bao gồm: Cán bộ đầu mối tại các sở, ban, ngành tỉnh (sau đây viết tắt là cán bộ đầu mối cấp tỉnh), cán bộ đầu mối tại Ủy ban nhân dân các huyện, thành phố Cà Mau (sau đây viết tắt là cán bộ đầu mối cấp huyện) và cán bộ đầu mối tại Ủy ban nhân dân các xã, phường, thị trấn (sau đây viết tắt là cán bộ đầu mối cấp xã).”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "2. Điều 3 được sửa đổi, bổ sung, như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2514,
+        2555
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "2",
+      "node_id": "legal-c75059495612c9338b38",
+      "order": 18,
+      "parent_id": "legal-0454a885b07b0c18b174",
+      "raw_text": "2. Điều 3 được sửa đổi, bổ sung, như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        18
+      ],
+      "title_raw": "Điều 3 được sửa đổi, bổ sung, như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2557,
+        2610
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-e200250ba49120c5917a",
+      "order": 19,
+      "parent_id": "legal-c75059495612c9338b38",
+      "raw_text": "“Điều 3. C ơ cấu tổ chức hoạt động của cán bộ đầu mối",
+      "scope_id": "main",
+      "source_block_indices": [
+        19
+      ],
+      "title_raw": "C ơ cấu tổ chức hoạt động của cán bộ đầu mối"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2612,
+        2646
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-89f7425aa2cf3b1026fa",
+      "order": 20,
+      "parent_id": "legal-e200250ba49120c5917a",
+      "raw_text": "1. Cơ cấu, số lượng cán bộ đầu mối",
+      "scope_id": "main",
+      "source_block_indices": [
+        20
+      ],
+      "title_raw": "Cơ cấu, số lượng cán bộ đầu mối"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2648,
+        2905
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-da9c3f1215d6143911bb",
+      "order": 21,
+      "parent_id": "legal-89f7425aa2cf3b1026fa",
+      "raw_text": "a) Cấp tỉnh: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương. Riêng Sở Ngoại vụ, Ban Dân tộc tỉnh, Thanh tra tỉnh bố trí 02 cán bộ, gồm 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương;",
+      "scope_id": "main",
+      "source_block_indices": [
+        21
+      ],
+      "title_raw": "Cấp tỉnh: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương. Riêng Sở Ngoại vụ, Ban Dân tộc tỉnh, Thanh tra tỉnh bố trí 02 cán bộ, gồm 01 lãnh đạo cơ quan và 01 lãnh đạo Văn phòng hoặc tương đương;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        2907,
+        3010
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-6514128c67c922f6a949",
+      "order": 22,
+      "parent_id": "legal-89f7425aa2cf3b1026fa",
+      "raw_text": "b) Cấp huyện: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo đơn vị và 01 lãnh đạo Văn phòng;",
+      "scope_id": "main",
+      "source_block_indices": [
+        22
+      ],
+      "title_raw": "Cấp huyện: Bố trí không quá 03 cán bộ, trong đó phải có 01 lãnh đạo đơn vị và 01 lãnh đạo Văn phòng;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3012,
+        3064
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "c",
+      "node_id": "legal-c559397a3a8a3e6d96a3",
+      "order": 23,
+      "parent_id": "legal-89f7425aa2cf3b1026fa",
+      "raw_text": "c) Cấp xã: Bố trí 01 công chức Văn phòng - Thống kê.",
+      "scope_id": "main",
+      "source_block_indices": [
+        23
+      ],
+      "title_raw": "Cấp xã: Bố trí 01 công chức Văn phòng - Thống kê."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3066,
+        3114
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-48a45f8f00965f4c2bfd",
+      "order": 24,
+      "parent_id": "legal-e200250ba49120c5917a",
+      "raw_text": "2. Thẩm quyền phê duyệt danh sách cán bộ đầu mối",
+      "scope_id": "main",
+      "source_block_indices": [
+        24
+      ],
+      "title_raw": "Thẩm quyền phê duyệt danh sách cán bộ đầu mối"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3116,
+        3371
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-65ffd2cb785beb8b1a69",
+      "order": 25,
+      "parent_id": "legal-48a45f8f00965f4c2bfd",
+      "raw_text": "a) Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã quyết định phê duyệt danh sách cán bộ đầu mối của cơ quan, đơn vị trong phạm vi quản lý đảm bảo cơ cấu, số lượng theo quy định tại Khoản 1 Điều này;",
+      "scope_id": "main",
+      "source_block_indices": [
+        25
+      ],
+      "title_raw": "Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã quyết định phê duyệt danh sách cán bộ đầu mối của cơ quan, đơn vị trong phạm vi quản lý đảm bảo cơ cấu, số lượng theo quy định tại Khoản 1 Điều này;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3373,
+        3608
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-30db010ea7e04568a475",
+      "order": 26,
+      "parent_id": "legal-48a45f8f00965f4c2bfd",
+      "raw_text": "b) Quyết định phê duyệt danh sách cán bộ đầu mối cấp tỉnh, cấp huyện (Ủy ban nhân dân cấp huyện tổng hợp danh sách cán bộ đầu mối cấp xã đã được phê duyệt) gửi đến Ủy ban nhân dân tỉnh (qua Văn phòng Ủy ban nhân dân tỉnh) để theo dõi.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        26
+      ],
+      "title_raw": "Quyết định phê duyệt danh sách cán bộ đầu mối cấp tỉnh, cấp huyện (Ủy ban nhân dân cấp huyện tổng hợp danh sách cán bộ đầu mối cấp xã đã được phê duyệt) gửi đến Ủy ban nhân dân tỉnh (qua Văn phòng Ủy ban nhân dân tỉnh) để theo dõi.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "3. Khoản 3 và Khoản 4 Điều 5 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3610,
+        3669
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "3",
+      "node_id": "legal-b969acc49594b61d54ed",
+      "order": 27,
+      "parent_id": "legal-0454a885b07b0c18b174",
+      "raw_text": "3. Khoản 3 và Khoản 4 Điều 5 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        27
+      ],
+      "title_raw": "Khoản 3 và Khoản 4 Điều 5 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3671,
+        3767
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "5",
+      "node_id": "legal-b85d6ba89d5e3b3bce1e",
+      "order": 28,
+      "parent_id": "legal-b969acc49594b61d54ed",
+      "raw_text": "“ Điều 5. Hoạt động cụ thể của cán bộ đầu mối cấp tỉnh tham mưu, giúp Thủ trưởng cơ quan, đơn vị",
+      "scope_id": "main",
+      "source_block_indices": [
+        28
+      ],
+      "title_raw": "Hoạt động cụ thể của cán bộ đầu mối cấp tỉnh tham mưu, giúp Thủ trưởng cơ quan, đơn vị"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        3769,
+        4004
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "3",
+      "node_id": "legal-fe888db0ebb303d01a3a",
+      "order": 29,
+      "parent_id": "legal-b85d6ba89d5e3b3bce1e",
+      "raw_text": "3. Hướng dẫn, tham gia ý kiến về nội dung quy định thủ tục hành chính đối với đề nghị xây dựng văn bản quy phạm pháp luật và dự thảo văn bản quy phạm pháp luật thuộc thẩm quyền ban hành của Hội đồng nhân dân tỉnh, Ủy ban nhân dân tỉnh.",
+      "scope_id": "main",
+      "source_block_indices": [
+        29
+      ],
+      "title_raw": "Hướng dẫn, tham gia ý kiến về nội dung quy định thủ tục hành chính đối với đề nghị xây dựng văn bản quy phạm pháp luật và dự thảo văn bản quy phạm pháp luật thuộc thẩm quyền ban hành của Hội đồng nhân dân tỉnh, Ủy ban nhân dân tỉnh."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4006,
+        4309
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "4",
+      "node_id": "legal-7ef747e349f7379b9321",
+      "order": 30,
+      "parent_id": "legal-b85d6ba89d5e3b3bce1e",
+      "raw_text": "4. Triển khai, thực hiện việc rà soát, đánh giá các quy định thủ tục hành chính, nhóm thủ tục hành chính thuộc thẩm quyền giải quyết của đơn vị mình và phối hợp xây dựng phương án kiến nghị đơn giản hóa các quy định thủ tục hành chính theo kế hoạch hàng năm của Chủ tịch Ủy ban nhân dân tỉnh phê duyệt.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        30
+      ],
+      "title_raw": "Triển khai, thực hiện việc rà soát, đánh giá các quy định thủ tục hành chính, nhóm thủ tục hành chính thuộc thẩm quyền giải quyết của đơn vị mình và phối hợp xây dựng phương án kiến nghị đơn giản hóa các quy định thủ tục hành chính theo kế hoạch hàng năm của Chủ tịch Ủy ban nhân dân tỉnh phê duyệt.”"
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "4. Điều 8 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4311,
+        4351
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "4",
+      "node_id": "legal-88d0c4427a13e82b864d",
+      "order": 31,
+      "parent_id": "legal-0454a885b07b0c18b174",
+      "raw_text": "4. Điều 8 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        31
+      ],
+      "title_raw": "Điều 8 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4353,
+        4377
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "8",
+      "node_id": "legal-b4228c306f1011269896",
+      "order": 32,
+      "parent_id": "legal-88d0c4427a13e82b864d",
+      "raw_text": "“ Điều 8. Chế độ báo cáo",
+      "scope_id": "main",
+      "source_block_indices": [
+        32
+      ],
+      "title_raw": "Chế độ báo cáo"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4379,
+        4613
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": null,
+      "node_id": "legal-5670c76f1d2189830be3",
+      "order": 33,
+      "parent_id": "legal-b4228c306f1011269896",
+      "raw_text": "Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã có trách nhiệm thực hiện báo cáo tình hình, kết quả thực hiện kiểm soát thủ tục hành chính theo quy định của pháp luật hiện hành.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        33
+      ],
+      "title_raw": null
+    },
+    {
+      "amendment_role": "amendment_instruction",
+      "amendment_target_expression": "5. Điều 9 được sửa đổi, bổ sung như sau:",
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4615,
+        4655
+      ],
+      "flags": [],
+      "kind": "unknown",
+      "label_raw": "5",
+      "node_id": "legal-b38584d37f22fbb0c81d",
+      "order": 34,
+      "parent_id": "legal-0454a885b07b0c18b174",
+      "raw_text": "5. Điều 9 được sửa đổi, bổ sung như sau:",
+      "scope_id": "main",
+      "source_block_indices": [
+        34
+      ],
+      "title_raw": "Điều 9 được sửa đổi, bổ sung như sau:"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4657,
+        4686
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "9",
+      "node_id": "legal-53af70464618b6aa46fb",
+      "order": 35,
+      "parent_id": "legal-b38584d37f22fbb0c81d",
+      "raw_text": "“Điều 9. Trách nhiệm thi hành",
+      "scope_id": "main",
+      "source_block_indices": [
+        35
+      ],
+      "title_raw": "Trách nhiệm thi hành"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4688,
+        4721
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "1",
+      "node_id": "legal-372899966d8c029a2a16",
+      "order": 36,
+      "parent_id": "legal-53af70464618b6aa46fb",
+      "raw_text": "1. Văn phòng Ủy ban nhân dân tỉnh",
+      "scope_id": "main",
+      "source_block_indices": [
+        36
+      ],
+      "title_raw": "Văn phòng Ủy ban nhân dân tỉnh"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4723,
+        4861
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "a",
+      "node_id": "legal-ade57b8e8186799bb9a0",
+      "order": 37,
+      "parent_id": "legal-372899966d8c029a2a16",
+      "raw_text": "a) Tổ chức tập huấn, phối hợp, hỗ trợ, hướng dẫn chuyên môn, nghiệp vụ về kiểm soát thủ tục hành chính cho đội ngũ cán bộ đầu mối các cấp;",
+      "scope_id": "main",
+      "source_block_indices": [
+        37
+      ],
+      "title_raw": "Tổ chức tập huấn, phối hợp, hỗ trợ, hướng dẫn chuyên môn, nghiệp vụ về kiểm soát thủ tục hành chính cho đội ngũ cán bộ đầu mối các cấp;"
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        4863,
+        5094
+      ],
+      "flags": [],
+      "kind": "point",
+      "label_raw": "b",
+      "node_id": "legal-22d03d6932bc49bbe045",
+      "order": 38,
+      "parent_id": "legal-372899966d8c029a2a16",
+      "raw_text": "b) Thiết lập, chia sẻ thông tin giữa Văn phòng Ủy ban nhân dân tỉnh với cán bộ đầu mối các cấp để kịp thời tháo gỡ những khó khăn, vướng mắc; chia sẻ sáng kiến, kinh nghiệm, cách làm hiệu quả để nhân rộng trong quá trình thực hiện.",
+      "scope_id": "main",
+      "source_block_indices": [
+        38
+      ],
+      "title_raw": "Thiết lập, chia sẻ thông tin giữa Văn phòng Ủy ban nhân dân tỉnh với cán bộ đầu mối các cấp để kịp thời tháo gỡ những khó khăn, vướng mắc; chia sẻ sáng kiến, kinh nghiệm, cách làm hiệu quả để nhân rộng trong quá trình thực hiện."
+    },
+    {
+      "amendment_role": "quoted_provision",
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5096,
+        5315
+      ],
+      "flags": [],
+      "kind": "clause",
+      "label_raw": "2",
+      "node_id": "legal-cf9d7f1e279eef12ddf0",
+      "order": 39,
+      "parent_id": "legal-53af70464618b6aa46fb",
+      "raw_text": "2. Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã tạo điều kiện thuận lợi cho cán bộ làm đầu mối thực hiện hoàn thành tốt nhiệm vụ theo quy định tại Quy chế này.”",
+      "scope_id": "main",
+      "source_block_indices": [
+        39
+      ],
+      "title_raw": "Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân cấp huyện; Chủ tịch Ủy ban nhân dân cấp xã tạo điều kiện thuận lợi cho cán bộ làm đầu mối thực hiện hoàn thành tốt nhiệm vụ theo quy định tại Quy chế này.”"
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5317,
+        5407
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "2",
+      "node_id": "legal-ba2092359797283eb917",
+      "order": 40,
+      "parent_id": null,
+      "raw_text": "Điều 2. Thay thế cụm từ “Sở Tư pháp” thành “Văn phòng Ủy ban nhân dân tỉnh” trong Quy chế.",
+      "scope_id": "main",
+      "source_block_indices": [
+        40
+      ],
+      "title_raw": "Thay thế cụm từ “Sở Tư pháp” thành “Văn phòng Ủy ban nhân dân tỉnh” trong Quy chế."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5409,
+        5486
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "3",
+      "node_id": "legal-6f1b555878204c9b81b9",
+      "order": 41,
+      "parent_id": null,
+      "raw_text": "Điều 3 . Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2019.",
+      "scope_id": "main",
+      "source_block_indices": [
+        41
+      ],
+      "title_raw": "Quyết định này có hiệu lực thi hành kể từ ngày 01 tháng 01 năm 2019."
+    },
+    {
+      "amendment_role": null,
+      "amendment_target_expression": null,
+      "amendment_target_verified": false,
+      "canonical_text_span": [
+        5488,
+        5751
+      ],
+      "flags": [],
+      "kind": "article",
+      "label_raw": "4",
+      "node_id": "legal-65d81eb2b4daee061480",
+      "order": 42,
+      "parent_id": null,
+      "raw_text": "Điều 4 . Chánh Văn phòng Ủy ban nhân dân tỉnh; Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thành phố Cà Mau; Chủ tịch Ủy ban nhân dân các xã, phường, thị trấn và tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.",
+      "scope_id": "main",
+      "source_block_indices": [
+        42
+      ],
+      "title_raw": "Chánh Văn phòng Ủy ban nhân dân tỉnh; Thủ trưởng các sở, ban, ngành tỉnh; Chủ tịch Ủy ban nhân dân các huyện, thành phố Cà Mau; Chủ tịch Ủy ban nhân dân các xã, phường, thị trấn và tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./."
+    }
+  ],
+  "parser_version": "legal-html-evaluation-v0.4",
+  "serializer_version": "legal-blocks-v1",
+  "source": {
+    "dataset_revision": null,
+    "document_id": "015_2f8ffef2a4edf5ae",
+    "metadata_id": null,
+    "origin": "local_fixture",
+    "raw_html_sha256": "4028eddd51f4d3e24118714c0cec9137c63719d4578945c10eea26b789b5c12d"
+  },
+  "status": "accepted_for_chunking",
+  "unassigned_block_indices": []
+}
