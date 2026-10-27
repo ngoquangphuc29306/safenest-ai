@@ -222,8 +222,9 @@ safenest-ai/
 2. **Quy định Pull Request:**
    - Tạo PR phát triển vào nhánh `dev` và điền đầy đủ mẫu `.github/pull_request_template.md`.
    - Backend CI kiểm tra PR vào `dev`/`main` khi thay đổi backend/workflow và không che lỗi pytest.
-     Frontend CI vẫn chỉ nhắm `main`. Chưa xác minh lần chạy GitHub Actions thực tế cho bản bàn giao;
-     không đánh dấu CI đã đạt chỉ từ kết quả local.
+     Frontend CI vẫn chỉ nhắm `main`. Backend CI tại `40c79d4` đã thành công thực tế,
+     gồm Ruff và pytest ([run 40451128092](https://github.com/ngoquangphuc29306/safenest-ai/actions/runs/40451128092));
+     kiểm tra lại theo SHA của PR khi có commit mới, không suy ra Frontend CI hoặc kết quả từ local.
    - Đảm bảo toàn bộ kiểm tra trong GitHub Actions CI (Backend CI & Frontend CI) đều xanh (passed).
    - Cần ít nhất 1 thành viên review và phê duyệt trước khi merge.
 3. **Bảo mật thông tin:**

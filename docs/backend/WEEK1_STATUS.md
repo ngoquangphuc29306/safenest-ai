@@ -2,7 +2,7 @@
 
 Ngày bàn giao **2026-10-27**, nhánh `feat/backend-db-storage`; commit nền trước đợt hoàn tất: `328f55d`.
 Nguồn phân kỳ: [checklist nhóm do người dùng cung cấp](https://docs.google.com/document/d/1ejlOASotk_Z5LYGHX8huFogQp-aybXi5GYubzOH5OSU/edit?usp=sharing),
-đã được đối chiếu ở lượt khảo sát trước. Chỉ lấy phần **Tuần 1 / Backend**;
+đã được đọc lại và đối chiếu trong đợt kiểm toán này. Chỉ lấy phần **Tuần 1 / Backend**;
 không biến toàn bộ baseline MVP hoặc nhiệm vụ AI/Frontend thành việc Backend Tuần 1.
 
 ## 1. Checklist gốc và kết luận
@@ -26,8 +26,9 @@ việc bắt buộc Tuần 1 khi checklist phân kỳ không yêu cầu.
 
 ## 2. Bằng chứng kiểm thử
 
-**Agent chạy mới trong đợt bàn giao:** Python .venv từ backend, vô hiệu hóa dotenv,
-tắt ghi bytecode/cache:
+**Agent chạy mới trong đợt kiểm toán:** môi trường Python **3.12.10 sạch**, tách biệt
+với `.venv` đang dùng, cài lại `requirements.txt` và `requirements-dev.txt` thành công.
+Chạy từ backend, vô hiệu hóa dotenv, tắt ghi bytecode/cache và dùng thư mục pytest tạm riêng:
 
 - `python -B -m pytest -v -p no:cacheprovider`: **240 passed**, gồm 47 test upload và 49 test rate limit.
 - Ruff gồm app, scripts và hai script chẩn đoán: đạt. `pip check`: đạt.
@@ -35,6 +36,9 @@ tắt ghi bytecode/cache:
   không có test thất bại. Cảnh báo quyền ghi cache ở những lượt cũ không xuất hiện khi tắt cache.
 - Auth/PostgREST/Storage trong test được giả lập; parser và một số subprocess chạy local.
   Không có model/endpoint review để các test này chứng minh schema review hoặc ownership review.
+- Parser SQL/PL/pgSQL có sẵn kiểm tra draft 0003: 27 câu SQL, 3 đơn vị PL/pgSQL;
+  smoke test: 67 câu SQL, 14 đơn vị PL/pgSQL, đều parse được. Không thực thi SQL;
+  kết quả này không chứng minh constraints, grants hoặc rollback trên database thật.
 
 **Người dùng tự kiểm thử và báo lại trước lượt này:**
 
@@ -53,10 +57,18 @@ tắt ghi bytecode/cache:
   PUBLIC/anon/authenticated/service_role, RLS, verified_active và rollback sạch. Đây không phải
   bằng chứng cloud; agent không chạy lại SQL hoặc tạo dữ liệu trong đợt bàn giao.
 
-**CI:** backend workflow đã thêm PR `dev`/`main`, giữ path filters và bỏ `|| true` cùng điều kiện
-bỏ qua pytest. PyYAML/trigger matrix và kiểm tra Bash local trước đây xác nhận pytest lỗi trả 1,
-không có test trả 5, không bị biến thành thành công. **Chưa xác minh runner GitHub Actions thực tế**.
-Frontend workflow vẫn chỉ nhắm main; không tự sửa trong phần Backend CI.
+**Dependency/CI:** commit `734e872` đã sửa riêng `backend/requirements.txt` từ
+`websockets==17.3` thành `15.0.1`; giữ `supabase`, `realtime` và `storage3` ở `2.33.0`.
+Cài đặt sạch và `pip check` xác nhận bộ phiên bản này tương thích; không cần sửa lại pin.
+Backend CI trên GitHub đã **success** tại commit đó:
+[run 40449683846](https://github.com/ngoquangphuc29306/safenest-ai/actions/runs/40449683846).
+Job Backend Lint & Test đã cài dependency, kiểm tra import và chạy pytest thành công.
+
+Workflow nhận PR `dev`/`main`, giữ path filters và không che lỗi pytest. Đợt này bổ sung
+bước Ruff còn thiếu trong job; Ruff dùng dependency dev hiện có. Commit `40c79d4`
+đã push và [run 40451128092](https://github.com/ngoquangphuc29306/safenest-ai/actions/runs/40451128092)
+**success**: cài dependency, pip check, **Run Ruff**, import và pytest đều thành công.
+Frontend workflow vẫn chỉ nhắm main; chưa sửa trong phần Backend CI.
 
 Các giới hạn thật còn lại được giữ trong [CONTRACT_UPLOAD.md](CONTRACT_UPLOAD.md) và
 [RATE_LIMIT.md](RATE_LIMIT.md). Chúng là bằng chứng còn thiếu, không tự thêm thành mọi
@@ -104,31 +116,64 @@ Không in giá trị bí mật hoặc đọc `.env` thật. AGENTS được revi
 3. Nhóm trưởng chốt rằng mục thống nhất contract đã Done; giữ các giới hạn kiểm thử thật
    chưa xác minh ở trên, quyết định mức kiểm tra bổ sung trước demo thay vì tự báo đã đạt.
 4. Review riêng ba tài liệu local được bảo vệ; không gom chúng vào commit bàn giao.
-5. Quan sát lần chạy Backend CI thực tế trên PR dev sau khi được tạo; không coi kiểm tra Bash/pytest
-   local là GitHub Actions xanh. Nhóm chốt yêu cầu Frontend CI cho PR dev ở tác vụ riêng.
+5. Nhóm chốt yêu cầu Frontend CI cho PR dev ở tác vụ riêng; không coi Backend CI là kiểm thử frontend.
+   Backend CI có bước Ruff đã thành công tại `40c79d4`, không còn blocker dependency đã báo.
 6. AI/nhóm trưởng duyệt model revision, segmenter/version, chunking, normalization/retrieval,
    corpus/reviewer, quyền ingest và vòng đời snapshot trước khi triển khai 0003 trên cloud.
 
 Không cần triển khai endpoint review, worker, OCR, LLM, RAG hay tạo schema/migration review
 để thay thế việc thống nhất contract trong phạm vi Backend Tuần 1.
 
-## 6. Tạo PR sau khi hoàn tất và được phép commit/push
+## 6. PR hiện có và điều kiện review
 
 README và AGENTS local đã thống nhất đích **dev**; PR template không hardcode main.
-Backend workflow đã sửa trigger/failure propagation nhưng chưa có bằng chứng chạy GitHub Actions.
-Không tích ô CI đã đạt trước khi có kết quả. Schema 0003 chỉ nằm ở drafts; không tự áp dụng cloud.
+PR [#1](https://github.com/ngoquangphuc29306/safenest-ai/pull/1) đã tồn tại, **open**, không ở
+chế độ draft, base `dev`, head `feat/backend-db-storage`; không tạo PR trùng hoặc tự đổi trạng thái.
+GitHub xác nhận CI xanh tại `734e872` và `40c79d4`, không có review hay reviewer được yêu cầu tại lúc khảo sát.
+Người dùng mới gửi lại URL PR, chưa cung cấp login người review; không tự chọn tài khoản.
+README yêu cầu ít nhất một thành viên review và phê duyệt trước merge; chưa có bằng chứng approval.
+Schema 0003 vẫn nằm ở drafts; không tự áp dụng cloud.
 
 1. Giữ `feat/backend-db-storage`, kiểm tra status và diff, không checkout sang dev/main.
 2. Stage riêng các file đã review; không dùng git add . hoặc git commit -a để tránh gom
    ba tài liệu được bảo vệ. Tách CI, vector draft và handoff bằng file/hunk; kiểm tra diff staged và secrets.
 3. Sau commit, push bình thường lên origin/feat/backend-db-storage, không force push.
-4. Trên GitHub chọn New pull request: **base dev**, **compare feat/backend-db-storage**.
+4. Cập nhật PR #1 hiện có: **base dev**, **compare feat/backend-db-storage**.
    Xem toàn bộ Files changed; xác nhận base/diff phù hợp, không tự rebase/reset để sửa lịch sử.
-5. Dùng **Draft PR**, kiểm tra PR cùng head/base để tránh trùng. Điền [.github/pull_request_template.md](../../.github/pull_request_template.md): nền tảng,
+5. Điền [.github/pull_request_template.md](../../.github/pull_request_template.md): nền tảng,
    rooms/upload/rate limit và tài liệu giao diện review; ghi rõ review API chưa triển khai,
    tests mock/local khác kết quả dev thật, các điểm P và giới hạn còn lại. Chỉ đánh dấu
-   các mục checklist đã có bằng chứng. Gửi nhóm review, **không tự merge**.
+   các mục checklist đã có bằng chứng. Chỉ yêu cầu reviewer sau khi có login được chỉ định;
+   **không tự merge**.
 
-Nếu máy không có gh hoặc chưa đăng nhập, không cài thêm công cụ; kiểm tra PR trên GitHub rồi tạo Draft
-thủ công. Nội dung đã chuẩn bị tại [WEEK1_DRAFT_PR.md](WEEK1_DRAFT_PR.md).
+Máy không có gh; đã kiểm tra PR và CI bằng GitHub REST với thông tin xác thực Git hiện có,
+không in hoặc lưu credential. Nội dung theo template tại [WEEK1_DRAFT_PR.md](WEEK1_DRAFT_PR.md).
 Commit/push/PR phải được báo bằng SHA/URL/kết quả quan sát thực tế, không suy ra từ tài liệu này.
+
+## 7. Kết luận kiểm toán và phạm vi còn lại
+
+| Hạng mục | Kết luận | Bằng chứng / bước tiếp theo |
+| --- | --- | --- |
+| Nền tảng, rooms, upload và limiter dev | PASS trong phạm vi triển khai | Code thực có; 240 test giả lập/local đạt, kết quả Supabase dev do người dùng báo được giới hạn ở mục 2 |
+| Dependency Python 3.12 | PASS | Cài requirements sạch, giữ Supabase 2.33.0, websockets 15.0.1; pip check đạt |
+| Backend CI thực tế | PASS tại `40c79d4` | Run 40451128092 success, bao gồm Ruff và pytest; theo dõi lại nếu head thay đổi |
+| Thống nhất review/status/report | PARTIAL | Baseline và proposal có; còn thiếu phê duyệt liên nhóm và artifact Pydantic của AI |
+| Vector corpus | PARTIAL | BKAI 768 theo D-16; draft và smoke scratch đã được người dùng xác nhận; chưa phê duyệt pipeline/ingest hoặc triển khai cloud |
+| Reviewer cho PR #1 | BLOCKED | Chưa có login được chỉ định; URL PR không xác định người review |
+| Supabase MCP | BLOCKED về cấu hình | Không có server Supabase trong cấu hình Codex user/project đã khảo sát hoặc tool của phiên; chưa kết nối cloud |
+| OCR/LLM/Pydantic prototype, frontend và QA của nhóm khác ở Tuần 1 | PARTIAL / chưa xác minh | Không có đủ artifact và bằng chứng nghiệm thu trong phần Backend; cần chủ nhiệm từng nhóm xác nhận, không coi là việc đã hoàn tất |
+| Khả năng chạy frontend hiện tại | BLOCKED theo rà soát tĩnh | `frontend/src/main.tsx:4` import `./App.tsx` nhưng file ở `src/app/App.tsx`; file App vẫn là scaffold, import assets/CSS cũng cần đối chiếu. Chưa chạy build, không sửa trong commit Backend; nhóm Frontend cần xử lý và cung cấp bằng chứng UI Tuần 1 |
+| Triển khai review/status/report, worker, RAG tích hợp | NOT DUE cho Backend Tuần 1 | Checklist phân kỳ đặt ở Tuần 2; tối ưu/đánh giá/E2E/demo thuộc Tuần 3 |
+
+SDK Supabase trong ứng dụng, tài khoản Auth dùng thử và Supabase MCP là ba cơ chế khác nhau.
+SDK hoạt động không chứng minh MCP đã cấu hình. Trước cấu hình MCP cần người dùng xác nhận
+project dev và phạm vi chỉ đọc; sau đó mới đăng ký server với `project_ref` cụ thể và
+`read_only=true`, đăng nhập OAuth rồi xác minh metadata. Không dùng service-role key làm
+đăng nhập MCP, không đổi cấu hình hoặc thực hiện thao tác cloud trong đợt kiểm toán này.
+Tham khảo [cấu hình MCP Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) và
+[Supabase MCP](https://supabase.com/docs/guides/ai-tools/mcp). Chỉ sau khi được phép,
+cấu hình URL `https://mcp.supabase.com/mcp?project_ref=<DEV_PROJECT_REF>&read_only=true`
+và OAuth; placeholder phải được thay bằng project dev đã đối chiếu, không dùng production.
+
+Nhóm trưởng cần duyệt mức hoàn thành Backend Tuần 1 và người review; nhóm AI cần chốt
+artifact/pipeline và các quyết định vector ở mục 5. Chưa tuyên bố toàn bộ dự án hoặc Tuần 1 đã đóng.
