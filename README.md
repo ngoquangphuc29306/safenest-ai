@@ -221,8 +221,9 @@ safenest-ai/
      - Tài liệu: `docs/<ten-tai-lieu>`
 2. **Quy định Pull Request:**
    - Tạo PR phát triển vào nhánh `dev` và điền đầy đủ mẫu `.github/pull_request_template.md`.
-   - Workflow CI hiện chỉ khai báo nhánh đích `main`; cần cập nhật trigger cho `dev` trong
-     tác vụ CI riêng. Không báo CI đã chạy/đạt cho PR `dev` khi chưa có bằng chứng.
+   - Backend CI kiểm tra PR vào `dev`/`main` khi thay đổi backend/workflow và không che lỗi pytest.
+     Frontend CI vẫn chỉ nhắm `main`. Chưa xác minh lần chạy GitHub Actions thực tế cho bản bàn giao;
+     không đánh dấu CI đã đạt chỉ từ kết quả local.
    - Đảm bảo toàn bộ kiểm tra trong GitHub Actions CI (Backend CI & Frontend CI) đều xanh (passed).
    - Cần ít nhất 1 thành viên review và phê duyệt trước khi merge.
 3. **Bảo mật thông tin:**

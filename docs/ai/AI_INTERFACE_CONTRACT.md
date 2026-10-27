@@ -267,7 +267,7 @@ The following output limits are approved project contract limits and must be enf
 3. **Regeneration on over-limit (max 1 retry):** If candidate output exceeds 30 findings, the backend must reject the candidate and instruct the LLM to regenerate at most once (max 1 retry), with an explicit prompt instruction that the 30-finding ceiling cannot be exceeded.
 4. **No automated truncation:** The backend must **not** automatically truncate or drop excess findings based on LLM-suggested severity.
 5. **Persistence safeguard:** If the regenerated candidate still exceeds 30 findings, the candidate must **not** be saved to `contract_reviews.result_json`.
-6. **Failure policy classification:** Current project documentation does not yet define a finalized terminal review status/error code for exhaustion of candidate schema retries. This is formally tracked as `NEEDS DECISION` (see Section 8 and Decision Log).
+6. **Failure policy classification:** After the permitted regeneration retry is exhausted, the review transitions to `failed` with `error_code="SCHEMA_VALIDATION_FAILED"` and `report=null`; the invalid candidate is not persisted. This follows Decision Log D-15 and API_CONTRACT Section 8.4; it is not an open decision.
 
 > [!IMPORTANT]
 > Backend validation must enforce these exact limits. No additional limits may be invented without explicit Project Lead approval.

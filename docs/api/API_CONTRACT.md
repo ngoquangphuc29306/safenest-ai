@@ -141,6 +141,12 @@ Lists only the caller's contracts that remain accessible.
 Returns metadata owned by the caller. It must not return full extracted text unless a separate authorized feature explicitly requires it.
 
 ### `POST /contracts/{contract_id}/reviews`
+Week-1 interface handoff and pending implementation details are collected in
+[`REVIEW_API_PROPOSAL.md`](REVIEW_API_PROPOSAL.md). The proposal explicitly separates
+existing baseline decisions from items awaiting Backend/AI/Frontend agreement.
+Review endpoints and report Pydantic models are not yet implemented in this backend;
+implementation and worker integration belong to Week 2 in the team's checklist.
+
 Requires the `Idempotency-Key` header.
 
 Returns `202 Accepted` when a review is newly queued, with a response containing `review_id`, current review status, and a polling URL.

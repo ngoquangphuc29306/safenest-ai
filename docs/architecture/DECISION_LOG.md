@@ -149,7 +149,7 @@ The Backend Worker is the sole authoritative producer of system identifiers (`re
 - If candidate output exceeds 30 findings, the backend must reject the candidate and trigger regeneration at most once (max 1 retry), with an explicit instruction to stay within the 30-finding ceiling.
 - Automated truncation or silent dropping of findings according to LLM-suggested severity is strictly prohibited.
 - If the regenerated candidate still exceeds 30 findings, the candidate must not be saved to `contract_reviews.result_json`.
-- The final terminal review status and error code when regeneration retries are exhausted is tracked as `NEEDS DECISION` under general schema failure policy.
+- When the permitted regeneration retry is exhausted, use `failed` / `SCHEMA_VALIDATION_FAILED`, with `report=null` and no invalid-candidate persistence, as specified by this decision's Report Nullability and Error Code Matrix below.
 
 **Overall Risk Level Semantics:**
 - `overall_risk_level` enum contains exactly: `high`, `medium`, `low`, `undetermined`.

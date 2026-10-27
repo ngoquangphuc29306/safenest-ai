@@ -171,7 +171,7 @@ Once deletion is accepted, normal reads/downloads and new reviews are blocked im
 - `corpus_version VARCHAR(50)`
 - `input_quality VARCHAR(20)`: `acceptable`, `degraded`, `unreadable`
 - `result_json JSONB NULL` — Stores the validated Tier 2 `ContractReviewReport` payload (conforming to `docs/ai/AI_INTERFACE_CONTRACT.md`, enforcing approved limits including max 30 findings, and containing `overall_risk_level` in `high`, `medium`, `low`, `undetermined`). Raw OCR text and unvalidated LLM output are strictly forbidden here; raw extracted text resides exclusively in `contract_extractions` or private object storage. When status is `queued`, `processing`, `failed`, `cancelled`, or unreadable `needs_attention`, this field is `NULL`.
-- `error_code VARCHAR(50) NULL` — Safe error identifier (e.g. `DOCUMENT_UNREADABLE`; standardized enum catalog for `failed`/`cancelled` is tracked as `NEEDS DECISION`).
+- `error_code VARCHAR(50) NULL` — Safe error identifier, following Decision Log D-15 / API_CONTRACT Section 8.4: `DOCUMENT_UNREADABLE` for unreadable `needs_attention`; `SCHEMA_VALIDATION_FAILED`, `LLM_TIMEOUT`, or `PIPELINE_ERROR` for `failed`; `REVIEW_CANCELLED` for `cancelled`. Null otherwise according to the status/report matrix.
 - `created_at TIMESTAMPTZ`, `started_at TIMESTAMPTZ NULL`, `completed_at TIMESTAMPTZ NULL`
 
 Constraints & Indexes:

@@ -147,3 +147,7 @@ Kết quả local ngày 2026-10-26: **240 test đạt**, gồm **49 test rate li
 upload hồi quy**. Ruff, pip check và git diff --check đạt. Còn cảnh báo Starlette deprecation
 và quyền ghi pytest cache; không có test thất bại. Chưa chạy thủ công lệnh Uvicorn/curl ở trên;
 kết quả HTTP trong test là qua ASGI local, không phải kết nối Supabase thật.
+
+Cập nhật người dùng xác nhận ngày **2026-10-27**: đã tự chạy HTTP local, nhận đúng
+**401 → 401 → 429**, sau đó tắt Uvicorn thử nghiệm. Đây là bằng chứng thủ công của người dùng,
+không phải agent tự chạy lại server. Chưa xác minh proxy thật hoặc bộ đếm nhiều process.
