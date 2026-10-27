@@ -7,7 +7,7 @@ on:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
   pull_request:
-    branches: [main]
+    branches: [dev, main]
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
@@ -45,8 +45,6 @@ jobs:
         run: |
           python -c "from app.main import app; print('SAFENEST API initialized:', app.title, app.version)"
 
-      - name: Run pytest (if tests exist)
+      - name: Run pytest
         run: |
-          if [ -d "tests" ] || [ -d "app/tests" ]; then
-            pytest -v || true
-          fi
+          python -m pytest -v
