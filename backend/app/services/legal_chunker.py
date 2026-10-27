@@ -12,6 +12,7 @@ from app.schemas.legal_chunker import (
     ChunkingResult,
     ChunkType,
     ChunkValidationStatus,
+    EmbeddingEligibility,
     EmbeddingSegmentCandidate,
     HierarchyEntry,
     LegalChunk,
@@ -190,6 +191,7 @@ class LegalChunker:
                     [],
                     "NOT_VERIFIED_AS_CONSOLIDATED_LAW",
                     retrieval_context=instruction.raw_text,
+                    context_nodes=[instruction],
                 )
 
     def _has_ancestor(self, node: LegalNode, ancestor_id: str) -> bool:
@@ -217,6 +219,8 @@ class LegalChunker:
                     article.node_id,
                     ["UNKNOWN_NODE_IN_CLAUSE"] if any(self._is_unresolved(node) for node in members) else [],
                     "ORIGINAL_OR_UNCLASSIFIED_SOURCE",
+                    retrieval_context=article.raw_text,
+                    context_nodes=[article],
                 )
             consumed = {node.node_id for clause in clauses for node in non_amendment if node == clause or self._has_ancestor(node, clause.node_id)}
             for node in non_amendment:
@@ -261,12 +265,6 @@ class LegalChunker:
             for index in node.source_block_indices
         )
 
-    def _is_unresolved(self, node: LegalNode) -> bool:
-        return node.kind is LegalNodeKind.UNKNOWN and any(
-            self.blocks[index].kind is not BaseBlockKind.TABLE
-            for index in node.source_block_indices
-        )
-
     def _create_unresolved(self, primary: LegalNode, members: list[LegalNode]) -> None:
         self._create_chunk(
             primary,
@@ -288,6 +286,7 @@ class LegalChunker:
         legal_treatment: str,
         *,
         retrieval_context: str = "",
+        context_nodes: list[LegalNode] | None = None,
         forced_status: ChunkValidationStatus | None = None,
     ) -> None:
         unique_members = {node.node_id: node for node in members}
@@ -337,6 +336,7 @@ class LegalChunker:
         status = forced_status or (
             ChunkValidationStatus.NEEDS_REVIEW if warning_codes else ChunkValidationStatus.VALID_FOR_OFFLINE_EXPERIMENT
         )
+        eligibility = self._initial_embedding_eligibility(chunk_type, status)
         rows = [row for block in blocks for row in (block.table_rows or [])]
         chunk = LegalChunk(
             chunk_id=chunk_id,
@@ -349,6 +349,15 @@ class LegalChunker:
             hierarchy_path=path,
             source_text=source_text,
             retrieval_context=full_context,
+            context_source_node_ids=[node.node_id for node in (context_nodes or [])],
+            context_source_block_indices=sorted(
+                {index for node in (context_nodes or []) for index in node.source_block_indices}
+            ),
+            context_source_spans=self._spans(
+                [self.blocks[index] for index in sorted(
+                    {index for node in (context_nodes or []) for index in node.source_block_indices}
+                )]
+            ),
             retrieval_text=retrieval_text,
             source_block_indices=[block.block_index for block in blocks],
             source_spans=self._spans(blocks),
@@ -366,11 +375,31 @@ class LegalChunker:
             chunker_version=self.version,
             validation_status=status,
             validation_codes=warning_codes,
+            embedding_eligibility=eligibility,
+            production_citation_eligible=False,
             embedding_segment_candidates=[
-                EmbeddingSegmentCandidate(segment_id=segment_id, text=retrieval_text)
+                EmbeddingSegmentCandidate(
+                    segment_id=segment_id,
+                    text=retrieval_text,
+                    eligibility=eligibility,
+                )
             ],
         )
         self.chunks.append(chunk)
+
+    @staticmethod
+    def _initial_embedding_eligibility(
+        chunk_type: ChunkType, status: ChunkValidationStatus
+    ) -> EmbeddingEligibility:
+        if status in {ChunkValidationStatus.NEEDS_REVIEW, ChunkValidationStatus.REJECTED}:
+            return EmbeddingEligibility.NEEDS_REVIEW
+        if chunk_type in {ChunkType.PREAMBLE, ChunkType.STRUCTURAL_CONTEXT}:
+            return EmbeddingEligibility.CONTEXT_ONLY
+        if chunk_type is ChunkType.AMENDMENT_INSTRUCTION:
+            return EmbeddingEligibility.BLOCKED_UNVERIFIED_AMENDMENT
+        if chunk_type is ChunkType.QUOTED_PROVISION:
+            return EmbeddingEligibility.BLOCKED_UNVERIFIED_QUOTED_PROVISION
+        return EmbeddingEligibility.NOT_ASSESSED
 
     def _add_unclaimed_blocks(self) -> None:
         owners = {
@@ -461,6 +490,19 @@ class LegalChunker:
                     codes.append("CROSS_SCOPE_PARENT_NODE")
             if any(span.block_index not in self.blocks for span in chunk.source_spans):
                 codes.append("SOURCE_SPAN_BLOCK_MISSING")
+            if any(node_id not in self.nodes for node_id in chunk.context_source_node_ids):
+                codes.append("CONTEXT_SOURCE_NODE_MISSING")
+            if any(index not in self.blocks for index in chunk.context_source_block_indices):
+                codes.append("CONTEXT_SOURCE_BLOCK_MISSING")
+            for node_id in chunk.context_source_node_ids:
+                context_node = self.nodes.get(node_id)
+                if context_node is not None and context_node.scope_id != chunk.scope_id:
+                    codes.append("CROSS_SCOPE_CONTEXT_SOURCE")
+            if any(self.blocks[index].canonical_text_span != (span.start, span.end)
+                   for index, span in zip(
+                       chunk.context_source_block_indices, chunk.context_source_spans, strict=True
+                   )):
+                codes.append("CONTEXT_SOURCE_SPAN_MISMATCH")
             if any(self.blocks[index].canonical_text_span != (span.start, span.end)
                    for index, span in zip(chunk.source_block_indices, chunk.source_spans, strict=True)):
                 codes.append("SOURCE_SPAN_MISMATCH")

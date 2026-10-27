@@ -11,6 +11,7 @@ from app.services.legal_corpus_pipeline import (
     iter_jsonl,
 )
 from app.services.legal_parser import LegalParserLimits
+from scripts.legal_chunk_quality_report import audit_chunk_export
 
 
 def write_jsonl(path: Path, rows) -> None:
@@ -101,6 +102,10 @@ def test_end_to_end_on_all_checked_in_parser_html_fixtures(tmp_path) -> None:
     assert metrics["documents_needs_review"] > 0
     assert metrics["documents_rejected"] > 0
     assert metrics["chunks_token_count_unverified"] == metrics["retrieval_chunks"]
+    report = audit_chunk_export(output)
+    assert report["passed_structural_export_checks"] is True
+    assert report["semantic_accuracy_verified"] is False
+    assert report["production_citation_eligible_chunks"] == 0
 
 
 def test_checkpoint_resume_is_idempotent_and_revision_pinned(tmp_path) -> None:
@@ -175,6 +180,8 @@ def test_checkpoint_is_not_marked_complete_for_sample(tmp_path) -> None:
     assert metrics["content_rows_scanned"] == 1
     assert metrics["dataset_scan_complete"] is False
     assert manifest["dataset_scan_complete"] is False
+    sample_metrics = json.loads((output / "metrics_sample_1.json").read_text(encoding="utf-8"))
+    assert sample_metrics["max_documents"] == 1
 
 
 def test_invalid_jsonl_and_wrong_record_shapes_are_recorded(tmp_path) -> None:

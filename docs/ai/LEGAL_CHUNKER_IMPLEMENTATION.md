@@ -1,6 +1,6 @@
-# Legal Chunker v0.1 and Offline Pipeline
+# Legal Chunker v0.2.1 and Offline Pipeline
 
-This implementation creates technical, source-linked chunk artifacts for controlled
+The current implementation is Legal Chunker v0.2.1 / Corpus Pipeline v0.2.1. It creates technical, source-linked chunk artifacts for controlled
 experiments. It does not approve a legal corpus, resolve amendment effects, create embeddings,
 or write to Supabase.
 
@@ -92,18 +92,39 @@ presence indicates that the export set completed. Do not consume an output direc
 `run_manifest.json`.
 
 Metrics distinguish parser accepted/review/rejected, chunked/review/rejected, duplicate and
-missing joins, quarantine and errors, counts, throughput and per-JSONL output sizes. Error/quarantine
+missing joins, quarantine and errors, counts, current-run parsed-document and content-row
+throughput, and per-JSONL output sizes. Error/quarantine
 records contain identifiers and codes, never full HTML or source text. Legal text appears only
 in the explicit chunk/parent outputs.
 
 ## Embedding boundary
 
-Every retrieval chunk has a candidate embedding segment with `token_count=null`,
-`token_count_status=TOKEN_COUNT_UNVERIFIED` and `approved_for_embedding=false`. No tokenizer,
-word segmenter or model revision is currently installed/pinned in this workspace. Consequently
-there is no verified 256-token compliance and no chunk can receive
-`ELIGIBLE_FOR_EMBEDDING`. Parent contexts are not embedding segments. Long source units are
-preserved intact; no truncation or sentence splitting is performed.
+By default each retrieval chunk has an unverified candidate with `token_count=null` and
+`approved_for_embedding=false`. The optional pinned tokenizer path uses the BKAI model revision
+and PyVi word segmentation, then splits only oversized clauses at parser-provided point
+boundaries while repeating source-linked article/clause context. It includes special tokens in
+the count, does not truncate, and marks an oversized unit with no safe boundary for review.
+Logical source chunks and parent contexts remain intact. An experimental embedding eligibility
+does not grant production citation eligibility or legal corpus approval.
+
+Install the isolated optional dependencies with `pip install -r requirements-legal-corpus.txt`
+and run the CLI with `--verify-embedding-inputs`. The default model revision is a pinned SHA;
+override it only with a reviewed full commit SHA. This tokenizer path does not load model weights
+or create embeddings.
+
+`--verify-embedding-inputs` runs pinned PyVi + PhoBERT token counting and stores exact prepared
+segment candidates. Only structurally accepted Article/Clause/Table chunks may become
+`eligible_for_experimental_embedding`; preambles are context-only, amendments/quotes are
+blocked, and production citation eligibility is always false. An oversized clause is split only
+at parser-provided Points with Article/Clause source context. If that is not token-safe, it is
+quarantined for review without changing the logical chunk.
+
+Each bounded sample run also writes `metrics_sample_<N>.json`; later resume runs preserve prior
+sample-size snapshots. `scripts.legal_chunk_quality_report` audits IDs, parent scopes, source
+block ownership, chunk-type eligibility and verified token limits. This checks export
+integrity, not parser accuracy, legal validity or semantic correctness. See
+[`LEGAL_CORPUS_PIPELINE_V02_REPORT.md`](LEGAL_CORPUS_PIPELINE_V02_REPORT.md) for the pinned
+100/1,000-record Hugging Face trial and its measured limits.
 
 Before embeddings, pin the approved BKAI model revision, its tokenizer, Vietnamese word
 segmenter and preprocessing version; implement verified segmentation/counting including special

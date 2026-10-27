@@ -2,9 +2,15 @@ from collections import Counter
 
 import pytest
 
-from app.schemas.legal_chunker import ChunkType, ChunkValidationStatus, TokenCountStatus
+from app.schemas.legal_chunker import (
+    ChunkType,
+    ChunkValidationStatus,
+    EmbeddingEligibility,
+    TokenCountStatus,
+)
 from app.schemas.legal_parser import LegalHtmlSource, LegalNodeKind, ParserStatus
 from app.services.legal_chunker import ChunkingError, LegalChunker
+from app.services.legal_embedding_segments import apply_embedding_plans
 from app.services.legal_parser import LegalHtmlParser
 
 
@@ -113,6 +119,12 @@ def test_amendment_quote_keeps_instruction_relation_and_never_claims_consolidati
     instruction = next(chunk for chunk in result.retrieval_chunks if chunk.chunk_type is ChunkType.AMENDMENT_INSTRUCTION)
     assert quoted.parent_node_id in instruction.source_node_ids
     assert quoted.legal_treatment == "NOT_VERIFIED_AS_CONSOLIDATED_LAW"
+    assert quoted.embedding_eligibility is EmbeddingEligibility.BLOCKED_UNVERIFIED_QUOTED_PROVISION
+    assert instruction.embedding_eligibility is EmbeddingEligibility.BLOCKED_UNVERIFIED_AMENDMENT
+    assert quoted.embedding_segment_candidates[0].eligibility is EmbeddingEligibility.BLOCKED_UNVERIFIED_QUOTED_PROVISION
+    assert instruction.embedding_segment_candidates[0].eligibility is EmbeddingEligibility.BLOCKED_UNVERIFIED_AMENDMENT
+    assert quoted.production_citation_eligible is False
+    assert instruction.production_citation_eligible is False
     assert "Khoản 6 Điều 4" in quoted.retrieval_text
     assert "Khoản 6 Điều 4" not in quoted.source_text
 
@@ -198,3 +210,67 @@ def test_source_spans_reconstruct_every_source_block_once() -> None:
             assert document.canonical_text[span.start:span.end] == next(
                 block.text for block in document.blocks if block.block_index == span.block_index
             )
+
+
+def test_shared_article_context_is_provenanced_for_each_clause() -> None:
+    document = parse(
+        "<p>Điều 5. Nghĩa vụ</p><p>1. Bên thuê phải đáp ứng điều kiện A.</p>"
+        "<p>2. Bên thuê phải đáp ứng điều kiện B.</p>"
+    )
+
+    result = LegalChunker().chunk(document, corpus_revision="fixture-r1")
+    clauses = [chunk for chunk in result.retrieval_chunks if chunk.chunk_type is ChunkType.CLAUSE]
+
+    assert len(clauses) == 2
+    assert all("Điều 5. Nghĩa vụ" in chunk.retrieval_context for chunk in clauses)
+    assert all(chunk.context_source_node_ids for chunk in clauses)
+    assert all(chunk.context_source_block_indices == [0] for chunk in clauses)
+    assert clauses[1].source_text == "2. Bên thuê phải đáp ứng điều kiện B."
+    assert all(chunk.production_citation_eligible is False for chunk in clauses)
+    assert all(chunk.embedding_eligibility is EmbeddingEligibility.NOT_ASSESSED for chunk in clauses)
+
+
+class WordCountPreprocessor:
+    model_revision = "a" * 40
+    tokenizer_id = "test-tokenizer"
+    segmenter_id = "test-segmenter"
+    segmenter_version = "test-segmenter-v1"
+    preprocessing_version = "test-preprocess-v1"
+
+    def prepare_and_count(self, text: str) -> tuple[str, int]:
+        return text, len(text.split())
+
+
+def test_embedding_planner_splits_only_at_points_and_retains_clause_context() -> None:
+    document = parse(
+        "<p>Điều 5. Nghĩa vụ</p><p>1. Bên thuê phải thực hiện:</p>"
+        "<p>a) Không được làm hành vi A trong thời hạn 30 ngày.</p>"
+        "<p>b) Trừ trường hợp có văn bản đồng ý của bên cho thuê.</p>"
+    )
+    original = LegalChunker().chunk(document, corpus_revision="fixture-r1")
+    planned = apply_embedding_plans(document, original, WordCountPreprocessor(), max_input_tokens=40)
+    clause = next(chunk for chunk in planned.retrieval_chunks if chunk.chunk_type is ChunkType.CLAUSE)
+
+    assert len(clause.embedding_segment_candidates) == 2
+    assert clause.source_text == next(chunk for chunk in original.retrieval_chunks if chunk.chunk_type is ChunkType.CLAUSE).source_text
+    assert [candidate.source_text for candidate in clause.embedding_segment_candidates] == [
+        "a) Không được làm hành vi A trong thời hạn 30 ngày.",
+        "b) Trừ trường hợp có văn bản đồng ý của bên cho thuê.",
+    ]
+    assert all("Bên thuê phải thực hiện" in candidate.context_text for candidate in clause.embedding_segment_candidates)
+    assert all(candidate.token_count is not None and candidate.token_count <= 40 for candidate in clause.embedding_segment_candidates)
+    assert all(candidate.token_count_status is TokenCountStatus.VERIFIED for candidate in clause.embedding_segment_candidates)
+    assert clause.embedding_eligibility is EmbeddingEligibility.ELIGIBLE_FOR_EXPERIMENTAL_EMBEDDING
+    assert clause.production_citation_eligible is False
+
+
+def test_embedding_planner_does_not_fragment_oversized_clause_without_points() -> None:
+    document = parse("<p>Điều 1. Nội dung</p><p>1. " + "Nội dung " * 40 + "</p>")
+    original = LegalChunker().chunk(document, corpus_revision="fixture-r1")
+    planned = apply_embedding_plans(document, original, WordCountPreprocessor(), max_input_tokens=10)
+
+    clause = next(chunk for chunk in planned.retrieval_chunks if chunk.chunk_type is ChunkType.CLAUSE)
+    assert clause.validation_status is ChunkValidationStatus.NEEDS_REVIEW
+    assert "TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY" in clause.validation_codes
+    assert clause.embedding_segment_candidates == []
+    assert "Nội dung Nội dung" in clause.source_text

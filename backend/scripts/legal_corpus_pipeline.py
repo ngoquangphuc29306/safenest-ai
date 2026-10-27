@@ -13,6 +13,7 @@ from app.services.legal_corpus_pipeline import (
     LegalCorpusPipeline,
     PipelineConfigurationError,
 )
+from app.services.legal_embedding_segments import BKAI_MODEL_REVISION, BkaiPhoBertPreprocessor
 
 SHA_RE = re.compile(r"^[a-f0-9]{40}$")
 
@@ -36,6 +37,16 @@ def main() -> int:
     parser.add_argument("--max-documents", type=int, help="Process a bounded sample; outputs are marked incomplete")
     parser.add_argument("--batch-size", type=int, default=100)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--verify-embedding-inputs",
+        action="store_true",
+        help="Apply pinned BKAI PhoBERT tokenization/segmentation and plan safe <=256-token inputs; no embeddings are created.",
+    )
+    parser.add_argument(
+        "--model-revision",
+        default=BKAI_MODEL_REVISION,
+        help="Pinned BKAI tokenizer revision (full commit SHA).",
+    )
     args = parser.parse_args()
 
     if args.source == "huggingface":
@@ -54,6 +65,7 @@ def main() -> int:
         ).hexdigest()
 
     try:
+        preprocessor = BkaiPhoBertPreprocessor(model_revision=args.model_revision) if args.verify_embedding_inputs else None
         pipeline = LegalCorpusPipeline(
             args.output_dir,
             source=args.source,
@@ -62,6 +74,7 @@ def main() -> int:
             resume=args.resume,
             max_documents=args.max_documents,
             batch_size=args.batch_size,
+            embedding_preprocessor=preprocessor,
         )
         metrics = pipeline.run(metadata_file=args.metadata_file, content_file=args.content_file)
     except PipelineConfigurationError as exc:

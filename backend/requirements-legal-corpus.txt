@@ -1,0 +1,5 @@
+# Optional offline corpus validation and BKAI tokenizer verification environment.
+# Runtime backend requirements remain unchanged.
+datasets==4.4.2
+transformers==4.38.2
+pyvi==0.1.1

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.legal_parser import TableRow
 
-CHUNKER_VERSION = "legal-chunker-v0.1"
+CHUNKER_VERSION = "legal-chunker-v0.2.1"
 
 
 class ChunkValidationStatus(StrEnum):
@@ -33,6 +33,15 @@ class ChunkType(StrEnum):
 class TokenCountStatus(StrEnum):
     TOKEN_COUNT_UNVERIFIED = "TOKEN_COUNT_UNVERIFIED"
     VERIFIED = "VERIFIED"
+
+
+class EmbeddingEligibility(StrEnum):
+    NOT_ASSESSED = "not_assessed"
+    NEEDS_REVIEW = "needs_review"
+    CONTEXT_ONLY = "context_only"
+    BLOCKED_UNVERIFIED_AMENDMENT = "blocked_unverified_amendment"
+    BLOCKED_UNVERIFIED_QUOTED_PROVISION = "blocked_unverified_quoted_provision"
+    ELIGIBLE_FOR_EXPERIMENTAL_EMBEDDING = "eligible_for_experimental_embedding"
 
 
 class SourceSpan(BaseModel):
@@ -78,7 +87,7 @@ class ParentContext(BaseModel):
 
 
 class EmbeddingSegmentCandidate(BaseModel):
-    """Unverified candidate only; no tokenizer or embedding model is invoked here."""
+    """Prepared input record; candidate eligibility never implies legal approval."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -91,9 +100,17 @@ class EmbeddingSegmentCandidate(BaseModel):
     segmenter_id: str | None = None
     segmenter_version: str | None = None
     preprocessing_version: str | None = None
-    preprocessing_status: Literal["NOT_APPLIED"] = "NOT_APPLIED"
+    preprocessing_status: Literal["NOT_APPLIED", "APPLIED"] = "NOT_APPLIED"
+    segment_order: int = Field(default=0, ge=0)
+    source_text: str | None = None
+    context_text: str = ""
+    source_block_indices: list[int] = Field(default_factory=list)
+    source_spans: list[SourceSpan] = Field(default_factory=list)
+    context_source_block_indices: list[int] = Field(default_factory=list)
+    context_source_spans: list[SourceSpan] = Field(default_factory=list)
     token_count: int | None = None
     token_count_status: TokenCountStatus = TokenCountStatus.TOKEN_COUNT_UNVERIFIED
+    eligibility: EmbeddingEligibility = EmbeddingEligibility.NOT_ASSESSED
     approved_for_embedding: Literal[False] = False
 
 
@@ -110,6 +127,9 @@ class LegalChunk(BaseModel):
     hierarchy_path: list[HierarchyEntry]
     source_text: str
     retrieval_context: str = ""
+    context_source_node_ids: list[str] = Field(default_factory=list)
+    context_source_block_indices: list[int] = Field(default_factory=list)
+    context_source_spans: list[SourceSpan] = Field(default_factory=list)
     retrieval_text: str
     source_block_indices: list[int]
     source_spans: list[SourceSpan]
@@ -127,6 +147,8 @@ class LegalChunk(BaseModel):
     chunker_version: str = CHUNKER_VERSION
     validation_status: ChunkValidationStatus
     validation_codes: list[str] = Field(default_factory=list)
+    embedding_eligibility: EmbeddingEligibility = EmbeddingEligibility.NOT_ASSESSED
+    production_citation_eligible: Literal[False] = False
     embedding_segment_candidates: list[EmbeddingSegmentCandidate] = Field(default_factory=list)
     token_count_status: TokenCountStatus = TokenCountStatus.TOKEN_COUNT_UNVERIFIED
 

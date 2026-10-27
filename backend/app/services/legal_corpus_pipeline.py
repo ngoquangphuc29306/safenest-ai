@@ -21,7 +21,7 @@ from app.services.legal_parser_readiness import audit_document
 DATASET_ID = "th1nhng0/vietnamese-legal-documents"
 MAX_JSONL_LINE_BYTES = 32 * 1024 * 1024
 MAX_METADATA_RECORD_BYTES = 2 * 1024 * 1024
-PIPELINE_VERSION = "legal-corpus-pipeline-v0.1"
+PIPELINE_VERSION = "legal-corpus-pipeline-v0.2.1"
 
 
 class PipelineConfigurationError(ValueError):
@@ -137,6 +137,7 @@ class LegalCorpusPipeline:
         max_documents: int | None = None,
         batch_size: int = 100,
         parser_limits: LegalParserLimits | None = None,
+        embedding_preprocessor: Any | None = None,
     ) -> None:
         if source not in {"local", "huggingface"}:
             raise PipelineConfigurationError("source must be local or huggingface")
@@ -155,6 +156,17 @@ class LegalCorpusPipeline:
         self.batch_size = batch_size
         self.parser = LegalHtmlParser(parser_limits or LegalParserLimits())
         self.chunker = LegalChunker()
+        self.embedding_preprocessor = embedding_preprocessor
+        if embedding_preprocessor is None:
+            embedding_config = {"embedding_preprocessing": "not_run"}
+        else:
+            embedding_config = {
+                "embedding_model": embedding_preprocessor.tokenizer_id,
+                "embedding_model_revision": embedding_preprocessor.model_revision,
+                "segmenter_id": embedding_preprocessor.segmenter_id,
+                "segmenter_version": embedding_preprocessor.segmenter_version,
+                "preprocessing_version": embedding_preprocessor.preprocessing_version,
+            }
         self.pipeline_fingerprint = _fingerprint(
             {
                 "pipeline": PIPELINE_VERSION,
@@ -162,6 +174,7 @@ class LegalCorpusPipeline:
                 "revision": revision,
                 "parser": "legal-html-evaluation-v0.4",
                 "chunker": CHUNKER_VERSION,
+                **embedding_config,
             }
         )
 
@@ -235,12 +248,16 @@ class LegalCorpusPipeline:
             counts["retrieval_chunks"] = db.execute("SELECT COUNT(*) FROM chunk_rows").fetchone()[0]
             counts["quarantined_documents"] = db.execute("SELECT COUNT(DISTINCT document_id) FROM quarantine").fetchone()[0]
             counts["error_count"] = db.execute("SELECT COUNT(*) FROM errors").fetchone()[0]
-            counts["chunks_token_count_unverified"] = counts["retrieval_chunks"]
+            token_counts = self._embedding_counts(db)
+            counts.update(token_counts)
             counts["legal_corpus_approved"] = False
             counts["embedding_performed"] = False
             counts["elapsed_seconds"] = round(time.monotonic() - started, 3)
-            counts["documents_per_second"] = round(
-                counts["documents_processed"] / max(counts["elapsed_seconds"], 0.001), 2
+            counts["documents_parsed_this_run_per_second"] = round(
+                counts["parsed_this_run"] / max(counts["elapsed_seconds"], 0.001), 2
+            )
+            counts["content_records_per_second"] = round(
+                counts["content_rows_scanned"] / max(counts["elapsed_seconds"], 0.001), 2
             )
             counts["batches"] = (counts["content_rows_scanned"] + self.batch_size - 1) // self.batch_size
             self._export(db, counts)
@@ -500,6 +517,14 @@ class LegalCorpusPipeline:
                     counts["needs_review"] += 1
                 else:
                     chunked = self.chunker.chunk(parsed, corpus_revision=self.revision)
+                    if self.embedding_preprocessor is not None:
+                        from app.services.legal_embedding_segments import apply_embedding_plans
+
+                        chunked = apply_embedding_plans(
+                            parsed,
+                            chunked,
+                            self.embedding_preprocessor,
+                        )
                     if chunked.validation_status is not ChunkValidationStatus.VALID_FOR_OFFLINE_EXPERIMENT:
                         self._save_document(db, document_id, content_hash, metadata_hash, "chunk_needs_review", metadata, parsed, None)
                         self._quarantine(db, document_id, "CHUNK_VALIDATION_NEEDS_REVIEW", {"codes": chunked.validation_codes})
@@ -623,6 +648,25 @@ class LegalCorpusPipeline:
         ).fetchone()[0]
 
     @staticmethod
+    def _embedding_counts(db: sqlite3.Connection) -> dict[str, int]:
+        unverified = verified = candidate_count = eligible = 0
+        for (payload,) in db.execute("SELECT payload FROM chunk_rows"):
+            chunk = json.loads(payload)
+            candidate_count += len(chunk.get("embedding_segment_candidates", []))
+            if chunk.get("token_count_status") == "TOKEN_COUNT_UNVERIFIED":
+                unverified += 1
+            elif chunk.get("token_count_status") == "VERIFIED":
+                verified += 1
+            if chunk.get("embedding_eligibility") == "eligible_for_experimental_embedding":
+                eligible += 1
+        return {
+            "chunks_token_count_unverified": unverified,
+            "chunks_token_count_verified": verified,
+            "embedding_segment_candidates": candidate_count,
+            "chunks_eligible_for_experimental_embedding": eligible,
+        }
+
+    @staticmethod
     def _quarantine_missing_content(db: sqlite3.Connection) -> None:
         db.execute(
             """INSERT OR REPLACE INTO quarantine(document_id,code,payload)
@@ -667,6 +711,10 @@ class LegalCorpusPipeline:
         counts["dataset_scan_complete"] = self.max_documents is None
         metrics = {**counts, "run_complete": self.max_documents is None}
         _atomic_json(self.output_dir / "metrics.json", metrics)
+        sample_metrics_file = None
+        if self.max_documents is not None:
+            sample_metrics_file = f"metrics_sample_{self.max_documents}.json"
+            _atomic_json(self.output_dir / sample_metrics_file, metrics)
         _atomic_json(
             manifest_path,
             {
@@ -680,6 +728,7 @@ class LegalCorpusPipeline:
                 "legal_corpus_approved": False,
                 "embedding_performed": False,
                 "metrics_file": "metrics.json",
+                "sample_metrics_file": sample_metrics_file,
             },
         )
 
