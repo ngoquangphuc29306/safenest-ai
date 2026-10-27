@@ -180,25 +180,11 @@ Exhausting the permitted LLM regeneration retry is treated as an unrecoverable t
 
 **Reason:** Eliminate structural and naming conflicts between database columns and JSON payloads; enforce strict zero-trust boundary against LLM hallucinations; provide deterministic nullability contracts and bounded memory/execution guarantees for frontend integration and automated QA.
 
-## D-16 — Vietnamese legal embeddings
+## D-16 — Gemini Vision as the MVP OCR Provider
 
-**Decision confirmed by the user in the task on 2026-10-27:**
-- Model ID: `bkai-foundation-models/vietnamese-bi-encoder`.
-- Embedding dimension: 768.
-- Vector storage: PostgreSQL + pgvector on Supabase.
-- Purpose: semantic retrieval of shared Vietnamese public-law passages for RAG.
-
-This supersedes the `dangvantuan/vietnamese-embedding` baseline previously in SYSTEM_ARCHITECTURE.
-The historical README name `dek21` has no unambiguous model ID/revision in this repo. Preserve this note;
-do not treat that name as an alias of BKAI or claim its origin has been resolved. Any external existing vectors
-must be inventoried and re-embedded before switching pipelines; no such remote inventory was performed.
-
-**Verified model requirement:** direct Sentence-Transformers usage requires word-segmented Vietnamese input;
-the model card specifies 768 dimensions, mean pooling and a 256-token maximum sequence configuration.
-Source: [publisher model card](https://huggingface.co/bkai-foundation-models/vietnamese-bi-encoder).
-
-**Not yet approved:** pinned model revision, segmenter/version, preprocessing/token counting/chunking rules,
-corpus release and legal verification process, normalization/cosine/hybrid tuning, ingestion identity/grants,
-and the concrete schema/permission lifecycle. These are proposals in
-[LEGAL_VECTOR_STORAGE.md](../backend/LEGAL_VECTOR_STORAGE.md) and the local **0003 draft**, not a deployment decision.
-No OCR, LLM, retrieval endpoint or worker implementation is authorized by this decision.
+- Chọn Gemini Vision để nhận dạng văn bản in và viết tay.
+- Giữ PyMuPDF cho embedded PDF text.
+- Không triển khai self-hosted OCR models trong MVP.
+- Backend vẫn phải kiểm tra extraction quality.
+- Kết quả OCR không được mặc định là chính xác.
+- Model Gemini được cấu hình bằng environment variables, không hardcode.
