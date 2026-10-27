@@ -284,8 +284,10 @@ Backend Pydantic models must enforce:
 
 ## 7. Retrieval and corpus
 
-- Use the configured Vietnamese embedding model and matching 768-dimensional vector schema.
-- Keep embedding model identity and corpus version in metadata.
+- Approved model: `bkai-foundation-models/vietnamese-bi-encoder`; PostgreSQL + pgvector on Supabase with `vector(768)` (D-16, 2026-10-27).
+- Direct Sentence-Transformers input must be Vietnamese word-segmented. Ingestion and query encoding must use the same pinned revision and versioned preprocessing pipeline; segmenter/version, chunking and retrieval parameters remain proposals pending AI-team agreement.
+- Keep model ID/revision, preprocessing version, segmenter/version, source/chunk hashes and corpus version in metadata. Do not compare vectors from different pipelines merely because both have 768 dimensions.
+- The three-table design and permission boundary are proposed in [LEGAL_VECTOR_STORAGE.md](../backend/LEGAL_VECTOR_STORAGE.md); the user confirms the draft and smoke test passed in disposable local scratch only. It is not approved/deployed to cloud and does not implement the RAG pipeline.
 - Combine vector retrieval with keyword search where exact legal phrases, article numbers, and clause identifiers matter.
 - Retrieve only from documents approved for publication in the corpus.
 - Track amendments, effective dates, source URLs, and verification status.
@@ -310,7 +312,7 @@ Retry transient failures only, with bounded attempts and backoff. Do not retry p
 - Store only necessary request metadata and safe error codes.
 - Restrict access to extracted text and generated reports.
 - Re-check deletion/cancellation immediately before persistence.
-- Delete embeddings and all derived output when the source contract is deleted, subject to approved retention exceptions.
+- Delete private contract embeddings and all derived output when the source contract is deleted, subject to approved retention exceptions. The shared, curated public-law corpus is separate and must never contain uploaded contract text, personal data or contract-derived embeddings.
 
 ## 10. Evaluation before release
 

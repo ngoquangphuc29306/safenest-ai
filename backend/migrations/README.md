@@ -1,5 +1,28 @@
 # Migration database tuần 1: danh sách và chi tiết phòng
 
+## Vector corpus 0003 — bản nháp, chỉ đã kiểm thử scratch local
+
+Quyết định D-16 đã chốt BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều,
+PostgreSQL + pgvector trên Supabase. Schema/quyền/pipeline chi tiết vẫn chờ duyệt.
+File [drafts/0003_legal_vector_corpus.sql](drafts/0003_legal_vector_corpus.sql) được giữ riêng
+khỏi migration đã áp dụng; **không chạy tự động hoặc chạy trên cloud lúc này**.
+Người dùng xác nhận đã áp dụng 0001 → 0002 → draft 0003 trong scratch local,
+PostgreSQL 17.11 + pgvector 0.8.2, và smoke test vector mới nhất đạt: cosine, FK/UNIQUE,
+ACL 25 cột, RLS, verified_active và rollback. Đây là bằng chứng người dùng báo lại;
+agent không chạy lại SQL. 0003 vẫn DRAFT, chưa được phê duyệt hoặc triển khai cloud.
+Không sửa/chạy lại 0001/0002. Sau khi được duyệt, xác nhận lại số thứ tự 0003 chưa được tác vụ khác dùng,
+đưa bản đã duyệt ra thư mục migrations và áp dụng sau 0002, một lần, bằng database owner.
+
+Draft tạo `legal_documents`, `legal_chunks`, `legal_chunk_embeddings`, view backend chỉ đọc,
+constraints/index và guard snapshot; không tạo dữ liệu, không đụng bảng contracts/listings.
+Nếu vector extension đã nằm ngoài schema `extensions` hoặc đã có đối tượng legal trùng tên,
+script dừng để đối chiếu; không tự di chuyển extension hoặc xóa dữ liệu.
+
+[Smoke test 0003](tests/0003_legal_vector_corpus_smoke.sql) chỉ dành cho Supabase/PostgreSQL
+**local dùng thử** sau khi áp dụng cả ba migration; có danh tính Auth giả và `ROLLBACK`.
+Không chạy smoke test này trên hosted dev. Xem thiết kế, giới hạn xác minh và checklist rollout tại
+[LEGAL_VECTOR_STORAGE.md](../../docs/backend/LEGAL_VECTOR_STORAGE.md).
+
 ## Migration 0002 cho upload hợp đồng — người dùng đã áp dụng trên dev
 
 `0002_contract_upload.sql` chạy sau 0001 khi được duyệt: tạo contracts, metadata owner,
@@ -132,11 +155,11 @@ Các quan hệ không cascade xóa tin/snapshot/audit để tránh mất lịch 
 
 ## Kiểm tra local và mức xác minh hiện tại
 
-Không tìm thấy `psql`, `postgres`, `initdb`, `docker`, `supabase` trong PATH môi trường
-thực hiện tác vụ; chưa có driver/parser PostgreSQL trong Python .venv. Phía agent
-**chỉ review tĩnh SQL**, chưa chạy migration hay smoke test local bằng PostgreSQL.
-Migration trên dev đã được người dùng áp dụng như ghi nhận ở đầu tài liệu; SQL smoke
-test vẫn chưa chạy. Unit test Python không chứng minh RLS/giao dịch đúng trên Supabase.
+Review 0001 ban đầu chỉ có bằng chứng tĩnh. Hiện người dùng xác nhận cả ba migration và
+smoke test **vector** đã đạt trên scratch local như ghi ở đầu tài liệu. Chưa có xác nhận
+SQL smoke test **0001 cho luồng phòng/kiểm duyệt** đã chạy; không suy rộng vector smoke
+sang toàn bộ grants/RLS. Agent không chạy lại SQL hoặc kết nối Supabase cloud.
+Unit test Python không chứng minh RLS/giao dịch đúng trên Supabase.
 
 Khi có Supabase local dùng thử (đã có auth.users, anon, authenticated, service_role),
 chạy từ `backend`, thay `<LOCAL_CONNECTION_STRING>` bằng kết nối local; không dùng
@@ -151,7 +174,8 @@ Smoke test dùng dữ liệu giả để kiểm tra quyền, role/ownership RPC,
 phí unknown không thể bằng 0, pointer sai listing/non-approved, visibility/admin block,
 audit và withdrawal; ROLLBACK toàn bộ dữ liệu test. Nếu lỗi, psql phải thoát khác 0.
 Chưa có kiểm thử cạnh tranh nhiều session, EXPLAIN, PostgREST RPC tích hợp hay API
-authorization thực tế. Đây là nền tảng database, chưa triển khai GET /rooms và GET /rooms/{id}.
+authorization thực tế. 0001 là nền tảng database cho GET /rooms và GET /rooms/{id},
+đã được triển khai sau đó; xem [ROOMS_API.md](../../docs/backend/ROOMS_API.md).
 
 ### Bổ sung review: luồng ghi bằng service_role và quyền trigger
 

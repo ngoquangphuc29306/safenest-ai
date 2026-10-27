@@ -13,7 +13,7 @@
 - **Xác thực phòng trọ & chủ nhà:** Kiểm duyệt tin đăng theo cơ chế phiên bản bất biến (immutable versioning), minh bạch các chi phí điện, nước, cọc và phí dịch vụ.
 - **Rà soát hợp đồng thông minh (Hybrid AI Pipeline):**
   - Trích xuất văn bản từ PDF gốc (`PyMuPDF`) hoặc nhận diện chữ tiếng Việt từ ảnh scan/chụp qua pipeline OCR chuyên dụng (`Paddle/Rapid Layout` + `RapidOCR` + `VietOCR`).
-  - Tìm kiếm và trích dẫn điều khoản luật liên quan (Bộ luật Dân sự, Luật Nhà ở) bằng mô hình Vector Embedding tiếng Việt (`dek21`).
+  - Tìm kiếm và trích dẫn điều khoản luật liên quan (Bộ luật Dân sự, Luật Nhà ở) bằng mô hình `bkai-foundation-models/vietnamese-bi-encoder` (768 chiều), lưu trên PostgreSQL + pgvector của Supabase.
   - Phân tích rủi ro, bóc tách điều khoản bất lợi và xuất báo cáo khuyến nghị định dạng chuẩn JSON bằng LLM (`Google Gemini 1.5 Flash`).
 - **Bảo mật & Quyền riêng tư:** Lưu trữ hợp đồng trong Private Storage, hỗ trợ quy trình thu hồi sự đồng ý và xóa toàn bộ dữ liệu gốc/phái sinh (Right to be Forgotten).
 
@@ -25,11 +25,17 @@
 - **AI & Document Processing:**
   - **PDF Text Extraction:** [PyMuPDF](https://pymupdf.readthedocs.io/)
   - **Layout & OCR Pipeline:** [Paddle Layout / Rapid Layout](https://github.com/RapidAI/RapidLayout), [RapidOCR](https://github.com/RapidAI/RapidOCR), [VietOCR](https://github.com/pbcquoc/vietocr)
-  - **Semantic Retrieval (Embedding):** `dek21` / `bkai-foundation-models/vietnamese-bi-encoder`
+  - **Semantic Retrieval (Embedding):** `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều. Khi dùng trực tiếp Sentence-Transformers phải tách từ tiếng Việt trước khi encode; corpus và truy vấn phải dùng cùng pipeline đã version hóa.
   - **LLM Reasoning & Output Validation:** [Google Gemini 1.5 Flash](https://ai.google.dev/)
 - **Frontend:** React 19, TypeScript, [Vite](https://vitejs.dev/), Vanilla CSS.
 - **Cơ sở dữ liệu & Dịch vụ:** [Supabase](https://supabase.com/) (PostgreSQL + RLS, Supabase Auth, Supabase Storage).
 - **Kiểm thử & CI/CD:** Pytest, Ruff, ESLint, GitHub Actions.
+
+Quyết định embedding được chốt ngày 2026-10-27 tại [D-16](docs/architecture/DECISION_LOG.md#d-16--vietnamese-legal-embeddings).
+Tên `dek21` từng có trong README chưa xác định được model/revision gốc; không coi đây là alias của BKAI.
+Thiết kế ba bảng vector và migration **nháp, chỉ đã thử trên scratch local, chưa triển khai cloud**
+tại [LEGAL_VECTOR_STORAGE.md](docs/backend/LEGAL_VECTOR_STORAGE.md). Người dùng xác nhận smoke test
+PostgreSQL 17.11 + pgvector 0.8.2 đạt; chi tiết nguồn bằng chứng được ghi riêng trong tài liệu.
 
 ---
 
