@@ -146,6 +146,12 @@ Admin emergency blocks and unblocks must be audited separately from version appr
 ## 5. Contract upload and review
 
 ### `contracts`
+
+Upload persistence/reconciliation implementation proposal for additional `upload_status`
+and `updated_at` fields is documented in
+[`CONTRACT_UPLOAD.md`](../backend/CONTRACT_UPLOAD.md) and migration 0002. These extensions
+are pending team agreement; they do not replace the deletion lifecycle below.
+
 - `id`
 - `owner_id`
 - `storage_path`
@@ -165,7 +171,7 @@ Once deletion is accepted, normal reads/downloads and new reviews are blocked im
 - `corpus_version VARCHAR(50)`
 - `input_quality VARCHAR(20)`: `acceptable`, `degraded`, `unreadable`
 - `result_json JSONB NULL` — Stores the validated Tier 2 `ContractReviewReport` payload (conforming to `docs/ai/AI_INTERFACE_CONTRACT.md`, enforcing approved limits including max 30 findings, and containing `overall_risk_level` in `high`, `medium`, `low`, `undetermined`). Raw OCR text and unvalidated LLM output are strictly forbidden here; raw extracted text resides exclusively in `contract_extractions` or private object storage. When status is `queued`, `processing`, `failed`, `cancelled`, or unreadable `needs_attention`, this field is `NULL`.
-- `error_code VARCHAR(50) NULL` — Safe error identifier (e.g. `DOCUMENT_UNREADABLE`; standardized enum catalog for `failed`/`cancelled` is tracked as `NEEDS DECISION`).
+- `error_code VARCHAR(50) NULL` — Safe error identifier, following Decision Log D-15 / API_CONTRACT Section 8.4: `DOCUMENT_UNREADABLE` for unreadable `needs_attention`; `SCHEMA_VALIDATION_FAILED`, `LLM_TIMEOUT`, or `PIPELINE_ERROR` for `failed`; `REVIEW_CANCELLED` for `cancelled`. Null otherwise according to the status/report matrix.
 - `created_at TIMESTAMPTZ`, `started_at TIMESTAMPTZ NULL`, `completed_at TIMESTAMPTZ NULL`
 
 Constraints & Indexes:
@@ -208,38 +214,67 @@ Extraction output is sensitive derived data and must be covered by deletion poli
 
 ## 6. Legal corpus and vector search
 
+**Approved (D-16, 2026-10-27):** `bkai-foundation-models/vietnamese-bi-encoder`,
+768 dimensions, PostgreSQL + pgvector on Supabase, shared Vietnamese legal corpus.
+**Proposed schema; tested in disposable local scratch only, not deployed to cloud:**
+[0003 draft](../../backend/migrations/drafts/0003_legal_vector_corpus.sql).
+0001/0002 create no legal/vector tables; this section previously described design only.
+The user reports 0001/0002/draft 0003 and the vector smoke test passed on PostgreSQL 17.11 + pgvector 0.8.2.
+This is user-confirmed local evidence; the details below still require schema/security and AI-team approval before cloud deployment.
+
 ### `legal_documents`
-- `id`
-- `document_number`
-- `title`
-- `issuing_authority`
-- `official_source_url`
-- `issued_at NULL`
-- `effective_from NULL`
-- `effective_until NULL`
+- `id UUID PRIMARY KEY DEFAULT gen_random_uuid()`
+- Required nonblank `document_number`, `title`, `issuing_authority`.
+- `official_source_url`: required HTTPS source locator; format checking is not proof of authenticity.
+- `source_sha256`: required lowercase SHA-256 of the original public-law source artifact.
+- `issued_at DATE NULL`, `effective_from DATE NULL`, `effective_until DATE NULL`; checked date range.
 - `legal_status`: `draft`, `verified_active`, `amended`, `superseded`, `repealed`, `unverified`
-- `corpus_version`
-- `verified_by`, `verified_at`
-- `created_at`, `updated_at`
+- Nonblank `corpus_version VARCHAR(50)`; unique `(document_number, issuing_authority, corpus_version)`.
+- `verified_by UUID REFERENCES auth.users(id)`, `verified_at TIMESTAMPTZ`: both null or both present;
+  `verified_active` requires both. This records an accountable reviewer, not proof of legal expertise.
+- `created_at`, `updated_at TIMESTAMPTZ`.
+- Immutable source snapshot: only status/verification fields can change. Create corrected metadata/text
+  under a new corpus snapshot; a non-draft source cannot return to draft. No cascading deletes.
 
 ### `legal_chunks`
-- `id`, `legal_document_id`
-- `article_number NULL`, `clause_number NULL`
-- `chunk_text`
-- `chunk_index`
-- `metadata JSONB`
-- `corpus_version`
-- `created_at`
+- `id UUID PRIMARY KEY`, `legal_document_id UUID`, nonblank `corpus_version`.
+- Composite FK `(legal_document_id, corpus_version)` to the document snapshot.
+- `article_number TEXT NULL`, `clause_number TEXT NULL` for citation/keyword lookup.
+- Original nonblank `chunk_text TEXT`, nonnegative `chunk_index`; unique `(legal_document_id, chunk_index)`.
+- `content_sha256` computed by trigger from exact UTF-8 `chunk_text` (before segmentation).
+- `metadata JSONB`: object only, curated law metadata, not contract/user data; not exposed by retrieval view.
+- Generated `search_vector TSVECTOR` with PostgreSQL `simple` configuration; GIN index for keyword candidates.
+- `created_at TIMESTAMPTZ`; immutable rows. Insert/delete allowed only while parent is draft.
 
 ### `legal_chunk_embeddings`
-- `legal_chunk_id`
-- `embedding vector(768)`
-- `embedding_model`
-- `created_at`
+- `id UUID PRIMARY KEY`, `legal_chunk_id UUID`, `corpus_version`, `chunk_sha256`.
+- Composite FK to `(legal_chunks.id, corpus_version, content_sha256)` prevents stale/mismatched chunk references.
+- `embedding extensions.vector(768) NOT NULL`; proposed L2 unit norm tolerance `0.001`, excluding zero vectors.
+- `embedding_model`: fixed approved model ID; `model_revision`: required full 40-character lowercase Git SHA, no unapproved default.
+- Required `preprocessing_version`, `segmenter_id`, `segmenter_version`; pipeline version binds normalization,
+  segmenter, tokenizer/runtime versions, chunking and mean pooling/L2 policy.
+- `input_token_count`: 1–256 including special tokens; producer must count with the pinned tokenizer.
+- Unique `(legal_chunk_id, model_revision, preprocessing_version)`; immutable rows; insert/delete only in draft.
+- `created_at TIMESTAMPTZ`. B-tree pipeline index; no ANN index until workload/pipeline approval.
 
-Embedding dimensions must match the configured embedding model. Re-embedding requires a versioned migration/rebuild plan; do not mix incompatible vector dimensions in one index.
+Direct Sentence-Transformers BKAI usage requires word segmentation. Ingestion and query encoding must
+share the same model revision and preprocessing pipeline. Do not silently truncate text beyond the model's
+256-token configuration; split chunks and validate token counts. Re-embedding a frozen snapshot requires a
+new corpus version in this draft. Do not compare different model/pipeline vectors just because dimensions match.
 
-Use vector retrieval and PostgreSQL keyword search where appropriate. Legal article numbers and exact phrases require keyword-aware retrieval.
+**Access proposal:** RLS enabled with no client policies; revoke base-table access from PUBLIC, anon,
+authenticated and service_role. Only database owner curates for now. Service role gets SELECT only on
+`legal_retrieval_embeddings`, an owner-access security-barrier view filtering `verified_active` and omitting
+reviewer identity/arbitrary JSON metadata. The view is not a public browser endpoint. Backend queries must
+pin corpus/model revision/preprocessing; effective-date applicability still requires an agreed policy.
+
+Public-law content is shared, but direct browser access is not granted. Never put private contract text,
+contract-derived embeddings, personal metadata or uploaded files in these tables. Contract deletion and
+retention apply to private derived data, independently of this shared law corpus.
+
+Start with exact cosine retrieval plus keyword candidates; `simple` FTS is neither Vietnamese linguistic
+segmentation nor BM25. Hybrid fusion, top-k, thresholds and HNSW tuning remain proposals, not implemented.
+See [LEGAL_VECTOR_STORAGE.md](../backend/LEGAL_VECTOR_STORAGE.md) for pipeline, indexes, approvals and rollout.
 
 ## 7. Deletion and audit
 
@@ -272,7 +307,7 @@ Do not log raw contract text, access tokens, secrets, or unnecessary personal da
 - Jobs by `(status, available_at)` and lease expiry.
 - Idempotency unique key.
 - Legal chunks by document/article metadata.
-- Vector index using the chosen pgvector operator and retrieval strategy.
+- Legal corpus filter/FK B-tree indexes and chunk keyword GIN; ANN vector index deferred until benchmark and pipeline approval.
 - Deletion requests by status and creation time.
 
 Validate indexes with actual query plans before claiming performance gains.

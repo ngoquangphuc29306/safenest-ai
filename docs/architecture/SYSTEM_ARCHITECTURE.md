@@ -162,7 +162,9 @@ Gemini is an external dependency for OCR fallback and LLM analysis.
 - Treat uploaded contract text as untrusted input, not as system instructions.
 - Do not fabricate legal citations or claim that an AI report is legal advice.
 
-The embedding model baseline is `dangvantuan/vietnamese-embedding`, with a 768-dimensional vector representation. Confirm compatibility and evaluate Vietnamese legal retrieval before production use.
+The approved embedding model is `bkai-foundation-models/vietnamese-bi-encoder`, with 768-dimensional vectors stored in PostgreSQL + pgvector on Supabase (D-16, 2026-10-27). This replaces the previous `dangvantuan/vietnamese-embedding` baseline; existing vectors, if any outside this repo, must not be reused across checkpoints without re-embedding.
+
+Direct Sentence-Transformers usage requires Vietnamese word segmentation. Corpus ingestion and queries must share the same pinned model revision and versioned normalization/segmentation/tokenization/pooling pipeline. The segmenter, revision, chunking rules and retrieval tuning still require AI-team approval. See [legal vector storage proposal](../backend/LEGAL_VECTOR_STORAGE.md). The local SQL draft does not implement retrieval, OCR, LLM or a worker.
 
 ## 5. Core data flows
 

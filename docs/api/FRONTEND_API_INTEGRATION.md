@@ -137,18 +137,48 @@ For contract uploads:
 Example:
 
 ```typescript
-async function uploadContract(file: File): Promise<Response> {
+async function uploadContract(file: File, accessToken: string): Promise<Response> {
   const formData = new FormData();
   formData.append("file", file);
 
-  return fetch(`${API_BASE_URL}/<contract-upload-path-from-contract>`, {
+  return fetch(`${API_BASE_URL}/contracts`, {
     method: "POST",
+    headers: { Authorization: `Bearer ${accessToken}` },
     body: formData,
   });
 }
 ```
 
-This is a structural example, not a declaration of an actual endpoint. Replace the placeholder with the exact path and request fields in `API_CONTRACT.md`. The production API client must also apply the required authentication and error handling.
+Here API_BASE_URL includes `/api/v1`. Use the current user's Supabase Auth session
+access_token; never use a service-role key, anon key, user ID or password as the token.
+Send exactly the `file` field; do not send owner_id or a storage path. The backend
+verifies the token with Auth and derives ownership. The shared client must not log the token.
+
+The implemented upload response proposal contains contract_id, original_filename,
+detected_content_type, size_bytes, deletion_status and created_at; no owner, Storage path
+or download/public URL. Render the filename as plain text. The precise JSON fields and
+extra parser safeguards are pending team agreement; see
+[`CONTRACT_UPLOAD.md`](../backend/CONTRACT_UPLOAD.md).
+
+Handle 201 as upload persistence only; it does not start AI review. Handle 401 by
+refreshing/recovering the user session, 413 for the size limit, 415 for invalid/unsupported
+documents and 422 for an empty/missing file. For 429 / RATE_LIMIT_EXCEEDED, surface the
+safe envelope and respect the positive integer Retry-After header; a concurrency retry
+delay does not guarantee an available slot. The dev implementation limits IP requests
+before Auth, then verified-user requests and concurrent uploads before reading multipart.
+See [`RATE_LIMIT.md`](../backend/RATE_LIMIT.md); counters reset on restart/reload and are
+not shared across processes. Cross-origin CORS configuration must expose Retry-After
+without broadening the approved origins. 400 indicates malformed multipart or extra
+fields. Surface the safe API error envelope for 5xx; never automatically repeat POST on
+a timeout, because a partial/ambiguous commit may require reconciliation. Do not invent
+a download URL from the ID. OCR/review/download endpoints are not implemented in this task.
+
+Manual dev results reported by the user: test-account sign-in and access-token copying
+work; JPEG upload returned HTTP 201 with metadata `upload_status=ready` and `source.jpg`
+visible in Storage; no token returned HTTP 401 / AUTHENTICATION_REQUIRED; text named
+`fake.pdf` returned HTTP 415 / UNSUPPORTED_MEDIA_TYPE. Owner identity, absence of writes
+on failed requests, valid PDF/PNG, empty/oversized files and full grants/RLS have not been
+verified manually. See the upload guide for the distinction between mock tests and dev checks.
 
 ### 6.3 File validation
 

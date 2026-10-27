@@ -45,6 +45,10 @@ Requests or activates an allowed non-admin role according to backend policy. Thi
 
 ## 3. Public listing discovery
 
+Implementation proposal for query parameters, response JSON, and pagination:
+[`docs/backend/ROOMS_API.md`](../backend/ROOMS_API.md). Those details are pending team
+agreement and do not replace this MVP baseline contract.
+
 ### `GET /rooms`
 Supports validated filters such as location, rent range, area range, deposit, availability, amenities, and sort order.
 
@@ -115,6 +119,21 @@ Multipart upload. Accepts PDF, JPEG, and PNG up to 20 MiB. Backend validates act
 
 Returns `201 Created` after the contract resource and private file have been persisted successfully.
 
+The development implementation applies admission checks before reading multipart:
+IP before Auth (60 requests / 60 seconds), verified user UUID (5 requests / 60 seconds),
+then concurrent upload slots (1 per user, 2 per process). Limits are configurable;
+see [`RATE_LIMIT.md`](../backend/RATE_LIMIT.md) for counting semantics and configuration.
+Quota/concurrency rejection returns `429` / `RATE_LIMIT_EXCEEDED`, a positive integer
+`Retry-After` header and the standard error envelope. Slot rejection recommends 2 seconds
+by default. Admission-store capacity/failure returns `503` / `DEPENDENCY_UNAVAILABLE`.
+These counters are for one dev process, reset on restart/reload, and are not shared
+across workers/instances. They do not define review or contact quotas.
+
+The upload implementation proposal (exact response fields, validation safeguards,
+authentication method and partial-upload recovery) is documented in
+[`CONTRACT_UPLOAD.md`](../backend/CONTRACT_UPLOAD.md). These implementation choices
+remain pending team agreement; the endpoint, allowed formats and 20 MiB baseline above are unchanged.
+
 ### `GET /contracts`
 Lists only the caller's contracts that remain accessible.
 
@@ -122,6 +141,12 @@ Lists only the caller's contracts that remain accessible.
 Returns metadata owned by the caller. It must not return full extracted text unless a separate authorized feature explicitly requires it.
 
 ### `POST /contracts/{contract_id}/reviews`
+Week-1 interface handoff and pending implementation details are collected in
+[`REVIEW_API_PROPOSAL.md`](REVIEW_API_PROPOSAL.md). The proposal explicitly separates
+existing baseline decisions from items awaiting Backend/AI/Frontend agreement.
+Review endpoints and report Pydantic models are not yet implemented in this backend;
+implementation and worker integration belong to Week 2 in the team's checklist.
+
 Requires the `Idempotency-Key` header.
 
 Returns `202 Accepted` when a review is newly queued, with a response containing `review_id`, current review status, and a polling URL.

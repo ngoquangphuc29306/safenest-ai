@@ -7,7 +7,7 @@ on:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
   pull_request:
-    branches: [main]
+    branches: [dev, main]
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
@@ -41,12 +41,14 @@ jobs:
         run: |
           python -m pip check
 
+      - name: Run Ruff
+        run: |
+          python -m ruff check app scripts check_supabase_connection.py diagnose_supabase_storage.py
+
       - name: Verify application import
         run: |
           python -c "from app.main import app; print('SAFENEST API initialized:', app.title, app.version)"
 
-      - name: Run pytest (if tests exist)
+      - name: Run pytest
         run: |
-          if [ -d "tests" ] || [ -d "app/tests" ]; then
-            pytest -v || true
-          fi
+          python -m pytest -v
