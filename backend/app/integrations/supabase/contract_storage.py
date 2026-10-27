@@ -25,6 +25,13 @@ class ContractStorage:
                 file_options={"content-type": content_type, "upsert": "false"},
             )
 
+    def download(self, storage_path: str) -> bytes:
+        """Read one caller-authorized private object. Never issue a public URL."""
+        data = get_supabase_client().storage.from_(self.bucket).download(storage_path)
+        if not isinstance(data, bytes):
+            raise ValueError("Unexpected private storage response")
+        return data
+
     def remove(self, storage_path: str) -> None:
         # Removal is scoped to exactly the newly generated object, never a prefix/bucket.
         get_supabase_client().storage.from_(self.bucket).remove([storage_path])

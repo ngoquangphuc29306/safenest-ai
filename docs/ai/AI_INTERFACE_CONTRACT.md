@@ -12,7 +12,7 @@ Define the contract between the AI processing pipeline, worker, database, and AP
 
 1. Validate file metadata and actual content.
 2. Extract embedded PDF text using PyMuPDF when appropriate.
-3. Use OCR for scanned pages or inadequate text extraction.
+3. Use Gemini Vision OCR for JPEG/PNG and for a PDF whose embedded-text extraction is inadequate. In the current MVP router, the fallback applies to the whole PDF, not a mixed per-page document.
 4. Assess extraction quality and page coverage.
 5. Retrieve relevant passages from the versioned legal corpus.
 6. Generate structured candidate findings using the configured LLM.
@@ -76,7 +76,7 @@ To prevent schema conflicts across API polling, database persistence, and LLM st
         ▲
         │  Tier 3: LLMCandidateReport / LLMCandidateFinding (Candidate Output)
         ▼
-[LLM: Google Gemini 1.5 Flash]
+[LLM: Gemini model selected by server-side configuration]
 ```
 
 ### 5.1. Tier 1 — API Response Envelope (`ContractReviewResponse`)
@@ -284,7 +284,7 @@ Backend Pydantic models must enforce:
 
 ## 7. Retrieval and corpus
 
-- Approved model: `bkai-foundation-models/vietnamese-bi-encoder`; PostgreSQL + pgvector on Supabase with `vector(768)` (D-16, 2026-10-27).
+- Proposed model pending a separate architecture decision: `bkai-foundation-models/vietnamese-bi-encoder`; PostgreSQL + pgvector on Supabase with `vector(768)`. D-16 governs Gemini Vision OCR, not embeddings.
 - Direct Sentence-Transformers input must be Vietnamese word-segmented. Ingestion and query encoding must use the same pinned revision and versioned preprocessing pipeline; segmenter/version, chunking and retrieval parameters remain proposals pending AI-team agreement.
 - Keep model ID/revision, preprocessing version, segmenter/version, source/chunk hashes and corpus version in metadata. Do not compare vectors from different pipelines merely because both have 768 dimensions.
 - The three-table design and permission boundary are proposed in [LEGAL_VECTOR_STORAGE.md](../backend/LEGAL_VECTOR_STORAGE.md); the user confirms the draft and smoke test passed in disposable local scratch only. It is not approved/deployed to cloud and does not implement the RAG pipeline.
