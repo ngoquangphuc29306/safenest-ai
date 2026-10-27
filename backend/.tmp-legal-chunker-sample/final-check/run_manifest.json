@@ -1,0 +1,12 @@
+{
+  "chunker_version": "legal-chunker-v0.1",
+  "dataset": "local-jsonl",
+  "dataset_scan_complete": true,
+  "embedding_performed": false,
+  "legal_corpus_approved": false,
+  "metrics_file": "metrics.json",
+  "parser_version": "legal-html-evaluation-v0.4",
+  "pipeline_fingerprint": "7d5910ed9a2e3ddfe1bbd921b9dde06a617781abd46c6c65bfe79f28d377b53c",
+  "pipeline_version": "legal-corpus-pipeline-v0.1",
+  "revision": "local:9df1ca4884dd1672041ece3ad9f6da29dac88587ab53dbdaedeb00d386f120dc"
+}
