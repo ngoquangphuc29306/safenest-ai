@@ -1,17 +1,25 @@
-# Migration database tuần 1: danh sách và chi tiết phòng
+# Database migrations
 
-## Vector corpus 0003 — bản nháp, chỉ đã kiểm thử scratch local
+## Contract extractions 0003 — implementation nội bộ, chưa áp dụng shared database
 
-Quyết định D-16 đã chốt BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều,
-PostgreSQL + pgvector trên Supabase. Schema/quyền/pipeline chi tiết vẫn chờ duyệt.
+`0003_contract_extractions.sql` là migration tuần tự hiện tại, áp dụng sau 0002 khi được
+duyệt bởi database owner. Migration tạo `contract_extractions` để lưu metadata extraction và
+đường dẫn private đến page/block text; không tạo endpoint, worker review hay pipeline RAG.
+Migration chưa được chạy trên `safenest-ai-dev` hoặc cloud trong phạm vi implementation OCR.
+
+## Vector corpus draft — chỉ đã kiểm thử scratch local
+
+BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector là
+đề xuất chưa có Decision Log phê duyệt riêng. Schema/quyền/pipeline chi tiết vẫn chờ duyệt.
 File [drafts/0003_legal_vector_corpus.sql](drafts/0003_legal_vector_corpus.sql) được giữ riêng
-khỏi migration đã áp dụng; **không chạy tự động hoặc chạy trên cloud lúc này**.
+khỏi migration đã áp dụng; số `0003` trong tên draft là lịch sử, không phải migration tuần tự
+hiện hành. **Không chạy tự động hoặc chạy trên cloud lúc này**.
 Người dùng xác nhận đã áp dụng 0001 → 0002 → draft 0003 trong scratch local,
 PostgreSQL 17.11 + pgvector 0.8.2, và smoke test vector mới nhất đạt: cosine, FK/UNIQUE,
 ACL 25 cột, RLS, verified_active và rollback. Đây là bằng chứng người dùng báo lại;
-agent không chạy lại SQL. 0003 vẫn DRAFT, chưa được phê duyệt hoặc triển khai cloud.
-Không sửa/chạy lại 0001/0002. Sau khi được duyệt, xác nhận lại số thứ tự 0003 chưa được tác vụ khác dùng,
-đưa bản đã duyệt ra thư mục migrations và áp dụng sau 0002, một lần, bằng database owner.
+agent không chạy lại SQL. Draft vector vẫn chưa được phê duyệt hoặc triển khai cloud.
+Không sửa/chạy lại 0001/0002. Sau khi được duyệt, gán một số migration mới chưa sử dụng,
+đưa bản đã duyệt ra thư mục migrations và áp dụng một lần bằng database owner.
 
 Draft tạo `legal_documents`, `legal_chunks`, `legal_chunk_embeddings`, view backend chỉ đọc,
 constraints/index và guard snapshot; không tạo dữ liệu, không đụng bảng contracts/listings.
@@ -52,15 +60,17 @@ các luồng này hoạt động. Hướng dẫn áp dụng bên dưới dành c
 ## Phạm vi và thứ tự
 
 1. Áp dụng **`0001_listing_foundation.sql`**, một lần, bằng database owner trên Supabase.
-2. **Chỉ ở Supabase local dùng thử**, chạy `tests/0001_listing_foundation_smoke.sql` sau migration.
+2. Áp dụng **`0002_contract_upload.sql`** sau 0001 khi phạm vi upload đã được duyệt.
+3. Áp dụng **`0003_contract_extractions.sql`** sau 0002 khi phạm vi Stage 1 OCR đã được duyệt.
+4. **Chỉ ở Supabase local dùng thử**, chạy `tests/0001_listing_foundation_smoke.sql` sau migration.
    Đây là bộ kiểm thử với dữ liệu giả và `ROLLBACK`, không phải migration triển khai.
 
-0001 là migration đầu tiên; 0002 bổ sung upload như ghi ở đầu tài liệu. Không dùng
+0001 là migration đầu tiên; 0002 bổ sung upload và 0003 bổ sung extraction metadata như ghi ở đầu tài liệu. Không dùng
 `IF NOT EXISTS` để che giấu schema lệch thiết kế. Nếu project đã có bảng/type/view/function
 cùng tên hoặc schema `safenest_private`, dừng và đối chiếu trước; không xóa đối tượng đang có.
 Migration có `BEGIN`/`COMMIT`; lỗi phải hủy toàn bộ transaction, không chạy tiếp từng đoạn.
 
-Nguồn: `docs/architecture/DATABASE.md` v1.3, `DECISION_LOG.md` D-01/02/06/09,
+Nguồn: `docs/architecture/DATABASE.md` v1.4, `DECISION_LOG.md` D-01/02/06/09/16,
 `SYSTEM_ARCHITECTURE.md`, `docs/api/API_CONTRACT.md` v1.3,
 `docs/backend/BACKEND_GUIDE.md`, `docs/product/BUSINESS_RULES.md`.
 
@@ -89,8 +99,9 @@ Nguồn: `docs/architecture/DATABASE.md` v1.3, `DECISION_LOG.md` D-01/02/06/09,
 - Không có ma trận RLS cụ thể. Theo kiến trúc frontend -> FastAPI -> Supabase,
   migration chọn **không cho client truy cập trực tiếp bảng hoặc RPC**. Không tự mở
   quyền đọc toàn bộ phiên bản vì có ghi chú kiểm duyệt riêng tư.
-- Chưa triển khai verification cases, badges, contracts, AI hoặc pgvector: chúng không
-  phải phụ thuộc FK của phần đọc danh sách/chi tiết. Không suy ra verified từ approved.
+- Chưa triển khai verification cases, badges, review worker/RAG hoặc pgvector runtime: chúng
+  không phải phụ thuộc FK của phần đọc danh sách/chi tiết. Contract upload và Stage 1 extraction
+  tồn tại nhưng chưa tự tạo review. Không suy ra verified từ approved.
 - Phê duyệt đổi pointer ngay cả khi tin đang hidden/admin-blocked; bộ lọc công khai vẫn
   loại tin đó. Không có đường phê duyệt nào tự xóa block hoặc bật landlord visibility.
 

@@ -17,7 +17,9 @@ agent không gọi Supabase, chạy lại migration hoặc upload trong lượt 
 database/Storage sau các lượt thất bại để xác nhận không phát sinh dữ liệu. Chưa thử thật
 PDF/PNG hợp lệ, file rỗng hoặc quá dung lượng, toàn bộ grants/RLS, tải xuống hay luồng
 bù trừ khi Storage/database lỗi. Các test giả lập bên dưới không thay thế các kiểm tra này.
-Chưa triển khai OCR, LLM, worker review hoặc đối soát/dọn upload tự động.
+Đã có implementation nội bộ cho **Stage 1 extraction/OCR** (`PyMuPDF` + Gemini Vision),
+nhưng upload endpoint vẫn không tự gọi OCR. Chưa có worker review, public review endpoint,
+LLM/RAG runtime hoặc đối soát/dọn upload tự động.
 
 ## Baseline và các lựa chọn đề xuất
 
@@ -93,7 +95,9 @@ bộ đếm; chưa dùng chung giữa worker/instance và chưa kiểm thử rat
    reconciliation_required và metadata là dấu vết để vận hành kiểm tra. Chưa có worker tự
    đối soát/dọn. Không tuyên bố Storage + PostgreSQL là một transaction hay luôn rollback được.
 
-API chỉ upload một tài liệu, không tạo OCR/review/job. Chưa có GET contracts, download,
+API chỉ upload một tài liệu, không tự tạo OCR/review/job. Extraction hiện là service nội bộ
+để worker tương lai gọi sau khi xác thực owner, `upload_status=ready` và deletion state.
+Chưa có GET contracts, download,
 review hoặc DELETE hợp đồng. Endpoint tương lai phải check owner, upload_status=ready
 và deletion_status phù hợp trước khi đọc/cấp URL/tạo review. Không dùng quyền admin để
 cho đọc hợp đồng người khác. POST upload chưa có idempotency/retry contract của nhóm;

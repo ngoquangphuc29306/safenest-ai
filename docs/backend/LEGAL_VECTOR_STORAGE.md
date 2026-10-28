@@ -3,11 +3,12 @@
 Ngày rà soát: 2026-10-27. Thiết kế/migration vẫn DRAFT, chỉ đã kiểm thử trên scratch local;
 chưa được phê duyệt hoặc triển khai lên Supabase cloud.
 
-## Đã chốt và còn đề xuất
+## Trạng thái đề xuất
 
-Theo [D-16](../architecture/DECISION_LOG.md#d-16--vietnamese-legal-embeddings), đã chốt model
-`bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector trên Supabase,
-dùng semantic retrieval các đoạn luật tiếng Việt. `dangvantuan/vietnamese-embedding` là baseline cũ.
+`bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector trên Supabase
+là đề xuất cho semantic retrieval các đoạn luật tiếng Việt; chưa có Decision Log phê duyệt riêng.
+D-16 là quyết định Gemini Vision OCR, không phải quyết định embedding. Nếu được phê duyệt, đề xuất
+này sẽ thay thế baseline cũ `dangvantuan/vietnamese-embedding`.
 Tên `dek21` trong README cũ chưa truy được model/revision gốc; không coi là alias của BKAI.
 
 Revision cụ thể, segmenter, corpus/chunking, schema dưới đây và quyền ingest **chưa được duyệt**.
