@@ -53,6 +53,67 @@ class AppSettings:
         self.cors_origins = os.getenv("CORS_ORIGINS", "")
 
 
+@dataclass(frozen=True)
+class GeminiOcrSettings:
+    """Server-only Gemini OCR settings. Never include values in application logs."""
+
+    api_key: str = ""
+    model: str = ""
+    timeout_ms: int = 30_000
+    max_attempts: int = 3
+    initial_backoff_seconds: float = 0.5
+    max_backoff_seconds: float = 8.0
+    max_output_tokens: int = 8192
+    min_pdf_text_characters_per_page: int = 40
+
+    def __post_init__(self) -> None:
+        if self.timeout_ms <= 0 or self.max_attempts <= 0 or self.max_output_tokens <= 0:
+            raise ValueError("Gemini OCR integer settings must be positive")
+        if self.initial_backoff_seconds < 0 or self.max_backoff_seconds < self.initial_backoff_seconds:
+            raise ValueError("Gemini OCR backoff settings are invalid")
+
+    @classmethod
+    def from_env(cls) -> GeminiOcrSettings:
+        values: dict[str, object] = {
+            "api_key": os.getenv("GEMINI_API_KEY", "").strip(),
+            "model": os.getenv("GEMINI_MODEL", "").strip(),
+        }
+        int_fields = {
+            "timeout_ms": "GEMINI_OCR_TIMEOUT_MS",
+            "max_attempts": "GEMINI_OCR_MAX_ATTEMPTS",
+            "max_output_tokens": "GEMINI_OCR_MAX_OUTPUT_TOKENS",
+            "min_pdf_text_characters_per_page": "GEMINI_OCR_MIN_PDF_TEXT_CHARACTERS_PER_PAGE",
+        }
+        float_fields = {
+            "initial_backoff_seconds": "GEMINI_OCR_INITIAL_BACKOFF_SECONDS",
+            "max_backoff_seconds": "GEMINI_OCR_MAX_BACKOFF_SECONDS",
+        }
+        for field_name, environment_name in int_fields.items():
+            raw = os.getenv(environment_name)
+            if raw is not None:
+                try:
+                    values[field_name] = int(raw)
+                except ValueError:
+                    raise ValueError(f"{environment_name} must be a positive integer") from None
+        for field_name, environment_name in float_fields.items():
+            raw = os.getenv(environment_name)
+            if raw is not None:
+                try:
+                    values[field_name] = float(raw)
+                except ValueError:
+                    raise ValueError(f"{environment_name} must be a non-negative number") from None
+        return cls(**values)
+
+    def require_configured(self) -> None:
+        missing = [
+            name
+            for name, value in (("GEMINI_API_KEY", self.api_key), ("GEMINI_MODEL", self.model))
+            if not value
+        ]
+        if missing:
+            raise RuntimeError("Missing Gemini OCR configuration: " + ", ".join(missing))
+
+
 class SupabaseSettings:
     """Cấu hình kết nối Supabase (Data API + Storage). Không in khóa bí mật."""
 
@@ -84,6 +145,11 @@ class SupabaseSettings:
 def get_app_settings() -> AppSettings:
     """Trả về cấu hình chung (cached)."""
     return AppSettings()
+
+
+@lru_cache
+def get_gemini_ocr_settings() -> GeminiOcrSettings:
+    return GeminiOcrSettings.from_env()
 
 
 @lru_cache

@@ -12,9 +12,9 @@
 **SAFENEST AI** là giải pháp công nghệ toàn diện giúp sinh viên tìm kiếm phòng trọ an toàn, minh bạch chi phí và tự động phát hiện các rủi ro pháp lý trong hợp đồng thuê nhà:
 - **Xác thực phòng trọ & chủ nhà:** Kiểm duyệt tin đăng theo cơ chế phiên bản bất biến (immutable versioning), minh bạch các chi phí điện, nước, cọc và phí dịch vụ.
 - **Rà soát hợp đồng thông minh (Hybrid AI Pipeline):**
-  - Trích xuất văn bản từ PDF gốc (`PyMuPDF`) hoặc nhận diện chữ tiếng Việt từ ảnh scan/chụp qua pipeline OCR chuyên dụng (`Paddle/Rapid Layout` + `RapidOCR` + `VietOCR`).
+  - Trích xuất văn bản từ PDF có embedded text bằng `PyMuPDF`; PDF scan/thiếu text và ảnh JPEG/PNG dùng Gemini Vision qua adapter server-side. Model Gemini được cấu hình bằng biến môi trường, không hardcode trong mã nguồn.
   - Tìm kiếm và trích dẫn điều khoản luật liên quan (Bộ luật Dân sự, Luật Nhà ở) bằng mô hình `bkai-foundation-models/vietnamese-bi-encoder` (768 chiều), lưu trên PostgreSQL + pgvector của Supabase.
-  - Phân tích rủi ro, bóc tách điều khoản bất lợi và xuất báo cáo khuyến nghị định dạng chuẩn JSON bằng LLM (`Google Gemini 1.5 Flash`).
+  - Phân tích rủi ro, bóc tách điều khoản bất lợi và xuất báo cáo khuyến nghị JSON bằng model Gemini được cấu hình cho môi trường triển khai.
 - **Bảo mật & Quyền riêng tư:** Lưu trữ hợp đồng trong Private Storage, hỗ trợ quy trình thu hồi sự đồng ý và xóa toàn bộ dữ liệu gốc/phái sinh (Right to be Forgotten).
 
 ---
@@ -24,14 +24,17 @@
 - **Backend:** Python 3.12 (64-bit), [FastAPI](https://fastapi.tiangolo.com/), [Pydantic v2](https://docs.pydantic.dev/), [Uvicorn](https://www.uvicorn.org/).
 - **AI & Document Processing:**
   - **PDF Text Extraction:** [PyMuPDF](https://pymupdf.readthedocs.io/)
-  - **Layout & OCR Pipeline:** [Paddle Layout / Rapid Layout](https://github.com/RapidAI/RapidLayout), [RapidOCR](https://github.com/RapidAI/RapidOCR), [VietOCR](https://github.com/pbcquoc/vietocr)
+  - **OCR / Document Understanding:** [Google Gemini API](https://ai.google.dev/), chỉ gọi từ backend qua `google-genai`
   - **Semantic Retrieval (Embedding):** `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều. Khi dùng trực tiếp Sentence-Transformers phải tách từ tiếng Việt trước khi encode; corpus và truy vấn phải dùng cùng pipeline đã version hóa.
-  - **LLM Reasoning & Output Validation:** [Google Gemini 1.5 Flash](https://ai.google.dev/)
+  - **LLM Reasoning & Output Validation:** Google Gemini API; model ID do môi trường triển khai chọn và phải được xác minh trước khi phát hành.
 - **Frontend:** React 19, TypeScript, [Vite](https://vitejs.dev/), Vanilla CSS.
 - **Cơ sở dữ liệu & Dịch vụ:** [Supabase](https://supabase.com/) (PostgreSQL + RLS, Supabase Auth, Supabase Storage).
 - **Kiểm thử & CI/CD:** Pytest, Ruff, ESLint, GitHub Actions.
 
-Quyết định embedding được chốt ngày 2026-10-27 tại [D-16](docs/architecture/DECISION_LOG.md#d-16--vietnamese-legal-embeddings).
+Đề xuất embedding BKAI/pgvector được ghi trong
+[LEGAL_VECTOR_STORAGE.md](docs/backend/LEGAL_VECTOR_STORAGE.md) và vẫn cần một quyết định kiến trúc
+riêng trước khi triển khai cloud. Quyết định OCR MVP là Gemini Vision
+kết hợp PyMuPDF theo [D-16](docs/architecture/DECISION_LOG.md#d-16--gemini-vision-as-the-mvp-ocr-provider).
 Tên `dek21` từng có trong README chưa xác định được model/revision gốc; không coi đây là alias của BKAI.
 Thiết kế ba bảng vector và migration **nháp, chỉ đã thử trên scratch local, chưa triển khai cloud**
 tại [LEGAL_VECTOR_STORAGE.md](docs/backend/LEGAL_VECTOR_STORAGE.md). Người dùng xác nhận smoke test
@@ -245,7 +248,8 @@ Các thành viên cần đọc kỹ tài liệu trong thư mục [`docs/`](docs/
 | | [SYSTEM_ARCHITECTURE.md](docs/architecture/SYSTEM_ARCHITECTURE.md) | Sơ đồ kiến trúc tổng thể, luồng dữ liệu & hạ tầng |
 | **Hướng dẫn phát triển** | [BACKEND_GUIDE.md](docs/backend/BACKEND_GUIDE.md) | Quy chuẩn thiết kế tầng backend, bảo mật & bất đồng bộ |
 | | [FRONTEND_GUIDE.md](docs/frontend/FRONTEND_GUIDE.md) | Quy chuẩn giao diện, state management & component hierarchy |
-| **Trí tuệ nhân tạo** | [AI_INTERFACE_CONTRACT.md](docs/ai/AI_INTERFACE_CONTRACT.md) | Chuẩn giao tiếp AI Worker, pipeline OCR/Embedding & JSON Schema |
+| **Trí tuệ nhân tạo** | [AI_PIPELINE.md](docs/ai/AI_PIPELINE.md) | Luồng extraction, RAG và review; nêu rõ phần Stage 1 đã có implementation nội bộ |
+| | [AI_INTERFACE_CONTRACT.md](docs/ai/AI_INTERFACE_CONTRACT.md) | Chuẩn giao tiếp AI Worker, output/schema và ranh giới tin cậy |
 | **Sản phẩm & Nghiệp vụ** | [PRD.md](docs/product/PRD.md) | Yêu cầu sản phẩm, chân dung người dùng & phạm vi MVP |
 | | [BUSINESS_RULES.md](docs/product/BUSINESS_RULES.md) | Quy tắc nghiệp vụ duyệt phòng, cọc, vai trò & khiếu nại |
 | | [USER_FLOWS.md](docs/product/USER_FLOWS.md) | Luồng trải nghiệm người dùng chi tiết |

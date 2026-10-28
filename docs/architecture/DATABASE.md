@@ -1,6 +1,6 @@
 # SAFENEST AI — Database Design
 
-**Version:** 1.3  
+**Version:** 1.4
 **Status:** MVP baseline  
 **Database:** Supabase PostgreSQL  
 **Vector extension:** pgvector
@@ -212,10 +212,20 @@ Unique constraint: `(user_id, key_hash, resource_type)`. Retain keys for at leas
 
 Extraction output is sensitive derived data and must be covered by deletion policy.
 
+**Current implementation:** forward-only migration
+[`0003_contract_extractions.sql`](../../backend/migrations/0003_contract_extractions.sql)
+creates this table after migration 0002. It stores only extraction metadata and a private
+`extracted_text_path`; the full page/block text is stored in the private object at that path,
+not in a JSONB report. `review_id` is currently nullable because the review runtime/schema is
+not yet implemented. The migration has not been applied to a shared/dev/cloud database as part
+of the OCR implementation.
+
 ## 6. Legal corpus and vector search
 
-**Approved (D-16, 2026-10-27):** `bkai-foundation-models/vietnamese-bi-encoder`,
-768 dimensions, PostgreSQL + pgvector on Supabase, shared Vietnamese legal corpus.
+**Proposal awaiting a separate architecture decision:**
+`bkai-foundation-models/vietnamese-bi-encoder`, 768 dimensions, PostgreSQL + pgvector on
+Supabase, shared Vietnamese legal corpus. D-16 concerns Gemini Vision OCR and does not approve
+the embedding design.
 **Proposed schema; tested in disposable local scratch only, not deployed to cloud:**
 [0003 draft](../../backend/migrations/drafts/0003_legal_vector_corpus.sql).
 0001/0002 create no legal/vector tables; this section previously described design only.

@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 
 from app.api.v1.router import router
-from app.core.config import RateLimitSettings
+from app.core.config import RateLimitSettings, get_app_settings, get_gemini_ocr_settings
 from app.core.errors import ApiError, api_error_handler, validation_error_handler
 from app.core.rate_limit import MemoryRateLimiter
 from app.middleware.rate_limit import PreAuthRateLimitMiddleware
@@ -13,6 +13,8 @@ from app.middleware.rate_limit import PreAuthRateLimitMiddleware
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.rate_limiter = MemoryRateLimiter(RateLimitSettings.from_env())
+    if get_app_settings().app_env.lower() == "production":
+        get_gemini_ocr_settings().require_configured()
     yield
 
 
