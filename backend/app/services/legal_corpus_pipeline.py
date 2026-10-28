@@ -15,13 +15,13 @@ from typing import Any
 from app.schemas.legal_chunker import CHUNKER_VERSION, ChunkValidationStatus
 from app.schemas.legal_parser import LegalHtmlSource, ParsedLegalDocument, ParserStatus
 from app.services.legal_chunker import LegalChunker
-from app.services.legal_parser import LegalHtmlParser, LegalParserLimits
+from app.services.legal_parser import PARSER_VERSION, LegalHtmlParser, LegalParserLimits
 from app.services.legal_parser_readiness import audit_document
 
 DATASET_ID = "th1nhng0/vietnamese-legal-documents"
 MAX_JSONL_LINE_BYTES = 32 * 1024 * 1024
 MAX_METADATA_RECORD_BYTES = 2 * 1024 * 1024
-PIPELINE_VERSION = "legal-corpus-pipeline-v0.2.1"
+PIPELINE_VERSION = "legal-corpus-pipeline-v0.3"
 
 
 class PipelineConfigurationError(ValueError):
@@ -172,7 +172,7 @@ class LegalCorpusPipeline:
                 "pipeline": PIPELINE_VERSION,
                 "dataset": self.dataset_id if source == "huggingface" else "local-jsonl",
                 "revision": revision,
-                "parser": "legal-html-evaluation-v0.4",
+                "parser": PARSER_VERSION,
                 "chunker": CHUNKER_VERSION,
                 **embedding_config,
             }
@@ -722,7 +722,7 @@ class LegalCorpusPipeline:
                 "dataset": self.dataset_id if self.source == "huggingface" else "local-jsonl",
                 "revision": self.revision,
                 "pipeline_fingerprint": self.pipeline_fingerprint,
-                "parser_version": "legal-html-evaluation-v0.4",
+                "parser_version": PARSER_VERSION,
                 "chunker_version": CHUNKER_VERSION,
                 "dataset_scan_complete": self.max_documents is None,
                 "legal_corpus_approved": False,

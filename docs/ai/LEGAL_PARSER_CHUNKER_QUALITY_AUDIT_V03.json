@@ -1,0 +1,716 @@
+{
+  "before_quarantine": {
+    "sample_size": 1000,
+    "groups": {
+      "CHUNK_VALIDATION_NEEDS_REVIEW": {
+        "documents": 176,
+        "share_of_sample_percent": 17.6,
+        "codes": [
+          {
+            "code": "CHUNK_REQUIRES_REVIEW",
+            "documents": 143,
+            "within_group_percent": 81.2,
+            "cause_class": "aggregate_chunk_review_code",
+            "evidence": {
+              "document_id": "100019",
+              "source_snapshot_available": true,
+              "source_sha256": "c950ef663f54c1d5f49c7cf87b9da8b2e75d79bc159697660aea0c9e4ba66e7e",
+              "source_block_index": 11,
+              "source_dom_path": "html[1]/body[1]/p[13]",
+              "source_block_text_excerpt": "I. Đối tượng áp dụng",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>I. Đối tượng áp dụng</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "UNKNOWN_NODE_IN_CLAUSE",
+            "documents": 143,
+            "within_group_percent": 81.2,
+            "cause_class": "chunker_conservative_unclassified_clause_content",
+            "evidence": {
+              "document_id": "100019",
+              "source_snapshot_available": true,
+              "source_sha256": "c950ef663f54c1d5f49c7cf87b9da8b2e75d79bc159697660aea0c9e4ba66e7e",
+              "source_block_index": 11,
+              "source_dom_path": "html[1]/body[1]/p[13]",
+              "source_block_text_excerpt": "I. Đối tượng áp dụng",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>I. Đối tượng áp dụng</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY",
+            "documents": 49,
+            "within_group_percent": 27.8,
+            "cause_class": "tokenizer_limit_no_safe_boundary",
+            "evidence": {
+              "document_id": "100164",
+              "source_snapshot_available": true,
+              "source_sha256": "fa74346d4780f8670953dc7501db17e231c8dbb9a33aeb7288bb7d62b168cb6f",
+              "source_block_index": 62,
+              "source_dom_path": "html[1]/body[1]/p[71]",
+              "source_block_text_excerpt": "Điều 4. Quyết định này có hiệu lực thi hành sau 10 (mười) ngày, kể từ ngày ký ban hành. Bãi bỏ những quy định về những người hoạt động không chuyên trách ở cấp xã, thôn - khu phố tại Quy định về số lượng, các chức danh, một số chế độ, chính sách đối với cán bộ, công chức xã, phường, thị trấn và thôn",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p><strong>Điều 4. </strong>Quyết định này có hiệu lực thi hành sau 10 (mười) ngày, kể từ ngày ký ban hành. Bãi bỏ những quy định về những người hoạt động không chuyên trách ở cấp xã, thôn - khu phố tại Quy định về số lượng, các chức danh, một số chế độ, chính sách đối với cán bộ, công chức xã, phường, thị trấn và thôn, khu phố trên địa bàn tỉnh Ninh Thuận ban hành kèm theo Quyết định số 1299/2010/QĐ-UBND ngày 13 tháng 8 năm 2010 của Ủy ban nhân dân tỉnh và Điều 3, khoản 1 Điều 12 Quy chế hoạt động của thôn, khu phố ban hành kèm theo Quyết định số 12/2013/QĐ-UBND ngày 01 tháng 3 năm 2013 của Ủy ban nhân dân tỉnh Ninh Thuận;</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "UNRESOLVED_STRUCTURE",
+            "documents": 45,
+            "within_group_percent": 25.6,
+            "cause_class": "chunker_conservative_unclassified_structure",
+            "evidence": {
+              "document_id": "100019",
+              "source_snapshot_available": true,
+              "source_sha256": "c950ef663f54c1d5f49c7cf87b9da8b2e75d79bc159697660aea0c9e4ba66e7e",
+              "source_block_index": 11,
+              "source_dom_path": "html[1]/body[1]/p[13]",
+              "source_block_text_excerpt": "I. Đối tượng áp dụng",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>I. Đối tượng áp dụng</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "POINT_WITH_REQUIRED_CONTEXT_EXCEEDS_TOKEN_LIMIT",
+            "documents": 13,
+            "within_group_percent": 7.4,
+            "cause_class": "tokenizer_limit_required_context",
+            "evidence": {
+              "document_id": "105731",
+              "source_snapshot_available": true,
+              "source_sha256": "fa8070e478a03471dd1b31127d8bc6748d78938cd3479129c3743603e76d4bea",
+              "source_block_index": 13,
+              "source_dom_path": "html[1]/body[1]/p[14]",
+              "source_block_text_excerpt": "Điều 1. Sửa đổi, bổ sung một số điều của Quy định về thực hiện quản lý đầu tư ứng dụng công nghệ thông tin sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Long An được ban hành kèm theo Quyết định số 23/2011/QĐ-UBND ngày 21/7/2011 của UBND tỉnh, cụ thể như sau:",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p><strong>Điều 1.</strong>Sửa đổi, bổ sung một số điều của Quy định về thực hiện quản lý đầu tư ứng dụng công nghệ thông tin sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Long An được ban hành kèm theo Quyết định số 23/2011/QĐ-UBND ngày 21/7/2011 của UBND tỉnh, cụ thể như sau:</p>",
+              "excerpt_truncated": false
+            }
+          }
+        ]
+      },
+      "PARSER_NEEDS_REVIEW": {
+        "documents": 532,
+        "share_of_sample_percent": 53.2,
+        "codes": [
+          {
+            "code": "table_parse_uncertain",
+            "documents": 430,
+            "within_group_percent": 80.8,
+            "cause_class": "parser_table_representation_or_source_layout",
+            "evidence": {
+              "document_id": "0b4449c0-7697-11f1-8932-e3b9843b9274",
+              "source_snapshot_available": true,
+              "source_sha256": "ad2229f8d0802401b2e01eff8526de422a6e26abe2f7f70d9b40533c28057b17",
+              "source_block_index": 0,
+              "source_dom_path": "html[1]/body[1]/table[1]",
+              "source_block_text_excerpt": "[TABLE] [ROW] HỘI ĐỒNG NHÂN DÂN TỈNH TÂY NINH Số: 38/2026/NQ-HĐND | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc Tây Ninh, ngày 17 tháng 6 năm 2026",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<table border=\"0\" class=\"prov-table\" style=\"border-collapse: collapse; width: 100%; margin: 15px 0; border: none;\">\n<tbody>\n<tr>\n<td style=\"; border: none; padding: 8px;\">\n<p style=\"text-align: center;\"><span style=\"font-weight: bold; color: #000000; font-size: 13.0pt;\">HỘI ĐỒNG NHÂN DÂN</span></p>\n<p style=\"text-align: center;\"><span style=\"font-weight: bold; color: #000000; font-size: 13.0pt;\">TỈNH TÂY NINH</span></p>\n<p> </p>\n<p style=\"text-align: center;\"><span style=\"color: #000000; font-size: 14.0pt;\">Số: 38/2026/NQ-HĐND</span></p></td>\n<td style=\"; border: none; padding: 8px;\">\n<p style=\"text-align: center;\"><span style=\"font-weight: bold; color: #000000; font-size: 13.0pt;\">CỘNG HÒA ",
+              "excerpt_truncated": true
+            }
+          },
+          {
+            "code": "multiple_document_scopes_detected",
+            "documents": 180,
+            "within_group_percent": 33.8,
+            "cause_class": "parser_scope_requires_review",
+            "evidence": {
+              "document_id": "100025",
+              "source_snapshot_available": true,
+              "source_sha256": "58c45b55a7edf71a7781f19923813cb477dce2335ad21200384953d63c27fb73",
+              "source_block_index": 15,
+              "source_dom_path": "html[1]/body[1]/p[18]",
+              "source_block_text_excerpt": "QUY CHẾ",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p align=\"center\"><strong>QUY CHẾ</strong></p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "no_article_detected",
+            "documents": 61,
+            "within_group_percent": 11.5,
+            "cause_class": "source_without_articles_or_unrecognized_heading",
+            "evidence": {
+              "document_id": "101074",
+              "source_snapshot_available": true,
+              "source_sha256": "54c8d54e53846fe51c2b24f67444b99910b23410e89eb5a542ab931951086ee6",
+              "source_block_index": 0,
+              "source_dom_path": "html[1]/body[1]/p[1]",
+              "source_block_text_excerpt": "Quyết định ban hành Quy định việc đánh giá, nghiệm thu kết quả thực hiện nhiệm vụ khoa học và công nghệ cấp tỉnh sử dụng ngân sách nhà nước tại tỉnh",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>Quyết định ban hành Quy định việc đánh giá, nghiệm thu kết quả thực hiện nhiệm vụ khoa học và công nghệ cấp tỉnh sử dụng ngân sách nhà nước tại tỉnh </p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "duplicate_article_number_within_scope",
+            "documents": 48,
+            "within_group_percent": 9.0,
+            "cause_class": "parser_scope_or_source_duplicate",
+            "evidence": {
+              "document_id": "102909",
+              "source_snapshot_available": true,
+              "source_sha256": "7a851c071f099e3140ba2a3426d86b838ebe22aad3f986cde54534a996bd7410",
+              "source_block_index": 277,
+              "source_dom_path": "html[1]/body[1]/div[3]/div[1]/p[100]",
+              "source_block_text_excerpt": "Điều 1. Đối tượng hưởng lợi",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p align=\"justify\" class=\"MsoNormal\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>Điều 1. Đối tượng hưởng lợi</b></span></p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "inferred_quote_boundary_before_new_amendment",
+            "documents": 21,
+            "within_group_percent": 3.9,
+            "cause_class": "parser_quote_boundary_ambiguous",
+            "evidence": {
+              "document_id": "100821",
+              "source_snapshot_available": true,
+              "source_sha256": "a3d3c87b8de24eac052e72ffae7c712d9618adafce346ca312ed25253638f638",
+              "source_block_index": 16,
+              "source_dom_path": "html[1]/body[1]/p[17]",
+              "source_block_text_excerpt": "2. Sửa đổi khoản 1, khoản 2, Điều 9 như sau :",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p><strong>2. Sửa đổi khoản 1, khoản 2, Điều 9 như sau</strong>:</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "quoted_point_parent_unresolved",
+            "documents": 18,
+            "within_group_percent": 3.4,
+            "cause_class": "source_direct_point_quote_or_parser_parent_ambiguity",
+            "evidence": {
+              "document_id": "118648",
+              "source_snapshot_available": true,
+              "source_sha256": "4e1e1406f85c46872aa3cf2272b9804710c57e37801bf1045ea3baf9f164f27c",
+              "source_block_index": 129,
+              "source_dom_path": "html[1]/body[1]/p[126]",
+              "source_block_text_excerpt": "\"b) Trước ngày 15 tháng 8 hàng năm, căn cứ các Phương án sản xuất được cấp có thẩm quyền phê duyệt, Ủy ban nhân dân các quận - huyện, Sở Nông nghiệp và Phát triển nông thôn phối hợp Sở Tài chính, Sở Kế hoạch và Đầu tư tổng hợp nhu cầu kinh phí thực hiện chính sách, trình Ủy ban nhân dân thành phố xe",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p class=\"prov-content\" style=\"font-family: 'Times New Roman', Times, serif;\">\"b) Trước ngày 15 tháng 8 hàng năm, căn cứ các Phương án sản xuất được cấp có thẩm quyền phê duyệt, Ủy ban nhân dân các quận - huyện, Sở Nông nghiệp và Phát triển nông thôn phối hợp Sở Tài chính, Sở Kế hoạch và Đầu tư tổng hợp nhu cầu kinh phí thực hiện chính sách, trình Ủy ban nhân dân thành phố xem xét, phê duyệt.\"</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "unclosed_amendment_quote",
+            "documents": 13,
+            "within_group_percent": 2.4,
+            "cause_class": "source_quote_boundary_ambiguous",
+            "evidence": {
+              "document_id": "115893",
+              "source_snapshot_available": true,
+              "source_sha256": "978f0af80d9d8dbb8a86d0f35a8997386fd04a9056676cb7555a97c7f5b26a34",
+              "source_block_index": 21,
+              "source_dom_path": "html[1]/body[1]/p[23]",
+              "source_block_text_excerpt": "Điều 4. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 11 năm 2016./.",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p><strong>Điều 4.</strong> Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 11 năm 2016./.</p>",
+              "excerpt_truncated": false
+            }
+          }
+        ]
+      },
+      "PARSER_REJECTED": {
+        "documents": 82,
+        "share_of_sample_percent": 8.2,
+        "codes": [
+          {
+            "code": "empty_source_content",
+            "documents": 82,
+            "within_group_percent": 100.0,
+            "cause_class": "source_empty_html",
+            "evidence": {
+              "document_id": "103512",
+              "source_snapshot_available": true,
+              "source_sha256": "227fe705b87309dc9af872221a49da126db17cfa4d3a307472ee5bb74ce01c79",
+              "source_block_index": null,
+              "source_dom_path": null,
+              "source_block_text_excerpt": null,
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n</head>\n<body>\n</body>\n</html>",
+              "excerpt_truncated": false
+            }
+          }
+        ]
+      }
+    },
+    "unique_quarantined_documents": 790,
+    "top_code_combinations": [
+      [
+        "PARSER_NEEDS_REVIEW|table_parse_uncertain",
+        230
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|multiple_document_scopes_detected,table_parse_uncertain",
+        132
+      ],
+      [
+        "PARSER_REJECTED|empty_source_content",
+        82
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,UNKNOWN_NODE_IN_CLAUSE",
+        81
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|no_article_detected",
+        39
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|multiple_document_scopes_detected",
+        33
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,UNKNOWN_NODE_IN_CLAUSE,UNRESOLVED_STRUCTURE",
+        27
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|duplicate_article_number_within_scope,table_parse_uncertain",
+        24
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY,UNKNOWN_NODE_IN_CLAUSE",
+        23
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|no_article_detected,table_parse_uncertain",
+        22
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY",
+        15
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|duplicate_article_number_within_scope,multiple_document_scopes_detected,table_parse_uncertain",
+        12
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|duplicate_article_number_within_scope",
+        9
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|UNRESOLVED_STRUCTURE",
+        8
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|POINT_WITH_REQUIRED_CONTEXT_EXCEEDS_TOKEN_LIMIT",
+        6
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY,UNKNOWN_NODE_IN_CLAUSE,UNRESOLVED_STRUCTURE",
+        6
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|inferred_quote_boundary_before_new_amendment,quoted_point_parent_unresolved,unclosed_amendment_quote",
+        5
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|inferred_quote_boundary_before_new_amendment,quoted_point_parent_unresolved,table_parse_uncertain",
+        5
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|inferred_quote_boundary_before_new_amendment,unclosed_amendment_quote",
+        4
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,POINT_WITH_REQUIRED_CONTEXT_EXCEEDS_TOKEN_LIMIT,UNKNOWN_NODE_IN_CLAUSE",
+        4
+      ]
+    ],
+    "evidence_is_independent_ground_truth": false
+  },
+  "after_quarantine": {
+    "sample_size": 1000,
+    "groups": {
+      "CHUNK_VALIDATION_NEEDS_REVIEW": {
+        "documents": 176,
+        "share_of_sample_percent": 17.6,
+        "codes": [
+          {
+            "code": "CHUNK_REQUIRES_REVIEW",
+            "documents": 143,
+            "within_group_percent": 81.2,
+            "cause_class": "aggregate_chunk_review_code",
+            "evidence": {
+              "document_id": "100019",
+              "source_snapshot_available": true,
+              "source_sha256": "c950ef663f54c1d5f49c7cf87b9da8b2e75d79bc159697660aea0c9e4ba66e7e",
+              "source_block_index": 11,
+              "source_dom_path": "html[1]/body[1]/p[13]",
+              "source_block_text_excerpt": "I. Đối tượng áp dụng",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>I. Đối tượng áp dụng</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "UNKNOWN_NODE_IN_CLAUSE",
+            "documents": 143,
+            "within_group_percent": 81.2,
+            "cause_class": "chunker_conservative_unclassified_clause_content",
+            "evidence": {
+              "document_id": "100019",
+              "source_snapshot_available": true,
+              "source_sha256": "c950ef663f54c1d5f49c7cf87b9da8b2e75d79bc159697660aea0c9e4ba66e7e",
+              "source_block_index": 11,
+              "source_dom_path": "html[1]/body[1]/p[13]",
+              "source_block_text_excerpt": "I. Đối tượng áp dụng",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>I. Đối tượng áp dụng</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY",
+            "documents": 49,
+            "within_group_percent": 27.8,
+            "cause_class": "tokenizer_limit_no_safe_boundary",
+            "evidence": {
+              "document_id": "100164",
+              "source_snapshot_available": true,
+              "source_sha256": "fa74346d4780f8670953dc7501db17e231c8dbb9a33aeb7288bb7d62b168cb6f",
+              "source_block_index": 62,
+              "source_dom_path": "html[1]/body[1]/p[71]",
+              "source_block_text_excerpt": "Điều 4. Quyết định này có hiệu lực thi hành sau 10 (mười) ngày, kể từ ngày ký ban hành. Bãi bỏ những quy định về những người hoạt động không chuyên trách ở cấp xã, thôn - khu phố tại Quy định về số lượng, các chức danh, một số chế độ, chính sách đối với cán bộ, công chức xã, phường, thị trấn và thôn",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p><strong>Điều 4. </strong>Quyết định này có hiệu lực thi hành sau 10 (mười) ngày, kể từ ngày ký ban hành. Bãi bỏ những quy định về những người hoạt động không chuyên trách ở cấp xã, thôn - khu phố tại Quy định về số lượng, các chức danh, một số chế độ, chính sách đối với cán bộ, công chức xã, phường, thị trấn và thôn, khu phố trên địa bàn tỉnh Ninh Thuận ban hành kèm theo Quyết định số 1299/2010/QĐ-UBND ngày 13 tháng 8 năm 2010 của Ủy ban nhân dân tỉnh và Điều 3, khoản 1 Điều 12 Quy chế hoạt động của thôn, khu phố ban hành kèm theo Quyết định số 12/2013/QĐ-UBND ngày 01 tháng 3 năm 2013 của Ủy ban nhân dân tỉnh Ninh Thuận;</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "UNRESOLVED_STRUCTURE",
+            "documents": 45,
+            "within_group_percent": 25.6,
+            "cause_class": "chunker_conservative_unclassified_structure",
+            "evidence": {
+              "document_id": "100019",
+              "source_snapshot_available": true,
+              "source_sha256": "c950ef663f54c1d5f49c7cf87b9da8b2e75d79bc159697660aea0c9e4ba66e7e",
+              "source_block_index": 11,
+              "source_dom_path": "html[1]/body[1]/p[13]",
+              "source_block_text_excerpt": "I. Đối tượng áp dụng",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>I. Đối tượng áp dụng</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "POINT_WITH_REQUIRED_CONTEXT_EXCEEDS_TOKEN_LIMIT",
+            "documents": 13,
+            "within_group_percent": 7.4,
+            "cause_class": "tokenizer_limit_required_context",
+            "evidence": {
+              "document_id": "105731",
+              "source_snapshot_available": true,
+              "source_sha256": "fa8070e478a03471dd1b31127d8bc6748d78938cd3479129c3743603e76d4bea",
+              "source_block_index": 13,
+              "source_dom_path": "html[1]/body[1]/p[14]",
+              "source_block_text_excerpt": "Điều 1. Sửa đổi, bổ sung một số điều của Quy định về thực hiện quản lý đầu tư ứng dụng công nghệ thông tin sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Long An được ban hành kèm theo Quyết định số 23/2011/QĐ-UBND ngày 21/7/2011 của UBND tỉnh, cụ thể như sau:",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p><strong>Điều 1.</strong>Sửa đổi, bổ sung một số điều của Quy định về thực hiện quản lý đầu tư ứng dụng công nghệ thông tin sử dụng nguồn vốn ngân sách nhà nước trên địa bàn tỉnh Long An được ban hành kèm theo Quyết định số 23/2011/QĐ-UBND ngày 21/7/2011 của UBND tỉnh, cụ thể như sau:</p>",
+              "excerpt_truncated": false
+            }
+          }
+        ]
+      },
+      "PARSER_NEEDS_REVIEW": {
+        "documents": 532,
+        "share_of_sample_percent": 53.2,
+        "codes": [
+          {
+            "code": "table_parse_uncertain",
+            "documents": 430,
+            "within_group_percent": 80.8,
+            "cause_class": "parser_table_representation_or_source_layout",
+            "evidence": {
+              "document_id": "0b4449c0-7697-11f1-8932-e3b9843b9274",
+              "source_snapshot_available": true,
+              "source_sha256": "ad2229f8d0802401b2e01eff8526de422a6e26abe2f7f70d9b40533c28057b17",
+              "source_block_index": 0,
+              "source_dom_path": "html[1]/body[1]/table[1]",
+              "source_block_text_excerpt": "[TABLE] [ROW] HỘI ĐỒNG NHÂN DÂN TỈNH TÂY NINH Số: 38/2026/NQ-HĐND | CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM Độc lập - Tự do - Hạnh phúc Tây Ninh, ngày 17 tháng 6 năm 2026",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<table border=\"0\" class=\"prov-table\" style=\"border-collapse: collapse; width: 100%; margin: 15px 0; border: none;\">\n<tbody>\n<tr>\n<td style=\"; border: none; padding: 8px;\">\n<p style=\"text-align: center;\"><span style=\"font-weight: bold; color: #000000; font-size: 13.0pt;\">HỘI ĐỒNG NHÂN DÂN</span></p>\n<p style=\"text-align: center;\"><span style=\"font-weight: bold; color: #000000; font-size: 13.0pt;\">TỈNH TÂY NINH</span></p>\n<p> </p>\n<p style=\"text-align: center;\"><span style=\"color: #000000; font-size: 14.0pt;\">Số: 38/2026/NQ-HĐND</span></p></td>\n<td style=\"; border: none; padding: 8px;\">\n<p style=\"text-align: center;\"><span style=\"font-weight: bold; color: #000000; font-size: 13.0pt;\">CỘNG HÒA ",
+              "excerpt_truncated": true
+            }
+          },
+          {
+            "code": "multiple_document_scopes_detected",
+            "documents": 188,
+            "within_group_percent": 35.3,
+            "cause_class": "parser_scope_requires_review",
+            "evidence": {
+              "document_id": "100025",
+              "source_snapshot_available": true,
+              "source_sha256": "58c45b55a7edf71a7781f19923813cb477dce2335ad21200384953d63c27fb73",
+              "source_block_index": 15,
+              "source_dom_path": "html[1]/body[1]/p[18]",
+              "source_block_text_excerpt": "QUY CHẾ",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p align=\"center\"><strong>QUY CHẾ</strong></p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "no_article_detected",
+            "documents": 61,
+            "within_group_percent": 11.5,
+            "cause_class": "source_without_articles_or_unrecognized_heading",
+            "evidence": {
+              "document_id": "101074",
+              "source_snapshot_available": true,
+              "source_sha256": "54c8d54e53846fe51c2b24f67444b99910b23410e89eb5a542ab931951086ee6",
+              "source_block_index": 0,
+              "source_dom_path": "html[1]/body[1]/p[1]",
+              "source_block_text_excerpt": "Quyết định ban hành Quy định việc đánh giá, nghiệm thu kết quả thực hiện nhiệm vụ khoa học và công nghệ cấp tỉnh sử dụng ngân sách nhà nước tại tỉnh",
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<p>Quyết định ban hành Quy định việc đánh giá, nghiệm thu kết quả thực hiện nhiệm vụ khoa học và công nghệ cấp tỉnh sử dụng ngân sách nhà nước tại tỉnh </p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "duplicate_article_number_within_scope",
+            "documents": 41,
+            "within_group_percent": 7.7,
+            "cause_class": "parser_scope_or_source_duplicate",
+            "evidence": {
+              "document_id": "102909",
+              "source_snapshot_available": true,
+              "source_sha256": "7a851c071f099e3140ba2a3426d86b838ebe22aad3f986cde54534a996bd7410",
+              "source_block_index": 277,
+              "source_dom_path": "html[1]/body[1]/div[3]/div[1]/p[100]",
+              "source_block_text_excerpt": "Điều 1. Đối tượng hưởng lợi",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p align=\"justify\" class=\"MsoNormal\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>Điều 1. Đối tượng hưởng lợi</b></span></p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "inferred_quote_boundary_before_new_amendment",
+            "documents": 21,
+            "within_group_percent": 3.9,
+            "cause_class": "parser_quote_boundary_ambiguous",
+            "evidence": {
+              "document_id": "100821",
+              "source_snapshot_available": true,
+              "source_sha256": "a3d3c87b8de24eac052e72ffae7c712d9618adafce346ca312ed25253638f638",
+              "source_block_index": 16,
+              "source_dom_path": "html[1]/body[1]/p[17]",
+              "source_block_text_excerpt": "2. Sửa đổi khoản 1, khoản 2, Điều 9 như sau :",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p><strong>2. Sửa đổi khoản 1, khoản 2, Điều 9 như sau</strong>:</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "quoted_point_parent_unresolved",
+            "documents": 18,
+            "within_group_percent": 3.4,
+            "cause_class": "source_direct_point_quote_or_parser_parent_ambiguity",
+            "evidence": {
+              "document_id": "118648",
+              "source_snapshot_available": true,
+              "source_sha256": "4e1e1406f85c46872aa3cf2272b9804710c57e37801bf1045ea3baf9f164f27c",
+              "source_block_index": 129,
+              "source_dom_path": "html[1]/body[1]/p[126]",
+              "source_block_text_excerpt": "\"b) Trước ngày 15 tháng 8 hàng năm, căn cứ các Phương án sản xuất được cấp có thẩm quyền phê duyệt, Ủy ban nhân dân các quận - huyện, Sở Nông nghiệp và Phát triển nông thôn phối hợp Sở Tài chính, Sở Kế hoạch và Đầu tư tổng hợp nhu cầu kinh phí thực hiện chính sách, trình Ủy ban nhân dân thành phố xe",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p class=\"prov-content\" style=\"font-family: 'Times New Roman', Times, serif;\">\"b) Trước ngày 15 tháng 8 hàng năm, căn cứ các Phương án sản xuất được cấp có thẩm quyền phê duyệt, Ủy ban nhân dân các quận - huyện, Sở Nông nghiệp và Phát triển nông thôn phối hợp Sở Tài chính, Sở Kế hoạch và Đầu tư tổng hợp nhu cầu kinh phí thực hiện chính sách, trình Ủy ban nhân dân thành phố xem xét, phê duyệt.\"</p>",
+              "excerpt_truncated": false
+            }
+          },
+          {
+            "code": "unclosed_amendment_quote",
+            "documents": 13,
+            "within_group_percent": 2.4,
+            "cause_class": "source_quote_boundary_ambiguous",
+            "evidence": {
+              "document_id": "115893",
+              "source_snapshot_available": true,
+              "source_sha256": "978f0af80d9d8dbb8a86d0f35a8997386fd04a9056676cb7555a97c7f5b26a34",
+              "source_block_index": 21,
+              "source_dom_path": "html[1]/body[1]/p[23]",
+              "source_block_text_excerpt": "Điều 4. Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 11 năm 2016./.",
+              "issue_has_direct_block_reference": true,
+              "raw_html_excerpt": "<p><strong>Điều 4.</strong> Quyết định này có hiệu lực thi hành kể từ ngày 15 tháng 11 năm 2016./.</p>",
+              "excerpt_truncated": false
+            }
+          }
+        ]
+      },
+      "PARSER_REJECTED": {
+        "documents": 82,
+        "share_of_sample_percent": 8.2,
+        "codes": [
+          {
+            "code": "empty_source_content",
+            "documents": 82,
+            "within_group_percent": 100.0,
+            "cause_class": "source_empty_html",
+            "evidence": {
+              "document_id": "103512",
+              "source_snapshot_available": true,
+              "source_sha256": "227fe705b87309dc9af872221a49da126db17cfa4d3a307472ee5bb74ce01c79",
+              "source_block_index": null,
+              "source_dom_path": null,
+              "source_block_text_excerpt": null,
+              "issue_has_direct_block_reference": false,
+              "raw_html_excerpt": "<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"UTF-8\">\n</head>\n<body>\n</body>\n</html>",
+              "excerpt_truncated": false
+            }
+          }
+        ]
+      }
+    },
+    "unique_quarantined_documents": 790,
+    "top_code_combinations": [
+      [
+        "PARSER_NEEDS_REVIEW|table_parse_uncertain",
+        230
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|multiple_document_scopes_detected,table_parse_uncertain",
+        137
+      ],
+      [
+        "PARSER_REJECTED|empty_source_content",
+        82
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,UNKNOWN_NODE_IN_CLAUSE",
+        81
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|no_article_detected",
+        39
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|multiple_document_scopes_detected",
+        35
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,UNKNOWN_NODE_IN_CLAUSE,UNRESOLVED_STRUCTURE",
+        27
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY,UNKNOWN_NODE_IN_CLAUSE",
+        23
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|no_article_detected,table_parse_uncertain",
+        22
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|duplicate_article_number_within_scope,table_parse_uncertain",
+        18
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY",
+        15
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|duplicate_article_number_within_scope,multiple_document_scopes_detected,table_parse_uncertain",
+        13
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|UNRESOLVED_STRUCTURE",
+        8
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|duplicate_article_number_within_scope",
+        7
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|POINT_WITH_REQUIRED_CONTEXT_EXCEEDS_TOKEN_LIMIT",
+        6
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,TOKEN_LIMIT_NO_SAFE_LEGAL_BOUNDARY,UNKNOWN_NODE_IN_CLAUSE,UNRESOLVED_STRUCTURE",
+        6
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|inferred_quote_boundary_before_new_amendment,quoted_point_parent_unresolved,unclosed_amendment_quote",
+        5
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|inferred_quote_boundary_before_new_amendment,quoted_point_parent_unresolved,table_parse_uncertain",
+        5
+      ],
+      [
+        "PARSER_NEEDS_REVIEW|inferred_quote_boundary_before_new_amendment,unclosed_amendment_quote",
+        4
+      ],
+      [
+        "CHUNK_VALIDATION_NEEDS_REVIEW|CHUNK_REQUIRES_REVIEW,POINT_WITH_REQUIRED_CONTEXT_EXCEEDS_TOKEN_LIMIT,UNKNOWN_NODE_IN_CLAUSE",
+        4
+      ]
+    ],
+    "evidence_is_independent_ground_truth": false
+  },
+  "comparison": {
+    "documents_compared": 1000,
+    "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+    "before_pipeline_version": "legal-corpus-pipeline-v0.2.1",
+    "after_pipeline_version": "legal-corpus-pipeline-v0.3",
+    "before_parser_version": "legal-html-evaluation-v0.4",
+    "after_parser_version": "legal-html-evaluation-v0.4.1",
+    "before_status_counts": {
+      "chunk_needs_review": 176,
+      "chunked": 210,
+      "needs_review": 532,
+      "rejected": 82
+    },
+    "after_status_counts": {
+      "chunk_needs_review": 176,
+      "chunked": 210,
+      "needs_review": 532,
+      "rejected": 82
+    },
+    "before_parent_contexts": 661,
+    "after_parent_contexts": 661,
+    "before_retrieval_chunks": 997,
+    "after_retrieval_chunks": 997,
+    "before_peak_rss_mib": null,
+    "after_peak_rss_mib": null,
+    "transitions": [
+      {
+        "from": "chunk_needs_review",
+        "to": "chunk_needs_review",
+        "documents": 176
+      },
+      {
+        "from": "chunked",
+        "to": "chunked",
+        "documents": 210
+      },
+      {
+        "from": "needs_review",
+        "to": "needs_review",
+        "documents": 532
+      },
+      {
+        "from": "rejected",
+        "to": "rejected",
+        "documents": 82
+      }
+    ],
+    "changed_status_example_ids": [],
+    "source_hashes_equal": true,
+    "legal_accuracy_verified": false
+  },
+  "after_source_alignment": {
+    "chunked_documents_checked": 210,
+    "children_checked": 997,
+    "parents_checked": 661,
+    "self_consistency_failures": {},
+    "raw_html_text_fidelity_or_semantic_accuracy_verified": false
+  }
+}

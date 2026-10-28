@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.legal_parser import TableRow
 
-CHUNKER_VERSION = "legal-chunker-v0.2.1"
+CHUNKER_VERSION = "legal-chunker-v0.3"
 
 
 class ChunkValidationStatus(StrEnum):

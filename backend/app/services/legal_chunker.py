@@ -469,6 +469,29 @@ class LegalChunker:
         if len(identifiers) != len(set(identifiers)):
             codes.append("DUPLICATE_CHUNK_ID")
         parents = {parent.parent_context_id: parent for parent in self.parents}
+        for parent in self.parents:
+            indexes = parent.source_block_indices
+            if indexes != [span.block_index for span in parent.source_spans]:
+                codes.append("PARENT_SOURCE_SPAN_INDEX_MISMATCH")
+            if any(index not in self.blocks for index in indexes):
+                codes.append("PARENT_SOURCE_BLOCK_MISSING")
+                continue
+            if parent.source_text != "\n\n".join(self.blocks[index].text for index in indexes):
+                codes.append("PARENT_SOURCE_TEXT_MISMATCH")
+            if any(
+                self.blocks[span.block_index].canonical_text_span != (span.start, span.end)
+                for span in parent.source_spans
+                if span.block_index in self.blocks
+            ):
+                codes.append("PARENT_SOURCE_SPAN_MISMATCH")
+            article = self.nodes.get(parent.article_node_id)
+            if article is None or article.scope_id != parent.scope_id:
+                codes.append("PARENT_ARTICLE_REFERENCE_INVALID")
+            if any(
+                node_id not in self.nodes or self.nodes[node_id].scope_id != parent.scope_id
+                for node_id in parent.source_node_ids
+            ):
+                codes.append("PARENT_SOURCE_NODE_INVALID")
         ownership: list[int] = []
         for chunk in self.chunks:
             ownership.extend(chunk.source_block_indices)

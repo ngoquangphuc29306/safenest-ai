@@ -39,7 +39,7 @@ from app.schemas.legal_parser import (
     TableRow,
 )
 
-PARSER_VERSION = "legal-html-evaluation-v0.4"
+PARSER_VERSION = "legal-html-evaluation-v0.4.1"
 SERIALIZER_VERSION = "legal-blocks-v1"
 EVALUATOR_VERSION = "legal-parser-evaluator-v1"
 
@@ -656,10 +656,20 @@ class LegalHtmlParser:
                 seen_article = True
             if not seen_article or block.kind is BaseBlockKind.TABLE:
                 continue
-            if block.text.upper() not in ATTACHMENT_HEADINGS:
+            heading = block.text.upper()
+            named_heading = any(heading.startswith(f"{prefix} ") for prefix in ATTACHMENT_HEADINGS)
+            if heading not in ATTACHMENT_HEADINGS and not named_heading:
                 continue
             nearby = " ".join(item.text for item in blocks[index + 1 : index + 8])
-            if re.search(r"ban\s+hành\s+kèm\s+theo", nearby, re.IGNORECASE):
+            explicit_named_attachment = named_heading and any(
+                re.search(
+                    r"^\s*\((?:Ban\s+hành\s+)?Kèm\s+theo\s+(?:Quyết\s+định|Nghị\s+quyết|Thông\s+tư)\b",
+                    item.text,
+                    re.IGNORECASE,
+                )
+                for item in blocks[index + 1 : index + 4]
+            )
+            if re.search(r"ban\s+hành\s+kèm\s+theo", nearby, re.IGNORECASE) or explicit_named_attachment:
                 starts.add(block.block_index)
         return starts
 
