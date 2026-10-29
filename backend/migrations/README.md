@@ -1,5 +1,29 @@
 # Database migrations
 
+## MVP continuation — checkpoint local 2026-10-29
+
+Tiếp nối: [full HTTP validation](../../docs/backend/MVP_VALIDATION_STATUS.md) đã áp dụng
+0001–0009 trên Supabase full Auth LOCAL mới, chạy lại exact bootstrap/smoke ở DB thứ hai
+và đạt 70 assertion HTTP/services/recovery. Giữ nguyên SQL cũ, thêm migration 0009 mới;
+không dùng SQL Server để sửa dialect PostgreSQL.
+
+Chuỗi tuần tự hiện tại: **0001 → 0002 → 0003_contract_extractions → 0004 → 0005 →
+0006 → 0007 → 0008 → 0009**. 0004–0009 là code prototype mới, chưa approved/deploy cloud:
+account/listing RPCs; review/job/deletion lifecycle; verification; media/archive;
+bounded listing reads. 0005 tái sử dụng extraction table của 0003, không tạo trùng.
+Không chạy SQL ở application startup; database owner chỉ áp dụng phần thiếu sau review.
+
+Agent đã thử chuỗi đầy đủ trên PostgreSQL 17.11 validation local r4 mới, cùng smoke
+0001/0004/0005/0006/0007/0008 có rollback/post-check. Draft vector + smoke nguyên bản
+cũng đạt trên DB validation đó với pgvector 0.8.2. Đây là bằng chứng local mới, khác
+những lần chỉ người dùng tự xác nhận ở các checkpoint lịch sử bên dưới; không suy ra
+grants/Auth/Storage trên cloud đã đạt. Bootstrap ID-only không phải Supabase Auth đầy đủ.
+
+Chi tiết và hạn chế tại [MVP_IMPLEMENTATION](../../docs/backend/MVP_IMPLEMENTATION.md),
+[handoff](../../docs/backend/MVP_FRONTEND_AI_HANDOFF.md). Không sửa 0001/0002/0003 hoặc
+tự deploy `drafts/0003_legal_vector_corpus.sql`: số draft là lịch sử, không nằm chuỗi trên.
+Các ghi chú “agent chưa chạy SQL local” phía dưới là checkpoint cũ, không phải trạng thái r4.
+
 ## Contract extractions 0003 — implementation nội bộ, chưa áp dụng shared database
 
 `0003_contract_extractions.sql` là migration tuần tự hiện tại, áp dụng sau 0002 khi được
@@ -9,8 +33,9 @@ Migration chưa được chạy trên `safenest-ai-dev` hoặc cloud trong phạ
 
 ## Vector corpus draft — chỉ đã kiểm thử scratch local
 
-BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector là
-đề xuất chưa có Decision Log phê duyệt riêng. Schema/quyền/pipeline chi tiết vẫn chờ duyệt.
+BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector đã được
+người dùng chốt; decision ID riêng cần đồng bộ vì D-16 trên dev hiện dành OCR. Schema/quyền/
+pipeline chi tiết vẫn DRAFT và chờ duyệt; model được chốt không tự phê duyệt schema/cloud rollout.
 File [drafts/0003_legal_vector_corpus.sql](drafts/0003_legal_vector_corpus.sql) được giữ riêng
 khỏi migration đã áp dụng; số `0003` trong tên draft là lịch sử, không phải migration tuần tự
 hiện hành. **Không chạy tự động hoặc chạy trên cloud lúc này**.
@@ -231,3 +256,25 @@ Có thể đối chiếu SHA256 của file gửi và file gốc bằng lệnh Po
 Get-FileHash -Algorithm SHA256 -LiteralPath .\backend\migrations\0001_listing_foundation.sql
 Get-FileHash -Algorithm SHA256 -LiteralPath .\backend\migrations\tests\0001_listing_foundation_smoke.sql
 ```
+## Tiếp nối local: recovery upload 0009
+
+Migration mới `0009_upload_recovery.sql` nối **sau 0008**, giữ nguyên SQL 0001–0008.
+Thêm journal tối thiểu và service-only RPC claim/finish pending uploads; không cấp app DML,
+không mở RLS, không có API recovery công khai. Smoke:
+`tests/0009_upload_recovery_smoke.sql`, chỉ fresh named disposable local, fixture/role rollback.
+
+Công cụ recovery chỉ offline LOCAL, dry-run mặc định, requires writers stopped/drained
+trước apply. Không tự nhận cleanup_required không có recovery journal (có thể là conflict409).
+Đọc [runbook](../../docs/backend/MVP_RECOVERY_RUNBOOK.md) trước khi dùng; không chạy cloud
+hoặc tự thêm migration vào môi trường đã có mà chưa đối chiếu catalog/phê duyệt.
+Kết quả thực thi mới nhất: [MVP_VALIDATION_STATUS](../../docs/backend/MVP_VALIDATION_STATUS.md).
+
+## Pre-PR fixes: 0010 và 0011 (local, chưa cloud)
+
+Sau 0009: `0010_review_execution_barrier.sql` rồi `0011_owner_media_identifiers.sql`.
+**Dừng/drain toàn bộ worker v1 trước 0010**, không dùng lease hết hạn làm bằng chứng process chết.
+0010 thu hồi public claim v1; worker mới cần claim v2 + activation trước download + cleanup ACK.
+0011 thêm owner media mapping/RPC, không đổi public room DTO. Smoke cùng tên nằm trong tests.
+Harness local chạy historical smoke ở đúng schema version, sau đó 0010/0011 và smoke mới.
+Chi tiết quyền, tương thích và kết quả: [MVP_AUDIT_FIXES](../../docs/backend/MVP_AUDIT_FIXES.md).
+Không tự chạy cloud hoặc sửa migration cũ để triển khai.

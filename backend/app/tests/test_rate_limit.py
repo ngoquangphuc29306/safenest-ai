@@ -319,8 +319,8 @@ async def test_ip_normalization_and_unrelated_routes(admission):
     assert_error(await request(ip="::ffff:127.0.0.1"), 429, "RATE_LIMIT_EXCEEDED", 60)
     assert (await request(method="GET", path="/health")).status == 200
     assert (await request(method="GET", path="/openapi.json")).status == 200
-    # The unknown review endpoint is not implemented or rate-limited yet.
-    assert (await request(path="/api/v1/contracts/not-an-id/reviews")).status == 404
+    # An unrelated unknown route is untouched by upload admission. Review now has its own policy.
+    assert (await request(path="/api/v1/future-operation")).status == 404
 
 
 @pytest.mark.parametrize("ip", [None, "not-an-ip"])

@@ -1,5 +1,11 @@
 # SAFENEST AI — API Contract
 
+> Implementation checkpoint 2026-10-29: [MVP handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md)
+> và [OpenAPI local snapshot](schemas/backend-mvp.openapi.json). Baseline bên dưới không tự
+> phê duyệt exact DTO/extension mới; review, verification và media là prototype opt-in.
+> [Final handoff](../backend/MVP_FINAL_HANDOFF.md) tách phần đã chạy local và các approval
+> còn thiếu. Recovery upload 0009 là maintenance CLI, không thêm endpoint hoặc đổi DTO/API.
+
 **Version:** 1.3  
 **Base path:** `/api/v1`  
 **Status:** MVP baseline
@@ -268,3 +274,15 @@ Use `Retry-After` where retry timing is meaningful. Error responses must not exp
 - Deletion blocks access before physical cleanup completes.
 - Worker and review statuses remain consistent with `DATABASE.md` and `AI_INTERFACE_CONTRACT.md`.
 - OpenAPI schemas and automated contract tests must be generated from the implemented API models and kept synchronized with this document.
+
+## Bổ sung prototype sau pre-PR audit: owner media reload
+
+GET `/api/v1/landlord/listings/{listing_id}/media?limit=20&offset=0` (verified landlord):
+`listing_id, items: UploadedFile[], limit, offset, has_more`; limit 1–100, offset 0–10000.
+Chỉ trả ready assets cùng owner/listing, thứ tự created_at rồi UUID; chủ khác/archived 404,
+UUID/query sai 422, dùng error envelope hiện có. POST cùng path giữ response `file_id`.
+Owner version `images[]` giữ snapshot `id`, thêm `media_id` nullable cho asset quản lý;
+legacy metadata có thể null. Dùng media_id để attach, không dùng snapshot ID. Không trả
+storage_path/owner_id, không thêm media_id vào public image DTO. Đây là DTO prototype cần
+Frontend/nhóm trưởng duyệt, chưa tự coi là quyết định nhóm. Chi tiết workflow, migration
+0011 và giới hạn: [MVP_AUDIT_FIXES](../backend/MVP_AUDIT_FIXES.md).

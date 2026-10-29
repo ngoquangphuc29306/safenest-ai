@@ -3,17 +3,23 @@
 Ngày rà soát: 2026-10-27. Thiết kế/migration vẫn DRAFT, chỉ đã kiểm thử trên scratch local;
 chưa được phê duyệt hoặc triển khai lên Supabase cloud.
 
+Checkpoint 2026-10-29: [MVP implementation](MVP_IMPLEMENTATION.md) đã có interface đọc exact
+cosine từ view verified-active, SDK mock/vector tổng hợp tests và chạy lại draft/smoke
+nguyên bản trên validation PostgreSQL 17.11 + pgvector 0.8.2 local. Chưa có encoder,
+ingest/hybrid/RAG hoặc cloud rollout. Không sửa draft để phù hợp interface/test.
+
 ## Trạng thái đề xuất
 
-`bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector trên Supabase
-là đề xuất cho semantic retrieval các đoạn luật tiếng Việt; chưa có Decision Log phê duyệt riêng.
-D-16 là quyết định Gemini Vision OCR, không phải quyết định embedding. Nếu được phê duyệt, đề xuất
-này sẽ thay thế baseline cũ `dangvantuan/vietnamese-embedding`.
+Người dùng đã chốt `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL +
+pgvector cho semantic retrieval luật tiếng Việt. Dev hiện dùng D-16 cho Gemini Vision OCR,
+khác lịch sử D-16 embedding và AGENTS; cần trưởng nhóm cấp decision ID riêng. Không tự
+xóa quyết định OCR hoặc xem baseline cũ `dangvantuan/vietnamese-embedding` là alias.
 Tên `dek21` trong README cũ chưa truy được model/revision gốc; không coi là alias của BKAI.
 
 Revision cụ thể, segmenter, corpus/chunking, schema dưới đây và quyền ingest **chưa được duyệt**.
 Migration [0003 nháp](../../backend/migrations/drafts/0003_legal_vector_corpus.sql) nằm trong `drafts`.
-Không có runtime embedding/retrieval mới, dependency AI mới, endpoint, OCR, LLM hoặc worker trong thay đổi này.
+Checkpoint thiết kế gốc không triển khai runtime. Interface retrieval prototype 2026-10-29
+được ghi riêng ở trên; không có embedding dependency/encoder hoặc legal HTTP endpoint mới.
 
 ## Pipeline thống nhất cho corpus và query — đề xuất
 

@@ -2,6 +2,10 @@
 
 # FRONTEND API INTEGRATION — SAFENEST AI
 
+> Code local tiếp nối 2026-10-29: xem [MVP handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md)
+> cho routes/DTO, feature flags, Auth, quota, error và worker mock hiện có. Prototype không
+> đồng nghĩa các mục P đã duyệt hoặc HTTP/PostgREST/Storage mới đã được nghiệm thu.
+
 **Version:** 1.0  
 **Status:** MVP Baseline  
 **API prefix:** `/api/v1`  
@@ -384,3 +388,15 @@ Do not independently rename fields in the frontend to work around a backend mism
 
 Frontend–Backend integration is complete when request and response schemas match `API_CONTRACT.md`, authentication and error handling are consistent, asynchronous workflows work end to end, and the critical security and lifecycle tests pass.
 
+
+## Bổ sung prototype sau pre-PR audit: owner media reload
+
+GET `/api/v1/landlord/listings/{listing_id}/media?limit=20&offset=0` (verified landlord):
+`listing_id, items: UploadedFile[], limit, offset, has_more`; limit 1–100, offset 0–10000.
+Chỉ trả ready assets cùng owner/listing, thứ tự created_at rồi UUID; chủ khác/archived 404,
+UUID/query sai 422, dùng error envelope hiện có. POST cùng path giữ response `file_id`.
+Owner version `images[]` giữ snapshot `id`, thêm `media_id` nullable cho asset quản lý;
+legacy metadata có thể null. Dùng media_id để attach, không dùng snapshot ID. Không trả
+storage_path/owner_id, không thêm media_id vào public image DTO. Đây là DTO prototype cần
+Frontend/nhóm trưởng duyệt, chưa tự coi là quyết định nhóm. Chi tiết workflow, migration
+0011 và giới hạn: [MVP_AUDIT_FIXES](../backend/MVP_AUDIT_FIXES.md).
