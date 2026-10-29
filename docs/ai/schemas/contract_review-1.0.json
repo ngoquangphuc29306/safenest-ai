@@ -1,0 +1,854 @@
+{
+  "ContractReviewResponse": {
+    "$defs": {
+      "ContractQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "$ref": "#/$defs/QuoteStatusEnum"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "ContractQuote",
+        "type": "object"
+      },
+      "ContractReviewReport": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          },
+          "input_quality": {
+            "$ref": "#/$defs/InputQualityEnum"
+          },
+          "document_summary": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Document Summary",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/Finding"
+            },
+            "maxItems": 30,
+            "title": "Findings",
+            "type": "array"
+          },
+          "overall_assessment": {
+            "$ref": "#/$defs/OverallAssessment"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "corpus_version",
+          "input_quality",
+          "document_summary",
+          "findings",
+          "overall_assessment",
+          "disclaimer"
+        ],
+        "title": "ContractReviewReport",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/$defs/FindingCategoryEnum"
+          },
+          "severity": {
+            "$ref": "#/$defs/FindingSeverityEnum"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "contract_quote": {
+            "$ref": "#/$defs/ContractQuote"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 20,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "legal_references": {
+            "items": {
+              "$ref": "#/$defs/LegalReference"
+            },
+            "maxItems": 5,
+            "title": "Legal References",
+            "type": "array"
+          },
+          "recommended_questions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Questions",
+            "type": "array"
+          },
+          "recommended_actions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Actions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "finding_id",
+          "category",
+          "severity",
+          "title",
+          "contract_quote",
+          "explanation",
+          "legal_references",
+          "recommended_questions",
+          "recommended_actions",
+          "limitations"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "FindingCategoryEnum": {
+        "enum": [
+          "deposit",
+          "termination",
+          "rent_and_fees",
+          "repair_and_damages",
+          "party_obligations",
+          "contract_term",
+          "unusual_clause",
+          "other"
+        ],
+        "title": "FindingCategoryEnum",
+        "type": "string"
+      },
+      "FindingSeverityEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "informational"
+        ],
+        "title": "FindingSeverityEnum",
+        "type": "string"
+      },
+      "InputQualityEnum": {
+        "enum": [
+          "acceptable",
+          "degraded",
+          "unreadable"
+        ],
+        "title": "InputQualityEnum",
+        "type": "string"
+      },
+      "LegalReference": {
+        "additionalProperties": false,
+        "properties": {
+          "legal_document_id": {
+            "format": "uuid",
+            "title": "Legal Document Id",
+            "type": "string"
+          },
+          "document_number": {
+            "title": "Document Number",
+            "type": "string"
+          },
+          "article_number": {
+            "title": "Article Number",
+            "type": "string"
+          },
+          "clause_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clause Number"
+          },
+          "source_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Source Url",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "legal_document_id",
+          "document_number",
+          "article_number",
+          "clause_number",
+          "source_url",
+          "corpus_version"
+        ],
+        "title": "LegalReference",
+        "type": "object"
+      },
+      "OverallAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "maxLength": 1500,
+            "minLength": 20,
+            "title": "Summary",
+            "type": "string"
+          },
+          "overall_risk_level": {
+            "$ref": "#/$defs/OverallRiskLevelEnum"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary",
+          "overall_risk_level",
+          "limitations"
+        ],
+        "title": "OverallAssessment",
+        "type": "object"
+      },
+      "OverallRiskLevelEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "undetermined"
+        ],
+        "title": "OverallRiskLevelEnum",
+        "type": "string"
+      },
+      "QuoteStatusEnum": {
+        "enum": [
+          "verified",
+          "uncertain",
+          "unavailable"
+        ],
+        "title": "QuoteStatusEnum",
+        "type": "string"
+      },
+      "ReviewStatusEnum": {
+        "enum": [
+          "queued",
+          "processing",
+          "completed",
+          "needs_attention",
+          "failed",
+          "cancelled"
+        ],
+        "title": "ReviewStatusEnum",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "review_id": {
+        "format": "uuid",
+        "title": "Review Id",
+        "type": "string"
+      },
+      "contract_id": {
+        "format": "uuid",
+        "title": "Contract Id",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/ReviewStatusEnum"
+      },
+      "error_code": {
+        "anyOf": [
+          {
+            "enum": [
+              "DOCUMENT_UNREADABLE",
+              "SCHEMA_VALIDATION_FAILED",
+              "LLM_TIMEOUT",
+              "PIPELINE_ERROR",
+              "REVIEW_CANCELLED"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Error Code"
+      },
+      "created_at": {
+        "format": "date-time",
+        "title": "Created At",
+        "type": "string"
+      },
+      "started_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Started At"
+      },
+      "completed_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Completed At"
+      },
+      "report": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ContractReviewReport"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "review_id",
+      "contract_id",
+      "status",
+      "error_code",
+      "created_at",
+      "started_at",
+      "completed_at",
+      "report"
+    ],
+    "title": "ContractReviewResponse",
+    "type": "object"
+  },
+  "ContractReviewReport": {
+    "$defs": {
+      "ContractQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "$ref": "#/$defs/QuoteStatusEnum"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "ContractQuote",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/$defs/FindingCategoryEnum"
+          },
+          "severity": {
+            "$ref": "#/$defs/FindingSeverityEnum"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "contract_quote": {
+            "$ref": "#/$defs/ContractQuote"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 20,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "legal_references": {
+            "items": {
+              "$ref": "#/$defs/LegalReference"
+            },
+            "maxItems": 5,
+            "title": "Legal References",
+            "type": "array"
+          },
+          "recommended_questions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Questions",
+            "type": "array"
+          },
+          "recommended_actions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Actions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "finding_id",
+          "category",
+          "severity",
+          "title",
+          "contract_quote",
+          "explanation",
+          "legal_references",
+          "recommended_questions",
+          "recommended_actions",
+          "limitations"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "FindingCategoryEnum": {
+        "enum": [
+          "deposit",
+          "termination",
+          "rent_and_fees",
+          "repair_and_damages",
+          "party_obligations",
+          "contract_term",
+          "unusual_clause",
+          "other"
+        ],
+        "title": "FindingCategoryEnum",
+        "type": "string"
+      },
+      "FindingSeverityEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "informational"
+        ],
+        "title": "FindingSeverityEnum",
+        "type": "string"
+      },
+      "InputQualityEnum": {
+        "enum": [
+          "acceptable",
+          "degraded",
+          "unreadable"
+        ],
+        "title": "InputQualityEnum",
+        "type": "string"
+      },
+      "LegalReference": {
+        "additionalProperties": false,
+        "properties": {
+          "legal_document_id": {
+            "format": "uuid",
+            "title": "Legal Document Id",
+            "type": "string"
+          },
+          "document_number": {
+            "title": "Document Number",
+            "type": "string"
+          },
+          "article_number": {
+            "title": "Article Number",
+            "type": "string"
+          },
+          "clause_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clause Number"
+          },
+          "source_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Source Url",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "legal_document_id",
+          "document_number",
+          "article_number",
+          "clause_number",
+          "source_url",
+          "corpus_version"
+        ],
+        "title": "LegalReference",
+        "type": "object"
+      },
+      "OverallAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "maxLength": 1500,
+            "minLength": 20,
+            "title": "Summary",
+            "type": "string"
+          },
+          "overall_risk_level": {
+            "$ref": "#/$defs/OverallRiskLevelEnum"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary",
+          "overall_risk_level",
+          "limitations"
+        ],
+        "title": "OverallAssessment",
+        "type": "object"
+      },
+      "OverallRiskLevelEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "undetermined"
+        ],
+        "title": "OverallRiskLevelEnum",
+        "type": "string"
+      },
+      "QuoteStatusEnum": {
+        "enum": [
+          "verified",
+          "uncertain",
+          "unavailable"
+        ],
+        "title": "QuoteStatusEnum",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "const": "1.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "corpus_version": {
+        "title": "Corpus Version",
+        "type": "string"
+      },
+      "input_quality": {
+        "$ref": "#/$defs/InputQualityEnum"
+      },
+      "document_summary": {
+        "maxLength": 1000,
+        "minLength": 10,
+        "title": "Document Summary",
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "$ref": "#/$defs/Finding"
+        },
+        "maxItems": 30,
+        "title": "Findings",
+        "type": "array"
+      },
+      "overall_assessment": {
+        "$ref": "#/$defs/OverallAssessment"
+      },
+      "disclaimer": {
+        "title": "Disclaimer",
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema_version",
+      "corpus_version",
+      "input_quality",
+      "document_summary",
+      "findings",
+      "overall_assessment",
+      "disclaimer"
+    ],
+    "title": "ContractReviewReport",
+    "type": "object"
+  },
+  "LLMCandidateReport": {
+    "$defs": {
+      "FindingCategoryEnum": {
+        "enum": [
+          "deposit",
+          "termination",
+          "rent_and_fees",
+          "repair_and_damages",
+          "party_obligations",
+          "contract_term",
+          "unusual_clause",
+          "other"
+        ],
+        "title": "FindingCategoryEnum",
+        "type": "string"
+      },
+      "FindingSeverityEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "informational"
+        ],
+        "title": "FindingSeverityEnum",
+        "type": "string"
+      },
+      "LLMCandidateFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/$defs/FindingCategoryEnum"
+          },
+          "severity": {
+            "$ref": "#/$defs/FindingSeverityEnum"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "quote_candidate_text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Candidate Text"
+          },
+          "quote_candidate_page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Candidate Page"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 20,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "cited_law_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cited Law Keywords",
+            "type": "array"
+          },
+          "recommended_questions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Questions",
+            "type": "array"
+          },
+          "recommended_actions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Actions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "category",
+          "severity",
+          "title",
+          "quote_candidate_text",
+          "quote_candidate_page",
+          "explanation",
+          "cited_law_keywords",
+          "recommended_questions",
+          "recommended_actions",
+          "limitations"
+        ],
+        "title": "LLMCandidateFinding",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "document_summary": {
+        "maxLength": 1000,
+        "minLength": 10,
+        "title": "Document Summary",
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "$ref": "#/$defs/LLMCandidateFinding"
+        },
+        "maxItems": 30,
+        "title": "Findings",
+        "type": "array"
+      },
+      "overall_summary": {
+        "maxLength": 1500,
+        "minLength": 20,
+        "title": "Overall Summary",
+        "type": "string"
+      },
+      "overall_limitations": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Overall Limitations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "document_summary",
+      "findings",
+      "overall_summary",
+      "overall_limitations"
+    ],
+    "title": "LLMCandidateReport",
+    "type": "object"
+  }
+}

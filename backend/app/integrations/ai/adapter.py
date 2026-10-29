@@ -1,0 +1,65 @@
+"""Trusted extraction/pipeline evidence is separate from untrusted generated candidates."""
+
+from dataclasses import dataclass
+from typing import Protocol
+from uuid import UUID
+
+from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
+
+
+@dataclass(frozen=True)
+class AnalysisContext:
+    review_id: UUID
+    contract_id: UUID
+    corpus_version: str
+    source_bytes: bytes
+    content_type: str
+    timeout_seconds: int
+    work_dir: str | None = None
+
+
+@dataclass(frozen=True)
+class AnalysisEvidence:
+    # Produced by trusted extraction, not accepted as fields in an LLM candidate.
+    input_quality: InputQualityEnum
+    pages: dict[int, str]
+    evidence_sufficient: bool
+    assessed_risk: OverallRiskLevelEnum
+    uncertain_pages: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
+class PipelineOutput:
+    candidate: dict
+    evidence: AnalysisEvidence
+
+
+class AIAdapter(Protocol):
+    def analyze(self, context: AnalysisContext, *, regeneration: bool = False) -> PipelineOutput:
+        """Honor timeout/cancellation; regeneration must explicitly enforce at most 30 findings.
+
+        The worker allows at most one schema regeneration. No persistence or lifecycle
+        writes belong in an adapter. Use context.work_dir for EVERY temporary artifact;
+        never persist extraction output independently of the worker's lease/deletion fence.
+        Never log context/source/candidate contents.
+        """
+        ...
+
+
+class MockAIAdapter:
+    """Deterministic schema demo. Intentionally performs NO legal or OCR analysis."""
+
+    def analyze(self, context: AnalysisContext, *, regeneration: bool = False) -> PipelineOutput:
+        return PipelineOutput(
+            candidate={
+                "document_summary": "[DEMO] Báo cáo giả lập để thử tích hợp; chưa đọc hay phân tích nội dung hợp đồng.",
+                "findings": [],
+                "overall_summary": "[DEMO] Không có phân tích pháp lý thật; không đủ bằng chứng để đánh giá rủi ro hợp đồng.",
+                "overall_limitations": [
+                    "MOCK AI: không OCR, không RAG, không LLM; chỉ kiểm thử giao diện."
+                ],
+            },
+            evidence=AnalysisEvidence(
+                InputQualityEnum.DEGRADED, {}, False, OverallRiskLevelEnum.UNDETERMINED
+            ),
+        )

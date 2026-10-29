@@ -1,0 +1,123 @@
+"""Exact small-corpus retrieval through the DRAFT's verified-active view only.
+
+No encoder, model download, public endpoint, ingest or automatic database execution.
+Pipeline identity is supplied explicitly by trusted AI configuration after approval.
+"""
+
+import json
+import math
+import re
+from dataclasses import dataclass
+
+from app.integrations.supabase.client import get_supabase_client
+
+MODEL = "bkai-foundation-models/vietnamese-bi-encoder"
+DIMENSION = 768
+MAX_EXACT_ROWS = 1000
+
+
+@dataclass(frozen=True)
+class EmbeddingPipeline:
+    corpus_version: str
+    model_revision: str
+    preprocessing_version: str
+    segmenter_id: str
+    segmenter_version: str
+
+    def __post_init__(self):
+        if not re.fullmatch(r"[0-9a-f]{40}", self.model_revision):
+            raise ValueError("A pinned revision is required")
+        for value in (
+            self.corpus_version,
+            self.preprocessing_version,
+            self.segmenter_id,
+            self.segmenter_version,
+        ):
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError("Pipeline identity must be explicit")
+
+
+def unit_vector(value) -> tuple[float, ...]:
+    if isinstance(value, str):
+        value = json.loads(value)
+    if not isinstance(value, (list, tuple)) or len(value) != DIMENSION:
+        raise ValueError("Expected 768 dimensions")
+    if any(type(v) not in {int, float} or not math.isfinite(v) for v in value):
+        raise ValueError("Vector components must be finite numbers")
+    norm = math.sqrt(math.fsum(v * v for v in value))
+    if abs(norm - 1) > 0.001:
+        raise ValueError("Expected L2 normalized vector")
+    return tuple(float(v) / norm for v in value)
+
+
+class LegalCorpusRepository:
+    def __init__(self, client=None):
+        self.client = client
+
+    def exact_cosine(self, embedding, pipeline: EmbeddingPipeline, *, top_k: int) -> list[dict]:
+        query_vector = unit_vector(embedding)
+        if type(top_k) is not int or not 1 <= top_k <= MAX_EXACT_ROWS:
+            raise ValueError("Invalid top-k")
+        client = self.client if self.client is not None else get_supabase_client()
+        query = (
+            client.table("legal_retrieval_embeddings")
+            .select(
+                "legal_document_id,document_number,official_source_url,effective_from,effective_until,"
+                "legal_chunk_id,article_number,clause_number,chunk_text,corpus_version,embedding,"
+                "embedding_id,embedding_model,model_revision,preprocessing_version,segmenter_id,segmenter_version",
+                count="exact",
+            )
+            .eq("embedding_model", MODEL)
+        )
+        for field in (
+            "corpus_version",
+            "model_revision",
+            "preprocessing_version",
+            "segmenter_id",
+            "segmenter_version",
+        ):
+            query = query.eq(field, getattr(pipeline, field))
+        response = (
+            query.order("legal_chunk_id").order("embedding_id").limit(MAX_EXACT_ROWS + 1).execute()
+        )
+        rows = response.data
+        if not isinstance(rows, list) or response.count != len(rows) or len(rows) > MAX_EXACT_ROWS:
+            raise ValueError("Exact retrieval requires a complete bounded corpus response")
+        result = []
+        for row in rows:
+            if row["embedding_model"] != MODEL or any(
+                row[field] != getattr(pipeline, field)
+                for field in (
+                    "corpus_version",
+                    "model_revision",
+                    "preprocessing_version",
+                    "segmenter_id",
+                    "segmenter_version",
+                )
+            ):
+                raise ValueError("Mismatched corpus pipeline")
+            vector = unit_vector(row["embedding"])
+            similarity = max(
+                -1.0, min(1.0, math.fsum(a * b for a, b in zip(query_vector, vector, strict=True)))
+            )
+            # No vector or private reviewer/arbitrary metadata crosses this interface.
+            result.append(
+                {
+                    key: row[key]
+                    for key in (
+                        "legal_document_id",
+                        "document_number",
+                        "official_source_url",
+                        "effective_from",
+                        "effective_until",
+                        "legal_chunk_id",
+                        "article_number",
+                        "clause_number",
+                        "chunk_text",
+                        "corpus_version",
+                    )
+                }
+                | {"cosine_similarity": similarity}
+            )
+        result.sort(key=lambda row: (-row["cosine_similarity"], row["legal_chunk_id"]))
+        return result[:top_k]

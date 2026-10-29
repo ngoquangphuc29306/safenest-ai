@@ -6,6 +6,7 @@ No HTTP endpoint should call this module directly: Gemini OCR can be slow and bi
 from __future__ import annotations
 
 import logging
+import os
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -192,6 +193,10 @@ class ContractExtractionService:
         self.extractor = extractor
 
     def extract_and_persist(self, owner_id: UUID, contract_id: UUID) -> ContractExtractionResult:
+        # Preserve the legacy entry point while preventing unfenced writes alongside new jobs.
+        # OCR algorithms/orchestrator remain unchanged; review workers use the pure adapter.
+        if os.getenv("MVP_REVIEW_API_ENABLED", "false").lower() != "false":
+            raise RuntimeError("Legacy persistence is disabled in review-job mode; use the pure OCR adapter")
         contract = self.repository.require_ready_active(str(contract_id), str(owner_id))
         with TemporaryDirectory(prefix="safenest-contract-extraction-") as directory:
             workdir = Path(directory)
