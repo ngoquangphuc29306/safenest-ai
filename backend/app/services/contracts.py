@@ -3,8 +3,6 @@
 import logging
 import re
 import subprocess
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from uuid import UUID, uuid4
 
 from starlette.datastructures import UploadFile
@@ -16,6 +14,7 @@ from app.integrations.supabase.errors import error_metadata
 from app.repositories.contracts import ContractRepository
 from app.schemas.contracts import ContractCreated
 from app.services.failures import database_failure
+from app.workers.journal_workspaces import upload_workspace
 
 logger = logging.getLogger(__name__)
 
@@ -33,8 +32,9 @@ class ContractService:
 
     def upload_contract(self, owner_id: UUID, upload: UploadFile) -> ContractCreated:
         # Never read() the entire stream; the independent copy limit defends non-HTTP callers too.
-        with TemporaryDirectory(prefix="safenest-upload-") as directory:
-            path = Path(directory) / "source"
+        identifier = uuid4()
+        with upload_workspace(identifier, owner_id, identifier) as workspace:
+            path = workspace.path / "source"
             size = 0
             with path.open("wb") as target:
                 while chunk := upload.file.read(COPY_CHUNK):
@@ -50,7 +50,7 @@ class ContractService:
                 raise ApiError(
                     415, "UNSUPPORTED_MEDIA_TYPE", "Invalid, unsafe or unsupported document."
                 ) from None
-            contract_id = str(uuid4())
+            contract_id = str(identifier)
             owner = str(owner_id)
             storage_path = f"{owner}/{contract_id}/source.{extension}"
             metadata = {

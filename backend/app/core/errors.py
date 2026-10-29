@@ -6,6 +6,7 @@ from fastapi import Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from starlette.exceptions import HTTPException
 
 
 class ErrorDetail(BaseModel):
@@ -59,4 +60,27 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
     # Validation errors can include the original input, URL or other untrusted data.
     return await api_error_handler(
         request, ApiError(422, "VALIDATION_ERROR", "Invalid request parameters.")
+    )
+
+
+async def http_error_handler(request: Request, exc: HTTPException) -> JSONResponse:
+    known = {
+        400: "INVALID_REQUEST",
+        401: "AUTHENTICATION_REQUIRED",
+        403: "FORBIDDEN",
+        404: "RESOURCE_NOT_ACCESSIBLE",
+        405: "METHOD_NOT_ALLOWED",
+        413: "REQUEST_TOO_LARGE",
+        415: "UNSUPPORTED_MEDIA_TYPE",
+        422: "VALIDATION_ERROR",
+        429: "RATE_LIMIT_EXCEEDED",
+    }
+    code = known.get(exc.status_code, "INTERNAL_ERROR")
+    return api_error_response(
+        ApiError(
+            exc.status_code,
+            code,
+            "The request cannot be processed.",
+            retry_after=1 if exc.status_code == 429 else None,
+        )
     )
