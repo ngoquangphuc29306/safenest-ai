@@ -16,6 +16,8 @@ import time
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from app.workers.workspace_security import _check_private
+
 if os.name == "nt":
     import msvcrt
 else:
@@ -74,18 +76,33 @@ class FileLock:
         self.close()
 
 
+@contextlib.contextmanager
 def _root_lock(root: Path):
     if root.is_symlink() or root.is_junction():
         raise RuntimeError("Invalid workspace root")
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
-    _plain_directory(root)
+    _check_private(root)  # Before even creating/opening a lock in an existing root.
     lock = root / ".recovery.lock"
     if lock.is_symlink() or lock.is_junction():
         raise RuntimeError("Invalid root lock")
     with lock.open("ab") as file:
         if file.tell() == 0:
             file.write(b"0")
-    return FileLock(lock, blocking=True)
+    with FileLock(lock, blocking=True):
+        _check_private(root)  # Permissions may have changed while waiting.
+        yield
+
+
+def _validate_tree(path: Path):
+    """Inspect before traversal/removal; never follow a symlink or junction."""
+    _check_private(path)
+    for child in path.iterdir():
+        if child.is_symlink() or child.is_junction():
+            raise RuntimeError("Unexpected link in managed workspace")
+        if child.is_dir():
+            _validate_tree(child)
+        elif not child.is_file():
+            raise RuntimeError("Unexpected workspace file type")
 
 
 class ManagedAIWorkspace:
@@ -105,6 +122,7 @@ class ManagedAIWorkspace:
     def __enter__(self) -> Path:
         with _root_lock(self.root):
             self.path.mkdir(mode=0o700)
+            _check_private(self.path)
             for name in ("parent.lock", "child.lock"):
                 (self.path / name).write_bytes(b"0")
             self.parent_lock = FileLock(self.path / "parent.lock")
@@ -129,15 +147,20 @@ class ManagedAIWorkspace:
     def __exit__(self, *args):
         # Caller has joined the child before leaving. Keep the root lock through removal
         # so an orphan's delayed startup cannot race file handles closing on Windows.
-        with _root_lock(self.root):
-            try:
+        try:
+            with _root_lock(self.root):
+                _check_private(self.path)
                 with FileLock(self.path / "child.lock"):
-                    pass
-            finally:
+                    _check_private(self.root)
+                    _validate_tree(self.path)
                 if self.parent_lock:
                     self.parent_lock.close()
-            _plain_directory(self.path)
-            shutil.rmtree(self.path)
+                _check_private(self.root)
+                _validate_tree(self.path)
+                shutil.rmtree(self.path)
+        finally:
+            if self.parent_lock:
+                self.parent_lock.close()
 
 
 @contextlib.contextmanager
@@ -146,8 +169,13 @@ def child_workspace(directory: str):
     if not re.fullmatch("[0-9a-f]{32}", path.name):
         raise RuntimeError("Invalid managed workspace")
     with _root_lock(path.parent):
-        _plain_directory(path)
+        _check_private(path)
         lock = FileLock(path / "child.lock")
+        try:
+            _check_private(path)
+        except BaseException:
+            lock.close()
+            raise
     try:
         yield path
     finally:
@@ -166,6 +194,8 @@ def recover_workspaces(
         raise ValueError("Invalid recovery age")
     root = Path(root) if root is not None else default_root()
     counts = {"eligible": 0, "removed": 0, "active_or_recent": 0, "unrecognized": 0}
+    if root.is_symlink() or root.is_junction():
+        raise RuntimeError("Invalid workspace root")
     if not root.exists():
         return counts
     with _root_lock(root):
@@ -181,6 +211,7 @@ def recover_workspaces(
                 counts["unrecognized"] += 1
                 continue
             try:
+                _check_private(path)
                 manifest = path / "manifest.json"
                 if manifest.is_symlink() or manifest.stat().st_size > 1024:
                     raise ValueError
@@ -212,10 +243,14 @@ def recover_workspaces(
                 continue
             try:
                 with FileLock(path / "parent.lock"), FileLock(path / "child.lock"):
+                    _check_private(root)
+                    _validate_tree(path)
                     counts["eligible"] += 1
                 # Root lock is still held. Neither a child startup nor normal parent
                 # cleanup can begin between lock release and removal.
                 if apply:
+                    _check_private(root)
+                    _validate_tree(path)
                     shutil.rmtree(path)
                     counts["removed"] += 1
             except OSError:

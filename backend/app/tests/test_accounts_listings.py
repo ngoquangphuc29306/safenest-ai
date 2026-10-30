@@ -2,6 +2,7 @@
 
 import json
 from copy import deepcopy
+from decimal import Decimal
 from uuid import UUID, uuid4
 
 import httpx
@@ -164,6 +165,9 @@ class FakeBackend:
             if version["status"] != "draft":
                 return self.fail("23514")
             if name == "patch_my_listing_version":
+                merged = {**version, **p["p_patch"]}
+                if (merged.get("latitude") is None) != (merged.get("longitude") is None):
+                    return self.fail("22023")  # Migration 0013 validates merged NEW in SQL.
                 version.update(p["p_patch"])
             else:
                 version["status"] = "pending_review"
@@ -218,6 +222,46 @@ def api(monkeypatch):
         with TestClient(app) as client:
             yield client, fake
     get_supabase_settings.cache_clear()
+
+
+@pytest.mark.parametrize("initial,patch,expected", [
+    ({}, {"latitude": 10}, 422),
+    ({}, {"longitude": 106}, 422),
+    ({}, {"latitude": 10, "longitude": 106}, 200),
+    ({"latitude": 10, "longitude": 106}, {"latitude": 11}, 200),
+    ({"latitude": 10, "longitude": 106}, {"longitude": 107}, 200),
+    ({"latitude": 10, "longitude": 106}, {"latitude": None}, 422),
+    ({"latitude": 10, "longitude": 106}, {"longitude": None}, 422),
+    ({"latitude": 10, "longitude": 106}, {"latitude": None, "longitude": None}, 200),
+    ({"latitude": 10, "longitude": 106}, {"title": "[DEMO] changed"}, 200),
+])
+def test_coordinate_patch_uses_merged_snapshot_without_service_read(api, initial, patch, expected):
+    client, fake = api
+    listing = client.post("/api/v1/landlord/listings", json={**DRAFT, **initial}, headers=AUTH).json()
+    identifier = listing["id"]
+    version_id = listing["versions"][0]["id"]
+    before = deepcopy(fake.listings[identifier])
+    fake.requests.clear()
+    response = client.patch(f"/api/v1/landlord/listings/{identifier}/versions/{version_id}",
+                            headers=AUTH, json=patch)
+    assert response.status_code == expected
+    rpc = [r for r in fake.requests if "/rest/v1/rpc/" in r.url.path]
+    assert len(rpc) == 1 and rpc[0].url.path.endswith("/patch_my_listing_version")
+    sent = json.loads(rpc[0].content)["p_patch"]
+    assert set(sent) == set(patch)  # Omitted is distinct from explicit null.
+    for key, value in patch.items():
+        if key in {"latitude", "longitude"} and value is not None:
+            assert Decimal(sent[key]) == Decimal(value)
+        else:
+            assert sent[key] == value
+    if expected == 422:
+        assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+        assert response.json()["error"]["request_id"]
+        assert "private-provider-error" not in response.text
+        assert fake.listings[identifier] == before
+    else:
+        row = response.json()["versions"][0]
+        assert (row.get("latitude") is None) == (row.get("longitude") is None)
 
 
 def create(client):

@@ -231,6 +231,7 @@ class Validation:
                 self.worker_faults()
                 self.multi_record_discovery()
                 self.amenities_integrity()
+                self.coordinate_integrity()
                 self.check("openapi_real_http", self.http.get("/openapi.json").status_code == 200)
         finally:
             server.should_exit = True
@@ -241,6 +242,78 @@ class Validation:
         # Offline maintenance: HTTP writers are stopped and every worker subprocess joined.
         self.upload_recovery()
         return self.passed
+
+    def coordinate_integrity(self):
+        """Real merged-row validation, explicit nulls and concurrent RPC writers."""
+        self.stage = "coordinate_integrity"
+        body = {"title":"[DEMO] coordinates", "address_line":"[DEMO]", "province":"[DEMO]",
+                "rent_vnd":3000000, "area_m2":"20.50", "availability":"available"}
+        root = "/landlord/listings"
+        listing = self.request("POST",root,201,actor="owner",json=body).json()
+        listing_path = root + "/" + listing["id"]
+        path = listing_path + "/versions/" + listing["versions"][0]["id"]
+
+        def row():
+            return self.request("GET",listing_path,200,actor="owner").json()["versions"][0]
+
+        for patch in ({"latitude":10},{"longitude":106}):
+            response = self.request("PATCH",path,422,actor="owner",json=patch)
+            self.check("coordinate_missing_counterpart_" + next(iter(patch)),
+                       response.json()["error"]["code"] == "VALIDATION_ERROR"
+                       and row()["latitude"] is None and row()["longitude"] is None)
+        self.request("PATCH",path,200,actor="owner",json={"latitude":10,"longitude":106})
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures = [pool.submit(self.request,"PATCH",path,200,actor="owner",json=patch)
+                       for patch in ({"latitude":11},{"longitude":107})]
+            for future in futures:
+                future.result(timeout=30)
+        current = row()
+        self.check("coordinate_concurrent_partial_writers_no_lost_update",
+                   float(current["latitude"]) == 11 and float(current["longitude"]) == 107)
+        for patch in ({"latitude":None},{"longitude":None}):
+            self.request("PATCH",path,422,actor="owner",json=patch)
+        self.check("coordinate_single_null_rejected_without_update",row() == current)
+        self.request("PATCH",path,200,actor="owner",json={"title":"[DEMO] coordinates retained"})
+        current = row()
+        self.check("coordinate_omission_preserves_pair",
+                   float(current["latitude"]) == 11 and float(current["longitude"]) == 107)
+        self.request("PATCH",path,200,actor="owner",json={"latitude":None,"longitude":None})
+        self.check("coordinate_explicit_null_pair_clears",row()["latitude"] is None and row()["longitude"] is None)
+        # Clear-vs-partial-update may serialize either way, but no invalid final pair or 409.
+        self.request("PATCH",path,200,actor="owner",json={"latitude":10,"longitude":106})
+        def race(patch):
+            return self.http.patch("/api/v1" + path, json=patch,
+                                   headers={"Authorization":"Bearer " + self.tokens["owner"]})
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            clear = pool.submit(race,{"latitude":None,"longitude":None})
+            partial = pool.submit(race,{"latitude":12})
+            cleared, updated = clear.result(timeout=30), partial.result(timeout=30)
+        current = row()
+        self.check("coordinate_clear_partial_race_stays_valid",
+                   cleared.status_code == 200 and updated.status_code in {200,422}
+                   and current["latitude"] is None and current["longitude"] is None)
+
+    def contact_admission_integrity(self):
+        from unittest.mock import patch
+
+        from app.repositories.contacts import ContactRepository
+
+        self.stage = "contact_admission_integrity"
+        original = ContactRepository.get
+        calls = []
+        lock = threading.Lock()
+        def observed(repository, *args):
+            with lock:
+                calls.append(True)
+            return original(repository, *args)  # Actual local RPC, no fabricated response.
+        with patch.object(ContactRepository,"get",observed):
+            for _ in range(19):  # This user already had one successful consent read.
+                self.request("GET",f"/rooms/{self.listing}/contact",200,actor="tenant")
+            with ThreadPoolExecutor(max_workers=16) as pool:
+                responses = list(pool.map(lambda _: self.request(
+                    "GET",f"/rooms/{self.listing}/contact",429,actor="tenant"),range(16)))
+        self.check("contact_exhausted_quota_blocks_concurrent_real_rpc",
+                   len(calls) == 19 and all(int(r.headers["retry-after"]) > 0 for r in responses))
 
     def amenities_integrity(self):
         """Run after the historical archive assertion, which expects an empty owner list."""
@@ -700,6 +773,7 @@ class Validation:
             ]
             == "0900000000",
         )
+        self.contact_admission_integrity()
         filters = self.request(
             "GET", "/rooms?province=%5BDEMO%5D%20Province&max_deposit_vnd=0", 200
         ).json()
@@ -1372,7 +1446,7 @@ def main():
         validator.stage = "apply_migrations"
         stack.apply_migrations()
         validator.stage = "validate_sql"
-        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 25)
+        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 27)
         passed = validator.run()
         print(f"PASS local_http_assertions={len(passed)}", flush=True)
         result = 0

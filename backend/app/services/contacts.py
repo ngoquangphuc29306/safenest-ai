@@ -21,14 +21,32 @@ class ContactService:
                 raise ValueError("Unexpected listing identity")
             return response
 
-        response = operation(read)
-        # Lookup failure is not a successful disclosure. Atomic admission below allows
-        # at most 20 returned contact responses in (now-3600, now] per verified UUID.
+        # Reserve atomically BEFORE the privileged RPC. Pending requests prevent
+        # oversubscription; failures/cancellation release without consuming success quota.
         try:
-            self.limiter.check_rate("contact_disclosure:user", str(actor), limit=20, seconds=3600)
+            reservation = self.limiter.reserve_success(
+                "contact_disclosure:user", str(actor), limit=20, seconds=3600
+            )
         except ApiError:
             raise
         except Exception:
             self.limiter.mark_failed()
             raise limiter_unavailable() from None
-        return response
+        try:
+            response = operation(read)
+            try:
+                reservation.commit()
+            except ApiError:
+                raise
+            except Exception:
+                self.limiter.mark_failed()
+                raise limiter_unavailable() from None
+            return response
+        finally:
+            # Also runs for BaseException (e.g. cancellation). Idempotent after commit;
+            # not tied to the HTTP waiter's lifetime while a sync RPC is still running.
+            try:
+                reservation.release()
+            except Exception:
+                self.limiter.mark_failed()
+                raise limiter_unavailable() from None

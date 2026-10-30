@@ -1,5 +1,42 @@
 # Database migrations
 
+## 0013 — validation tọa độ trong transaction (được duyệt chuẩn bị/test local)
+
+Áp dụng **sau 0012**, bằng database owner, chỉ khi đã review catalog/history và đúng
+môi trường. Không chạy lại 0001–0012 đã áp dụng. Migration mới không sửa dữ liệu/RPC,
+không thay RLS hoặc quyền trên bảng; trigger function mới không cấp EXECUTE trực tiếp
+cho PUBLIC/anon/authenticated/service_role. Chuỗi deploy thêm
+`0013_listing_coordinate_validation.sql`; vector draft vẫn riêng.
+
+Trigger kiểm tra **NEW đã merge** trong cùng transaction của INSERT/UPDATE. RPC hiện
+có khóa listing/version nên không thêm bước đọc snapshot riêng ở Python. Một tọa độ
+được gửi riêng vẫn hợp lệ nếu counterpart đã tồn tại; bỏ field giữ nguyên, explicit
+null khác với bỏ field, gửi cả hai null cho phép xóa cặp. Trạng thái cuối thiếu một
+tọa độ báo SQLSTATE **22023**, được error mapper hiện có trả **422 VALIDATION_ERROR**.
+CHECK nguyên bản tiếp tục bảo vệ; guard snapshot immutable chạy trước trigger mới,
+giữ lỗi trạng thái 23514/409 cho nội dung đã submit/approved. Không bắt mọi 23514 thành 422.
+
+DDL giữ lock đến COMMIT, `lock_timeout=5s`; chọn maintenance window, runner phải dùng
+ON_ERROR_STOP và ROLLBACK/đóng session nếu lỗi. Không có rewrite/backfill. Lỗi trước
+COMMIT rollback toàn bộ; đảo sau COMMIT cần forward migration riêng được duyệt để drop
+trigger/function mới, CHECK cũ vẫn giữ nhưng HTTP validation lại trở về hành vi cũ.
+Chưa chạy cloud. Approval local/test không phải approval deploy.
+
+[Smoke 0013](tests/0013_listing_coordinate_validation_smoke.sql) dùng fixture LOCAL mới,
+disposable_local và owner post-check: create/patch/direct UPDATE, omitted/null/pair,
+immutable snapshot và rollback. Harness nay có **27 file SQL**: bootstrap + 13 migration
++ 11 smoke + vector draft/smoke riêng; SQL 0012 và các migration cũ không đổi. Kiểm thử
+HTTP local còn kiểm các writer tọa độ đồng thời; kết quả phải lấy từ báo cáo chạy thực,
+không suy ra PASS từ nội dung test.
+
+Kết quả local của lượt sửa Copilot: PostgreSQL **17.11**, đủ **27 file SQL** và
+**103 assertion local** (có checkpoint SQL, không phải 103 endpoint) đã đạt; các DB/stack
+mới do harness tạo đã được dọn. HTTP xác nhận một tọa độ thiếu counterpart trả 422,
+cập nhật từng tọa độ khi đã có cặp, omitted/null, writer đồng thời và clear-vs-patch.
+Full pytest đạt **675 passed, 1 cảnh báo deprecation Starlette/httpx**; Ruff, pip check,
+compile/import và OpenAPI đạt. Không chứng minh cloud hoặc production-ready; chưa deploy,
+stage, commit/push. Migrations 0001–0012 và bộ smoke cũ giữ nguyên.
+
 ## 0012 — giới hạn amenities ở database (chuẩn bị local, chưa triển khai cloud)
 
 Chuỗi hiện tại: **0001 → 0002 → 0003_contract_extractions → 0004 → 0005 → 0006 →

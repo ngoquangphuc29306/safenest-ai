@@ -26,6 +26,7 @@ MIGRATIONS = (
     "0010_review_execution_barrier.sql",
     "0011_owner_media_identifiers.sql",
     "0012_listing_amenities_limit.sql",
+    "0013_listing_coordinate_validation.sql",
 )
 
 

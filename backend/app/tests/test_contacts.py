@@ -112,6 +112,7 @@ def test_success_quota_shared_across_rotated_tokens_and_exact_window_boundary(ap
         assert response.status_code == 200
     denied = client.get(f"/api/v1/rooms/{LISTING}/contact", headers=AUTH)
     assert denied.status_code == 429 and int(denied.headers["retry-after"]) == 3600
+    assert len(state["calls"]) == 20  # Rejection must precede the privileged RPC.
     state["clock"][0] = 3600
     assert client.get(f"/api/v1/rooms/{LISTING}/contact", headers=AUTH).status_code == 200
 

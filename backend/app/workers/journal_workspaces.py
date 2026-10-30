@@ -9,48 +9,15 @@ import json
 import os
 import re
 import shutil
-import subprocess
 import tempfile
-from functools import lru_cache
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from app.workers.workspaces import FileLock, _plain_directory, _root_lock
+from app.workers.workspace_security import _check_private
+from app.workers.workspaces import FileLock, _plain_directory, _root_lock, _validate_tree
 
 KINDS = {"upload", "execution"}
 CONTROL = {"manifest.json", "parent.lock", "child.lock"}
-
-
-@lru_cache(maxsize=128)
-def _windows_private_root(root: str):
-    # Read ACL only. Never repair permissions on an existing directory silently.
-    # Constant script + environment path: no shell interpolation of configured paths.
-    script = """$ErrorActionPreference='Stop';
-    $allowed=@([System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value,'S-1-5-18','S-1-5-32-544');
-    $acl=Get-Acl -LiteralPath $env:SAFENEST_ACL_PATH;
-    if($acl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value -notin $allowed) { exit 1 };
-    $allowed += 'S-1-3-4'; # OWNER RIGHTS, restricted to the already verified object owner.
-    $rules=$acl.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier]);
-    foreach($rule in $rules) { if($rule.AccessControlType -eq 'Allow' -and $rule.IdentityReference.Value -notin $allowed) { exit 1 } }; exit 0"""
-    result = subprocess.run(
-        ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script],
-        env={**os.environ, "SAFENEST_ACL_PATH": root},
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        timeout=15,
-        creationflags=subprocess.CREATE_NO_WINDOW,
-    )
-    if result.returncode:
-        raise RuntimeError(
-            "Workspace root ACL must allow only the service identity, SYSTEM and administrators"
-        )
-
-
-def _check_private(root: Path):
-    if os.name == "nt":
-        _windows_private_root(str(root.resolve()))
-    elif root.stat().st_mode & 0o077 or root.stat().st_uid != os.getuid():
-        raise RuntimeError("Workspace root must be owner-only")
 
 
 def journal_root(kind: str) -> Path:
@@ -129,9 +96,8 @@ def _read(path: Path, kind: str, host: str) -> dict:
 
 def _clear_bytes(path: Path):
     # Validate the whole tree first; never traverse a reparse point, even in an owned root.
-    for child in path.rglob("*"):
-        if child.is_symlink() or child.is_junction():
-            raise RuntimeError("Unexpected link in managed workspace")
+    _check_private(path.parent)
+    _validate_tree(path)
     for child in path.iterdir():
         if child.name in CONTROL:
             if not child.is_file():
@@ -157,9 +123,9 @@ class JournalWorkspace:
         # mkdir(0700) uses a user/SYSTEM/admin-only DACL on supported Windows Python
         # and owner-only permissions on POSIX. Operators must protect parent directories.
         with _root_lock(self.root):
-            _check_private(self.root)
             self.host_id = _host(self.root)
             self.path.mkdir(mode=0o700)
+            _check_private(self.path)
             for name in ("parent.lock", "child.lock"):
                 (self.path / name).write_bytes(b"0")
             self.lock = FileLock(self.path / "parent.lock")
@@ -182,12 +148,15 @@ class JournalWorkspace:
     def __exit__(self, *args):
         try:
             with _root_lock(self.root):
+                _check_private(self.path)
                 _read(self.path, self.kind, self.host_id)
                 with FileLock(self.path / "child.lock"):
                     _clear_bytes(self.path)
                     if self.acknowledge is not None:
                         self.acknowledge()
                 self.lock.close()
+                _check_private(self.root)
+                _validate_tree(self.path)
                 shutil.rmtree(self.path)
         finally:
             self.lock.close()
@@ -209,10 +178,11 @@ def upload_workspace(
 def recover_journals(kind: str, *, apply: bool = False, acknowledge=None) -> dict[str, int]:
     root = journal_root(kind)
     counts = {"eligible": 0, "removed": 0, "active": 0, "unrecognized": 0, "failed": 0}
+    if root.is_symlink() or root.is_junction():
+        raise RuntimeError("Invalid workspace root")
     if not root.exists():
         return counts
     with _root_lock(root):
-        _check_private(root)
         host = _host(root)
         for path in root.iterdir():
             if path.name in {".host", ".recovery.lock"}:
@@ -220,12 +190,15 @@ def recover_journals(kind: str, *, apply: bool = False, acknowledge=None) -> dic
             try:
                 if not re.fullmatch("[0-9a-f]{32}", path.name):
                     raise ValueError("Foreign workspace")
+                _check_private(path)
                 state = _read(path, kind, host)
             except (OSError, ValueError, TypeError):
                 counts["unrecognized"] += 1
                 continue
             try:
                 with FileLock(path / "parent.lock"), FileLock(path / "child.lock"):
+                    _check_private(root)
+                    _validate_tree(path)
                     counts["eligible"] += 1
                     if apply:
                         try:
@@ -242,6 +215,8 @@ def recover_journals(kind: str, *, apply: bool = False, acknowledge=None) -> dic
                             ) from None
                 if apply:
                     try:
+                        _check_private(root)
+                        _validate_tree(path)
                         shutil.rmtree(path)
                     except OSError:
                         raise RuntimeError("Workspace directory removal incomplete") from None

@@ -50,9 +50,9 @@ def test_normal_workspace_removed_and_active_never_eligible(tmp_path):
 
 
 def stale_workspace(root):
-    root.mkdir(exist_ok=True)
+    root.mkdir(mode=0o700, exist_ok=True)
     path = root / uuid4().hex
-    path.mkdir()
+    path.mkdir(mode=0o700)
     (path / "manifest.json").write_text(
         json.dumps(
             {
