@@ -2,9 +2,11 @@
 
 import json
 import tomllib
+from types import SimpleNamespace
 
 import pytest
 
+from scripts.local_amenities_upgrade import run_upgrade_checks, sql
 from scripts.local_mvp_stack import (
     ENDPOINT,
     LocalMvpStack,
@@ -119,3 +121,25 @@ def test_missing_engine_fails_before_creating_any_project_directory(tmp_path, mo
     with pytest.raises(LocalStackError, match="local_engine_unavailable"):
         stack.start()
     assert not stack.root.exists() and not stack.started
+
+
+@pytest.mark.parametrize("database", [
+    "postgres", "production", "safenest-vector-scratch", "safenest_mvp_validation_existing",
+    "https://example.supabase.co", "safenest_mvp_validation_bad';DROP DATABASE postgres;--",
+])
+def test_amenities_upgrade_refuses_foreign_database_before_docker(database):
+    calls = []
+
+    def unexpected(*args, **kwargs):
+        calls.append(args)
+        raise AssertionError("Docker must not run for a rejected database name")
+
+    stack = SimpleNamespace(docker=unexpected, db_container="unused")
+    with pytest.raises(ValueError):
+        sql(stack, database, "SELECT 1")
+    assert not calls
+
+
+def test_amenities_upgrade_requires_started_owned_stack_before_ddl():
+    with pytest.raises(ValueError, match="owned running local stack"):
+        run_upgrade_checks(SimpleNamespace(started=False), [])

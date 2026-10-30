@@ -230,6 +230,7 @@ class Validation:
                 self.contracts(url, anon)
                 self.worker_faults()
                 self.multi_record_discovery()
+                self.amenities_integrity()
                 self.check("openapi_real_http", self.http.get("/openapi.json").status_code == 200)
         finally:
             server.should_exit = True
@@ -240,6 +241,46 @@ class Validation:
         # Offline maintenance: HTTP writers are stopped and every worker subprocess joined.
         self.upload_recovery()
         return self.passed
+
+    def amenities_integrity(self):
+        """Run after the historical archive assertion, which expects an empty owner list."""
+        self.stage = "amenities_integrity"
+        root = "/landlord/listings"
+        values = [f"amenity {i}" for i in range(20)]
+        body = {
+            "title": "[DEMO] amenities", "address_line": "[DEMO]", "province": "[DEMO]",
+            "rent_vnd": 3000000, "area_m2": "20.50", "availability": "available",
+            "amenities": values,
+        }
+        invalid = {**body, "amenities": values + ["amenity 20"]}
+        before = self.stack.sql("SELECT count(*) FROM public.listing_versions;").strip()
+        self.request("POST", root, 422, actor="owner", json=invalid)
+        self.check("amenities_http_create_21_no_insert",
+                   self.stack.sql("SELECT count(*) FROM public.listing_versions;").strip() == before)
+        created = self.request("POST", root, 201, actor="owner", json=body).json()
+        listing = root + "/" + created["id"]
+        path = listing + "/versions/" + created["versions"][0]["id"]
+        self.check("amenities_http_create_20", created["versions"][0]["amenities"] == values)
+        self.request("PATCH", path, 422, actor="owner", json={"amenities": invalid["amenities"]})
+        persisted = self.request("GET", listing, 200, actor="owner").json()
+        self.check("amenities_http_patch_21_no_update", persisted["versions"][0]["amenities"] == values)
+        values.reverse()
+        self.request("PATCH", path, 200, actor="owner", json={"amenities": values})
+        self.request("PATCH", path, 200, actor="owner", json={"title": "[DEMO] retained amenities"})
+        persisted = self.request("GET", listing, 200, actor="owner").json()
+        self.check("amenities_http_patch_20_and_omission_persisted", persisted["versions"][0]["amenities"] == values)
+        from postgrest.exceptions import APIError
+
+        try:
+            self.sdk.rpc("create_my_listing", {
+                "p_actor_id": str(self.users["owner"]), "p_content": invalid,
+            }).execute()
+        except APIError as exc:
+            if exc.code != "23514":
+                raise ValidationFailure("unexpected_amenities_database_error") from None
+        else:
+            raise ValidationFailure("privileged_rpc_bypassed_amenities_constraint")
+        self.check("amenities_service_rpc_21_rejected_by_database", True)
 
     def multi_record_discovery(self):
         self.stage = "multi_record_discovery"
@@ -1331,7 +1372,7 @@ def main():
         validator.stage = "apply_migrations"
         stack.apply_migrations()
         validator.stage = "validate_sql"
-        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 23)
+        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 25)
         passed = validator.run()
         print(f"PASS local_http_assertions={len(passed)}", flush=True)
         result = 0

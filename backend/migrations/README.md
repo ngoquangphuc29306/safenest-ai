@@ -1,5 +1,86 @@
 # Database migrations
 
+## 0012 — giới hạn amenities ở database (chuẩn bị local, chưa triển khai cloud)
+
+Chuỗi hiện tại: **0001 → 0002 → 0003_contract_extractions → 0004 → 0005 → 0006 →
+0007 → 0008 → 0009 → 0010 → 0011 → 0012_listing_amenities_limit**. Các checkpoint
+theo ngày bên dưới giữ nguyên như lịch sử. Vector draft vẫn tách khỏi chuỗi deploy.
+
+0012 chỉ thêm CHECK `listing_versions_amenities_max_20`:
+`cardinality(amenities) <= 20`. Cột thực tế là `text[] NOT NULL DEFAULT '{}'`; NULL toàn
+mảng tiếp tục bị NOT NULL từ chối. Mảng rỗng có cardinality 0. Hàm cardinality đếm tổng
+phần tử ở mọi chiều/bounds, kể cả phần tử NULL; không chỉ đếm chiều đầu tiên. Constraint
+này không bổ sung taxonomy, kiểm nội dung từng tiện ích hoặc một chính sách mới cho mảng
+nhiều chiều; Pydantic tiếp tục kiểm input API. Không thay RLS, ACL, trigger hoặc RPC.
+
+Trước triển khai được duyệt, đối chiếu catalog/migration history; chỉ áp dụng migration
+còn thiếu, không chạy lại 0001–0011 đã áp dụng. Có thể khảo sát chỉ đọc:
+
+```sql
+SELECT status, count(*) AS oversized_versions
+FROM public.listing_versions
+WHERE cardinality(amenities) > 20
+GROUP BY status;
+```
+
+Migration dùng database owner, yêu cầu các đối tượng 0010/0011 đã có. Nó lấy **ACCESS
+EXCLUSIVE** trên listing_versions trước khi kiểm dữ liệu, giữ đến COMMIT để không có
+writer chen giữa preflight và thêm CHECK. Thời gian chờ lấy lock giới hạn 5 giây;
+timeout hoặc bất kỳ SQL error nào phải dừng runner (psql `ON_ERROR_STOP=1`), đóng session/
+ROLLBACK rồi điều tra. Không tự retry liên tục khi có traffic. Reads/writes tới bảng
+có thể chờ; preflight và ADD CONSTRAINT quét dữ liệu hai lần dưới lock. Chọn maintenance
+window theo kích thước bảng/transaction đang chạy; chưa có benchmark lock trên cloud.
+Khảo sát trước không thay thế preflight được khóa trong migration.
+
+Nếu có **bất kỳ** snapshot >20, kể cả approved/withdrawn/lịch sử, migration báo SQLSTATE
+23514 với thông báo rõ và hủy toàn bộ transaction. Không truncate, delete, backfill hay
+sửa snapshot. Tạo version mới hợp lệ không tự làm snapshot lịch sử quá dài biến mất;
+phải dừng rollout để nhóm duyệt cách xử lý dữ liệu/policy trước khi thử lại. Không chạy
+lại migration cũ hoặc bỏ trigger để vượt preflight. Constraint được validate ngay trong
+ADD, không dùng NOT VALID và không để trạng thái chưa validate sau thành công.
+
+Lỗi trước COMMIT rollback toàn bộ DDL/settings; dữ liệu không bị sửa. Sau COMMIT, chỉ
+đảo bằng **forward migration riêng được duyệt** để drop constraint nếu thực sự cần;
+điều này mở lại lỗ hổng và phải có maintenance/approval. Không sửa 0012 đã áp dụng hoặc
+0001–0011 để rollback. Migration không tự chạy khi API khởi động.
+
+[Smoke 0012](tests/0012_listing_amenities_limit_smoke.sql) dùng DB local mới, owner session,
+opt-in disposable_local, 0/1/20/21, create/new-version/patch RPC, INSERT/UPDATE service_role,
+NULL/array nhiều chiều và trạng thái không đổi khi thất bại. Fixtures/helpers/grants temp
+rollback, có post-check READ ONLY bằng owner. SQLSTATE và tên CHECK được kiểm tra để
+không nhầm một constraint khác là thành công.
+
+`scripts.local_amenities_upgrade` chạy qua harness local: tạo hai DB validation mới,
+kiểm thứ tự trước 0011, nâng cấp dữ liệu 0/1/20 (có approved/public) không đổi, từ chối
+dữ liệu cũ 21 ở snapshot approved lịch sử, dù current public version có 20 phần tử,
+với rollback DDL và hash dữ liệu/ACL/RLS không đổi.
+Fixtures upgrade có commit để thử DDL thực; xóa đúng hai DB mới ở finally, không gọi
+đó là rollback-only. Không dùng DB scratch hiện có làm nguồn ghi dữ liệu.
+
+Từ `backend`, terminal riêng không nạp .env, chỉ với Docker LOCAL đã xác minh:
+
+```powershell
+$env:PYTHON_DOTENV_DISABLED='1'
+.\.venv\Scripts\python.exe -B -m scripts.test_local_mvp_http --run
+if ($LASTEXITCODE -ne 0) { throw 'Local validation failed' }
+```
+
+Harness tạo/dọn stack riêng; SQL gồm **25 files** (bootstrap + 12 migrations + 10 smokes
++ vector draft/smoke riêng), cộng upgrade probes. Nó còn chạy Auth/PostgREST/Storage,
+worker/mock AI và regression HTTP amenities; không gọi Gemini hay Supabase cloud.
+Main harness có bước xuất lại examples synthetic; nếu chỉ muốn kiểm toán không ghi
+examples, gọi `LocalMvpStack`/`Validation` trực tiếp như tác vụ kiểm thử hiện tại.
+
+Checkpoint local 2026-10-30: agent đã chạy PostgreSQL **17.11** trên stack mới, đủ 25
+file SQL nêu trên và ba kịch bản upgrade (thiếu 0011 / dữ liệu hợp lệ / snapshot lịch sử
+21 phần tử). CHECK được validated khi thành công; dữ liệu, ACL/RLS được so sánh không
+đổi; upgrade thất bại không để CHECK dở dang. Smoke 0012 có post-check rollback fixture.
+Hai DB upgrade và stack do lượt chạy tạo đã được dọn. Harness đạt **95 assertion local**,
+bao gồm checkpoint SQL và năm assertion amenities mới; không phải 95 test HTTP riêng.
+Pytest giả lập đạt **640 passed, 1 warning**; Ruff, pip check, compile/import và so khớp
+OpenAPI đều đạt. Bằng chứng này chỉ dành cho local; chưa áp dụng 0012 hoặc đo thời gian
+lock trên Supabase cloud, không xác nhận production-ready. Chưa commit/push.
+
 ## MVP continuation — checkpoint local 2026-10-29
 
 Tiếp nối: [full HTTP validation](../../docs/backend/MVP_VALIDATION_STATUS.md) đã áp dụng

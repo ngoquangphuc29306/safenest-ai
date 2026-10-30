@@ -25,6 +25,7 @@ MIGRATIONS = (
     "0009_upload_recovery.sql",
     "0010_review_execution_barrier.sql",
     "0011_owner_media_identifiers.sql",
+    "0012_listing_amenities_limit.sql",
 )
 
 
@@ -202,6 +203,11 @@ class LocalMvpStack:
 
     def validate_sql(self):
         """Execute the original bootstrap and rollback smokes in a second NEW local DB."""
+        from scripts.local_amenities_upgrade import run_upgrade_checks
+
+        # Separate committed synthetic fixtures test upgrading existing valid/invalid
+        # snapshots, not just migration onto an empty database. Both owned DBs are removed.
+        run_upgrade_checks(self, MIGRATIONS[:MIGRATIONS.index("0012_listing_amenities_limit.sql")])
         database = "safenest_mvp_validation_" + uuid4().hex
         self.docker(
             "exec",
