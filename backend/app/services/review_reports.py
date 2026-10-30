@@ -26,15 +26,51 @@ def normalized(text: str) -> str:
     return " ".join(unicodedata.normalize("NFC", text).split())
 
 
+def _token_character(character: str) -> bool:
+    return character == "_" or unicodedata.category(character)[0] in {"L", "M", "N"}
+
+
+def _token_boundary(source: str, offset: int) -> bool:
+    if offset in (0, len(source)):
+        return True
+    left, right = source[offset - 1], source[offset]
+    if _token_character(left) and _token_character(right):
+        return False
+    # Treat joined amounts, dates and names conservatively as one token. A plain
+    # word boundary would still accept 000.000 inside 31.000.000, or Văn in Nguyễn-Văn.
+    joiners = ".,:/-'’"
+    if (
+        left in joiners and offset > 1
+        and _token_character(source[offset - 2]) and _token_character(right)
+    ) or (
+        right in joiners and offset + 1 < len(source)
+        and _token_character(left) and _token_character(source[offset + 1])
+    ):
+        return False
+    # Do not remove a numeric sign from the source, even at the start of a page.
+    return not (left in "+-−" and right.isdecimal())
+
+
+def _exact_token_match(quote: str, source: str) -> bool:
+    start = source.find(quote)
+    while start != -1:
+        if _token_boundary(source, start) and _token_boundary(source, start + len(quote)):
+            return True
+        # A partial first occurrence must not hide a later complete occurrence.
+        start = source.find(quote, start + 1)
+    return False
+
+
 def verify_quote(
     text: str | None, page: int | None, pages: dict[int, str], uncertain_pages: tuple[int, ...] = ()
 ) -> ContractQuote:
-    if text and normalized(text):
+    quote = normalized(text) if text else ""
+    if quote:
         candidates = pages.items() if page is None else [(page, pages.get(page, ""))]
         for number, source in candidates:
             if number in uncertain_pages:
                 continue
-            if normalized(text) in normalized(source):
+            if _exact_token_match(quote, normalized(source)):
                 return ContractQuote(text=text, page=number, quote_status="verified")
     # Failure to locate a quote never proves a clause is absent. Preserve uncertainty.
     return ContractQuote(text=text, page=page, quote_status="uncertain")

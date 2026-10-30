@@ -66,3 +66,12 @@ def test_validation_errors_document_project_envelope_instead_of_fastapi_default(
                 assert operation["responses"]["422"]["content"]["application/json"]["schema"] == {
                     "$ref": "#/components/schemas/ErrorEnvelope"
                 }, path
+
+
+def test_listing_create_and_patch_document_the_same_amenities_limit():
+    schemas = create_app().openapi()["components"]["schemas"]
+    assert schemas["ListingDraft"]["properties"]["amenities"]["maxItems"] == 20
+    patch = schemas["ListingPatch"]["properties"]["amenities"]
+    array_schema = next(option for option in patch["anyOf"] if option.get("type") == "array")
+    assert array_schema["maxItems"] == 20
+    assert "amenities" not in schemas["ListingPatch"].get("required", [])

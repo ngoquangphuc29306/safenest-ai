@@ -4,10 +4,11 @@ from uuid import uuid4
 
 import pytest
 
+from app.integrations.ai.adapter import PipelineOutput
 from app.integrations.ai.extraction_evidence import evidence_from_extraction
 from app.schemas.extractions import ContractExtractionResult
 from app.schemas.reviews import OverallRiskLevelEnum
-from app.services.review_reports import verify_quote
+from app.services.review_reports import build_report, verify_quote
 
 
 def extraction():
@@ -63,6 +64,40 @@ def test_exact_quote_in_ambiguous_ocr_page_remains_uncertain():
         ).quote_status
         == "verified"
     )
+
+
+@pytest.mark.parametrize("page", [1, None])
+def test_build_report_keeps_ocr_uncertainty_when_quote_tokens_match(page):
+    result = extraction()
+    evidence = evidence_from_extraction(
+        result,
+        contract_id=result.contract_id,
+        evidence_sufficient=True,
+        assessed_risk=OverallRiskLevelEnum.MEDIUM,
+    )
+    item = {
+        "category": "deposit",
+        "severity": "medium",
+        "title": "[DEMO] Tiền cọc",
+        "quote_candidate_text": "Tiền cọc 3.000.000 đồng.",
+        "quote_candidate_page": page,
+        "explanation": "[DEMO] Số tiền trên trang OCR chưa được đọc chắc chắn.",
+        "cited_law_keywords": [],
+        "recommended_questions": [],
+        "recommended_actions": [],
+        "limitations": [],
+    }
+    output = PipelineOutput(
+        {
+            "document_summary": "[DEMO] Hợp đồng giả lập kiểm tra OCR uncertainty.",
+            "findings": [item],
+            "overall_summary": "[DEMO] Cần kiểm tra lại số tiền từ ảnh hợp đồng.",
+            "overall_limitations": [],
+        },
+        evidence,
+    )
+    report = build_report(output, "demo-corpus-v1", lambda *_: [])
+    assert report.findings[0].contract_quote.quote_status == "uncertain"
 
 
 def test_extraction_for_another_contract_cannot_be_attached():

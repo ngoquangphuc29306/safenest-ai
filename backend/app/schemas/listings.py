@@ -13,6 +13,7 @@ Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 Latitude = Annotated[Decimal, Field(ge=-90, le=90, decimal_places=6)]
 Longitude = Annotated[Decimal, Field(ge=-180, le=180, decimal_places=6)]
 RequestMoney = Annotated[int, Field(strict=True, ge=0, le=9223372036854775807)]
+Amenities = Annotated[list[Amenity], Field(max_length=20)]
 
 
 class ImageAttachment(BaseModel):
@@ -43,7 +44,7 @@ class ListingDraft(BaseModel):
     area_m2: Area
     availability: Text
     available_from: date | None = None
-    amenities: list[Amenity] = Field(default_factory=list, max_length=20)
+    amenities: Amenities = Field(default_factory=list)
     images: list[ImageAttachment] = Field(default_factory=list)
     costs: list[DraftCost] = Field(default_factory=list)
 
@@ -69,7 +70,7 @@ class ListingPatch(BaseModel):
     area_m2: Area | None = None
     availability: Text | None = None
     available_from: date | None = None
-    amenities: list[Amenity] | None = None
+    amenities: Amenities | None = None
     images: list[ImageAttachment] | None = None
     costs: list[DraftCost] | None = None
 

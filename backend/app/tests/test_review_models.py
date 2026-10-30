@@ -167,6 +167,53 @@ def test_exact_quote_with_whitespace_normalization_only():
     assert quote.page == 2
 
 
+QUOTE_TOKEN_CASES = [
+    pytest.param("31000000 đồng", "1000000 đồng", 2, "uncertain", id="longer-amount-prefix"),
+    pytest.param("10000000 đồng", "1000000 đồng", 2, "uncertain", id="different-amount"),
+    pytest.param("1000000 đồng", "1000000 đồng", 2, "verified", id="exact-amount"),
+    pytest.param(
+        "Tiền  cọc\n1000000\tđồng", "Tiền cọc 1000000 đồng", 2, "verified",
+        id="whitespace-only",
+    ),
+    pytest.param("thuêphòng", "phòng", 2, "uncertain", id="inside-word-start"),
+    pytest.param("phòngtrọ", "phòng", 2, "uncertain", id="inside-word-end"),
+    pytest.param("1000000 đồng", "1000000 đồng", 1, "uncertain", id="wrong-page"),
+    pytest.param("1000000 đồng", "1000000 đồng", None, "verified", id="page-unspecified"),
+    pytest.param("31.000.000 đồng", "000.000 đồng", 2, "uncertain", id="grouped-amount"),
+    pytest.param("31,000,000 đồng", "000,000 đồng", 2, "uncertain", id="comma-amount"),
+    pytest.param("-1000000 đồng", "1000000 đồng", 2, "uncertain", id="negative-amount"),
+    pytest.param("−1000000 đồng", "1000000 đồng", 2, "uncertain", id="unicode-minus"),
+    pytest.param("31/10/2026", "1/10/2026", 2, "uncertain", id="partial-date"),
+    pytest.param("Nguyễn-Văn", "Văn", 2, "uncertain", id="hyphenated-token"),
+    pytest.param("A_phòng_B", "phòng", 2, "uncertain", id="underscore-token"),
+    pytest.param("(1000000 đồng).", "1000000 đồng", 2, "verified", id="surrounding-punctuation"),
+    pytest.param(
+        "31000000 đồng; 1000000 đồng", "1000000 đồng", 2, "verified",
+        id="later-complete-match",
+    ),
+    pytest.param("Tie\u0302\u0300n co\u0323c", "Tiền cọc", 2, "verified", id="unicode-nfc"),
+]
+
+
+@pytest.mark.parametrize("source,text,page,expected", QUOTE_TOKEN_CASES)
+def test_quote_requires_complete_exact_tokens(source, text, page, expected):
+    quote = verify_quote(text, page, {2: source})
+    assert quote.quote_status == expected
+    assert quote.text == text
+    assert quote.page == (2 if expected == "verified" else page)
+
+
+@pytest.mark.parametrize("source,text,page,expected", QUOTE_TOKEN_CASES)
+def test_build_report_preserves_quote_token_boundary_checks(source, text, page, expected):
+    item = {**finding(), "quote_candidate_text": text, "quote_candidate_page": page}
+    output = PipelineOutput(
+        {**candidate(), "findings": [item]}, evidence(pages={2: source})
+    )
+    result = build_report(output, "demo-corpus-v1", lambda *_: [])
+    assert result.findings[0].contract_quote.quote_status == expected
+    assert result.findings[0].contract_quote.text == text
+
+
 @pytest.mark.parametrize(
     "status,text", [("unavailable", "fabricated text"), ("verified", ""), ("verified", None)]
 )

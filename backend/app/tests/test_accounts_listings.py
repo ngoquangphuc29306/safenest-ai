@@ -361,6 +361,69 @@ def test_listing_rejects_authority_fields_and_invalid_costs(api, extra):
     assert not fake.listings
 
 
+@pytest.mark.parametrize("new_version", [False, True], ids=["create-listing", "new-version"])
+@pytest.mark.parametrize("count,expected", [(20, 201), (21, 422)])
+def test_listing_post_amenities_limit(api, new_version, count, expected):
+    client, fake = api
+    path = "/api/v1/landlord/listings"
+    if new_version:
+        listing = create(client)
+        path += f"/{listing['id']}/versions"
+    before = deepcopy(fake.listings)
+    requests_before = len(fake.requests)
+    amenities = [f"amenity {i}" for i in range(count)]
+    response = client.post(path, json={**DRAFT, "amenities": amenities}, headers=AUTH)
+    assert response.status_code == expected
+    if expected == 201:
+        assert response.json()["versions"][-1]["amenities"] == amenities
+    else:
+        assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+        UUID(response.json()["error"]["request_id"])
+        assert fake.listings == before
+        assert not any("/rpc/" in r.url.path for r in fake.requests[requests_before:])
+
+
+@pytest.mark.parametrize("count,expected", [(0, 200), (20, 200), (21, 422)])
+def test_listing_patch_amenities_limit(api, count, expected):
+    client, fake = api
+    listing = create(client)
+    path = f"/api/v1/landlord/listings/{listing['id']}/versions/{listing['versions'][0]['id']}"
+    before = deepcopy(fake.listings)
+    requests_before = len(fake.requests)
+    amenities = [f"amenity {i}" for i in range(count)]
+    response = client.patch(path, json={"amenities": amenities}, headers=AUTH)
+    assert response.status_code == expected
+    if expected == 200:
+        assert response.json()["versions"][0]["amenities"] == amenities
+        writes = [
+            json.loads(r.content) for r in fake.requests[requests_before:]
+            if r.url.path.endswith("/patch_my_listing_version")
+        ]
+        assert len(writes) == 1 and writes[0]["p_patch"] == {"amenities": amenities}
+    else:
+        assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+        UUID(response.json()["error"]["request_id"])
+        assert fake.listings == before
+        assert not any("/rpc/" in r.url.path for r in fake.requests[requests_before:])
+
+
+def test_listing_patch_without_amenities_preserves_existing_value(api):
+    client, fake = api
+    amenities = [f"amenity {i}" for i in range(20)]
+    listing = client.post(
+        "/api/v1/landlord/listings", json={**DRAFT, "amenities": amenities}, headers=AUTH
+    ).json()
+    path = f"/api/v1/landlord/listings/{listing['id']}/versions/{listing['versions'][0]['id']}"
+    response = client.patch(path, json={"title": "[DEMO] Updated title"}, headers=AUTH)
+    assert response.status_code == 200
+    assert response.json()["versions"][0]["amenities"] == amenities
+    writes = [
+        json.loads(r.content) for r in fake.requests
+        if r.url.path.endswith("/patch_my_listing_version")
+    ]
+    assert writes[-1]["p_patch"] == {"title": "[DEMO] Updated title"}
+
+
 def test_listing_pagination_limit_and_offset(api):
     client, _ = api
     for _ in range(3):
