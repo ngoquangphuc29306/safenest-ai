@@ -4,28 +4,34 @@ from uuid import UUID
 
 from pydantic import ValidationError
 
-from app.integrations.ai.provenance import report_digest
+from app.integrations.ai.provenance import ParentValidationReceipt, report_digest
 from app.schemas.citation_evidence import CitationEvidenceBundle, CitationFinalizationResult
+from app.schemas.review_bridge import FrozenReviewIdentity
 from app.schemas.reviews import ContractReviewReport
 from app.services.citation_evidence import (
     CitationEvidenceError,
     evidence_digest,
     validate_report_binding,
 )
+from app.services.review_citations import validate_parent_binding
 
 
 class CitationLedgerRepository:
     def __init__(self, client):
         self.client = client
 
-    def acknowledge(self, job_id: UUID, token: UUID, validation_call_id: UUID,
+    def acknowledge(self, job_id: UUID, token: UUID, validation: ParentValidationReceipt,
                     report: ContractReviewReport, bundle: CitationEvidenceBundle) -> None:
-        validate_report_binding(report, bundle)
+        identity = FrozenReviewIdentity(
+            job_id=job_id, lease_token=token, review_id=bundle.review_id,
+            run_id=bundle.run_id, contract_id=bundle.contract_id, context=bundle.context,
+        )
+        validate_parent_binding(validation, identity, report, bundle)
         # Transport/DB failures intentionally propagate to trusted-pipeline handling,
         # never become an empty success or consume a candidate regeneration.
         result = self.client.rpc("record_citation_validation", {
             "p_job_id": str(job_id), "p_lease_token": str(token),
-            "p_validation_call_id": str(validation_call_id),
+            "p_validation_call_id": str(validation.call_id),
             "p_report_digest": report_digest(report.model_dump(mode="json")),
             "p_evidence_digest": evidence_digest(bundle),
         }).execute().data

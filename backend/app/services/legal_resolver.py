@@ -101,6 +101,19 @@ class TrustedLegalResolver:
         return self.resolve(RetrievalRequest(corpus_version=corpus_version, search_hints=tuple(hints)))
 
     def resolve(self, request: RetrievalRequest) -> ResolutionResult:
+        return self._resolve(request)
+
+    def resolve_snapshot(
+        self, request: RetrievalRequest, chunks: tuple[CorpusChunk, ...],
+    ) -> ResolutionResult:
+        """Pure admission over an already loaded trusted snapshot; NO repository I/O."""
+        if not isinstance(chunks, tuple) or any(not isinstance(c, CorpusChunk) for c in chunks):
+            raise LegalCorpusError("Expected an immutable typed corpus snapshot")
+        return self._resolve(request, chunks)
+
+    def _resolve(
+        self, request: RetrievalRequest, snapshot: tuple[CorpusChunk, ...] | None = None,
+    ) -> ResolutionResult:
         if request.corpus_version != self.pipeline.corpus_version:
             raise LegalCorpusError("Resolver corpus differs from job corpus")
         policy = self.policy
@@ -115,7 +128,7 @@ class TrustedLegalResolver:
                for citation in policy.citations for part in citation.chunks):
             raise LegalCorpusError("Reviewed citation is outside the approved inventory")
         # Read only the filtered view; no caller-supplied IDs or URLs are looked up.
-        chunks = self.repository.read_verified_chunks(self.pipeline)
+        chunks = self.repository.read_verified_chunks(self.pipeline) if snapshot is None else snapshot
         by_id = {chunk.legal_chunk_id: chunk for chunk in chunks}
         if frozenset(by_id) != policy.expected_chunk_ids:
             raise LegalCorpusError("Reviewed corpus inventory is unavailable or has changed")
@@ -142,28 +155,32 @@ class TrustedLegalResolver:
         for citation in admitted:
             groups[(citation.document_number, citation.issuing_authority,
                     citation.article_number, citation.clause_number)].append(citation)
-        references = []
+        paired = []
         for values in groups.values():
             identities = {value.model_dump_json() for value in values}
             if len(identities) != 1:
                 abstained = True
                 continue
             citation = values[0]
-            references.append(LegalReference(
+            paired.append((LegalReference(
                 legal_document_id=citation.legal_document_id,
                 document_number=citation.document_number,
                 article_number=citation.article_number,
                 clause_number=citation.clause_number,
                 source_url=citation.official_source_url,
                 corpus_version=self.pipeline.corpus_version,
-            ))
-        references.sort(key=lambda ref: (
-            ref.document_number, ref.article_number, ref.clause_number or "", str(ref.legal_document_id)
+            ), citation))
+        paired.sort(key=lambda pair: (
+            pair[0].document_number, pair[0].article_number, pair[0].clause_number or "",
+            str(pair[0].legal_document_id)
         ))
         limitations = (AMBIGUOUS_BASIS,) if abstained else ()
-        if not references:
+        if not paired:
             limitations = tuple(dict.fromkeys((*limitations, UNVERIFIED_BASIS)))
-        return ResolutionResult(tuple(references[:5]), limitations)
+        return ResolutionResult(
+            tuple(ref for ref, _ in paired[:5]), limitations,
+            tuple(citation for _, citation in paired[:5]),
+        )
 
     @staticmethod
     def _matches_review(citation, context, policy) -> bool:

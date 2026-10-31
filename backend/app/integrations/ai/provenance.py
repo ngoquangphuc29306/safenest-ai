@@ -121,9 +121,42 @@ class ProvenanceError(RuntimeError):
     """Safe pipeline fault; no metadata, candidate or transport body in the message."""
 
 
+@dataclass(frozen=True, init=False)
+class ParentValidationReceipt:
+    """In-process capability issued ONLY by the parent ledger writer after ACK.
+
+    Not a transport schema or a sandbox against malicious trusted Python code.
+    Callers cannot construct one from a UUID or from candidate/child JSON.
+    """
+
+    call_id: UUID
+    candidate_call_id: UUID
+    generation_index: int
+    job_id: UUID
+    lease_token: UUID
+    review_id: UUID
+    run_id: UUID
+    contract_id: UUID
+    corpus_version: str
+    citation_context_digest: str | None
+    report_digest: str
+    mock: bool
+
+    def __init__(self):
+        raise ProvenanceError("Only the parent recorder can issue a validation receipt")
+
+
+def _parent_validation_receipt(**values) -> ParentValidationReceipt:
+    # Private issuance seam. The recorder calls this only AFTER both persisted ACKs.
+    receipt = object.__new__(ParentValidationReceipt)
+    for name in ParentValidationReceipt.__dataclass_fields__:
+        object.__setattr__(receipt, name, values[name])
+    return receipt
+
+
 @dataclass
 class Trace:
-    sink: Callable[[MetadataEvent], None]
+    sink: Callable[[MetadataEvent], ParentValidationReceipt | None]
     generation: int = 0
     completed: list[UUID] = field(default_factory=list)
 
@@ -132,7 +165,9 @@ _trace: ContextVar[Trace | None] = ContextVar("review_provenance", default=None)
 
 
 @contextmanager
-def tracing(sink: Callable[[MetadataEvent], None], generation: int = 0) -> Iterator[Trace]:
+def tracing(
+    sink: Callable[[MetadataEvent], ParentValidationReceipt | None], generation: int = 0,
+) -> Iterator[Trace]:
     state = Trace(sink, generation)
     token = _trace.set(state)
     try:
@@ -160,6 +195,13 @@ class Receipt:
     reported_revision: str | None = None
     outcome: str = "succeeded"
     artifact_digest: str | None = None
+    _validation: ParentValidationReceipt | None = field(default=None, init=False, repr=False)
+
+    def accepted_validation(self) -> ParentValidationReceipt:
+        if (self._validation is None or self.outcome != "succeeded"
+                or self.artifact_digest != self._validation.report_digest):
+            raise ProvenanceError("Acknowledged parent validation receipt unavailable")
+        return self._validation
 
 
 @contextmanager
@@ -191,7 +233,7 @@ def operation(
         state.sink(MetadataEvent(kind="finish", outcome="unknown", **identity))
         raise
     else:
-        state.sink(
+        acknowledged = state.sink(
             MetadataEvent(
                 kind="finish",
                 outcome=receipt.outcome,
@@ -208,6 +250,16 @@ def operation(
                 **identity,
             )
         )
+        if isinstance(acknowledged, ParentValidationReceipt):
+            if (
+                metadata.stage != "backend_validation" or receipt.outcome != "succeeded"
+                or acknowledged.call_id != call_id
+                or acknowledged.generation_index != identity["generation_index"]
+                or acknowledged.corpus_version != metadata.corpus_version
+                or acknowledged.report_digest != receipt.artifact_digest
+            ):
+                raise ProvenanceError("Parent validation acknowledgement identity mismatch")
+            receipt._validation = acknowledged
         if metadata.stage in {"pdf_extraction", "ocr"} and receipt.outcome == "succeeded":
             state.completed.append(call_id)
 
@@ -233,7 +285,7 @@ def reuse_extraction(call_ids: list[str]) -> None:
             )
 
 
-def event_sink() -> Callable[[MetadataEvent], None] | None:
+def event_sink() -> Callable[[MetadataEvent], ParentValidationReceipt | None] | None:
     state = _trace.get()
     return state.sink if state else None
 

@@ -86,3 +86,6 @@ class ReviewedCitation(InternalModel):
 class ResolutionResult:
     references: tuple[LegalReference, ...] = ()
     limitations: tuple[str, ...] = ()
+    # Paired with references in their FINAL order, from the same admission pass.
+    # Internal curation context, never serialized into the report/LLM schemas.
+    reviewed_citations: tuple[ReviewedCitation, ...] = ()

@@ -118,11 +118,20 @@ def generate_validated_report(
     resolve_references: ReferenceResolver,
 ) -> tuple[ContractReviewReport | None, str]:
     """One initial candidate plus at most one regeneration; never truncate findings."""
+    report, status, _, _ = _generate_validated_report(adapter, context, resolve_references)
+    return report, status
+
+
+def _generate_validated_report(
+    adapter: AIAdapter, context: AnalysisContext, resolve_references: ReferenceResolver,
+    *, assemble=_assemble_report,
+):
+    """Shared candidate budget; the opt-in bridge may replace trusted assembly only."""
     for attempt in range(2):
         with generation(attempt):
             output = adapter.analyze(context, regeneration=attempt == 1)
         if output.evidence.input_quality == "unreadable":
-            return None, "needs_attention"
+            return None, "needs_attention", attempt, None
         with generation(attempt), operation(ComponentMetadata(
             stage="backend_validation", provider="backend", pipeline_version="review-validation-ledger-v1",
             corpus_version=context.corpus_version,
@@ -134,9 +143,10 @@ def generate_validated_report(
                 receipt.outcome = "rejected"
                 continue
             try:
-                report = _assemble_report(output, candidate, context.corpus_version, resolve_references)
+                report = assemble(output, candidate, context.corpus_version, resolve_references)
             except (ValidationError, InvalidCandidate, CandidatePolicyViolation):
                 raise ValueError("Invalid trusted pipeline metadata") from None
             receipt.artifact_digest = report_digest(report.model_dump(mode="json"))
-        return report, "needs_attention" if report.input_quality == "degraded" else "completed"
+        status = "needs_attention" if report.input_quality == "degraded" else "completed"
+        return report, status, attempt, receipt
     raise InvalidCandidate("SCHEMA_VALIDATION_FAILED")
