@@ -1,19 +1,19 @@
 """Candidate validation and conservative exact quote verification; no fuzzy certainty."""
 
-import unicodedata
 from collections.abc import Callable
 
 from pydantic import ValidationError
 
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext, PipelineOutput
 from app.schemas.reviews import (
-    ContractQuote,
     ContractReviewReport,
     Finding,
     LegalReference,
     LLMCandidateReport,
     OverallAssessment,
 )
+from app.services.review_policy import CandidatePolicyViolation, validate_candidate_policy
+from app.services.review_quotes import verify_quote
 
 DISCLAIMER = "Thông tin chỉ mang tính chất tham khảo, không phải tư vấn pháp lý chính thức."
 
@@ -22,58 +22,13 @@ class InvalidCandidate(Exception):
     """Safe classification; never carries Pydantic input values or provider output."""
 
 
-def normalized(text: str) -> str:
-    return " ".join(unicodedata.normalize("NFC", text).split())
-
-
-def _token_character(character: str) -> bool:
-    return character == "_" or unicodedata.category(character)[0] in {"L", "M", "N"}
-
-
-def _token_boundary(source: str, offset: int) -> bool:
-    if offset in (0, len(source)):
-        return True
-    left, right = source[offset - 1], source[offset]
-    if _token_character(left) and _token_character(right):
-        return False
-    # Treat joined amounts, dates and names conservatively as one token. A plain
-    # word boundary would still accept 000.000 inside 31.000.000, or Văn in Nguyễn-Văn.
-    joiners = ".,:/-'’"
-    if (
-        left in joiners and offset > 1
-        and _token_character(source[offset - 2]) and _token_character(right)
-    ) or (
-        right in joiners and offset + 1 < len(source)
-        and _token_character(left) and _token_character(source[offset + 1])
-    ):
-        return False
-    # Do not remove a numeric sign from the source, even at the start of a page.
-    return not (left in "+-−" and right.isdecimal())
-
-
-def _exact_token_match(quote: str, source: str) -> bool:
-    start = source.find(quote)
-    while start != -1:
-        if _token_boundary(source, start) and _token_boundary(source, start + len(quote)):
-            return True
-        # A partial first occurrence must not hide a later complete occurrence.
-        start = source.find(quote, start + 1)
-    return False
-
-
-def verify_quote(
-    text: str | None, page: int | None, pages: dict[int, str], uncertain_pages: tuple[int, ...] = ()
-) -> ContractQuote:
-    quote = normalized(text) if text else ""
-    if quote:
-        candidates = pages.items() if page is None else [(page, pages.get(page, ""))]
-        for number, source in candidates:
-            if number in uncertain_pages:
-                continue
-            if _exact_token_match(quote, normalized(source)):
-                return ContractQuote(text=text, page=number, quote_status="verified")
-    # Failure to locate a quote never proves a clause is absent. Preserve uncertainty.
-    return ContractQuote(text=text, page=page, quote_status="uncertain")
+def _validated_candidate(data: dict) -> LLMCandidateReport:
+    candidate = LLMCandidateReport.model_validate(data)
+    try:
+        validate_candidate_policy(candidate)
+    except CandidatePolicyViolation:
+        raise InvalidCandidate("SCHEMA_VALIDATION_FAILED") from None
+    return candidate
 
 
 def build_report(
@@ -81,7 +36,16 @@ def build_report(
     corpus_version: str,
     resolve_references: Callable[[list[str], str], list[LegalReference]],
 ) -> ContractReviewReport:
-    candidate = LLMCandidateReport.model_validate(output.candidate)
+    candidate = _validated_candidate(output.candidate)
+    return _assemble_report(output, candidate, corpus_version, resolve_references)
+
+
+def _assemble_report(
+    output: PipelineOutput,
+    candidate: LLMCandidateReport,
+    corpus_version: str,
+    resolve_references: Callable[[list[str], str], list[LegalReference]],
+) -> ContractReviewReport:
     evidence = output.evidence
     if evidence.input_quality == "unreadable":
         raise InvalidCandidate("Unreadable input must be handled without a report")
@@ -143,14 +107,14 @@ def generate_validated_report(
         if output.evidence.input_quality == "unreadable":
             return None, "needs_attention"
         try:
-            # Only a malformed LLM candidate is eligible for schema regeneration.
-            LLMCandidateReport.model_validate(output.candidate)
-        except ValidationError:
+            # Structural and policy failures share ONE candidate regeneration budget.
+            candidate = _validated_candidate(output.candidate)
+        except (ValidationError, InvalidCandidate):
             # Do not stringify/log the exception: it contains the rejected private input.
             continue
         try:
-            report = build_report(output, context.corpus_version, resolve_references)
-        except ValidationError:
+            report = _assemble_report(output, candidate, context.corpus_version, resolve_references)
+        except (ValidationError, InvalidCandidate, CandidatePolicyViolation):
             # A valid candidate cannot repair trusted evidence/resolver metadata. Treat this
             # as a pipeline fault, never blame the LLM or spend a regeneration attempt.
             raise ValueError("Invalid trusted pipeline metadata") from None
