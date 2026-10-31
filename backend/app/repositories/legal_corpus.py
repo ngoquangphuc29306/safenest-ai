@@ -8,13 +8,21 @@ import json
 import math
 import re
 from dataclasses import dataclass
+from hashlib import sha256
+
+import httpx
 
 from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.integrations.supabase.client import get_supabase_client
+from app.schemas.legal_resolution import CorpusChunk
 
 MODEL = "bkai-foundation-models/vietnamese-bi-encoder"
 DIMENSION = 768
 MAX_EXACT_ROWS = 1000
+
+
+class LegalCorpusError(ValueError):
+    """Safe trusted-pipeline failure; never includes returned rows or SDK details."""
 
 
 @dataclass(frozen=True)
@@ -54,6 +62,55 @@ def unit_vector(value) -> tuple[float, ...]:
 class LegalCorpusRepository:
     def __init__(self, client=None):
         self.client = client
+
+    def read_verified_chunks(self, pipeline: EmbeddingPipeline) -> tuple[CorpusChunk, ...]:
+        """Bounded metadata lookup for Phase 1; no base grants, SQL or URL fetch.
+
+        A complete response from this view does not prove embedding coverage. The
+        resolver must compare against a separately approved corpus inventory.
+        """
+        with operation(ComponentMetadata(
+            stage="retrieval", provider="postgresql", pipeline_version="legal-corpus-read-v1",
+            corpus_version=pipeline.corpus_version, embedding_model=MODEL,
+            embedding_revision=pipeline.model_revision, dimension=DIMENSION,
+            preprocessing_version=pipeline.preprocessing_version,
+            segmenter_id=pipeline.segmenter_id, segmenter_version=pipeline.segmenter_version,
+        )):
+            try:
+                client = self.client if self.client is not None else get_supabase_client()
+                query = client.table("legal_retrieval_embeddings").select(
+                    ",".join(CorpusChunk.model_fields), count="exact"
+                ).eq("embedding_model", MODEL)
+                for field in (
+                    "corpus_version", "model_revision", "preprocessing_version",
+                    "segmenter_id", "segmenter_version",
+                ):
+                    query = query.eq(field, getattr(pipeline, field))
+                response = query.order("legal_chunk_id").order("embedding_id").limit(
+                    MAX_EXACT_ROWS + 1
+                ).execute()
+                if (
+                    not isinstance(response.data, list) or type(response.count) is not int
+                    or response.count != len(response.data) or response.count > MAX_EXACT_ROWS
+                ):
+                    raise LegalCorpusError("Incomplete bounded corpus response")
+                rows = tuple(CorpusChunk.model_validate(row) for row in response.data)
+                if len({row.legal_chunk_id for row in rows}) != len(rows):
+                    raise LegalCorpusError("Ambiguous corpus chunk identity")
+                for row in rows:
+                    if any(getattr(row, field) != getattr(pipeline, field) for field in (
+                        "corpus_version", "model_revision", "preprocessing_version",
+                        "segmenter_id", "segmenter_version",
+                    )) or row.content_sha256 != sha256(row.chunk_text.encode("utf-8")).hexdigest():
+                        raise LegalCorpusError("Corpus snapshot or pipeline mismatch")
+                return rows
+            except httpx.TransportError:
+                # Preserve the worker's existing bounded transient retry classification.
+                raise httpx.TransportError("Legal corpus transport unavailable") from None
+            except LegalCorpusError:
+                raise
+            except Exception:
+                raise LegalCorpusError("Legal corpus lookup failed") from None
 
     def exact_cosine(self, embedding, pipeline: EmbeddingPipeline, *, top_k: int) -> list[dict]:
         # Describes the index pipeline used, never claims an encoder was invoked here.

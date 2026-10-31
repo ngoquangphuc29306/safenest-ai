@@ -6,6 +6,7 @@ from pydantic import ValidationError
 
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext, PipelineOutput
 from app.integrations.ai.provenance import ComponentMetadata, generation, operation, report_digest
+from app.schemas.legal_resolution import ResolutionResult
 from app.schemas.reviews import (
     ContractReviewReport,
     Finding,
@@ -13,8 +14,11 @@ from app.schemas.reviews import (
     LLMCandidateReport,
     OverallAssessment,
 )
+from app.services.legal_resolver import UNVERIFIED_BASIS
 from app.services.review_policy import CandidatePolicyViolation, validate_candidate_policy
 from app.services.review_quotes import verify_quote
+
+ReferenceResolver = Callable[[list[str], str], list[LegalReference] | ResolutionResult]
 
 DISCLAIMER = "Thông tin chỉ mang tính chất tham khảo, không phải tư vấn pháp lý chính thức."
 
@@ -35,7 +39,7 @@ def _validated_candidate(data: dict) -> LLMCandidateReport:
 def build_report(
     output: PipelineOutput,
     corpus_version: str,
-    resolve_references: Callable[[list[str], str], list[LegalReference]],
+    resolve_references: ReferenceResolver,
 ) -> ContractReviewReport:
     candidate = _validated_candidate(output.candidate)
     return _assemble_report(output, candidate, corpus_version, resolve_references)
@@ -45,7 +49,7 @@ def _assemble_report(
     output: PipelineOutput,
     candidate: LLMCandidateReport,
     corpus_version: str,
-    resolve_references: Callable[[list[str], str], list[LegalReference]],
+    resolve_references: ReferenceResolver,
 ) -> ContractReviewReport:
     evidence = output.evidence
     if evidence.input_quality == "unreadable":
@@ -53,14 +57,24 @@ def _assemble_report(
     findings = []
     for index, item in enumerate(candidate.findings, 1):
         references = []
+        finding_limitations = list(item.limitations)
         if item.cited_law_keywords:
             with operation(ComponentMetadata(
                 stage="retrieval", provider="backend", pipeline_version="resolver-dispatch-v1",
                 corpus_version=corpus_version,
             )) as receipt:
-                references = resolve_references(item.cited_law_keywords, corpus_version)
+                resolved = resolve_references(item.cited_law_keywords, corpus_version)
+                if isinstance(resolved, ResolutionResult):
+                    references = list(resolved.references)
+                    finding_limitations.extend(resolved.limitations)
+                else:
+                    references = resolved
                 if not references:
                     receipt.outcome = "not_configured" if getattr(resolve_references, "__name__", "") == "_no_references" else "succeeded"
+        # With no search hints there is still no verified legal basis. The model
+        # cannot suppress a backend limitation simply by leaving hints empty.
+        if not references:
+            finding_limitations.append(UNVERIFIED_BASIS)
         # Resolver is trusted backend retrieval, never candidate-supplied metadata.
         findings.append(
             Finding(
@@ -78,15 +92,12 @@ def _assemble_report(
                 legal_references=references,
                 recommended_questions=item.recommended_questions,
                 recommended_actions=item.recommended_actions,
-                limitations=item.limitations,
+                limitations=list(dict.fromkeys(finding_limitations)),
             )
         )
     limitations = list(candidate.overall_limitations)
-    if any(
-        item.cited_law_keywords and not finding.legal_references
-        for item, finding in zip(candidate.findings, findings, strict=True)
-    ):
-        limitations.append("Chưa xác minh được căn cứ pháp luật tương ứng trong corpus đã chọn.")
+    if any(not finding.legal_references for finding in findings):
+        limitations = list(dict.fromkeys((*limitations, UNVERIFIED_BASIS)))
     risk = evidence.assessed_risk if evidence.evidence_sufficient else "undetermined"
     return ContractReviewReport(
         schema_version="1.0",
@@ -104,7 +115,7 @@ def _assemble_report(
 def generate_validated_report(
     adapter: AIAdapter,
     context: AnalysisContext,
-    resolve_references: Callable[[list[str], str], list[LegalReference]],
+    resolve_references: ReferenceResolver,
 ) -> tuple[ContractReviewReport | None, str]:
     """One initial candidate plus at most one regeneration; never truncate findings."""
     for attempt in range(2):
