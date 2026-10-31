@@ -9,12 +9,14 @@ from pydantic import BaseModel, Field
 
 from app.core.review_config import ReviewSettings
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext
+from app.integrations.ai.provenance import tracing
 from app.integrations.supabase.contract_storage import ContractStorage
 from app.repositories.reviews import ReviewRepository
 from app.schemas.reviews import LegalReference
 from app.services.review_reports import InvalidCandidate, generate_validated_report
 from app.workers.bounded_ai import BoundedAdapter, TransientAIError
 from app.workers.journal_workspaces import JournalWorkspace, recover_journals
+from app.workers.provenance import ProvenanceRecorder
 from app.workers.workspaces import remove_contract_workspaces
 
 logger = logging.getLogger(__name__)
@@ -31,6 +33,7 @@ class ReviewTask(BaseModel):
     content_type: str
     size_bytes: int = Field(ge=1, le=20 * 1024 * 1024)
     attempt_count: int = Field(ge=1)
+    run_id: UUID
 
 
 class ContractWorker:
@@ -147,13 +150,14 @@ class ContractWorker:
                     task.content_type,
                     self.settings.ai_timeout_seconds,
                     str(execution.path),
+                    task.run_id,
                 )
                 session = (
                     self.adapter.session(context)
                     if isinstance(self.adapter, BoundedAdapter)
                     else nullcontext(self.adapter)
                 )
-                with session as adapter:
+                with tracing(ProvenanceRecorder(self.repository, task)), session as adapter:
                     report, status = generate_validated_report(
                         FencedAdapter(adapter, lambda: self._current(execution)),
                         context,

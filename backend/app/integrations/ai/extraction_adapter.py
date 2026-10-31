@@ -16,6 +16,7 @@ from app.core.config import GeminiOcrSettings
 from app.integrations.ai.adapter import AnalysisContext, AnalysisEvidence, PipelineOutput
 from app.integrations.ai.extraction_evidence import evidence_from_extraction
 from app.integrations.ai.gemini_ocr import GeminiVisionOcrProvider, OcrProviderError
+from app.integrations.ai.provenance import extraction_calls, reuse_extraction
 from app.schemas.extractions import ContractExtractionResult
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 from app.services.extractions import DocumentExtractionError, build_extraction_orchestrator
@@ -106,6 +107,7 @@ class ExtractionReviewAdapter:
             "review_id": str(context.review_id),
             "source_sha256": hashlib.sha256(context.source_bytes).hexdigest(),
             "content_type": context.content_type,
+            "run_id": str(context.run_id) if context.run_id else None,
         }
         cache = directory / "ocr-result.json"
         if cache.is_symlink() or cache.is_junction():
@@ -115,6 +117,7 @@ class ExtractionReviewAdapter:
             if envelope.get("identity") != fingerprint:
                 raise ValueError("OCR cache identity mismatch")
             result = ContractExtractionResult.model_validate(envelope["result"])
+            reuse_extraction(envelope.get("provenance_call_ids", []))
         else:
             source = directory / ("ocr-source-" + uuid4().hex)
             try:
@@ -133,7 +136,8 @@ class ExtractionReviewAdapter:
             try:
                 with temporary.open("x", encoding="utf-8") as file:
                     json.dump(
-                        {"identity": fingerprint, "result": result.model_dump(mode="json")}, file
+                        {"identity": fingerprint, "result": result.model_dump(mode="json"),
+                         "provenance_call_ids": extraction_calls()}, file
                     )
                     file.flush()
                     os.fsync(file.fileno())

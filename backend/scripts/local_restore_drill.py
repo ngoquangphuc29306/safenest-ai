@@ -214,7 +214,7 @@ class LocalRestoreDrill:
             f"SET ROLE service_role; SELECT public.request_contract_deletion('{owner}','{contract}');"
         ).strip()
         remaining = self.sql(
-            f"SELECT (SELECT count(*) FROM public.contracts WHERE id='{contract}') + (SELECT count(*) FROM public.contract_extractions WHERE contract_id='{contract}') + (SELECT count(*) FROM public.contract_reviews WHERE contract_id='{contract}');"
+            f"SELECT (SELECT count(*) FROM public.contracts WHERE id='{contract}') + (SELECT count(*) FROM public.contract_extractions WHERE contract_id='{contract}') + (SELECT count(*) FROM public.contract_reviews WHERE contract_id='{contract}') + (SELECT count(*) FROM public.review_runs WHERE contract_id='{contract}');"
         ).strip()
         if replay != str(deletion) or remaining != "0":
             raise LocalStackError("restore_tombstone_replay_failed")
@@ -225,6 +225,14 @@ class LocalRestoreDrill:
             IF has_table_privilege('anon','public.contracts','SELECT') OR has_table_privilege('authenticated','public.contract_reviews','SELECT')
                 OR NOT (SELECT relrowsecurity FROM pg_class WHERE oid='public.contract_reviews'::regclass)
             THEN RAISE EXCEPTION 'Restored ACL or RLS incorrect'; END IF;
+        END $$;""")
+        self.sql("""DO $$ DECLARE n text; BEGIN
+            FOREACH n IN ARRAY ARRAY['review_runs','review_component_calls','review_report_provenance'] LOOP
+                IF has_table_privilege('authenticated','public.'||n,'SELECT')
+                    OR has_any_column_privilege('anon','public.'||n,'SELECT')
+                    OR NOT (SELECT relrowsecurity FROM pg_class WHERE oid=('public.'||n)::regclass)
+                THEN RAISE EXCEPTION 'Restored provenance ACL or RLS incorrect'; END IF;
+            END LOOP;
         END $$;""")
         return deletion
 

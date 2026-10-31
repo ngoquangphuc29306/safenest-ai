@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Protocol
 from uuid import UUID
 
+from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 
 
@@ -16,6 +17,7 @@ class AnalysisContext:
     content_type: str
     timeout_seconds: int
     work_dir: str | None = None
+    run_id: UUID | None = None
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,10 @@ class MockAIAdapter:
     """Deterministic schema demo. Intentionally performs NO legal or OCR analysis."""
 
     def analyze(self, context: AnalysisContext, *, regeneration: bool = False) -> PipelineOutput:
+        with operation(ComponentMetadata(stage="mock", provider="mock", pipeline_version="mock-demo-v1")):
+            return self._analyze(context, regeneration=regeneration)
+
+    def _analyze(self, context: AnalysisContext, *, regeneration: bool = False) -> PipelineOutput:
         return PipelineOutput(
             candidate={
                 "document_summary": "[DEMO] Báo cáo giả lập để thử tích hợp; chưa đọc hay phân tích nội dung hợp đồng.",

@@ -5,6 +5,7 @@ from collections.abc import Callable
 from pydantic import ValidationError
 
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext, PipelineOutput
+from app.integrations.ai.provenance import ComponentMetadata, generation, operation, report_digest
 from app.schemas.reviews import (
     ContractReviewReport,
     Finding,
@@ -51,11 +52,15 @@ def _assemble_report(
         raise InvalidCandidate("Unreadable input must be handled without a report")
     findings = []
     for index, item in enumerate(candidate.findings, 1):
-        references = (
-            resolve_references(item.cited_law_keywords, corpus_version)
-            if item.cited_law_keywords
-            else []
-        )
+        references = []
+        if item.cited_law_keywords:
+            with operation(ComponentMetadata(
+                stage="retrieval", provider="backend", pipeline_version="resolver-dispatch-v1",
+                corpus_version=corpus_version,
+            )) as receipt:
+                references = resolve_references(item.cited_law_keywords, corpus_version)
+                if not references:
+                    receipt.outcome = "not_configured" if getattr(resolve_references, "__name__", "") == "_no_references" else "succeeded"
         # Resolver is trusted backend retrieval, never candidate-supplied metadata.
         findings.append(
             Finding(
@@ -103,20 +108,24 @@ def generate_validated_report(
 ) -> tuple[ContractReviewReport | None, str]:
     """One initial candidate plus at most one regeneration; never truncate findings."""
     for attempt in range(2):
-        output = adapter.analyze(context, regeneration=attempt == 1)
+        with generation(attempt):
+            output = adapter.analyze(context, regeneration=attempt == 1)
         if output.evidence.input_quality == "unreadable":
             return None, "needs_attention"
-        try:
-            # Structural and policy failures share ONE candidate regeneration budget.
-            candidate = _validated_candidate(output.candidate)
-        except (ValidationError, InvalidCandidate):
-            # Do not stringify/log the exception: it contains the rejected private input.
-            continue
-        try:
-            report = _assemble_report(output, candidate, context.corpus_version, resolve_references)
-        except (ValidationError, InvalidCandidate, CandidatePolicyViolation):
-            # A valid candidate cannot repair trusted evidence/resolver metadata. Treat this
-            # as a pipeline fault, never blame the LLM or spend a regeneration attempt.
-            raise ValueError("Invalid trusted pipeline metadata") from None
+        with generation(attempt), operation(ComponentMetadata(
+            stage="backend_validation", provider="backend", pipeline_version="review-validation-ledger-v1",
+            corpus_version=context.corpus_version,
+        )) as receipt:
+            try:
+                # Structural and policy failures share ONE candidate regeneration budget.
+                candidate = _validated_candidate(output.candidate)
+            except (ValidationError, InvalidCandidate):
+                receipt.outcome = "rejected"
+                continue
+            try:
+                report = _assemble_report(output, candidate, context.corpus_version, resolve_references)
+            except (ValidationError, InvalidCandidate, CandidatePolicyViolation):
+                raise ValueError("Invalid trusted pipeline metadata") from None
+            receipt.artifact_digest = report_digest(report.model_dump(mode="json"))
         return report, "needs_attention" if report.input_quality == "degraded" else "completed"
     raise InvalidCandidate("SCHEMA_VALIDATION_FAILED")

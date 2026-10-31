@@ -1,5 +1,8 @@
 # Database migrations
 
+> Ledger 0014 bổ sung sau checkpoint 0013 bên dưới. Harness hiện bao gồm 29 file SQL
+> và upgrade probes riêng; kết quả thực chạy được báo riêng, không suy từ số file.
+
 ## 0013 — validation tọa độ trong transaction (được duyệt chuẩn bị/test local)
 
 Áp dụng **sau 0012**, bằng database owner, chỉ khi đã review catalog/history và đúng
@@ -396,3 +399,19 @@ Sau 0009: `0010_review_execution_barrier.sql` rồi `0011_owner_media_identifier
 Harness local chạy historical smoke ở đúng schema version, sau đó 0010/0011 và smoke mới.
 Chi tiết quyền, tương thích và kết quả: [MVP_AUDIT_FIXES](../../docs/backend/MVP_AUDIT_FIXES.md).
 Không tự chạy cloud hoặc sửa migration cũ để triển khai.
+## Migration 0014 — review provenance ledger
+
+`0014_review_provenance.sql` là migration mới sau 0013, chuẩn bị/kiểm thử local;
+không thay đổi 0001–0013 hoặc vector draft. Dừng/drain tất cả review worker và giải quyết
+active executions trước khi áp dụng; preflight từ chối bằng SQLSTATE 55000 nếu chưa an toàn.
+Migration lấy ACCESS EXCLUSIVE lock trên `review_jobs` trong transaction cài đặt.
+
+Tạo `review_runs`, `review_component_calls`, `review_report_provenance` với RLS/ACL mặc
+định từ chối, typed-metadata RPC và atomic report/provenance finish. RPC cũ được giữ private,
+revoke execute để không bypass ledger. Failed/unreadable không có report không cần accepted
+link; report lịch sử không được backfill model/provider giả. HTTP/report schema vẫn 1.0.
+
+Deletion purge ledger trước job/review/execution trong cùng transaction. Không drop ledger
+để rollback vận hành: dừng worker, giữ lịch sử và lập kế hoạch tương thích riêng nếu cần.
+Không tự áp migration này lên cloud. Chi tiết metadata, ACK, quyền, tests và rollout:
+[AI_PROVENANCE.md](../../docs/backend/AI_PROVENANCE.md).

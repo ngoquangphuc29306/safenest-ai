@@ -66,6 +66,7 @@ class WorkerRepository:
             "content_type": "image/jpeg",
             "size_bytes": 3,
             "attempt_count": 1,
+            "run_id": str(uuid4()),
         }
         self.deleted = False
         self.expired = False
@@ -81,6 +82,8 @@ class WorkerRepository:
             return not self.deleted and not self.expired
         if name == "release_review_execution":
             return True
+        if name == "record_review_component_event":
+            return not self.deleted and not self.expired
         if name == "finish_review_job":
             if self.deleted or self.expired:
                 return False

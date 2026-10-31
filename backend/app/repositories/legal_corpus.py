@@ -9,6 +9,7 @@ import math
 import re
 from dataclasses import dataclass
 
+from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.integrations.supabase.client import get_supabase_client
 
 MODEL = "bkai-foundation-models/vietnamese-bi-encoder"
@@ -55,6 +56,17 @@ class LegalCorpusRepository:
         self.client = client
 
     def exact_cosine(self, embedding, pipeline: EmbeddingPipeline, *, top_k: int) -> list[dict]:
+        # Describes the index pipeline used, never claims an encoder was invoked here.
+        with operation(ComponentMetadata(
+            stage="retrieval", provider="postgresql", pipeline_version="legal-exact-cosine-v1",
+            corpus_version=pipeline.corpus_version, embedding_model=MODEL,
+            embedding_revision=pipeline.model_revision, dimension=DIMENSION,
+            preprocessing_version=pipeline.preprocessing_version,
+            segmenter_id=pipeline.segmenter_id, segmenter_version=pipeline.segmenter_version,
+        )):
+            return self._exact_cosine(embedding, pipeline, top_k=top_k)
+
+    def _exact_cosine(self, embedding, pipeline: EmbeddingPipeline, *, top_k: int) -> list[dict]:
         query_vector = unit_vector(embedding)
         if type(top_k) is not int or not 1 <= top_k <= MAX_EXACT_ROWS:
             raise ValueError("Invalid top-k")

@@ -1446,7 +1446,7 @@ def main():
         validator.stage = "apply_migrations"
         stack.apply_migrations()
         validator.stage = "validate_sql"
-        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 27)
+        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 29)
         passed = validator.run()
         print(f"PASS local_http_assertions={len(passed)}", flush=True)
         result = 0

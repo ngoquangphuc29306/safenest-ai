@@ -10,12 +10,14 @@ import multiprocessing
 import os
 import tempfile
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import asdict, replace
 from pathlib import Path
 
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext, AnalysisEvidence, PipelineOutput
+from app.integrations.ai.provenance import MetadataEvent, ProvenanceError, event_sink, tracing
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 from app.workers.workspaces import ManagedAIWorkspace, child_workspace
 
@@ -49,8 +51,17 @@ def _child(connection, adapter: AIAdapter, context: AnalysisContext, regeneratio
             contextlib.redirect_stdout(sink),
             contextlib.redirect_stderr(sink),
         ):
+            def send_event(event):
+                connection.send_bytes(json.dumps({"event": event.model_dump(mode="json")}).encode("utf-8"))
+                if not connection.poll(context.timeout_seconds):
+                    raise TimeoutError("Metadata acknowledgement deadline")
+                ack = json.loads(connection.recv_bytes(1024))
+                if ack != {"ack": str(event.call_id), "kind": event.kind}:
+                    raise ProvenanceError("Metadata acknowledgement rejected")
+
             try:
-                output = adapter.analyze(context, regeneration=regeneration)
+                with tracing(send_event, int(regeneration)):
+                    output = adapter.analyze(context, regeneration=regeneration)
                 result = {"candidate": output.candidate, "evidence": asdict(output.evidence)}
             except TimeoutError:
                 result = {"error": "LLM_TIMEOUT"}
@@ -93,7 +104,7 @@ class BoundedAdapter:
 
     def _analyze(self, context: AnalysisContext, regeneration: bool) -> PipelineOutput:
         mp = multiprocessing.get_context("spawn")
-        parent, child = mp.Pipe(duplex=False)
+        parent, child = mp.Pipe(duplex=True)
         process = mp.Process(
             target=_child, args=(child, self.adapter, context, regeneration), daemon=True
         )
@@ -101,12 +112,34 @@ class BoundedAdapter:
         try:
             process.start()
             child.close()
-            receiver = executor.submit(parent.recv_bytes, MAX_PIPE_BYTES)
-            try:
-                data = receiver.result(timeout=context.timeout_seconds)
-            except FutureTimeout:
-                raise TimeoutError("LLM_TIMEOUT") from None
-            result = json.loads(data)
+            deadline = time.monotonic() + context.timeout_seconds
+            sink = event_sink()
+            child_calls = set()
+            while True:
+                receiver = executor.submit(parent.recv_bytes, MAX_PIPE_BYTES)
+                try:
+                    data = receiver.result(timeout=max(0, deadline-time.monotonic()))
+                except FutureTimeout:
+                    raise TimeoutError("LLM_TIMEOUT") from None
+                result = json.loads(data)
+                if "event" not in result:
+                    break
+                try:
+                    event = MetadataEvent.model_validate(result["event"])
+                except Exception:
+                    raise ProvenanceError("Invalid child metadata") from None
+                # Validation and acceptance belong exclusively to the parent.
+                if event.metadata and event.metadata.stage == "backend_validation":
+                    raise ProvenanceError("Child cannot validate reports")
+                if event.kind == "start":
+                    child_calls.add(event.call_id)
+                elif event.kind == "finish" and event.call_id not in child_calls:
+                    raise ProvenanceError("Child cannot finish a parent-owned call")
+                if sink:
+                    sink(event)
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Metadata acknowledgement deadline")
+                parent.send_bytes(json.dumps({"ack": str(event.call_id), "kind": event.kind}).encode("utf-8"))
             if result.get("error") == "LLM_TIMEOUT":
                 raise TimeoutError("LLM_TIMEOUT")
             if result.get("error") == "TRANSIENT":

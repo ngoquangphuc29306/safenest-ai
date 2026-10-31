@@ -9,10 +9,12 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Protocol
+from uuid import uuid4
 
 import httpx
 
 from app.core.config import GeminiOcrSettings
+from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.schemas.extractions import GeminiPageCandidate, ProviderUsage
 
 logger = logging.getLogger(__name__)
@@ -120,9 +122,15 @@ class GeminiVisionOcrProvider:
         return self._client
 
     def extract_page(self, path: Path, mime_type: str) -> OcrPageResponse:
+        operation_id = uuid4()
         for attempt in range(1, self.settings.max_attempts + 1):
             try:
-                response = self._generate(path, mime_type)
+                with operation(ComponentMetadata(
+                    stage="ocr", provider="gemini", requested_model=self.settings.model,
+                    prompt_version=PROMPT_VERSION, pipeline_version="gemini-ocr-transport-v1",
+                ), operation_id=operation_id, provider_attempt=attempt, shared=True) as receipt:
+                    response = self._generate(path, mime_type)
+                    receipt.reported_model = getattr(response, "model_version", None)
                 text = getattr(response, "text", None)
                 if not isinstance(text, str) or not text.strip():
                     raise OcrProviderError("provider_invalid_response", retryable=False)
