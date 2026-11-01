@@ -16,7 +16,7 @@
 ## Kiểm tra tree và bảo mật
 
 - Merge base với `origin/dev`: `4019ddb58aec9ca966135182399e4276639d4e71`.
-- Diff cuối: **134 files**; không có untracked dependency cần cho runtime. `git diff --check` và `git diff --cached --check`: PASS.
+- Diff cuối: **135 files** (134 file code/scope MVP và báo cáo readiness này); không có untracked dependency cần cho runtime. `git diff --check` và `git diff --cached --check`: PASS.
 - Quét staged diff không tìm thấy mẫu Google API key, Supabase secret hoặc private key. Quét tên file không tìm thấy `.tmp`, `.env` thật, raw response hay private contract artifact. Các báo cáo chỉ có nội dung handoff đã ẩn danh.
 - Không thấy thay đổi AI Engine xung đột với `origin/dev`; nhánh mới bắt đầu chính xác tại merge commit hiện có của `origin/dev`. Không có remote refresh bổ sung trong lượt này.
 
