@@ -1,5 +1,19 @@
 # Database migrations
 
+## Legal RAG 0004 — Phase 3C, applied to development
+
+`0004_legal_rag_storage.sql` implements Gemini Embedding 2 storage (`vector(768)`),
+versioned namespaces, source/context records, ingestion checkpoints and backend-only search RPCs.
+It was applied to the owner-approved development project `fntbymywgrjrdghqmixp` after a
+read-only preflight. The migration was verified there with the synthetic transactional smoke
+test. Do not apply it to another project without its own preflight and explicit authorization.
+
+The old BKAI draft is not a prerequisite and must not be applied for Phase 3C. Migration 0004
+uses `legal_rag_*` names, pgvector >= 0.8.0 in `extensions`, existing Supabase roles, and no
+foreign keys into unrelated application tables. It does not rerun or alter 0001–0003.
+The full-corpus ingestion worker is resumable and uses this schema. See
+[Phase 3C handoff](../../docs/ai/LEGAL_INGESTION_PHASE3C.md) for commands, manifests and limits.
+
 ## Contract extractions 0003 — implementation nội bộ, chưa áp dụng shared database
 
 `0003_contract_extractions.sql` là migration tuần tự hiện tại, áp dụng sau 0002 khi được
@@ -7,7 +21,7 @@ duyệt bởi database owner. Migration tạo `contract_extractions` để lưu 
 đường dẫn private đến page/block text; không tạo endpoint, worker review hay pipeline RAG.
 Migration chưa được chạy trên `safenest-ai-dev` hoặc cloud trong phạm vi implementation OCR.
 
-## Vector corpus draft — chỉ đã kiểm thử scratch local
+## Legacy BKAI vector schema draft — chỉ đã kiểm thử scratch local
 
 BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector là
 đề xuất chưa có Decision Log phê duyệt riêng. Schema/quyền/pipeline chi tiết vẫn chờ duyệt.
