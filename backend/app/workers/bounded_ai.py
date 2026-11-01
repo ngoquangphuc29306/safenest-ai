@@ -19,6 +19,8 @@ from pathlib import Path
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext, AnalysisEvidence, PipelineOutput
 from app.integrations.ai.provenance import MetadataEvent, ProvenanceError, event_sink, tracing
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
+from app.workers.ai_child_entrypoint import isolate_process
+from app.workers.review_deadlines import ReviewDeadline
 from app.workers.workspaces import ManagedAIWorkspace, child_workspace
 
 # Transport guard, not an extra Pydantic field limit. Prototype setting requires review.
@@ -91,34 +93,48 @@ class BoundedAdapter:
             return adapter.analyze(context, regeneration=regeneration)
 
     @contextlib.contextmanager
-    def session(self, context: AnalysisContext):
+    def session(self, context: AnalysisContext, *, deadline: ReviewDeadline | None = None):
         """One private workspace for initial candidate + regeneration, separate bounded children."""
+        # Legacy callers have a shared analysis-session cap. A future worker must
+        # explicitly inject the SAME job deadline created before claim; this is
+        # not a claim that legacy Storage/finish operations are already bounded.
+        if deadline is None:
+            deadline = ReviewDeadline.start(
+                2 * context.timeout_seconds + 10, finalization_reserve=0,
+                cleanup_reserve=10, safety_margin=0,
+            )
+        deadline.remaining()
         if context.work_dir is not None:
             # The worker registered this locked journal before download and owns cleanup/ACK.
-            yield _SessionAdapter(self, context, context.work_dir)
+            yield _SessionAdapter(self, context, context.work_dir, deadline)
             return
         with ManagedAIWorkspace(
             self.workspace_root, contract_id=context.contract_id, review_id=context.review_id
         ) as workspace:
-            yield _SessionAdapter(self, context, str(workspace))
+            yield _SessionAdapter(self, context, str(workspace), deadline)
 
-    def _analyze(self, context: AnalysisContext, regeneration: bool) -> PipelineOutput:
+    def _analyze(self, context: AnalysisContext, regeneration: bool,
+                 job_deadline: ReviewDeadline) -> PipelineOutput:
+        deadline = time.monotonic() + job_deadline.remaining(cap=context.timeout_seconds)
         mp = multiprocessing.get_context("spawn")
         parent, child = mp.Pipe(duplex=True)
         process = mp.Process(
             target=_child, args=(child, self.adapter, context, regeneration), daemon=True
         )
+        isolate_process(process, context.work_dir, max(0, deadline - time.monotonic()))
         executor = ThreadPoolExecutor(max_workers=1)
         try:
             process.start()
             child.close()
-            deadline = time.monotonic() + context.timeout_seconds
+            job_deadline.remaining()
             sink = event_sink()
             child_calls = set()
             while True:
                 receiver = executor.submit(parent.recv_bytes, MAX_PIPE_BYTES)
                 try:
-                    data = receiver.result(timeout=max(0, deadline-time.monotonic()))
+                    data = receiver.result(timeout=max(0, min(
+                        deadline-time.monotonic(), job_deadline.remaining(),
+                    )))
                 except FutureTimeout:
                     raise TimeoutError("LLM_TIMEOUT") from None
                 result = json.loads(data)
@@ -132,11 +148,14 @@ class BoundedAdapter:
                 if event.metadata and event.metadata.stage == "backend_validation":
                     raise ProvenanceError("Child cannot validate reports")
                 if event.kind == "start":
+                    if event.call_id in child_calls:
+                        raise ProvenanceError("Child cannot restart an acknowledged operation")
                     child_calls.add(event.call_id)
                 elif event.kind == "finish" and event.call_id not in child_calls:
                     raise ProvenanceError("Child cannot finish a parent-owned call")
                 if sink:
                     sink(event)
+                job_deadline.remaining()
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Metadata acknowledgement deadline")
                 parent.send_bytes(json.dumps({"ack": str(event.call_id), "kind": event.kind}).encode("utf-8"))
@@ -176,17 +195,24 @@ class BoundedAdapter:
                 if process.is_alive():
                     process.kill()
                     process.join(5)
+                if process.is_alive():
+                    raise RuntimeError("AI child termination unconfirmed")
+                process.close()
             parent.close()
             executor.shutdown(wait=True, cancel_futures=True)
 
 
 class _SessionAdapter:
-    def __init__(self, bounded: BoundedAdapter, context: AnalysisContext, directory: str):
+    def __init__(self, bounded: BoundedAdapter, context: AnalysisContext, directory: str,
+                 deadline: ReviewDeadline):
         self.bounded = bounded
         self.context = context
         self.directory = directory
+        self.deadline = deadline
 
     def analyze(self, context: AnalysisContext, *, regeneration: bool = False) -> PipelineOutput:
         if context != self.context:
             raise ValueError("Review session identity mismatch")
-        return self.bounded._analyze(replace(context, work_dir=self.directory), regeneration)
+        return self.bounded._analyze(
+            replace(context, work_dir=self.directory), regeneration, self.deadline,
+        )
