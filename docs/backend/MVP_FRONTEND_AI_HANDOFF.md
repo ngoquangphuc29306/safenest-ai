@@ -1,14 +1,14 @@
 # Bàn giao Backend MVP — prototype local, chưa nghiệm thu production
 
-> Cập nhật sau audit: [MVP_AUDIT_FIXES](MVP_AUDIT_FIXES.md) mô tả protocol v2,
-> scratch recovery và media ID; các số 548/70 và 0001–0009 bên dưới là checkpoint lịch sử.
+> Đồng bộ P0-A **2026-11-02**, nhánh `feat/backend-mvp-completion-dev`, source HEAD `ec9d104`.
+> Có **53 operations / 43 paths**, report `1.0`, worker mặc định **v2 / `_no_references`**.
+> [Final handoff](MVP_FINAL_HANDOFF.md) phân biệt kết quả kiểm thử P0-A, checkpoint cũ và blockers.
+> Exact DTO/policy prototype chưa tự được duyệt. Không commit/push hoặc thay PR trong lượt P0-A.
 
-Checkpoint **2026-10-29**, nhánh `feat/backend-mvp-completion-dev`, nền dev `4019ddb`.
-Đây là code tiếp nối sau PR #1 và PR #3 OCR đã merge, không phải thay đổi của PR Week 1.
-Không có commit/push/PR mới trong lượt triển khai này. Trạng thái nghiệm thu và bằng chứng
-ở [MVP_IMPLEMENTATION](MVP_IMPLEMENTATION.md). Ba tài liệu local được bảo vệ không bị sửa.
-Tiếp nối: [validation status](MVP_VALIDATION_STATUS.md) ghi 548 pytest và 70 assertion
-HTTP/local services + recovery đạt, không phải nghiệm thu cloud/production.
+Lịch sử: vòng 2026-10-29 trên nền dev `4019ddb` có 548 pytest/70 assertions và chain đến 0009;
+[MVP_IMPLEMENTATION](MVP_IMPLEMENTATION.md), [MVP_VALIDATION_STATUS](MVP_VALIDATION_STATUS.md)
+và [MVP_AUDIT_FIXES](MVP_AUDIT_FIXES.md) giữ bằng chứng theo thời điểm đó. Các số này không là
+kết quả chạy mới của P0-A. Sáu tài liệu local được bảo vệ ở repo gốc/worktree không bị sửa.
 
 ## Phần baseline và phần cần duyệt
 
@@ -21,6 +21,18 @@ Việc có code/test không tự phê duyệt các điểm P trong [review propo
 Các API review, verification và media mặc định tắt. Mở cờ không thay thế việc phê duyệt,
 áp dụng migration hay chuẩn bị bucket. Thiếu cấu hình bắt buộc khi bật thì startup thất bại;
 API chưa bật trả `503 / FEATURE_NOT_ENABLED`. Đừng dùng cấu hình cloud cho bộ thử local.
+
+| Scope | Flag mặc định | Cấu hình phải chọn rõ khi bật |
+| --- | --- | --- |
+| Contract metadata/history/review/deletion | `MVP_REVIEW_API_ENABLED=false` | `REVIEW_CORPUS_VERSION`; `REVIEW_IP_REQUESTS/IP_WINDOW_SECONDS`, `REVIEW_USER_REQUESTS/USER_WINDOW_SECONDS` đều dương |
+| Identity/rental case, file content, badge | `MVP_VERIFICATION_API_ENABLED=false` | `VERIFICATION_PRIVATE_BUCKET`; IP/user requests và window dương trong scope `VERIFICATION_` |
+| Owner media, public images | `MVP_LISTING_MEDIA_API_ENABLED=false` | `LISTING_MEDIA_PRIVATE_BUCKET`; IP/user requests và window dương trong scope `LISTING_MEDIA_` |
+
+`POST /contracts` không phụ thuộc review gate. Account, listings, room list/detail và contact
+giữ quy tắc Auth/role/owner/consent của chúng. Bucket contracts, verification và media phải
+riêng biệt, private. Slot mặc định của verification/media là 1/user, 2/process, busy retry 2s;
+đây là giá trị implementation, không tự chốt policy mới. Không sao chép quota upload sang review.
+Một số router kiểm feature gate trước Auth; disabled endpoint không nhất thiết trả 401 trước 503.
 
 ## Frontend: xác thực và quy ước HTTP
 
@@ -42,6 +54,11 @@ Lỗi có dạng sau (request_id do backend tạo, không phải ID dữ liệu 
 {"error":{"code":"RESOURCE_NOT_ACCESSIBLE","message":"The requested resource is unavailable.","request_id":"00000000-0000-4000-8000-000000000001","details":{}}}
 ```
 
+`request_id` được tạo cho từng error response; hiện chưa có request→worker tracing xuyên suốt.
+`details` hiện là `{}`, không chứa input/SQL/provider body hoặc validation lỗi từng trường.
+Xem [runtime error codes](../api/API_CONTRACT.md#9-standard-http-status-codes); business review
+error nằm trong polling JSON, khác lỗi HTTP. 401 có `WWW-Authenticate: Bearer`, 429 có positive `Retry-After`.
+
 | HTTP | Ý nghĩa cho UI |
 | --- | --- |
 | 401 | Thiếu/sai user token; đăng nhập lại qua Auth |
@@ -59,6 +76,25 @@ không đổi `deposit_vnd=null` thành 0. `area_m2` có thể là chuỗi decim
 
 Prefix tất cả endpoint bên dưới là `/api/v1`. Schema chính xác nằm trong `/docs` hoặc
 [OpenAPI snapshot](../api/schemas/backend-mvp.openapi.json), không tự suy tên trường.
+`GET /health` ở root, ngoài prefix, không kiểm database/worker readiness.
+
+Đối chiếu router/service và artifact tại `ec9d104`:
+
+| Nhóm source router | Operations | Request DTO chính | Response DTO chính |
+| --- | --- | --- | --- |
+| Accounts | 3 | `ProfilePatch`, `RoleActivation` | `Profile` |
+| Public room discovery | 2 | `RoomFilters` query, listing UUID | `RoomPage`, `Room` |
+| Contact | 1 | listing UUID, bearer | `ContactResponse` |
+| Landlord listings + admin moderation | 15 | `ListingDraft`, `ListingPatch`, `ModerationDecision`, `AdminReason` | `ManagedListing`, `ListingPage`, `VersionPage`, `ManagedVersion`, `ModerationQueue`; decisions/archive 204 no body |
+| Verification + public badges | 18 | path UUIDs/admin query `type`; `VerificationDecision`, `ReopenVerification`; multipart `file` | `VerificationCase`, `VerificationPage`, `UploadedFile`, `PublicVerification`; content bytes |
+| Listing media | 5 | path UUIDs, pagination; multipart `file` | `UploadedFile`, `OwnerMediaPage`, `PublicImagePage`; content bytes |
+| Contract upload | 1 | multipart `file` | `ContractCreated`, HTTP 201 |
+| Contract review/history/deletion | 7 | explicit `{}` + UUID-v4 key; path UUIDs/pagination | `ReviewAccepted`, `ContractReviewResponse`, `ContractPage`, `ReviewPage`, `DeletionAccepted`, `DeletionResponse` |
+| Health | 1 | Không | `{"status":"ok"}` |
+
+Tổng 53 operations trên 43 paths, không tính `/docs` hoặc `/openapi.json` là business API.
+Models và response MIME/status chính xác ở artifact; có endpoint không đồng nghĩa mọi tổ hợp
+quyền/DB/provider/browser đã nghiệm thu. Không thêm endpoint trong đợt đồng bộ tài liệu.
 
 | Nhóm | Endpoint đã có trong code | Quy tắc chính |
 | --- | --- | --- |
@@ -105,6 +141,8 @@ Draft/needs_more_info mới upload; submit cần file ready **mới cho lần n�
 có file pending, tối đa ba lần. Reopen giữ count; count=3 thì không được nộp lần 4.
 `verified` vẫn là active case để tránh nhiều chứng nhận đang hiệu lực. Sau rejected/cancelled,
 new case là case mới; policy tái nộp mới cần nhóm review. Reviewer không tự duyệt case của mình.
+Listing moderation `needs_more_info` hiện được ghi là decision/audit với snapshot `rejected`;
+chủ trọ tạo version mới. Không PATCH bản pending/approved/rejected để bổ sung nội dung.
 
 ## Review: thử và tích hợp
 
@@ -113,6 +151,12 @@ mới cho mỗi ý định phân tích. Retry cùng thao tác dùng lại key; k
 Mới tạo trả 202; replay 200, cùng review ID; response gồm `review_id`, `contract_id`,
 `status`, `status_url`; `Location=status_url`. Đây là exact HTTP prototype cần duyệt.
 Không gửi model/corpus/owner/Storage path từ browser.
+
+`ContractCreated` chỉ có `contract_id`, `original_filename`, `detected_content_type`,
+`size_bytes`, `deletion_status`, `created_at`. `upload_status=ready` là metadata nội bộ,
+không phải trường HTTP response. GET contract không trả bytes/raw OCR hoặc download URL.
+GET `/contracts/{id}/reviews` trả `ReviewPage`, GET `/contracts` trả `ContractPage`;
+admin role không tự cấp quyền đọc hợp đồng/report của user khác.
 
 Poll GET status_url; chưa có callback/webhook. Tôn trọng backoff UI được nhóm chọn, không
 spam polling. `queued/processing/cancelled/failed` có report null; unreadable needs_attention
@@ -143,7 +187,10 @@ khớp runtime; không dùng JSON mẫu làm kết quả AI thật.
   persistence bị chặn trước IO khi review flag bật; không sửa thuật toán OCR/Gemini.
   Wiring và trách nhiệm chi tiết: [MVP_INTEGRATION_AUDIT](MVP_INTEGRATION_AUDIT.md).
 - Worker xác minh quote bằng NFC + khoảng trắng và exact text; tìm không ra là uncertain,
-  chưa có pipeline chứng minh absent để gán unavailable. Không coi OCR confidence là sự thật.
+  còn kiểm complete context/token/numeric/negation coverage, không dùng substring hoặc fuzzy
+  match đơn thuần để verified. Chưa có pipeline chứng minh absent để gán unavailable.
+  Candidate prose có lớp admission cho legal claims trước report assembly/persistence.
+  Đây là guard hữu hạn có regression, không chứng minh semantics/pháp luật tuyệt đối đúng.
 - Backend resolver được inject qua `ContractWorker(..., resolve_references=...)`, chỉ trả
   nguồn verified-active đúng corpus. CLI hiện mặc định **không có nguồn**, không bịa trích dẫn.
   Wiring resolver/encoder/hybrid chỉ thực hiện sau khi AI chốt pipeline.
@@ -151,6 +198,9 @@ khớp runtime; không dùng JSON mẫu làm kết quả AI thật.
   regeneration schema. Không persistence hoặc ghi DB lifecycle từ adapter; worker token/lease
   quyết định kết quả nào được chấp nhận. SDK timeout DB 10s/Storage 20s, prototype lease 180s,
   AI deadline 60s, max job attempts 3; chưa phải SLA production.
+  Parent-owned provenance được lưu qua instrumentation/ACK và migration 0014; report và
+  accepted provenance được finish nguyên tử. B4-B1 isolated child + bounded ACK foundation
+  không có nghĩa whole-lifecycle deadline đã đóng hoặc ACK repository mới đã nối vào worker.
 - Mọi file tạm phải nằm trong context.work_dir. Có OS locks cha/con, watchdog khi cha chết,
   journal chỉ UUID/timestamp; cleanup sau success/timeout. Recovery stale 2h lúc worker startup.
   DELETE kiểm tra/dọn workspace cùng contract trước completion; active/unknown workspace chặn
@@ -161,6 +211,9 @@ khớp runtime; không dùng JSON mẫu làm kết quả AI thật.
   Nhiều máy cần shared scratch inventory/tombstone và kiểm thử riêng; chưa hỗ trợ production.
 
 Mock deterministic luôn ghi `[DEMO]`/`MOCK AI`, không OCR/RAG/LLM, risk undetermined.
+Mock chuẩn trả `needs_attention`, degraded report, không có findings/citation thật.
+Phase 1/B1/B2/Phase 2A/B3 là core/prototype riêng; production CLI chưa nối registry/resolver/v3.
+Real AI DTO/runtime và BKAI-vs-Gemini corpus pipeline còn **BLOCKED — AI TEAM DEPENDENCY**.
 Chạy worker có chủ đích, **chỉ sau setup Supabase LOCAL độc lập** và cấu hình loopback:
 
 ```powershell
@@ -183,9 +236,14 @@ backup/tombstone reconciliation, provider retention và expiry ngoại lệ vẫ
 
 ## Database và chạy kiểm thử an toàn
 
-Thứ tự tuần tự: **0001 → 0002 → 0003_contract_extractions → 0004 → 0005 → 0006 → 0007 → 0008 → 0009**.
+Chain Backend hiện có: **0001 → 0002 → 0003_contract_extractions → 0004_account_listing_api →
+0005_contract_review_lifecycle → 0006 → 0007 → 0008 → 0009 → 0010 → 0011 → 0012 → 0013 → 0014**.
 Đối chiếu catalog/schema và lịch sử migration trước, không chạy lại migration đã có.
 `drafts/0003_legal_vector_corpus.sql` **không thuộc chuỗi này**, giữ DRAFT, không tự deploy.
+Citation ledger Phase 2A/registry loader cũng là SQL draft, không tự promote hoặc bật worker v3.
+`dev` có `0004_legal_rag_storage` / `0005_legal_rag_lexical_search` khác nghĩa với Backend:
+**BLOCKED — TEAM SCHEMA APPROVAL** trước combined-dev deployment. Phúc/Lead/DB owner phải
+chốt per-target filename/checksum/history; danh sách trên không phải phép chạy lại SQL trên shared dev.
 Không sửa/chạy lại migration cũ để cài prototype. Database owner thực hiện DDL sau review;
 app startup không tự migrate. Không dùng bootstrap Auth tối giản hoặc smoke trên hosted.
 
@@ -205,7 +263,7 @@ Rollback/post-check phải thấy fixture/probe roles bằng 0. Tool concurrency
 rồi xóa đúng clone; fixture có commit liên phiên, không gọi đó là rollback.
 Lệnh PowerShell đầy đủ: [MVP_LOCAL_VALIDATION](MVP_LOCAL_VALIDATION.md).
 
-Đã có [70 assertion HTTP/local services và offline recovery](MVP_VALIDATION_STATUS.md),
+Checkpoint lịch sử 2026-10-29 có [70 assertion HTTP/local services và offline recovery](MVP_VALIDATION_STATUS.md),
 548 pytest và SQL/process tests riêng. Upload PDF/JPEG/PNG, compensation, lease/token,
 idempotency, private access và source/derived deletion đã được thử bằng dữ liệu giả.
 Không suy ra cloud, actual Gemini/RAG/LLM hoặc toàn bộ production behavior đã đạt.
@@ -227,8 +285,9 @@ Không suy ra cloud, actual Gemini/RAG/LLM hoặc toàn bộ production behavior
    dữ liệu thật để thay cho fixture khi chưa phê duyệt.
 5. Production: shared rate counter, shared scratch inventory, backup restore/tombstones,
    legal retention exceptions/provider data settings, alert/retry runbook. Chưa đánh dấu đạt.
-6. Review staged diff/secrets và xin phép commit/push/PR tiếp nối vào dev; không đưa ba file
-   local được bảo vệ vào PR. Chưa có GitHub Actions cho thay đổi chưa commit.
+6. Review diff/secrets và xin phép trước commit/push; không đưa sáu file local được bảo vệ
+   ở repo gốc/worktree vào PR. Draft PR #4 đã tồn tại; tại checkpoint audit, HEAD `ec9d104`
+   chưa có Backend CI run do conflict với dev, không phải bằng chứng Ubuntu PASS.
 
 ## Bàn giao vòng hoàn thiện
 
@@ -242,8 +301,8 @@ Chuỗi mới có **0009 sau 0008**, không sửa SQL cũ. API/OpenAPI không đ
 đây là công cụ bảo trì offline, không endpoint cho Frontend. Lỗi ValidationError của trusted
 resolver/report assembly được phân loại PIPELINE_ERROR, không regeneration như candidate LLM.
 
-## Final integration audit 2026-10-29
+## Checkpoint lịch sử: integration audit 2026-10-29
 
-Kết quả mới nhất: **548 pytest**, **70 assertion local**, OCR adapter + app-only restore và
+Kết quả của vòng đó: **548 pytest**, **70 assertion local**, OCR adapter + app-only restore và
 OpenAPI audit. Xem [MVP_INTEGRATION_AUDIT](MVP_INTEGRATION_AUDIT.md) cho scope, bằng chứng,
 legacy-mode guard và các blocker còn lại. Không suy ra Gemini/cloud/production đã đạt.

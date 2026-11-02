@@ -1,10 +1,9 @@
-
-
 # FRONTEND API INTEGRATION — SAFENEST AI
 
-> Code local tiếp nối 2026-10-29: xem [MVP handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md)
-> cho routes/DTO, feature flags, Auth, quota, error và worker mock hiện có. Prototype không
-> đồng nghĩa các mục P đã duyệt hoặc HTTP/PostgREST/Storage mới đã được nghiệm thu.
+> P0-A runtime snapshot 2026-11-02, Backend `ec9d104`: **53 operations / 43 paths**.
+> [MVP handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md) mô tả DTO/flags/Auth/errors và worker mock v2;
+> [final handoff](../backend/MVP_FINAL_HANDOFF.md) phân biệt kiểm thử mới, checkpoint cũ và phần chưa đạt.
+> Các chi tiết prototype chưa được duyệt vẫn cần Frontend/Backend/Lead xác nhận; không đổi HTTP schema.
 
 **Version:** 1.0  
 **Status:** MVP Baseline  
@@ -45,6 +44,10 @@ In a Vite application, variables prefixed with `VITE_` are exposed to browser co
 
 The API client should combine the configured base URL with the endpoint paths documented in `API_CONTRACT.md`. Avoid hardcoding different base URLs across individual components.
 
+In the example above the value is the **server origin**. Build one API prefix, for example
+`API_BASE_URL = VITE_API_BASE_URL + "/api/v1"` after trimming a trailing slash, then call
+`/contracts`, `/rooms`, etc. Do not add `/api/v1` twice. `/health` remains outside that prefix.
+
 ## 4. Centralized API client
 
 Use one shared HTTP client to handle:
@@ -73,7 +76,10 @@ export class ApiError extends Error {
 }
 ```
 
-The actual error fields must match the API contract. Do not assume that every backend error includes a `code` field.
+The implemented FastAPI error body is `{"error":{"code":"...","message":"...",
+"request_id":"uuid","details":{}}}`. Preserve `error.code` and `error.request_id` for safe
+support feedback. A network/proxy failure may have no JSON envelope; handle that separately.
+The UUID is generated per error response, not a client correlation token or full worker trace.
 
 Feature modules should call typed API functions instead of implementing `fetch()` independently in every component.
 
@@ -153,7 +159,7 @@ async function uploadContract(file: File, accessToken: string): Promise<Response
 }
 ```
 
-Here API_BASE_URL includes `/api/v1`. Use the current user's Supabase Auth session
+Here `API_BASE_URL` includes `/api/v1` as defined in §3. Use the current user's Supabase Auth session
 access_token; never use a service-role key, anon key, user ID or password as the token.
 Send exactly the `file` field; do not send owner_id or a storage path. The backend
 verifies the token with Auth and derives ownership. The shared client must not log the token.
@@ -175,7 +181,8 @@ not shared across processes. Cross-origin CORS configuration must expose Retry-A
 without broadening the approved origins. 400 indicates malformed multipart or extra
 fields. Surface the safe API error envelope for 5xx; never automatically repeat POST on
 a timeout, because a partial/ambiguous commit may require reconciliation. Do not invent
-a download URL from the ID. OCR/review/download endpoints are not implemented in this task.
+a download URL from the ID. Upload does not start review. Review/status/history/deletion
+endpoints now exist behind the review gate; original-contract download/raw-OCR preview endpoints do not.
 
 Manual dev results reported by the user: test-account sign-in and access-token copying
 work; JPEG upload returned HTTP 201 with metadata `upload_status=ready` and `source.jpg`
@@ -210,6 +217,26 @@ Contract analysis is an asynchronous operation.
 
 An accepted request does not mean the AI analysis has completed.
 
+Current v2 prototype sequence (exact request/replay details remain subject to team sign-off):
+
+1. `POST /api/v1/contracts`, multipart `file` + verified user bearer → `201 / ContractCreated`.
+2. `POST /api/v1/contracts/{contract_id}/reviews`, JSON `{}`, `Idempotency-Key: <UUID v4>` →
+   new `202`, replay `200`, both `ReviewAccepted` plus `Location` pointing to `status_url`.
+3. `GET status_url` → `200 / ContractReviewResponse`; `queued`/`processing` have `report=null`.
+4. `GET /api/v1/contracts/{contract_id}/reviews` reads owner-only history; it does not create work.
+5. `DELETE /api/v1/contracts/{contract_id}` → `202 / DeletionAccepted`; poll its `status_url`.
+   Contract/review reads become `404 / RESOURCE_NOT_ACCESSIBLE` as soon as deletion is accepted.
+
+Review metadata/history/deletion require `MVP_REVIEW_API_ENABLED=true`; it defaults to `false`.
+Verification and media have separate disabled-by-default gates. Disabled features return
+`503 / FEATURE_NOT_ENABLED`; do not retry indefinitely or silently show empty data. Gate checks
+can precede Auth on some routers. Enabling a flag does not prepare migrations, buckets or roles.
+Required quota/corpus/private-bucket configuration is listed in the handoff; no policy defaults are added here.
+
+MOCK AI reports clearly contain `[DEMO]` / `MOCK AI`, do not read/analyze the contract or call
+OCR/RAG/LLM, and use `undetermined` risk. The standard mock returns a degraded `needs_attention`
+report. Do not present it as legal advice, a verified citation or proof that real AI is connected.
+
 ### 7.2 Review lifecycle
 
 Use the documented review statuses:
@@ -233,6 +260,12 @@ The worker's job lifecycle is separate:
 - `cancelled`
 
 The frontend should generally render review status, not expose internal worker implementation details unless the product explicitly requires them.
+
+Use the [API nullability matrix](API_CONTRACT.md#84-status-error-code-and-report-nullability-matrix):
+unreadable `needs_attention` has `DOCUMENT_UNREADABLE` and `report=null`; degraded usable
+`needs_attention` has a report. `completed` has a report; `failed`/`cancelled` do not.
+Business error codes such as `SCHEMA_VALIDATION_FAILED`, `LLM_TIMEOUT` and `PIPELINE_ERROR`
+are distinct from HTTP failures. Candidate regeneration is bounded by Backend, not a UI retry loop.
 
 ### 7.3 Polling policy
 
@@ -281,6 +314,7 @@ Handle at least these categories:
 | `404 Not Found` | Show the appropriate unavailable-resource state. |
 | `409 Conflict` | Resolve the conflict according to the documented business rule. |
 | `413 Payload Too Large` | Explain the file-size restriction. |
+| `415 Unsupported Media Type` | Explain that actual document content is unsupported or invalid. |
 | `422 Unprocessable Entity` | Display validation feedback using the actual response schema. |
 | `429 Too Many Requests` | Respect retry guidance, including `Retry-After` when provided. |
 | `5xx` | Show a generic service error and permit a safe retry where appropriate. |
@@ -288,6 +322,10 @@ Handle at least these categories:
 The table describes common HTTP behavior. The backend's documented status codes and error schema take precedence.
 
 Never render raw stack traces, SQL messages, internal file paths, or provider credentials.
+Use the [runtime code reference](API_CONTRACT.md#9-standard-http-status-codes) for
+`IDEMPOTENCY_CONFLICT`, `CONTRACT_NOT_READY`, `INVALID_STATE`, `EMPTY_FILE` and other implemented
+codes. `429` has a positive integer `Retry-After`; `503 / FEATURE_NOT_ENABLED` is different from
+dependency failure. Normal validation `details` does not currently provide field-by-field input errors.
 
 ## 10. Listing and moderation integration
 
@@ -301,6 +339,20 @@ When rendering listings:
 - Render each verification badge independently.
 
 When a landlord submits an edit, the UI must not assume that the public listing changes immediately. The previous approved version remains public while the new version is awaiting review, unless independently hidden or blocked.
+
+Runtime DTO details, still prototype where marked in the handoff:
+
+- Lists use `items`, `limit`, `offset`, `has_more`, not `total`. Default limit 20, max 100;
+  offset 0–10000. Stable ordering is not a frozen snapshot across changing data.
+- `rent_vnd`/cost amounts are integer VND; `deposit_vnd=null` is not zero. `area_m2` can be a
+  decimal string. Preserve `unknown` / `not_applicable`; no unapproved cost-unit conversion or total.
+- `Room.images` contains metadata only. GET `/rooms/{id}/images` returns public snapshot
+  `image_id` and relative `content_url`. Owner media upload returns asset `file_id`, used as
+  `media_id` to attach to a draft; do not send the snapshot image ID instead.
+- Moderation `needs_more_info` is currently a decision recorded against a rejected immutable
+  version; the owner submits a new version. Do not PATCH the submitted snapshot.
+- Admin verification endpoints require `type=identity|rental`; reopening does not reset the
+  case's three-submission counter. Listing archive is not contract data erasure.
 
 ## 11. Deletion integration
 
@@ -336,6 +388,14 @@ The backend must remove the original contract and derived data, including extrac
 
 ## 12. Private files and signed URLs
 
+Current prototype returns **binary bytes**, not JSON containing a signed Storage URL:
+verification documents and owner media require authorization, and public images must belong to
+the current eligible public version. Content responses use `Cache-Control: no-store` and
+`X-Content-Type-Options: nosniff`. Owner/admin preview should fetch with its bearer token and
+consume the response as a blob; do not put tokens in image URLs. Revoke UI object URLs when done.
+No signed-URL issuer or original-contract download API is implemented. The baseline signed-URL
+convention versus proxy transport remains a team decision, not silently approved by this guide.
+
 - Do not construct private Storage URLs from guessed object paths.
 - Do not assume a file is accessible merely because the user knows its identifier.
 - Use only the file-access mechanism explicitly authorized by the backend contract.
@@ -352,6 +412,12 @@ The backend must configure CORS for the intended frontend origins.
 - Keep development and production configuration separate.
 - Do not treat CORS as authorization; it is a browser access policy.
 - Test requests that include the `Authorization` header and multipart bodies in the actual deployment configuration.
+
+Runtime allows configured explicit origins, no cookie credentials, and exposes `Retry-After`
+and `Location`; allowed request headers include `Authorization`, `Content-Type`, `Idempotency-Key`.
+Test a preflight including the idempotency header. Local Uvicorn should use `--no-proxy-headers`
+unless a trusted proxy policy is explicitly configured; do not trust arbitrary `X-Forwarded-For`.
+Direct HTTP/CORS tests do not substitute for browser/session/proxy end-to-end acceptance.
 
 ## 14. API contract change process
 
