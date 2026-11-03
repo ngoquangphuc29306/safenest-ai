@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Sequence
+from dataclasses import dataclass
 from uuid import UUID
 
 from app.integrations.ai.gemini_embedding import GeminiEmbeddingError, GeminiEmbeddingProvider
@@ -14,7 +16,6 @@ from app.integrations.ai.gemini_legal_queries import (
 )
 from app.integrations.ai.gemini_legal_reasoning import (
     GeminiLegalReasoner,
-    GeminiReasoningError,
     GeminiReasoningSettings,
 )
 from app.integrations.supabase.client import get_supabase_client
@@ -36,32 +37,45 @@ from app.schemas.mvp_contract_review import (
     LEGAL_STATUS_UNVERIFIED,
     MvpContractRiskItem,
     MvpContractRiskReport,
+    MvpLegalObservation,
     MvpLegalReference,
+    MvpPotentialRisk,
     MvpQueryLineage,
     MvpReferenceContext,
     MvpRetrievalAttempt,
+    MvpScreeningCoverage,
 )
+from app.services.clause_screening import ClauseScreening, screen_clause
 from app.services.contract_legal_retrieval import (
     MAX_CLAUSES,
     MAX_EXPANDED_PER_QUERY,
     MAX_QUERIES_TOTAL,
+    ContractClauseLimitExceeded,
     extract_contract_clauses,
+)
+from app.services.contract_risk_presentation import (
+    DroppedRisk,
+    RiskPick,
+    RiskTrace,
+    has_selectable_text,
+    render_clause,
 )
 from app.services.legal_query_planning import _IDENTIFIER, _source_identity
 from app.services.legal_reasoning_mvp import (
+    keyword_picks,
     legal_context_explanation,
     reason_from_contract,
-    validate_gemini_reasoning,
+    title_only_topics,
 )
 from app.services.legal_retrieval import (
     HybridRetrievalService,
     validate_expanded_evidence,
     validate_reference_context,
 )
+from app.services.screening_budget import ScreeningBudget, ScreeningLimits
 from app.services.semantic_legal_query_planning import _PRESUPPOSITION, _normalized
 
 MAX_RETRIEVAL_REWRITES_PER_QUERY = 1
-MAX_REASONING_CLAUSES_PER_REPORT = 3
 MIN_GRADE_TERMS = 2
 MIN_GRADE_COVERAGE = 0.20
 _TOKEN = re.compile(r"[\wÀ-ỹ]+", re.IGNORECASE)
@@ -81,6 +95,10 @@ _ANCHORS = {
     "water": ("tiền nước", "giá nước", "nước sinh hoạt"),
     "tenant_obligation": ("nghĩa vụ bên thuê", "bên thuê phải", "bên thuê có nghĩa vụ"),
     "landlord_obligation": ("nghĩa vụ chủ nhà", "bên cho thuê phải"),
+    # Always scanned by keyword: the query generator has no price topic. Each anchor pairs a
+    # change verb with a price object, so a bare "phí dịch vụ" or "tiền thuê" never matches.
+    "price_change": ("tăng giá thuê", "điều chỉnh giá thuê", "tăng tiền thuê", "điều chỉnh tiền thuê",
+                     "tăng phí dịch vụ", "điều chỉnh phí dịch vụ"),
 }
 _QUERY_TOPICS = {
     "deposit": re.compile(r"cọc", re.IGNORECASE),
@@ -146,6 +164,12 @@ _ISSUE_COPY = {
         "Điều khoản đề cập trách nhiệm của chủ nhà. Cần làm rõ thời hạn và cách xử lý "
         "khi trách nhiệm chưa được thực hiện.",
         ("Chủ nhà thực hiện trách nhiệm này trong thời hạn nào?", "Người thuê cần báo hoặc lưu bằng chứng ở đâu?"),
+    ),
+    # Not displayed: reports are worded from contract_risk_presentation.RISK_CATALOG. The entry only
+    # lets reason_from_contract ground the topic in the source text.
+    "price_change": (
+        "Điều khoản đề cập việc tăng hoặc điều chỉnh giá thuê, phí.",
+        ("Có giới hạn mức điều chỉnh không?", "Việc điều chỉnh có được báo trước không?"),
     ),
 }
 
@@ -312,24 +336,89 @@ def _rank_reasoning_references(
     return [reference for _, _, reference in ranked[:2]]
 
 
+@dataclass
+class PreparedClause:
+    """Everything pass one (query generation, keyword grounding, retrieval) learned about a clause."""
+
+    clause: ContractClause
+    generation: LegalQueryGeneration
+    grounded: list[MvpPotentialRisk]
+    source_tags: list[str]
+    flags: list[str]
+    attempts: list[MvpRetrievalAttempt]
+    legal_references: list[MvpLegalReference]
+    reference_contexts: list[MvpReferenceContext]
+    reasoning_references: list[MvpLegalReference | MvpReferenceContext]
+    legal_context_status: str
+    legal_context_text: str
+    retrieval_status: str
+    retrieved_count: int
+    query_count: int
+    unmatched_v1_count: int
+    candidate_topics: list[str]
+    order: int
+
+
+@dataclass(frozen=True)
+class ClauseTrace:
+    """Internal evaluation record of one clause; never stored and never part of the API."""
+
+    clause_id: str
+    risks: list[RiskTrace]
+    dropped: list[DroppedRisk]
+
+
+def screening_queue(prepared: Sequence[PreparedClause]) -> list[PreparedClause]:
+    """Every clause the model may read, in the order it is read.
+
+    Only a source blocker removes a clause. Prompt size and the lack of a candidate topic never
+    do: the order (suggested topics without evidence first, then more topics, then report order)
+    decides who is screened first, not who is screened.
+    """
+    readable = [item for item in prepared if not item.clause.query_generation_blockers]
+    return sorted(readable, key=lambda p: (-p.unmatched_v1_count, -len(p.candidate_topics), p.order))
+
+
+@dataclass(frozen=True)
+class ScreeningUsage:
+    """Observed (uncapped) screening usage of one report, for diagnostics and evaluation.
+
+    The public DTO carries only charged values capped at the limits; this keeps what was seen.
+    """
+
+    requests: int
+    input_tokens: int
+    output_tokens: int
+    violations: tuple[str, ...]
+
+
 class MvpContractReviewService:
     """Orchestrate v1 query generation, bounded retrieval and a cautious report."""
 
     def __init__(self, generator, retrieval: HybridRetrievalService, *,
                  reasoner=None, max_rewrites_per_query: int = 1,
-                 max_reasoning_clauses: int = MAX_REASONING_CLAUSES_PER_REPORT,
-                 max_retrieval_queries_per_clause: int = 3):
+                 max_reasoning_clauses: int = 20,
+                 max_retrieval_queries_per_clause: int = 3,
+                 reasoning_input_token_limit: int = 2048,
+                 screening_limits: ScreeningLimits | None = None):
         if max_rewrites_per_query != MAX_RETRIEVAL_REWRITES_PER_QUERY:
             raise ValueError("MVP retrieval allows at most one rewrite per query")
-        if not 0 <= max_reasoning_clauses <= MAX_REASONING_CLAUSES_PER_REPORT:
+        if max_reasoning_clauses < 0:
             raise ValueError("MVP reasoning clause budget invalid")
         if not 1 <= max_retrieval_queries_per_clause <= 3:
             raise ValueError("MVP retrieval query budget invalid")
+        if not 1 <= reasoning_input_token_limit <= 4096:
+            raise ValueError("MVP reasoning input token budget invalid")
+        if reasoner is not None and not callable(getattr(reasoner, "generate_selection", None)):
+            # A reasoner with another API would be swallowed as a silent fallback at review time.
+            raise ValueError("reasoner must provide generate_selection")
         self.generator = generator
         self.retrieval = retrieval
         self.reasoner = reasoner
         self.max_reasoning_clauses = max_reasoning_clauses
         self.max_retrieval_queries_per_clause = max_retrieval_queries_per_clause
+        self.reasoning_input_token_limit = reasoning_input_token_limit
+        self.screening_limits = screening_limits or ScreeningLimits.from_environ()
 
     def review_saved_contract(self, owner_id: UUID, contract_id: UUID, extraction_service) -> MvpContractRiskReport:
         """Load an owned private contract, persist OCR using the existing service, then review it."""
@@ -347,38 +436,105 @@ class MvpContractReviewService:
 
     def review_clauses(self, clauses: list[ContractClause], *, contract_id: UUID,
                        ocr_run_id: UUID) -> MvpContractRiskReport:
-        if len(clauses) > MAX_CLAUSES or any(clause.contract_id != contract_id for clause in clauses):
+        report, _ = self.review_clauses_traced(clauses, contract_id=contract_id, ocr_run_id=ocr_run_id)
+        return report
+
+    def review_clauses_traced(self, clauses: list[ContractClause], *, contract_id: UUID,
+                              ocr_run_id: UUID) -> tuple[MvpContractRiskReport, list[ClauseTrace]]:
+        report, traces, _ = self.review_clauses_diagnosed(
+            clauses, contract_id=contract_id, ocr_run_id=ocr_run_id)
+        return report, traces
+
+    def review_clauses_diagnosed(self, clauses: list[ContractClause], *, contract_id: UUID,
+                                 ocr_run_id: UUID
+                                 ) -> tuple[MvpContractRiskReport, list[ClauseTrace], ScreeningUsage]:
+        """Two passes: ground every clause, then let the model screen every readable clause in
+        queue order within the report budget. ``max_reasoning_clauses=0`` switches screening off
+        (it is not a cap). The trace is for evaluation only."""
+        if len(clauses) > MAX_CLAUSES:      # before anything runs: no partial or "complete" report
+            raise ContractClauseLimitExceeded
+        if any(clause.contract_id != contract_id for clause in clauses):
             raise ValueError("MVP review clause identity or budget mismatch")
         if len({clause.clause_id for clause in clauses}) != len(clauses):
             raise ValueError("duplicate clause identity in MVP review")
-        items = []
+        prepared: list[PreparedClause] = []
         remaining_queries = MAX_QUERIES_TOTAL
-        remaining_reasoning = self.max_reasoning_clauses
-        for clause in clauses:
-            item, query_count, reasoning_attempted = self._review_clause(
-                clause, ocr_run_id, max_queries=remaining_queries,
-                allow_reasoning=remaining_reasoning > 0,
-            )
-            items.append(item)
-            remaining_queries = max(0, remaining_queries - query_count)
-            if reasoning_attempted:
-                remaining_reasoning -= 1
+        for order, clause in enumerate(clauses):
+            item = self._prepare_clause(clause, ocr_run_id, max_queries=remaining_queries, order=order)
+            prepared.append(item)
+            remaining_queries = max(0, remaining_queries - item.query_count)
+        budget = ScreeningBudget(self.screening_limits,
+                                 input_reserve_per_request=self.reasoning_input_token_limit)
+        attempts = self._screen(prepared, budget)
+        items, traces = [], []
+        for item in prepared:
+            risk_item, trace = self._finalize_clause(item, clauses, attempts.get(item.clause.clause_id))
+            items.append(risk_item)
+            traces.append(trace)
         if any(item.legal_references or item.reference_contexts for item in items):
             status = "ready_for_human_review"
-        elif any(item.source_matched_issue_suggestions for item in items):
+        elif any(item.source_matched_issue_suggestions or item.potential_risks for item in items):
             status = "needs_review"
         else:
             status = "insufficient_information"
-        flags = sorted({flag for item in items for flag in item.review_flags})
-        return MvpContractRiskReport(
+        flags = {flag for item in items for flag in item.review_flags}
+        if budget.violations:
+            flags.add("SCREENING_BUDGET_OVERRUN")
+        report = MvpContractRiskReport(
             contract_id=contract_id, ocr_run_id=ocr_run_id,
             status=status, legal_status=LEGAL_STATUS_UNVERIFIED, items=items,
-            review_flags=flags,
+            review_flags=sorted(flags),
+            screening_status=(
+                "complete" if items and all(i.screening_status == "complete" for i in items)
+                else "incomplete"
+            ),
+            screening_coverage=self._coverage(items, budget),
+        )
+        usage = ScreeningUsage(budget.requests_used, budget.input_tokens_used,
+                               budget.output_tokens_used, tuple(budget.violations))
+        return report, traces, usage
+
+    def _screen(self, prepared: Sequence[PreparedClause], budget: ScreeningBudget
+                ) -> dict[str, ClauseScreening]:
+        """Screen each readable clause in queue order, one at a time, window by window, until the
+        budget cannot cover another call. A clause the budget never reaches is never called, but
+        its windows are still planned so the report says how much was left."""
+        screenings: dict[str, ClauseScreening] = {}
+        if self.reasoner is None or self.max_reasoning_clauses == 0:
+            return screenings
+        for item in screening_queue(prepared):
+            screenings[item.clause.clause_id] = screen_clause(
+                item.clause, item.candidate_topics, item.reasoning_references,
+                reasoner=self.reasoner, budget=budget, input_limit=self.reasoning_input_token_limit,
+            )
+        return screenings
+
+    @staticmethod
+    def _coverage(items: Sequence[MvpContractRiskItem], budget: ScreeningBudget
+                  ) -> MvpScreeningCoverage:
+        by_reason: dict[str, int] = {}
+        for item in items:
+            for reason in set(item.screening_incomplete_reasons):
+                by_reason[reason] = by_reason.get(reason, 0) + 1
+        complete = sum(item.screening_status == "complete" for item in items)
+        limits = budget.limits
+        return MvpScreeningCoverage(
+            total_clauses=len(items),
+            eligible_clauses=sum("source_blocked" not in item.screening_incomplete_reasons
+                                 for item in items),
+            complete_clauses=complete, incomplete_clauses=len(items) - complete,
+            incomplete_by_reason=by_reason,
+            # Charged values, capped at the limits (the DTO cannot show usage above a limit).
+            # What was really observed is kept in ScreeningUsage and the per-clause usage fields.
+            requests_used=min(budget.requests_used, limits.max_requests),
+            input_tokens_used=min(budget.input_tokens_used, limits.max_input_tokens),
+            output_tokens_used=min(budget.output_tokens_used, limits.max_output_tokens),
+            requests_limit=limits.max_requests, input_tokens_limit=limits.max_input_tokens,
+            output_tokens_limit=limits.max_output_tokens,
         )
 
-    def _review_clause(self, clause: ContractClause, ocr_run_id: UUID, *, max_queries: int,
-                       allow_reasoning: bool
-                       ) -> tuple[MvpContractRiskItem, int, bool]:
+    def _prepare_clause(self, clause: ContractClause, ocr_run_id: UUID, *, max_queries: int,
+                        order: int) -> PreparedClause:
         if clause.query_generation_blockers:
             generation = LegalQueryGeneration(
                 clause_id=clause.clause_id, status="uncertain",
@@ -408,11 +564,15 @@ class MvpContractReviewService:
                 clause_id=clause.clause_id, status="uncertain",
                 review_flags=["QUERY_CLAUSE_IDENTITY_MISMATCH"],
             )
-        risks, explanation, questions = reason_from_contract(
-            clause, generation.legal_issues, _ANCHORS, _ISSUE_COPY,
+        grounded, _, _ = reason_from_contract(
+            clause, [*generation.legal_issues, "price_change"], _ANCHORS, _ISSUE_COPY,
         )
-        source_tags = [risk.issue_code for risk in risks]
+        suggested = set(generation.legal_issues)
+        source_tags = [risk.issue_code for risk in grounded if risk.issue_code in suggested]
         flags = [*generation.review_flags]
+        if title_only_topics(clause, [*generation.legal_issues, "price_change"], _ANCHORS):
+            # The phrase is in the article title only; the body gives no evidence for the topic.
+            flags.append("ISSUE_ANCHOR_ONLY_IN_TITLE")
         source_binding_incomplete = bool(set(generation.legal_issues) - set(source_tags))
         if source_binding_incomplete:
             flags.append("ISSUE_SUGGESTION_NOT_SOURCE_MATCHED")
@@ -497,12 +657,6 @@ class MvpContractReviewService:
         legal_context_status, legal_context_text = legal_context_explanation(
             bool(unique_references), bool(unique_checked),
         )
-        if not explanation:
-            explanation = (
-                "Chưa đủ căn cứ để gắn một nhóm vấn đề cụ thể với nguyên văn điều khoản. "
-                "Hãy kiểm tra nội dung OCR và yêu cầu làm rõ điều khoản trước khi ký."
-            )
-            questions = ["Điều kiện, thời hạn, chi phí và cách xử lý khi có bất đồng được ghi rõ ở đâu?"]
         legal_references = list(unique_references.values())[:24]
         reference_contexts = list(unique_checked.values())[:24]
         reasoning_references = [reference for reference in _rank_reasoning_references(
@@ -513,87 +667,152 @@ class MvpContractReviewService:
             flags.append("REFERENCE_CONTEXT_NOT_RELEVANT")
         if (legal_references or reference_contexts) and not reasoning_references:
             flags.append("REFERENCE_CONTEXT_EXCEEDS_REASONING_BUDGET")
-        legal_observations = []
-        unclear_points = []
+        v1_topics = [topic for topic in dict.fromkeys(generation.legal_issues) if topic != "other"]
+        return PreparedClause(
+            clause=clause, generation=generation, grounded=grounded, source_tags=source_tags,
+            flags=flags, attempts=attempts, legal_references=legal_references,
+            reference_contexts=reference_contexts, reasoning_references=reasoning_references,
+            legal_context_status=legal_context_status, legal_context_text=legal_context_text,
+            retrieval_status=(
+                "references_found" if unique_references or unique_checked else (
+                    "blocked" if clause.query_generation_blockers or (
+                        generation.queries and not selected_queries and source_binding_incomplete
+                    ) else
+                    "candidates_not_validated" if retrieved_count else "insufficient_information"
+                )
+            ),
+            retrieved_count=retrieved_count, query_count=len(generation.queries),
+            unmatched_v1_count=len(set(v1_topics) - set(source_tags)),
+            candidate_topics=list(dict.fromkeys([*v1_topics, *(risk.issue_code for risk in grounded)])),
+            order=order,
+        )
+
+    def _finalize_clause(self, prepared: PreparedClause, report_clauses: Sequence[ContractClause],
+                         screening: ClauseScreening | None
+                         ) -> tuple[MvpContractRiskItem, ClauseTrace]:
+        """Pass two: the model's choices (if any) plus keyword picks, worded only by the catalog."""
+        clause, flags = prepared.clause, list(prepared.flags)
+        ai_picks: list[RiskPick] = []
+        observations: list[MvpLegalObservation] = []
         reasoning_status = "deterministic_only"
         reasoning_error_code = None
         reasoning_input_tokens = None
         reasoning_output_tokens = None
         reasoning_request_count = 0
-        reasoning_attempted = False
-        if self.reasoner is not None and risks and not clause.query_generation_blockers:
-            if not allow_reasoning:
+        # Screening status comes only from what really happened, leaf window by leaf window.
+        reasons: list[str] = []
+        windows_total = windows_completed = 0
+        if clause.query_generation_blockers:
+            reasons.append("source_blocked")
+        if screening is None:
+            if self.reasoner is None or self.max_reasoning_clauses == 0:
+                reasons.append("no_reasoner")   # no reasoner, or screening switched off
+        else:
+            leaves = screening.leaves
+            ok = [leaf for leaf in leaves if leaf.status == "ok"]
+            windows_total, windows_completed = len(leaves), len(ok)
+            ai_picks = [pick for leaf in ok for pick in leaf.picks]
+            observations = [obs for leaf in ok for obs in leaf.observations]
+            statuses = {leaf.status for leaf in leaves}
+            if "error" in statuses:
+                reasons.append("provider_error")
+                flags.append("LEGAL_REASONING_FALLBACK")
+            if "unit_too_long" in statuses:
+                reasons.append("unit_too_long")
+            if "unprocessed" in statuses:
+                reasons.append("budget_exhausted")
                 flags.append("LEGAL_REASONING_BUDGET_EXCEEDED")
-            else:
-                reasoning_attempted = True
-                try:
-                    result = self.reasoner.generate(clause, risks, reasoning_references)
-                    reasoning_input_tokens = result.input_tokens
-                    reasoning_output_tokens = result.output_tokens
-                    reasoning_request_count = result.request_count
-                    proposed_risks, legal_observations = validate_gemini_reasoning(
-                        clause, result.candidate, risks, reasoning_references,
-                    )
-                    risks = proposed_risks
-                    explanation = result.candidate.explanation
-                    unclear_points = result.candidate.unclear_points
-                    questions = result.candidate.questions
-                    reasoning_status = ("gemini_partial_source_checked"
-                                        if result.candidate.status == "uncertain" or (
-                                            reasoning_references and not legal_observations
-                                        )
-                                        else "gemini_source_checked")
-                    if result.candidate.status == "uncertain":
-                        flags.append("LEGAL_REASONING_UNCERTAIN_REQUIRES_REVIEW")
-                    if legal_observations:
-                        flags.append("LEGAL_OBSERVATION_REQUIRES_HUMAN_REVIEW")
-                    if reasoning_references and not legal_observations:
-                        flags.append("REFERENCE_CONTEXT_UNUSED")
-                except (GeminiReasoningError, ValueError, TypeError, AttributeError) as exc:
-                    reasoning_status = "deterministic_fallback"
-                    reasoning_error_code = (exc.category if isinstance(exc, GeminiReasoningError)
-                                            else "reasoning_validation_failed")
-                    if isinstance(exc, GeminiReasoningError):
-                        reasoning_request_count = exc.request_count
-                    flags.append("LEGAL_REASONING_FALLBACK")
+            if any(leaf.overrun for leaf in ok):
+                # The result is kept, but a call that broke the budget is never a complete screening.
+                reasons.append("budget_exhausted")
+                flags.append("SCREENING_BUDGET_OVERRUN")
+            rejected_items = sum(leaf.rejected_items for leaf in ok)
+            rejected_notes = sum(leaf.rejected_notes for leaf in ok)
+            if rejected_items:
+                reasons.append("items_rejected")   # a rejected legal note only flags
+                flags.append("AI_RISK_ITEM_REJECTED")
+            if rejected_notes:
+                flags.append("LEGAL_NOTE_REJECTED")
+            dropped = any(leaf.references_dropped for leaf in ok)
+            reference_unused = any(
+                leaf.references_sent and not leaf.observations for leaf in ok)
+            if dropped:   # contract-only screening stands; the optional legal context was left out
+                flags.append("REFERENCE_CONTEXT_EXCEEDS_REASONING_BUDGET")
+            if observations:
+                flags.append("LEGAL_OBSERVATION_REQUIRES_HUMAN_REVIEW")
+            if reference_unused:
+                flags.append("REFERENCE_CONTEXT_UNUSED")
+            if len(leaves) > 1:
+                flags.append("LONG_CLAUSE_WINDOWED")
+            reasoning_request_count = screening.item_requests
+            failed = [leaf for leaf in leaves if leaf.status in ("error", "unit_too_long")]
+            if failed:
+                reasoning_error_code = failed[0].error_code
+            if ok:
+                reasoning_input_tokens = sum(leaf.input_tokens for leaf in ok)
+                outputs = [leaf.output_tokens for leaf in ok if leaf.output_tokens is not None]
+                reasoning_output_tokens = sum(outputs) if outputs else None
+                reasoning_status = (
+                    "gemini_partial_source_checked"
+                    if rejected_items or rejected_notes or reference_unused or dropped
+                    or len(ok) < len(leaves) else "gemini_source_checked"
+                )
+            elif screening.item_requests or failed:
+                reasoning_status = "deterministic_fallback"
+            if leaves and not reasons and not screening.covers_all_units():
+                reasons.append("provider_error")   # defensive: never complete without full coverage
+        keyword = keyword_picks(clause, prepared.grounded)
+        if len(keyword) < len(prepared.grounded):
+            flags.append("RISK_ANCHOR_OUTSIDE_SUPPORTED_SEGMENTS")
+        covered = {pick.issue_code for pick in ai_picks}
+        if not has_selectable_text(clause.source_text):
+            reasons.append("no_selectable_text")
+        screening_complete = not reasons
+        rendered = render_clause(
+            clause, [*ai_picks, *(pick for pick in keyword if pick.issue_code not in covered)],
+            report_clauses, screening_complete=screening_complete,
+        )
+        if any(trace.origin == "ai" for trace in rendered.traces):
+            flags.append("AI_RISK_SELECTION_UNVERIFIED")
+        flags.extend(sorted(rendered.flags))
+        risks = rendered.potential_risks
         item = MvpContractRiskItem(
             clause_id=clause.clause_id, source_text=clause.source_text,
             source_segments=clause.source_segments,
             source_identity_sha256=_source_identity(clause),
-            ai_issue_suggestions=generation.legal_issues,
-            source_matched_issue_suggestions=source_tags,
-            issue_explanation=explanation,
+            ai_issue_suggestions=prepared.generation.legal_issues,
+            source_matched_issue_suggestions=prepared.source_tags,
+            issue_explanation=rendered.issue_explanation,
             potential_risks=risks,
-            unclear_points=unclear_points,
-            legal_observations=legal_observations,
+            unclear_points=rendered.unclear_points,
+            legal_observations=observations,
             reasoning_status=reasoning_status,
             reasoning_error_code=reasoning_error_code,
             reasoning_input_tokens=reasoning_input_tokens,
             reasoning_output_tokens=reasoning_output_tokens,
             reasoning_request_count=reasoning_request_count,
-            legal_context_status=legal_context_status,
-            legal_context_explanation=legal_context_text,
-            attention_level="clarify_before_signing" if source_tags else "human_review_needed",
+            screening_status="complete" if screening_complete else "incomplete",
+            screening_incomplete_reasons=list(dict.fromkeys(reasons)),
+            screening_windows_total=windows_total,
+            screening_windows_completed=windows_completed,
+            legal_context_status=prepared.legal_context_status,
+            legal_context_explanation=prepared.legal_context_text,
+            attention_level="clarify_before_signing" if risks else "human_review_needed",
             attention_basis=(
                 "Có chủ đề đã được đối chiếu với cụm từ trong nguyên văn; mức lưu ý là ưu tiên hỏi rõ, "
                 "không phải mức độ vi phạm pháp luật."
-                if source_tags else
+                if risks else
                 "Không có issue suggestion nào được đối chiếu với cụm từ trong nguyên văn."
             ),
-            student_questions=questions,
-            query_attempts=attempts,
-            retrieved_candidate_count=retrieved_count,
-            legal_references=legal_references,
-            reference_contexts=reference_contexts,
-            retrieval_status="references_found" if unique_references or unique_checked else (
-                "blocked" if clause.query_generation_blockers or (
-                    generation.queries and not selected_queries and source_binding_incomplete
-                ) else
-                "candidates_not_validated" if retrieved_count else "insufficient_information"
-            ),
+            student_questions=rendered.student_questions,
+            query_attempts=prepared.attempts,
+            retrieved_candidate_count=prepared.retrieved_count,
+            legal_references=prepared.legal_references,
+            reference_contexts=prepared.reference_contexts,
+            retrieval_status=prepared.retrieval_status,
             review_flags=sorted(set(flags)),
         )
-        return item, len(generation.queries), reasoning_attempted
+        return item, ClauseTrace(clause.clause_id, rendered.traces, rendered.dropped)
 
     def _retrieve_query(self, clause: ContractClause, ocr_run_id: UUID,
                         original: LegalQuery, issue_tags: list[str]

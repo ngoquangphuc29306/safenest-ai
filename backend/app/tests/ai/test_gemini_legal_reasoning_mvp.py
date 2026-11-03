@@ -11,12 +11,13 @@ from app.integrations.ai.gemini_legal_reasoning import (
     GeminiLegalReasoner,
     GeminiReasoningCandidate,
     GeminiReasoningError,
-    GeminiReasoningResult,
     GeminiReasoningSettings,
+    RiskSelectionResult,
     reasoning_transport_schema,
 )
 from app.integrations.ai.runtime import GeminiRuntime
 from app.schemas.contract_legal_queries import ContractClause, LegalQuery, LegalQueryGeneration
+from app.schemas.contract_risk_selection import RiskSelectionCandidate
 from app.schemas.legal_chunker import SourceSpan
 from app.schemas.mvp_contract_review import MvpLegalReference, MvpPotentialRisk, MvpReferenceContext
 from app.services.legal_reasoning_mvp import reason_from_contract, validate_gemini_reasoning
@@ -55,6 +56,30 @@ def candidate(source_quote=None, *, legal_notes=None):
         questions=["Chủ trọ hoàn cọc trong bao lâu?"],
         legal_notes=legal_notes or [],
     )
+
+
+def synthetic_risk_case(source_text, issue_code, description, reason):
+    source = ContractClause(
+        clause_id="synthetic-risk", contract_id=uuid4(), source_text=source_text,
+        page_number=1, block_index=0, start_offset=0, end_offset=len(source_text),
+        clause_type="article", legal_issues=[], review_flags=[],
+        source_segments=[{
+            "page_number": 1, "block_index": 0, "start_offset": 0,
+            "end_offset": len(source_text), "source_text": source_text,
+            "source_sha256": "a" * 64,
+        }],
+    )
+    grounded = reason_from_contract(
+        source, [issue_code], {issue_code: (source_text,)},
+        {issue_code: ("Cần làm rõ điều khoản.", ("Điều khoản áp dụng thế nào?",))},
+    )[0]
+    proposal = GeminiReasoningCandidate(
+        status="uncertain", explanation="Điều khoản cần được hỏi rõ trước khi ký.",
+        risks=[{"issue_code": issue_code, "exact_quote": source_text,
+                "description": description, "reason": reason}],
+        questions=["Điều kiện áp dụng trong hợp đồng là gì?"], legal_notes=[],
+    )
+    return source, proposal, grounded
 
 
 def conditional_reference_case(*, observation: str, quote: str | None = None,
@@ -132,6 +157,9 @@ def test_compact_schema_and_one_request_per_operation_with_mocked_sdk():
     assert result.correlation_id
     assert raw_responses == [("legal_reasoning_generation", candidate().model_dump_json(), "STOP", 120, 150)]
     assert [kind for kind, _ in seen] == ["count", "generate"]
+    prompt = seen[0][1]["contents"]
+    assert "Distinguish a right shared by either party" in prompt
+    assert "do not state an unstated deduction or event as fact" in prompt
     config = seen[1][1]["config"]
     assert config.response_json_schema == reasoning_transport_schema()
     assert config.response_mime_type == "application/json"
@@ -246,7 +274,7 @@ def test_source_checked_note_is_labeled_and_bound_without_fabricated_law_id():
 def test_reference_note_can_paraphrase_without_repeating_exact_quote():
     observation = (
         "Tài liệu nêu bên cho thuê không được đơn phương chấm dứt hợp đồng và thu hồi nhà "
-        "trong thời hạn thuê, trừ ngoại lệ tại khoản 2."
+        "trong thời hạn thuê, trừ ngoại lệ tại khoản 2; chưa có nội dung khoản 2 ở đây."
     )
     source, proposal, grounded, reference = conditional_reference_case(observation=observation)
 
@@ -267,7 +295,7 @@ def test_reference_note_can_paraphrase_without_repeating_exact_quote():
 def test_source_backed_actor_paraphrase_is_allowed():
     observation = (
         "Tài liệu nêu chủ nhà không được đơn phương chấm dứt hợp đồng và thu hồi nhà "
-        "trong thời hạn thuê, trừ ngoại lệ tại khoản 2."
+        "trong thời hạn thuê, trừ ngoại lệ tại khoản 2; chưa có nội dung khoản 2 ở đây."
     )
     source, proposal, grounded, reference = conditional_reference_case(observation=observation)
     _, observations = validate_gemini_reasoning(source, proposal, grounded, [reference])
@@ -347,6 +375,148 @@ def test_quote_cannot_drop_an_exception_from_the_same_source_sentence():
     )
     with pytest.raises(ValueError, match="reasoning_reference_quote_omits_qualifier"):
         validate_gemini_reasoning(source, proposal, grounded, [reference])
+
+
+@pytest.mark.parametrize(("source_text", "issue_code", "valid_actor", "wrong_actor"), [
+    ("Bên nào vi phạm có thể chấm dứt hợp đồng.", "termination",
+     "Bên vi phạm có thể chấm dứt hợp đồng.", "Bên thuê có thể chấm dứt hợp đồng."),
+    ("Mỗi bên có thể yêu cầu bồi thường khi bị thiệt hại.", "compensation",
+     "Mỗi bên có thể yêu cầu bồi thường khi bị thiệt hại.",
+     "Chủ nhà có thể yêu cầu bồi thường khi bị thiệt hại."),
+    ("Bên thuê được chấm dứt hợp đồng nếu chủ nhà không sửa chữa.", "termination",
+     "Bên thuê được chấm dứt hợp đồng nếu chủ nhà không sửa chữa.",
+     "Chủ nhà được chấm dứt hợp đồng nếu bên thuê không sửa chữa."),
+    ("Bên cho thuê được vào phòng khi bên thuê đồng ý.", "privacy",
+     "Chủ nhà được vào phòng khi bên thuê đồng ý.",
+     "Bên thuê được vào phòng khi chủ nhà đồng ý."),
+])
+def test_actor_scope_uses_each_contract_source(source_text, issue_code, valid_actor, wrong_actor):
+    source, proposal, grounded = synthetic_risk_case(
+        source_text, issue_code, "Cần hỏi rõ quyền theo điều khoản.", valid_actor,
+    )
+    assert len(validate_gemini_reasoning(source, proposal, grounded, [])[0]) == 1
+    wrong = proposal.model_copy(update={"risks": [
+        proposal.risks[0].model_copy(update={"reason": wrong_actor}),
+    ]})
+    with pytest.raises(ValueError, match="reasoning_contract_actor_narrowed"):
+        validate_gemini_reasoning(source, wrong, grounded, [])
+
+
+def test_actor_mention_in_question_does_not_reject_neutral_risk():
+    source, proposal, grounded = synthetic_risk_case(
+        "Bên nào vi phạm có thể chấm dứt hợp đồng.", "termination",
+        "Cần hỏi rõ quyền chấm dứt của bên còn lại.",
+        "Bên thuê nên hỏi chủ nhà khi nào quyền chấm dứt được áp dụng.",
+    )
+    assert len(validate_gemini_reasoning(source, proposal, grounded, [])[0]) == 1
+
+
+@pytest.mark.parametrize("days", [7, 15, 30, 60, None])
+def test_notice_periods_do_not_require_fixture_wording(days):
+    period = f"ít nhất {days} ngày" if days else "theo thỏa thuận"
+    source, proposal, grounded = synthetic_risk_case(
+        f"Bên thuê được chấm dứt hợp đồng nếu báo trước {period}.", "termination",
+        "Cần làm rõ cách gửi thông báo chấm dứt.",
+        "Điều khoản nêu quyền của bên thuê khi báo trước.",
+    )
+    assert len(validate_gemini_reasoning(source, proposal, grounded, [])[0]) == 1
+    if days:
+        invented = proposal.model_copy(update={"risks": [
+            proposal.risks[0].model_copy(update={"reason": "Bên thuê phải báo trước 90 ngày."}),
+        ]})
+        with pytest.raises(ValueError, match="reasoning_unsupported_contract_claim"):
+            validate_gemini_reasoning(source, invented, grounded, [])
+
+
+@pytest.mark.parametrize(("source_text", "issue_code"), [
+    ("Tiền cọc được hoàn nếu phòng còn nguyên trạng.", "deposit"),
+    ("Bên thuê thanh toán tiền thuê vào đầu tháng.", "tenant_obligation"),
+    ("Bên thuê thanh toán tiền điện vào cuối tháng.", "electricity"),
+    ("Chủ nhà sửa chữa hư hỏng khi được báo.", "repair"),
+    ("Bên thuê trả tiền nước theo đồng hồ.", "water"),
+    ("Bên vi phạm bồi thường nếu gây tổn thất.", "compensation"),
+])
+def test_diverse_risks_keep_exact_grounding(source_text, issue_code):
+    source, proposal, grounded = synthetic_risk_case(
+        source_text, issue_code, "Cần làm rõ điều kiện và chi phí.",
+        "Điều khoản nêu nghĩa vụ có điều kiện cần hỏi rõ.",
+    )
+    accepted, _ = validate_gemini_reasoning(source, proposal, grounded, [])
+    assert accepted[0].source_spans[0].source_text == source_text
+    assert accepted[0].source_spans[0].source_sha256 == "a" * 64
+
+
+def test_unstated_deduction_as_fact_is_rejected_without_hard_coding_natural_wear():
+    source, proposal, grounded = synthetic_risk_case(
+        "Tiền cọc được hoàn nếu phòng còn nguyên trạng.", "deposit",
+        "Cần hỏi rõ khoản cọc khi trả phòng.",
+        "Tiền cọc đã bị khấu trừ vì dùng phòng.",
+    )
+    with pytest.raises(ValueError, match="reasoning_contract_inference_as_fact"):
+        validate_gemini_reasoning(source, proposal, grounded, [])
+    cautious = proposal.model_copy(update={"risks": [
+        proposal.risks[0].model_copy(update={
+            "reason": "Cần hỏi liệu tiền cọc có thể bị khấu trừ khi trả phòng.",
+        }),
+    ]})
+    assert len(validate_gemini_reasoning(source, cautious, grounded, [])[0]) == 1
+
+
+def test_multiple_conditions_and_unclear_relationship_remain_reviewable():
+    source, proposal, grounded = synthetic_risk_case(
+        "Bên thuê có thể chấm dứt nếu phòng hư hỏng và đã báo chủ nhà. "
+        "Hai bên thống nhất cách thông báo trước khi trả phòng.",
+        "termination", "Cần hỏi cách áp dụng thủ tục thông báo.",
+        "Điều khoản nêu quyền có điều kiện của bên thuê.",
+    )
+    assert len(validate_gemini_reasoning(source, proposal, grounded, [])[0]) == 1
+    generalized = proposal.model_copy(update={"risks": [
+        proposal.risks[0].model_copy(update={
+            "reason": "Bên thuê được chấm dứt trong mọi trường hợp.",
+        }),
+    ]})
+    with pytest.raises(ValueError, match="reasoning_contract_condition_generalized"):
+        validate_gemini_reasoning(source, generalized, grounded, [])
+
+
+def test_conflicting_clauses_are_reported_as_uncertain_without_invented_resolution():
+    source, proposal, grounded = synthetic_risk_case(
+        "Bên thuê được chấm dứt hợp đồng sau khi báo trước. "
+        "Bên thuê không được chấm dứt hợp đồng trước hạn.",
+        "termination", "Cần làm rõ hai câu về quyền chấm dứt.",
+        "Điều khoản có hai câu cần đối chiếu trước khi kết luận.",
+    )
+    accepted, _ = validate_gemini_reasoning(source, proposal, grounded, [])
+    assert proposal.status == "uncertain"
+    assert accepted[0].source_spans[0].source_text == source.source_text
+
+
+@pytest.mark.parametrize("target", ["khoản 3", "điều 5", "điểm a"])
+def test_missing_referenced_exception_is_checked_for_any_provision(target):
+    excerpt = f"Bên cho thuê không được chấm dứt hợp đồng, trừ trường hợp tại {target}."
+    source, proposal, grounded, reference = conditional_reference_case(
+        observation=f"Tài liệu nêu bên cho thuê không được chấm dứt hợp đồng, "
+                    f"trừ trường hợp tại {target}.",
+    )
+    reference = reference.model_copy(update={"excerpt": excerpt})
+    note = proposal.legal_notes[0].model_copy(update={"exact_quote": excerpt})
+    missing = proposal.model_copy(update={"legal_notes": [note]})
+    with pytest.raises(ValueError, match="reasoning_reference_exception_context_missing"):
+        validate_gemini_reasoning(source, missing, grounded, [reference])
+    disclosed = note.model_copy(update={
+        "observation": f"Tài liệu nêu bên cho thuê không được chấm dứt hợp đồng, "
+                       f"trừ trường hợp tại {target}; chưa có nội dung {target} ở đây.",
+    })
+    accepted = proposal.model_copy(update={"legal_notes": [disclosed]})
+    assert len(validate_gemini_reasoning(source, accepted, grounded, [reference])[1]) == 1
+    invented = disclosed.model_copy(update={
+        "observation": disclosed.observation + f" {target.capitalize()} gồm trường hợp đặc biệt.",
+    })
+    with pytest.raises(ValueError, match="reasoning_reference_exception_context_missing"):
+        validate_gemini_reasoning(
+            source, proposal.model_copy(update={"legal_notes": [invented]}),
+            grounded, [reference],
+        )
 
 
 def _saved_live_reasoning_case():
@@ -459,7 +629,7 @@ def test_saved_clause_accepts_only_a_cautious_synthetic_revision_for_review():
     assert observations[0].legal_status == references[1].legal_status
 
 
-def test_saved_clause_requires_notice_and_agreement_question():
+def test_saved_clause_does_not_require_fixture_specific_notice_question():
     source, proposal, grounded, references = _saved_live_reasoning_case()
     neutral_risks = [
         risk.model_copy(update={
@@ -470,10 +640,10 @@ def test_saved_clause_requires_notice_and_agreement_question():
         }) if risk.issue_code == "compensation" else risk
         for risk in proposal.risks
     ]
-    with pytest.raises(ValueError, match="reasoning_contract_related_condition_missing"):
-        validate_gemini_reasoning(
-            source, proposal.model_copy(update={"risks": neutral_risks}), grounded, references,
-        )
+    revised = proposal.model_copy(update={"risks": neutral_risks, "legal_notes": []})
+    risks_after, observations = validate_gemini_reasoning(source, revised, grounded, references)
+    assert len(risks_after) == 3
+    assert observations == []
 
 
 def test_saved_reference_requires_disclosing_missing_exception_content():
@@ -584,7 +754,7 @@ def test_report_falls_back_when_gemini_fails_and_keeps_contract_source():
             return []
 
     class FailingReasoner:
-        def generate(self, *_args):
+        def generate_selection(self, *_args, **_kwargs):
             raise GeminiReasoningError("provider_unavailable", request_count=1)
 
     report = MvpContractReviewService(Generator(), Retrieval(), reasoner=FailingReasoner()).review_clauses(
@@ -597,6 +767,47 @@ def test_report_falls_back_when_gemini_fails_and_keeps_contract_source():
     assert item.potential_risks[0].source_spans[0].source_sha256 == "a" * 64
     assert not item.legal_references and not item.legal_observations
     assert "LEGAL_REASONING_FALLBACK" in item.review_flags
+
+
+def test_report_drops_an_item_that_carries_a_claim_and_keeps_grounded_source():
+    source = clause()
+
+    class Generator:
+        def generate(self, item):
+            return LegalQueryGeneration(
+                clause_id=item.clause_id, status="ready", legal_issues=["deposit"],
+                queries=[LegalQuery(text="Tiền cọc hoàn trả khi nào?")],
+            )
+
+    class Retrieval:
+        def retrieve(self, _query):
+            return []
+
+        def expand(self, _candidates):
+            return []
+
+    class Reasoner:
+        def generate_selection(self, *_args, **_kwargs):
+            # The model can only name quotes, so a claim has to be smuggled in as a "quote".
+            claim = "Tiền cọc đã bị khấu trừ khỏi khoản hoàn trả."
+            return RiskSelectionResult(RiskSelectionCandidate.model_validate({
+                "items": [{"issue_code": "deposit", "risk_type": "deposit_terms",
+                           "focus_quote": claim, "related_quotes": []}],
+                "legal_notes": [],
+            }), 120, 150, 2)
+
+    report = MvpContractReviewService(Generator(), Retrieval(), reasoner=Reasoner()).review_clauses(
+        [source], contract_id=source.contract_id, ocr_run_id=uuid4(),
+    )
+    item = report.items[0]
+    # Items are checked one by one now: the claim is dropped, the keyword risk keeps the topic.
+    assert item.reasoning_status == "gemini_partial_source_checked"
+    assert item.reasoning_error_code is None and "AI_RISK_ITEM_REJECTED" in item.review_flags
+    assert item.legal_observations == []
+    assert item.potential_risks[0].source_spans[0].source_sha256 == "a" * 64
+    shown = " ".join([item.issue_explanation, *item.student_questions,
+                      *(f"{r.description} {r.reason}" for r in item.potential_risks)])
+    assert "đã bị khấu trừ" not in shown
 
 
 def test_report_uses_grounded_gemini_proposal_without_retrieval_result():
@@ -617,15 +828,21 @@ def test_report_uses_grounded_gemini_proposal_without_retrieval_result():
             return []
 
     class Reasoner:
-        def generate(self, *_args):
-            return GeminiReasoningResult(candidate(), 120, 150, 2)
+        def generate_selection(self, *_args, **_kwargs):
+            return RiskSelectionResult(RiskSelectionCandidate.model_validate({
+                "items": [{"issue_code": "deposit", "risk_type": "deposit_terms",
+                           "focus_quote": "hoàn trả", "related_quotes": []}],
+                "legal_notes": [],
+            }), 120, 150, 2)
 
     report = MvpContractReviewService(Generator(), Retrieval(), reasoner=Reasoner()).review_clauses(
         [source], contract_id=source.contract_id, ocr_run_id=uuid4(),
     )
     item = report.items[0]
     assert item.reasoning_status == "gemini_source_checked"
-    assert item.issue_explanation == candidate().explanation
+    # Report wording now comes from the catalog; the model only chose the quote and the type.
+    assert item.issue_explanation == "Điều khoản có 1 điểm nên kiểm tra trước khi ký: Tiền cọc."
+    assert item.potential_risks[0].source_spans[0].source_text == source.source_text
     assert item.retrieval_status == "insufficient_information"
     assert item.legal_observations == []
     assert item.reasoning_request_count == 2

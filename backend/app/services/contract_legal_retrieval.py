@@ -32,6 +32,17 @@ from app.services.semantic_legal_query_planning import _PRESUPPOSITION, _normali
 from app.services.semantic_legal_query_planning_lite import LITE_PLANNER_VERSION
 
 MAX_CLAUSES = 20
+
+
+class ContractClauseLimitExceeded(ValueError):
+    """More clauses than the MVP reviews. Raised, never truncated: a review that skipped clauses
+    must not be mistaken for a complete one. ``code`` is what a worker maps to a failed job."""
+
+    code = "contract_clause_limit_exceeded"
+    category = code
+
+    def __init__(self) -> None:
+        super().__init__("contract clause limit exceeded")
 MAX_QUERIES_TOTAL = 30
 MAX_EXPANDED_PER_QUERY = 5
 _ISSUES = (
@@ -266,7 +277,7 @@ def extract_contract_clauses(extraction: ContractExtractionResult) -> list[Contr
                     source_segments=[segment],
                 ))
                 if len(clauses) + len(block_clauses) > MAX_CLAUSES:
-                    raise ValueError("contract clause limit exceeded")
+                    raise ContractClauseLimitExceeded
             for index, item in enumerate(block_clauses):
                 heading = _ARTICLE_HEADING.match(item.source_text)
                 boundary_end = item.start_offset + heading.end() if heading else item.start_offset
