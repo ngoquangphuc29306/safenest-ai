@@ -1,0 +1,19 @@
+- main "Giới thiệu SafeNest" [ref=f1e11]:
+  - generic:
+    - img "SafeNest" [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - generic [ref=f1e14]: afe
+        - generic [ref=f1e15]: est
+    - button "Bỏ qua" [ref=f1e16] [cursor=pointer]
+  - region "Giới thiệu 1 trên 3" [ref=f1e27]:
+    - heading "Tìm trọ an toàn, không lo lừa đảo" [level=1] [ref=f1e28]: Tìm trọ an toàn, khônglo lừa đảo
+    - paragraph [ref=f1e19]: 100% phòng trọ được xác minh thực tế vàkiểm tra pháp lý trước khi đăng tải
+  - navigation "Các trang giới thiệu" [ref=f1e20]:
+    - button "Trang 1" [active] [ref=f1e21] [cursor=pointer]
+    - button "Trang 2" [ref=f1e22] [cursor=pointer]
+    - button "Trang 3" [ref=f1e23] [cursor=pointer]
+  - button "Tiếp theo" [ref=f1e29] [cursor=pointer]
+  - paragraph [ref=f1e25]:
+    - text: Bạn đã có tài khoản?
+    - button "Đăng nhập" [ref=f1e26] [cursor=pointer]
+  - status
