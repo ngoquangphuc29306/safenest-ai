@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import logging
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from uuid import UUID
+
+import httpx
 
 from app.integrations.ai.gemini_embedding import GeminiEmbeddingError, GeminiEmbeddingProvider
 from app.integrations.ai.gemini_legal_queries import (
@@ -75,7 +79,13 @@ from app.services.legal_retrieval import (
 from app.services.screening_budget import ScreeningBudget, ScreeningLimits
 from app.services.semantic_legal_query_planning import _PRESUPPOSITION, _normalized
 
+logger = logging.getLogger(__name__)
+
 MAX_RETRIEVAL_REWRITES_PER_QUERY = 1
+MAX_CONSECUTIVE_SERVICE_FAILURES = 2
+# Expected retrieval failures only. A programming error (AttributeError, ...) must still surface.
+_SERVICE_ERRORS = (GeminiEmbeddingError, LegalVectorStoreError, httpx.HTTPError)
+_DATA_ERRORS = (ValueError, KeyError, TypeError)     # includes pydantic.ValidationError
 MIN_GRADE_TERMS = 2
 MIN_GRADE_COVERAGE = 0.20
 _TOKEN = re.compile(r"[\wÀ-ỹ]+", re.IGNORECASE)
@@ -337,6 +347,24 @@ def _rank_reasoning_references(
 
 
 @dataclass
+class RetrievalHealth:
+    """Service failures in a row within one contract. A completed query (even an empty one)
+    resets it; a data error neither counts nor resets. At the limit, retrieval stops."""
+
+    consecutive_failures: int = 0
+
+    @property
+    def open(self) -> bool:
+        return self.consecutive_failures >= MAX_CONSECUTIVE_SERVICE_FAILURES
+
+    def record(self, failure: str | None) -> None:
+        if failure == "service":
+            self.consecutive_failures += 1
+        elif failure is None:
+            self.consecutive_failures = 0
+
+
+@dataclass
 class PreparedClause:
     """Everything pass one (query generation, keyword grounding, retrieval) learned about a clause."""
 
@@ -459,8 +487,10 @@ class MvpContractReviewService:
             raise ValueError("duplicate clause identity in MVP review")
         prepared: list[PreparedClause] = []
         remaining_queries = MAX_QUERIES_TOTAL
+        health = RetrievalHealth()
         for order, clause in enumerate(clauses):
-            item = self._prepare_clause(clause, ocr_run_id, max_queries=remaining_queries, order=order)
+            item = self._prepare_clause(clause, ocr_run_id, max_queries=remaining_queries, order=order,
+                                        health=health)
             prepared.append(item)
             remaining_queries = max(0, remaining_queries - item.query_count)
         budget = ScreeningBudget(self.screening_limits,
@@ -534,7 +564,7 @@ class MvpContractReviewService:
         )
 
     def _prepare_clause(self, clause: ContractClause, ocr_run_id: UUID, *, max_queries: int,
-                        order: int) -> PreparedClause:
+                        order: int, health: RetrievalHealth) -> PreparedClause:
         if clause.query_generation_blockers:
             generation = LegalQueryGeneration(
                 clause_id=clause.clause_id, status="uncertain",
@@ -622,9 +652,20 @@ class MvpContractReviewService:
                     outcome="budget_blocked",
                 ))
         for original, bound_codes in selected_queries:
-            query_attempts, accepted, checked, retrieval_failed = self._retrieve_query(
+            if health.open:      # the service failed twice in a row: stop calling it for this contract
+                attempts.append(MvpRetrievalAttempt(
+                    query_text=original.text,
+                    lineage=_lineage(clause, ocr_run_id, original.text, bound_issue_codes=bound_codes),
+                    relevance_grade="insufficient", retrieved_candidate_count=0,
+                    expanded_candidate_count=0, validated_evidence_count=0,
+                    outcome="budget_blocked",
+                ))
+                flags.append("RETRIEVAL_CIRCUIT_OPEN")
+                continue
+            query_attempts, accepted, checked, failure = self._retrieve_query(
                 clause, ocr_run_id, original, bound_codes,
             )
+            health.record(failure)
             attempts.extend(query_attempts)
             references.extend(_references(accepted))
             checked_query = next(
@@ -641,8 +682,10 @@ class MvpContractReviewService:
                 reasoning_reference_candidates.extend(
                     (checked_query, reference) for reference in _references(accepted)
                 )
-            if retrieval_failed:
+            if failure == "service":
                 flags.append("RETRIEVAL_SERVICE_UNAVAILABLE")
+            elif failure == "data":
+                flags.append("RETRIEVAL_DATA_INVALID")
 
         unique_references = {(item.document_id, item.source_sha256, item.scope_id,
                               item.source_span.block_index, item.source_span.start,
@@ -817,7 +860,8 @@ class MvpContractReviewService:
     def _retrieve_query(self, clause: ContractClause, ocr_run_id: UUID,
                         original: LegalQuery, issue_tags: list[str]
                         ) -> tuple[list[MvpRetrievalAttempt], list[ValidatedEvidence],
-                                   list[SourceCheckedReferenceContext], bool]:
+                                   list[SourceCheckedReferenceContext], str | None]:
+        """Last element: ``None`` when the query ran to the end, else ``"service"`` or ``"data"``."""
         root = _lineage(clause, ocr_run_id, original.text, bound_issue_codes=issue_tags)
         current = original
         parent = None
@@ -833,13 +877,17 @@ class MvpContractReviewService:
                 candidates = self.retrieval.retrieve(current.text)
                 selected = candidates[:MAX_EXPANDED_PER_QUERY]
                 contexts = self.retrieval.expand(selected)
-            except (GeminiEmbeddingError, LegalVectorStoreError):
+            except (*_SERVICE_ERRORS, *_DATA_ERRORS) as exc:
+                failure = "service" if isinstance(exc, _SERVICE_ERRORS) else "data"
+                # Category and exception type only: the message may carry row or query content.
+                logger.warning("retrieval_error %s", json.dumps(
+                    {"category": failure, "exception_type": type(exc).__name__}, separators=(",", ":")))
                 records.append(MvpRetrievalAttempt(
                     query_text=current.text, lineage=lineage, relevance_grade="insufficient",
                     retrieved_candidate_count=0, expanded_candidate_count=0,
                     validated_evidence_count=0, outcome="abstain",
                 ))
-                return records, [], [], True
+                return records, [], [], failure
             evidence = [item for context in contexts
                         if (item := validate_expanded_evidence(context)) is not None]
             checked = [item for context in contexts
@@ -879,7 +927,7 @@ class MvpContractReviewService:
             if retry_query is None:
                 break
             parent, current = lineage.query_id, retry_query
-        return records, accepted, accepted_checked, False
+        return records, accepted, accepted_checked, None
 
 
 def build_mvp_contract_review_service(namespace: VectorNamespace, *,

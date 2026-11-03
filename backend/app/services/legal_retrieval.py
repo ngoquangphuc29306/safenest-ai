@@ -155,6 +155,7 @@ def validate_expanded_evidence(expanded: ContextExpandedCandidate) -> ValidatedE
         or (decision.chunk_id, decision.document_id, decision.source_sha256, decision.scope_id)
         != (candidate.chunk_id, candidate.document_id, candidate.source_sha256, candidate.scope_id)
         or decision.context_sha256 != expanded.context_sha256
+        or any(not fragment.text.strip() for fragment in fragments)
         or any((fragment.document_id, fragment.source_sha256)
                != (candidate.document_id, candidate.source_sha256) for fragment in fragments)
         or payload_hash([
