@@ -15,6 +15,7 @@ import httpx
 
 from app.core.config import GeminiOcrSettings
 from app.integrations.ai.provenance import ComponentMetadata, operation
+from app.integrations.ai.runtime import GeminiRuntime, RequestFailure, get_gemini_runtime
 from app.schemas.extractions import GeminiPageCandidate, ProviderUsage
 
 logger = logging.getLogger(__name__)
@@ -66,7 +67,9 @@ def _usage_from_response(response: object) -> ProviderUsage | None:
 
 
 def _classify_provider_error(exc: Exception) -> OcrProviderError:
-    if isinstance(exc, (TimeoutError, httpx.TimeoutException, httpx.TransportError, ConnectionError)):
+    if isinstance(exc, (TimeoutError, httpx.TimeoutException)):
+        return OcrProviderError("provider_timeout", retryable=True)
+    if isinstance(exc, (httpx.TransportError, ConnectionError)):
         return OcrProviderError("provider_unavailable", retryable=True)
     response = getattr(exc, "response", None)
     status_code = (
@@ -89,7 +92,49 @@ def _classify_provider_error(exc: Exception) -> OcrProviderError:
             retryable=True,
             retry_after_seconds=retry_after,
         )
+    if status_code == 400:
+        if getattr(exc, "message", None) == "API key not valid. Please pass a valid API key.":
+            return OcrProviderError("provider_api_key_invalid", retryable=False)
+        return OcrProviderError("provider_request_invalid", retryable=False)
     return OcrProviderError("provider_invalid_response", retryable=False)
+
+
+def _runtime_failure(exc: Exception) -> RequestFailure:
+    error = _classify_provider_error(exc)
+    return RequestFailure(error.category, error.retryable, error.retry_after_seconds)
+
+
+def _response_input_tokens(response: object) -> int | None:
+    usage = getattr(response, "usage_metadata", None)
+    value = getattr(usage, "prompt_token_count", None) if usage is not None else None
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def _response_output_tokens(response: object) -> int | None:
+    usage = getattr(response, "usage_metadata", None)
+    value = getattr(usage, "candidates_token_count", None) if usage is not None else None
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def _ocr_request_schema() -> dict[str, object]:
+    """Send only Gemini-supported structure; validate all constraints in the response DTO."""
+    source = GeminiPageCandidate.model_json_schema()
+    definitions = source.get("$defs", {})
+
+    def structural(node: dict[str, object]) -> dict[str, object]:
+        reference = node.get("$ref")
+        if isinstance(reference, str):
+            return structural(definitions[reference.rsplit("/", 1)[-1]])
+        result = {key: node[key] for key in ("type", "required", "enum") if key in node}
+        if isinstance(node.get("properties"), dict):
+            result["properties"] = {
+                name: structural(value) for name, value in node["properties"].items()
+            }
+        if isinstance(node.get("items"), dict):
+            result["items"] = structural(node["items"])
+        return result
+
+    return structural(source)
 
 
 class GeminiVisionOcrProvider:
@@ -99,13 +144,17 @@ class GeminiVisionOcrProvider:
         self,
         settings: GeminiOcrSettings,
         *,
-        sleep: Callable[[float], None] = time.sleep,
-        random_value: Callable[[], float] = random.random,
+        sleep: Callable[[float], None] | None = None,
+        random_value: Callable[[], float] | None = None,
+        runtime: GeminiRuntime | None = None,
     ) -> None:
         settings.require_configured()
         self.settings = settings
-        self._sleep = sleep
-        self._random_value = random_value
+        self.runtime = runtime or (
+            GeminiRuntime(sleep=sleep or time.sleep, random_value=random_value or random.random)
+            if sleep is not None or random_value is not None
+            else get_gemini_runtime()
+        )
         self._client: object | None = None
 
     def _get_client(self) -> object:
@@ -123,41 +172,49 @@ class GeminiVisionOcrProvider:
 
     def extract_page(self, path: Path, mime_type: str) -> OcrPageResponse:
         operation_id = uuid4()
-        for attempt in range(1, self.settings.max_attempts + 1):
-            try:
-                with operation(ComponentMetadata(
-                    stage="ocr", provider="gemini", requested_model=self.settings.model,
-                    prompt_version=PROMPT_VERSION, pipeline_version="gemini-ocr-transport-v1",
-                ), operation_id=operation_id, provider_attempt=attempt, shared=True) as receipt:
-                    response = self._generate(path, mime_type)
-                    receipt.reported_model = getattr(response, "model_version", None)
-                text = getattr(response, "text", None)
-                if not isinstance(text, str) or not text.strip():
-                    raise OcrProviderError("provider_invalid_response", retryable=False)
-                return OcrPageResponse(
-                    GeminiPageCandidate.model_validate(json.loads(text)),
-                    _usage_from_response(response),
-                    attempt,
-                )
-            except OcrProviderError as exc:
-                error = exc
-            except (json.JSONDecodeError, ValueError) as exc:
-                logger.warning("gemini_ocr_response_invalid error=%s", type(exc).__name__)
-                error = OcrProviderError("provider_invalid_response", retryable=False)
-            except Exception as exc:
-                error = _classify_provider_error(exc)
-                logger.warning("gemini_ocr_request_failed category=%s", error.category)
-            if not error.retryable or attempt == self.settings.max_attempts:
-                raise error
-            if error.retry_after_seconds is not None:
-                self._sleep(error.retry_after_seconds)
-            else:
-                delay = min(
-                    self.settings.max_backoff_seconds,
-                    self.settings.initial_backoff_seconds * (2 ** (attempt - 1)),
-                )
-                self._sleep(delay * (0.5 + self._random_value()))
-        raise AssertionError("unreachable")
+        attempts = 0
+
+        def record_attempt(attempt: int) -> None:
+            nonlocal attempts
+            attempts = attempt
+
+        def generate_candidate() -> tuple[object, GeminiPageCandidate]:
+            # Backend provenance: one start/finish event per provider attempt, ACKed before any provider I/O.
+            # Retry, backoff, budget and error classification stay in GeminiRuntime (no second retry loop).
+            with operation(ComponentMetadata(
+                stage="ocr", provider="gemini", requested_model=self.settings.model,
+                prompt_version=PROMPT_VERSION, pipeline_version="gemini-ocr-transport-v1",
+            ), operation_id=operation_id, provider_attempt=attempts or 1, shared=True) as receipt:
+                response = self._generate(path, mime_type)
+                receipt.reported_model = getattr(response, "model_version", None)
+            text = getattr(response, "text", None)
+            if not isinstance(text, str) or not text.strip():
+                raise OcrProviderError("provider_invalid_response", retryable=False)
+            return response, GeminiPageCandidate.model_validate(json.loads(text))
+
+        try:
+            response, candidate = self.runtime.request(
+                generate_candidate,
+                model=self.settings.model,
+                operation="ocr",
+                max_attempts=self.settings.max_attempts,
+                initial_backoff_seconds=self.settings.initial_backoff_seconds,
+                max_backoff_seconds=self.settings.max_backoff_seconds,
+                classify_error=_runtime_failure,
+                token_reservation=self.settings.runtime_token_reservation,
+                token_status="CONFIGURED_RESERVATION_ESTIMATE",
+                attempt_observer=record_attempt,
+                response_tokens=lambda result: _response_input_tokens(result[0]),
+                response_output_tokens=lambda result: _response_output_tokens(result[0]),
+            )
+            return OcrPageResponse(candidate, _usage_from_response(response), attempts or 1)
+        except (json.JSONDecodeError, ValueError) as exc:
+            logger.warning("gemini_ocr_response_invalid error=%s", type(exc).__name__)
+            raise OcrProviderError("provider_invalid_response", retryable=False) from None
+        except OcrProviderError:
+            raise
+        except Exception as exc:
+            raise _classify_provider_error(exc) from None
 
     def _generate(self, path: Path, mime_type: str) -> object:
         """Kept separate so retry behavior is testable without a provider credential or SDK call."""
@@ -168,7 +225,7 @@ class GeminiVisionOcrProvider:
             contents=[OCR_PROMPT, types.Part.from_bytes(data=path.read_bytes(), mime_type=mime_type)],
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
-                response_json_schema=GeminiPageCandidate.model_json_schema(),
+                response_json_schema=_ocr_request_schema(),
                 max_output_tokens=self.settings.max_output_tokens,
                 temperature=0,
             ),

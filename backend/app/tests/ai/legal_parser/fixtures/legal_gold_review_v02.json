@@ -1,0 +1,1674 @@
+{
+  "dataset_version": "legal-parser-gold-v0.2",
+  "review_status": "APPROVED",
+  "labels_are_parser_independent_drafts": true,
+  "approved_fixture_count": 37,
+  "source_document_count": 20,
+  "synthetic_negative_cases": [
+    {
+      "case_id": "missing-source-block",
+      "scenario": "node references absent source block",
+      "expected_disposition": "STRUCTURAL_NEEDS_REVIEW",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "overlapping-source-ownership",
+      "scenario": "two sibling nodes claim overlapping source spans",
+      "expected_disposition": "STRUCTURAL_NEEDS_REVIEW",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "parent-cycle",
+      "scenario": "parent graph contains a cycle",
+      "expected_disposition": "REJECTED",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "missing-parent",
+      "scenario": "Point has no evidenced parent",
+      "expected_disposition": "STRUCTURAL_NEEDS_REVIEW",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "orphan-point",
+      "scenario": "Point marker appears without an unambiguous Clause",
+      "expected_disposition": "STRUCTURAL_NEEDS_REVIEW",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "quote-leakage",
+      "scenario": "text after a closed quote inherits quoted-provision role",
+      "expected_disposition": "STRUCTURAL_NEEDS_REVIEW",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "nested-quote-boundaries",
+      "scenario": "nested quote opens and closes within an amendment quotation",
+      "expected_disposition": "source quote hierarchy review required",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "ambiguous-amendment-target",
+      "scenario": "multiple target candidates conflict",
+      "expected_disposition": "UNRESOLVED",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "conflicting-amendment-target-evidence",
+      "scenario": "source ancestor and metadata identify incompatible target documents",
+      "expected_disposition": "UNRESOLVED",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "duplicate-article-across-scopes",
+      "scenario": "same Article number occurs in independent scopes",
+      "expected_disposition": "scope-specific identity required",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "appendix-nested-items",
+      "scenario": "numbered and nested list items under Appendix headings",
+      "expected_disposition": "source hierarchy review required",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    },
+    {
+      "case_id": "malformed-source-span",
+      "scenario": "span offsets do not match source bytes/text",
+      "expected_disposition": "REJECTED",
+      "gold_eligible": false,
+      "review_status": "DRAFT_SYNTHETIC"
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "housing-article-1",
+      "source_path": "source/02_Luat_Nha_O_2023.md",
+      "source_sha256": "4e120764c141645f7b040de225396ba23bf7768769ee2820c1e3d443cdde3cfb",
+      "source_line": 29,
+      "source_span": [
+        57,
+        87
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "NHỮNG QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### NHỮNG QUY ĐỊNH CHUNG",
+      "context_after": "\r\n1. Luật này quy định về sở hữu, phát triển, quản lý vận hành, sử dụng nhà ở, giao dịch về nhà ở và quản lý nhà nước về nhà ở tại Việt Nam, trừ trường hợp quy định tại khoản 2 Điều này.",
+      "observed_ancestor_chain": [
+        "# Luật Nhà ở",
+        "## Chương I",
+        "### NHỮNG QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:57:87"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L29 starts with the explicit `### Điều 1` marker. The preceding source includes Chapter I and the `NHỮNG QUY ĐỊNH CHUNG` heading; the reviewer confirms the latter as the direct parent."
+    },
+    {
+      "fixture_id": "housing-clause-1-article-1",
+      "source_path": "source/02_Luat_Nha_O_2023.md",
+      "source_sha256": "4e120764c141645f7b040de225396ba23bf7768769ee2820c1e3d443cdde3cfb",
+      "source_line": 31,
+      "source_span": [
+        91,
+        275
+      ],
+      "source_excerpt": "1. Luật này quy định về sở hữu, phát triển, quản lý vận hành, sử dụng nhà ở, giao dịch về nhà ở và quản lý nhà nước về nhà ở tại Việt Nam, trừ trường hợp quy định tại khoản 2 Điều này.",
+      "expected_structure": "clause",
+      "expected_parent": {
+        "label_or_text": "Điều 1"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### Điều 1. Phạm vi điều chỉnh",
+      "context_after": "\r\n2. Giao dịch mua bán, cho thuê mua, cho thuê nhà ở thương mại của doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã có chức năng kinh doanh bất động sản, giao dịch chuyển nhượng hợp đồng mua bán nhà ở được thực hiện theo quy định của pháp luật về kinh doanh bất động sản.",
+      "observed_ancestor_chain": [
+        "# Luật Nhà ở",
+        "## Chương I",
+        "### Điều 1. Phạm vi điều chỉnh"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:91:275"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L31 begins `1.` immediately under Article 1, so the expected structure is Clause under that Article in the main scope."
+    },
+    {
+      "fixture_id": "housing-clause-2-article-1",
+      "source_path": "source/02_Luat_Nha_O_2023.md",
+      "source_sha256": "4e120764c141645f7b040de225396ba23bf7768769ee2820c1e3d443cdde3cfb",
+      "source_line": 33,
+      "source_span": [
+        279,
+        547
+      ],
+      "source_excerpt": "2. Giao dịch mua bán, cho thuê mua, cho thuê nhà ở thương mại của doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã có chức năng kinh doanh bất động sản, giao dịch chuyển nhượng hợp đồng mua bán nhà ở được thực hiện theo quy định của pháp luật về kinh doanh bất động sản.",
+      "expected_structure": "clause",
+      "expected_parent": {
+        "label_or_text": "Điều 1"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n1. Luật này quy định về sở hữu, phát triển, quản lý vận hành, sử dụng nhà ở, giao dịch về nhà ở và quản lý nhà nước về nhà ở tại Việt Nam, trừ trường hợp quy định tại khoản 2 Điều này.",
+      "context_after": "\r\n### Điều 2. Giải thích từ ngữ\r\nTrong Luật này, các từ ngữ dưới đây được hiểu như sau:",
+      "observed_ancestor_chain": [
+        "# Luật Nhà ở",
+        "## Chương I",
+        "### Điều 1. Phạm vi điều chỉnh"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:279:547"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L33 begins `2.` under the same Article 1; the preceding numbered clause is a sibling, not the parent."
+    },
+    {
+      "fixture_id": "bds-chapter-title",
+      "source_path": "source/04_Luat_Kinh_Doanh_BDS_2023.md",
+      "source_sha256": "a87f596fecd6b202dddbf8e4fbb4f55bdf60684f251b86d94223c2127755cf82",
+      "source_line": 522,
+      "source_span": [
+        65533,
+        65617
+      ],
+      "source_excerpt": "### KINH DOANH QUYỀN SỬ DỤNG ĐẤT ĐÃ CÓ HẠ TẦNG KỸ THUẬT TRONG DỰ ÁN BẤT ĐỘNG SẢN Mục",
+      "expected_structure": "heading_context",
+      "expected_parent": {
+        "label_or_text": "Chương IV"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n## Chương IV",
+      "context_after": "\r\n1. QUY ĐỊNH CHUNG",
+      "observed_ancestor_chain": [
+        "# Luật Kinh doanh bất động sản",
+        "## Chương IV"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:65533:65617"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L522 is a Markdown heading under Chapter IV and ends with an unnumbered `Mục`; it is heading context, not a numbered Section inferred from that suffix."
+    },
+    {
+      "fixture_id": "civil-article-1-independent-scope",
+      "source_path": "source/01_BLDS_2015.md",
+      "source_sha256": "e2c7cef65700a1cc9b73b30764b9c9f341d2c4d51ab3dda65289f72e63ec999e",
+      "source_line": 26,
+      "source_span": [
+        65,
+        95
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "NHỮNG QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### NHỮNG QUY ĐỊNH CHUNG",
+      "context_after": "\r\nBộ luật này quy định địa vị pháp lý, chuẩn mực pháp lý về cách ứng xử của cá nhân, pháp nhân; quyền, nghĩa vụ về nhân thân và tài sản của cá nhân, pháp nhân trong các quan hệ được hình thành trên cơ sở bình đẳng, tự do ý chí, độc lập về tài sản và tự chịu trách nhiệm (sau đây gọi chung là quan hệ dân sự).",
+      "observed_ancestor_chain": [
+        "# Bộ luật dân sự",
+        "## Chương I",
+        "### NHỮNG QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:65:95"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L26 has the explicit Article marker after the source heading `NHỮNG QUY ĐỊNH CHUNG`; it is an Article 1 in a separate document scope."
+    },
+    {
+      "fixture_id": "civil-article-27",
+      "source_path": "source/01_BLDS_2015.md",
+      "source_sha256": "e2c7cef65700a1cc9b73b30764b9c9f341d2c4d51ab3dda65289f72e63ec999e",
+      "source_line": 256,
+      "source_span": [
+        14881,
+        14911
+      ],
+      "source_excerpt": "### Điều 27. Quyền thay đổi họ",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "Mục 2. QUYỀN NHÂN THÂN"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n5. Việc sử dụng bí danh, bút danh không được gây thiệt hại đến quyền, lợi ích hợp pháp của người khác.",
+      "context_after": "\r\n1. Cá nhân có quyền yêu cầu cơ quan nhà nước có thẩm quyền công nhận việc thay đổi họ trong trường hợp sau đây:",
+      "observed_ancestor_chain": [
+        "# Bộ luật dân sự",
+        "## Chương III",
+        "### Điều 26. Quyền có họ, tên"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:14881:14911"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L256 explicitly starts Article 27. The source places it among Articles in Mục 2; Article 26 immediately before it is a sibling."
+    },
+    {
+      "fixture_id": "civil-article-27-clause-1",
+      "source_path": "source/01_BLDS_2015.md",
+      "source_sha256": "e2c7cef65700a1cc9b73b30764b9c9f341d2c4d51ab3dda65289f72e63ec999e",
+      "source_line": 258,
+      "source_span": [
+        14915,
+        15026
+      ],
+      "source_excerpt": "1. Cá nhân có quyền yêu cầu cơ quan nhà nước có thẩm quyền công nhận việc thay đổi họ trong trường hợp sau đây:",
+      "expected_structure": "clause",
+      "expected_parent": {
+        "label_or_text": "Điều 27"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### Điều 27. Quyền thay đổi họ",
+      "context_after": "\r\na) Thay đổi họ cho con đẻ từ họ của cha đẻ sang họ của mẹ đẻ hoặc ngược lại;",
+      "observed_ancestor_chain": [
+        "# Bộ luật dân sự",
+        "## Chương III",
+        "### Điều 27. Quyền thay đổi họ"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:14915:15026"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L258 begins `1.` directly under Article 27 and ends with a lead-in for enumerated cases."
+    },
+    {
+      "fixture_id": "civil-article-27-point-a",
+      "source_path": "source/01_BLDS_2015.md",
+      "source_sha256": "e2c7cef65700a1cc9b73b30764b9c9f341d2c4d51ab3dda65289f72e63ec999e",
+      "source_line": 260,
+      "source_span": [
+        15030,
+        15106
+      ],
+      "source_excerpt": "a) Thay đổi họ cho con đẻ từ họ của cha đẻ sang họ của mẹ đẻ hoặc ngược lại;",
+      "expected_structure": "point",
+      "expected_parent": {
+        "label_or_text": "Khoản 1"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n1. Cá nhân có quyền yêu cầu cơ quan nhà nước có thẩm quyền công nhận việc thay đổi họ trong trường hợp sau đây:",
+      "context_after": "\r\nb) Thay đổi họ cho con nuôi từ họ của cha đẻ hoặc mẹ đẻ sang họ của cha nuôi hoặc họ của mẹ nuôi theo yêu cầu của cha nuôi, mẹ nuôi;",
+      "observed_ancestor_chain": [
+        "# Bộ luật dân sự",
+        "## Chương III",
+        "### Điều 27. Quyền thay đổi họ"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:15030:15106"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L260 begins `a)` and follows Clause 1's “trong trường hợp sau đây” lead-in; its expected parent is Clause 1."
+    },
+    {
+      "fixture_id": "residence-article-1",
+      "source_path": "source/05_Luat_Cu_Tru_2020.md",
+      "source_sha256": "689219b1145ae7d3d3ed3b2362bc8e89962a82ceae33d8de28985c941a32b17f",
+      "source_line": 26,
+      "source_span": [
+        61,
+        91
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "NHỮNG QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### NHỮNG QUY ĐỊNH CHUNG",
+      "context_after": "\r\nLuật này quy định về việc thực hiện quyền tự do cư trú của công dân Việt Nam trên lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam; việc đăng ký, quản lý cư trú; quyền, nghĩa vụ, trách nhiệm của công dân, cơ quan, tổ chức về đăng ký, quản lý cư trú.",
+      "observed_ancestor_chain": [
+        "# Luật Cư trú",
+        "## Chương I",
+        "### NHỮNG QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:61:91"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L26 has the explicit Article marker. The `NHỮNG QUY ĐỊNH CHUNG` Markdown heading between Chapter I and this Article is the confirmed direct parent."
+    },
+    {
+      "fixture_id": "electricity-article-1",
+      "source_path": "source/06_Luat_Dien_Luc_2024.md",
+      "source_sha256": "74b8b95b07d1b085db2143a7b2a5523c11c3b2c36b1e518a5e363c62d84538c7",
+      "source_line": 26,
+      "source_span": [
+        63,
+        93
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "NHỮNG QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### NHỮNG QUY ĐỊNH CHUNG",
+      "context_after": "\r\nLuật này quy định về quy hoạch phát triển điện lực, đầu tư xây dựng dự án điện lực; phát triển điện năng lượng tái tạo, điện năng lượng mới; giấy phép hoạt động điện lực; thị trường điện cạnh tranh, hoạt động mua bán điện; điều độ, vận hành hệ thống điện quốc gia; bảo vệ công trình điện lực và an toàn trong lĩnh vực điện lực; trách nhiệm, quyền, nghĩa vụ của cơ quan, tổ chức, cá nhân trong hoạt động điện lực và sử dụng điện; quản lý nhà nước về điện lực.",
+      "observed_ancestor_chain": [
+        "# Luật Điện lực",
+        "## Chương I",
+        "### NHỮNG QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:63:93"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L26 has the explicit Article marker. The `NHỮNG QUY ĐỊNH CHUNG` Markdown heading between Chapter I and this Article is the confirmed direct parent."
+    },
+    {
+      "fixture_id": "fire-safety-article-1",
+      "source_path": "source/07_Luat_PCCC_CNCH_2024.md",
+      "source_sha256": "97e27a748a1aeb578a4fbfb5cd2c1690fc0a74c977fef6cf83702dd0fd7bb4e6",
+      "source_line": 25,
+      "source_span": [
+        78,
+        108
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "Chương I"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\nQUY ĐỊNH CHUNG",
+      "context_after": "\nLuật này quy định về phòng cháy, chữa cháy, cứu nạn, cứu hộ; lực lượng, phương tiện, bảo đảm điều kiện hoạt động và quyền, nghĩa vụ, trách nhiệm của cơ quan, tổ chức, hộ gia đình, cá nhân có liên quan trong hoạt động phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+      "observed_ancestor_chain": [
+        "# Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương I"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:78:108"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L25 has an explicit Article marker. The preceding “QUY ĐỊNH CHUNG” is plain text rather than a Markdown heading, so Chapter I is the nearest structural heading."
+    },
+    {
+      "fixture_id": "consumer-rights-article-1",
+      "source_path": "source/08_Luat_Bao_Ve_Quyen_Loi_Nguoi_Tieu_Dung_2023.md",
+      "source_sha256": "eba1642ad3721c6ed4aa29970626eec4be3891ccafdb9bfbe0e1c7df31def9d5",
+      "source_line": 27,
+      "source_span": [
+        89,
+        119
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "NHỮNG QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### NHỮNG QUY ĐỊNH CHUNG",
+      "context_after": "\r\nLuật này quy định về nguyên tắc, chính sách bảo vệ quyền lợi người tiêu dùng; quyền và nghĩa vụ của người tiêu dùng; trách nhiệm của tổ chức, cá nhân kinh doanh đối với người tiêu dùng; hoạt động bảo vệ quyền lợi người tiêu dùng của cơ quan, tổ chức; giải quyết tranh chấp giữa người tiêu dùng và tổ chức, cá nhân kinh doanh; quản lý nhà nước về bảo vệ quyền lợi người tiêu dùng.",
+      "observed_ancestor_chain": [
+        "# Luật Bảo vệ quyền lợi người tiêu dùng",
+        "## Chương I",
+        "### NHỮNG QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:89:119"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L27 has the explicit Article marker; `NHỮNG QUY ĐỊNH CHUNG` is the confirmed intervening Markdown heading and direct parent."
+    },
+    {
+      "fixture_id": "residence-decree-article-1",
+      "source_path": "source/09_Nghi_Dinh_154_2024_Cu_Tru.md",
+      "source_sha256": "e6bafce79b9af30707ab8d9df45e252c0303a3c6a694513ba56e8f4059fed4b1",
+      "source_line": 25,
+      "source_span": [
+        96,
+        126
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "Chương I"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\nQUY ĐỊNH CHUNG",
+      "context_after": "\nNghị định này quy định chi tiết một số điều và biện pháp thi hành Luật Cư trú về:",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Cư trú",
+        "## Chương I"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:96:126"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L25 has the explicit Article marker under Chapter I; the intervening “QUY ĐỊNH CHUNG” is plain text, not a Markdown heading."
+    },
+    {
+      "fixture_id": "housing-decree-article-1",
+      "source_path": "source/10_Nghi_Dinh_95_2024_Nha_O.md",
+      "source_sha256": "216b97cebd4597b54e4d9470685af0b24dbe0284f12be415c7c2beaa8f54f2ae",
+      "source_line": 26,
+      "source_span": [
+        69,
+        99
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "Chương I"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n## Chương I",
+      "context_after": "\r\n1. Nghị định này quy định chi tiết một số điều của Luật Nhà ở số 27/2023/QH15 (sau đây gọi chung là Luật Nhà ở), bao gồm:",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều của Luật Nhà ở",
+        "## Chương I"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:69:99"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L26 has the explicit Article marker directly under Chapter I, followed by a numbered provision."
+    },
+    {
+      "fixture_id": "tariff-h6-prefix",
+      "source_path": "source/13b_Quyet_Dinh_1279_QD_BCT_Phu_Luc_Gia_Dien.md",
+      "source_sha256": "428ed71f1de148dea34919c9ee966ce992210187965fd6236f7dbd8a1dd58f24",
+      "source_line": 113,
+      "source_span": [
+        2441,
+        2455
+      ],
+      "source_excerpt": "###### 6.1.1.1",
+      "expected_structure": "heading_context",
+      "expected_parent": {
+        "label_or_text": "6.1.1"
+      },
+      "expected_scope": "appendix",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "**Thành phố, thị xã**\n##### 6.1.1\n**Giá bán buôn điện sinh hoạt**",
+      "context_after": "**Trạm biến áp do Bên bán điện đầu tư**\n- **Bậc 1: Cho kWh từ 0 - 50**: 1.853\n- **Bậc 2: Cho kWh từ 51 - 100**: 1.919",
+      "observed_ancestor_chain": [
+        "# Phụ lục giá bán điện kèm theo Quyết định 1279/QĐ-BCT",
+        "## Phụ lục",
+        "### 6",
+        "#### 6.1",
+        "##### 6.1.1"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:2441:2455"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L113 is numeric heading `6.1.1.1`, following heading `6.1.1`; the preceding bold tariff title is context text."
+    },
+    {
+      "fixture_id": "tariff-h6-sibling",
+      "source_path": "source/13b_Quyet_Dinh_1279_QD_BCT_Phu_Luc_Gia_Dien.md",
+      "source_sha256": "428ed71f1de148dea34919c9ee966ce992210187965fd6236f7dbd8a1dd58f24",
+      "source_line": 121,
+      "source_span": [
+        2739,
+        2753
+      ],
+      "source_excerpt": "###### 6.1.1.2",
+      "expected_structure": "heading_context",
+      "expected_parent": {
+        "label_or_text": "6.1.1"
+      },
+      "expected_scope": "appendix",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "- **Bậc 4: Cho kWh từ 201 -300**: 2.750\n- **Bậc 5: Cho kWh từ 301 - 400**: 3.102\n- **Bậc 6: Cho kWh từ 401 trở lên**: 3.206",
+      "context_after": "**Trạm biến áp do Bên mua điện đầu tư**\n- **Bậc 1: Cho kWh từ 0 - 50**: 1.826\n- **Bậc 2: Cho kWh từ 51 - 100**: 1.892",
+      "observed_ancestor_chain": [
+        "# Phụ lục giá bán điện kèm theo Quyết định 1279/QĐ-BCT",
+        "## Phụ lục",
+        "### 6",
+        "#### 6.1",
+        "##### 6.1.1",
+        "###### 6.1.1.1"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:2739:2753"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L121 is numeric heading `6.1.1.2`, sharing prefix `6.1.1` with the preceding `6.1.1.1`; the transformer descriptions and tariff rows follow their respective headings."
+    },
+    {
+      "fixture_id": "retail-electricity-article-1",
+      "source_path": "source/12_Thong_Tu_60_2025_Thuc_Hien_Gia_Ban_Dien.md",
+      "source_sha256": "0142c8ee344304b6cd4929551528721b18e118f3d30718d6c0e760919df7da65",
+      "source_line": 27,
+      "source_span": [
+        80,
+        131
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh và đối tượng áp dụng",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### QUY ĐỊNH CHUNG",
+      "context_after": "\r\n1. Thông tư này quy định về thực hiện giá bán lẻ điện cho các nhóm khách hàng sử dụng điện, giá bán điện cho các đơn vị bán lẻ điện theo quy định tại khoản 1 Điều 5 Quyết định số 14/2025/QĐ-TTg ngày 29 tháng 5 năm 2025 của Thủ tướng Chính phủ quy định về cơ cấu biểu giá bán lẻ điện.",
+      "observed_ancestor_chain": [
+        "# Quy định về thực hiện giá bán điện",
+        "## Chương I",
+        "### QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:80:131"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L27 has the explicit Article marker. `QUY ĐỊNH CHUNG` is the confirmed Markdown heading between Chapter I and Article 1, and is its direct parent."
+    },
+    {
+      "fixture_id": "electricity-decision-article-1",
+      "source_path": "source/13a_Quyet_Dinh_1279_QD_BCT_Phan_Quyet_Dinh.md",
+      "source_sha256": "92db50bcc28b36463996bf77ee56b32f56c501622b0f2a2a4ae78c095780dc12",
+      "source_line": 25,
+      "source_span": [
+        29,
+        39
+      ],
+      "source_excerpt": "### Điều 1",
+      "expected_structure": "article",
+      "expected_parent": null,
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\n# Quy định về giá bán điện",
+      "context_after": "\nBan hành giá bán lẻ điện cho các nhóm khách hàng sử dụng điện và giá bán điện cho các đơn vị bán lẻ điện tại Phụ lục kèm theo Quyết định này. Giá bán điện quy định tại Phụ lục kèm theo Quyết định này chưa bao gồm thuế giá trị gia tăng.",
+      "observed_ancestor_chain": [
+        "# Quy định về giá bán điện"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:29:39"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L25 is an explicit Article 1 heading under the document title; no Chapter or Section heading precedes it."
+    },
+    {
+      "fixture_id": "electricity-penalty-article-1",
+      "source_path": "source/14_Nghi_Dinh_133_2026_Xu_Phat_Dien_Luc.md",
+      "source_sha256": "551506afe98064f127e19e79f128ddc596dab3edc3a0f30c184995a0b8edc55f",
+      "source_line": 27,
+      "source_span": [
+        108,
+        138
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### QUY ĐỊNH CHUNG",
+      "context_after": "\r\n1. Nghị định này quy định hành vi vi phạm hành chính; hành vi vi phạm hành chính đã kết thúc và hành vi vi phạm hành chính đang thực hiện; hình thức xử phạt, mức xử phạt, các biện pháp khắc phục hậu quả; thẩm quyền lập biên bản vi phạm hành chính, thẩm quyền xử phạt vi phạm hành chính; đối tượng bị xử phạt; việc thi hành các hình thức xử phạt vi phạm hành chính, các biện pháp khắc phục hậu quả trong lĩnh vực điện lực.",
+      "observed_ancestor_chain": [
+        "# Quy định về xử phạt vi phạm hành chính trong lĩnh vực điện lực",
+        "## Chương I",
+        "### QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:108:138"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L27 has the explicit Article marker. `QUY ĐỊNH CHUNG` is the confirmed intervening Markdown heading and direct parent."
+    },
+    {
+      "fixture_id": "administrative-penalty-article-1",
+      "source_path": "source/15_Nghi_Dinh_282_2025_Xu_Phat_ANTT.md",
+      "source_sha256": "3d6df3ae8294463779558998587cb7a4bcdce3db20a5906dadb2d9dc8d39c1cc",
+      "source_line": 28,
+      "source_span": [
+        194,
+        224
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "NHỮNG QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### NHỮNG QUY ĐỊNH CHUNG",
+      "context_after": "\r\n1. Nghị định này quy định các hành vi vi phạm hành chính, hình thức, mức xử phạt, biện pháp khắc phục hậu quả đối với từng hành vi vi phạm hành chính, thẩm quyền lập biên bản, thẩm quyền xử phạt, mức phạt tiền cụ thể theo từng chức danh đối với hành vi vi phạm hành chính trong lĩnh vực an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình.",
+      "observed_ancestor_chain": [
+        "# Quy định xử phạt vi phạm hành chính trong lĩnh vực an ninh, trật tự, an toàn xã hội; phòng, chống tệ nạn xã hội; phòng, chống bạo lực gia đình",
+        "## Chương I",
+        "### NHỮNG QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:194:224"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L28 has the explicit Article marker. `NHỮNG QUY ĐỊNH CHUNG` is the confirmed intervening Markdown heading and direct parent."
+    },
+    {
+      "fixture_id": "amendment-article",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1396,
+      "source_span": [
+        151685,
+        152788
+      ],
+      "source_excerpt": "### Điều 44. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP ngày 06 tháng 9 năm 2023 quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy, nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng, Nghị định số 78/2021/NĐ-CP ngày 01 tháng 8 năm 2021 về thành lập và quản lý Quỹ phòng, chống thiên tai, Nghị định số 175/2024/NĐ-CP ngày 30 tháng 12 năm 2024 quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý hoạt động xây dựng, Nghị định số 161/2024/NĐ-CP ngày 18 tháng 12 năm 2024 quy định danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ, Nghị định số 34/2024/NĐ-CP ngày 31 tháng 3 năm 2024 quy định danh mục hàng hoá nguy hiểm, vận chuyển hàng hoá nguy hiểm bằng phương tiện giao thông cơ giới đường bộ và phương tiện thủy nội địa, Nghị định số 65/2018/NĐ-CP ngày 12 tháng 5 năm 2018 quy định chi tiết thi hành một số điều của Luật Đường sắt",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "ĐIỀU KHOẢN THI HÀNH"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### ĐIỀU KHOẢN THI HÀNH",
+      "context_after": "\r\n1. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP:",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương VIII",
+        "### ĐIỀU KHOẢN THI HÀNH"
+      ],
+      "target_evidence": [
+        "source_line_1396:Nghị định số 67/2023/NĐ-CP",
+        "source_line_1396:Nghị định số 78/2021/NĐ-CP",
+        "source_line_1396:Nghị định số 175/2024/NĐ-CP",
+        "source_line_1396:Nghị định số 161/2024/NĐ-CP",
+        "source_line_1396:Nghị định số 34/2024/NĐ-CP",
+        "source_line_1396:Nghị định số 65/2018/NĐ-CP"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:151685:152788"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "LEGAL_SPECIALIST",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The source Article heading explicitly lists six decrees; none is a document_number in the checked 20-file source corpus. This is corpus membership classification only, not legal-effect verification."
+    },
+    {
+      "fixture_id": "amendment-clause",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1398,
+      "source_span": [
+        152792,
+        152863
+      ],
+      "source_excerpt": "1. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP:",
+      "expected_structure": "amendment_instruction",
+      "expected_parent": {
+        "label_or_text": "Điều 44"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### Điều 44. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP ngày 06 tháng 9 năm 2023 quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy, nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng, Nghị định số 78/2021/NĐ-CP ngày 01 tháng 8 năm 2021 về thành lập và quản lý Quỹ phòng, chống thiên tai, Nghị định số 175/2024/NĐ-CP ngày 30 tháng 12 năm 2024 quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý hoạt động xây dựng, Nghị định số 161/2024/NĐ-CP ngày 18 tháng 12 năm 2024 quy định danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ, Nghị định số 34/2024/NĐ-CP ngày 31 tháng 3 năm 2024 quy định danh mục hàng hoá nguy hiểm, vận chuyển hàng hoá nguy hiểm bằng phương tiện giao thông cơ giới đường bộ và phương tiện thủy nội địa, Nghị định số 65/2018/NĐ-CP ngày 12 tháng 5 năm 2018 quy định chi tiết thi hành một số điều của Luật Đường sắt",
+      "context_after": "\r\na) Sửa đổi, bổ sung điểm b khoản 5 Điều 4 như sau:",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương VIII",
+        "### Điều 44. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP ngày 06 tháng 9 năm 2023 quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy, nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng, Nghị định số 78/2021/NĐ-CP ngày 01 tháng 8 năm 2021 về thành lập và quản lý Quỹ phòng, chống thiên tai, Nghị định số 175/2024/NĐ-CP ngày 30 tháng 12 năm 2024 quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý hoạt động xây dựng, Nghị định số 161/2024/NĐ-CP ngày 18 tháng 12 năm 2024 quy định danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ, Nghị định số 34/2024/NĐ-CP ngày 31 tháng 3 năm 2024 quy định danh mục hàng hoá nguy hiểm, vận chuyển hàng hoá nguy hiểm bằng phương tiện giao thông cơ giới đường bộ và phương tiện thủy nội địa, Nghị định số 65/2018/NĐ-CP ngày 12 tháng 5 năm 2018 quy định chi tiết thi hành một số điều của Luật Đường sắt"
+      ],
+      "target_evidence": [
+        "source_line_1398:Nghị định số 67/2023/NĐ-CP"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:152792:152863"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "BOTH",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The clause lead-in explicitly names Decree 67/2023; no source document with that document number is present in the 20-file corpus. The amendment target is outside this corpus, without a conclusion about its legal effect."
+    },
+    {
+      "fixture_id": "amendment-quoted-point",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1402,
+      "source_span": [
+        152921,
+        153183
+      ],
+      "source_excerpt": "“b) Đối với bảo hiểm cháy, nổ bắt buộc: Cơ sở thuộc diện phải thẩm duyệt thiết kế, thẩm định thiết kế về phòng cháy và chữa cháy nhưng chưa có văn bản chấp thuận kết quả nghiệm thu về phòng cháy và chữa cháy của cơ quan Công an, cơ quan chuyên môn về xây dựng;”;",
+      "expected_structure": "point",
+      "expected_parent": {
+        "label_or_text": "a) Sửa đổi, bổ sung điểm b khoản 5 Điều 4 như sau:"
+      },
+      "expected_scope": "amendment_quote",
+      "expected_amendment_role": "quoted_provision",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\na) Sửa đổi, bổ sung điểm b khoản 5 Điều 4 như sau:",
+      "context_after": "\r\nb) Sửa đổi, bổ sung điểm a khoản 1 Điều 23 như sau:",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương VIII",
+        "### Điều 44. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP ngày 06 tháng 9 năm 2023 quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy, nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng, Nghị định số 78/2021/NĐ-CP ngày 01 tháng 8 năm 2021 về thành lập và quản lý Quỹ phòng, chống thiên tai, Nghị định số 175/2024/NĐ-CP ngày 30 tháng 12 năm 2024 quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý hoạt động xây dựng, Nghị định số 161/2024/NĐ-CP ngày 18 tháng 12 năm 2024 quy định danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ, Nghị định số 34/2024/NĐ-CP ngày 31 tháng 3 năm 2024 quy định danh mục hàng hoá nguy hiểm, vận chuyển hàng hoá nguy hiểm bằng phương tiện giao thông cơ giới đường bộ và phương tiện thủy nội địa, Nghị định số 65/2018/NĐ-CP ngày 12 tháng 5 năm 2018 quy định chi tiết thi hành một số điều của Luật Đường sắt"
+      ],
+      "target_evidence": [
+        "source_line_1398:Nghị định số 67/2023/NĐ-CP",
+        "source_line_1400:Điều 4, khoản 5, điểm b"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:152921:153183"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "LEGAL_SPECIALIST",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The source instruction and its ancestor identify Decree 67/2023 and target Article 4, Clause 5, Point b. Corpus membership is absent; reviewer must verify quote boundary and relation independently."
+    },
+    {
+      "fixture_id": "amendment-point-d",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1414,
+      "source_span": [
+        153762,
+        153950
+      ],
+      "source_excerpt": "d) Bãi bỏ cụm từ “Căn cứ vào mức độ rủi ro của đối tượng bảo hiểm, doanh nghiệp bảo hiểm được điều chỉnh tăng hoặc giảm phí bảo hiểm tối đa 25% tính trên phí bảo hiểm” tại khoản 1 Điều 26;",
+      "expected_structure": "point",
+      "expected_parent": {
+        "label_or_text": "Khoản 1"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\nĐối với các tài sản quy định tại điểm b khoản 1 Điều 23 Nghị định này được bảo hiểm phù hợp thời gian lưu trữ hàng hóa, vật tư tại cơ sở.”;",
+      "context_after": "\r\nđ) Thay thế cụm từ “Trong mọi trường hợp, mức phí bảo hiểm không được thấp hơn mức phí bảo hiểm tương ứng với 1.000 tỷ đồng nhân (x) 75% tỷ lệ phí bảo hiểm quy định tại khoản 1 Mục I Phụ lục II ban hành kèm theo Nghị định này.” quy định tại khoản 2 Điều 26 bằng cụm từ “Trong mọi trường hợp, tỷ lệ phí bảo hiểm không được thấp hơn 75% tỷ lệ phí bảo hiểm tối thiểu quy định tại khoản 1 Mục I Phụ lục II kèm theo Nghị định này.”;",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương VIII",
+        "### Điều 44. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP ngày 06 tháng 9 năm 2023 quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy, nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng, Nghị định số 78/2021/NĐ-CP ngày 01 tháng 8 năm 2021 về thành lập và quản lý Quỹ phòng, chống thiên tai, Nghị định số 175/2024/NĐ-CP ngày 30 tháng 12 năm 2024 quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý hoạt động xây dựng, Nghị định số 161/2024/NĐ-CP ngày 18 tháng 12 năm 2024 quy định danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ, Nghị định số 34/2024/NĐ-CP ngày 31 tháng 3 năm 2024 quy định danh mục hàng hoá nguy hiểm, vận chuyển hàng hoá nguy hiểm bằng phương tiện giao thông cơ giới đường bộ và phương tiện thủy nội địa, Nghị định số 65/2018/NĐ-CP ngày 12 tháng 5 năm 2018 quy định chi tiết thi hành một số điều của Luật Đường sắt"
+      ],
+      "target_evidence": [
+        "source_line_1398:Nghị định số 67/2023/NĐ-CP",
+        "source_excerpt:Điều 26, khoản 1"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:153762:153950"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "LEGAL_SPECIALIST",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The source text identifies Decree 67/2023 through its parent clause and cites Article 26, Clause 1. This is not a claim that the amendment is effective or consolidated."
+    },
+    {
+      "fixture_id": "same-number-article-26-main",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 888,
+      "source_span": [
+        98517,
+        98598
+      ],
+      "source_excerpt": "### Điều 26. Khai báo, cập nhật dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "PHƯƠNG TIỆN PHÒNG CHÁY, CHỮA CHÁY, CỨU NẠN, CỨU HỘ; CƠ SỞ DỮ LIỆU VỀ PHÒNG CHÁY, CHỮA CHÁY, CỨU NẠN, CỨU HỘ VÀ TRUYỀN TIN BÁO CHÁY"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\nb) Đơn vị cung cấp dịch vụ truyền tin báo cháy có trách nhiệm: duy trì, nâng cấp giải pháp công nghệ, vận hành, kết nối truyền tin báo cháy hoạt động liên tục, thông suốt; có trung tâm hỗ trợ kỹ thuật trực tuyến hoạt động thường xuyên, liên tục; phân loại tin báo cháy, tin báo sự cố kịp thời, chính xác; hỗ trợ quản lý, khai báo, cập nhật Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ.",
+      "context_after": "\r\n1. Cơ sở quy định tại Phụ lục I kèm theo Nghị định này có trách nhiệm khai báo, cập nhật thông tin của cơ sở quy định tại điểm a khoản 3 Điều 24 của Nghị định này vào phần mềm khai báo của hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy theo hướng dẫn của Cục Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ, Bộ Công an và chịu trách nhiệm về tính chính xác của thông tin đã khai báo.",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương V",
+        "### Điều 25. Đầu tư, quản lý, khai thác, vận hành hệ thống Cơ sở dữ liệu về phòng cháy, chữa cháy, cứu nạn, cứu hộ và truyền tin báo cháy"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:98517:98598"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-30T07:03:04+07:00",
+      "rationale": "Dòng 762 là Chương V; dòng 764 là heading nội dung ngay dưới Chương, bao trùm Điều 26 ở dòng 888. Reviewer xác nhận heading context này là parent trực tiếp trong AST; Chương V vẫn là ancestor."
+    },
+    {
+      "fixture_id": "same-number-article-26-quoted",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1470,
+      "source_span": [
+        157966,
+        157990
+      ],
+      "source_excerpt": "“Điều 26. Bộ Công Thương",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "g) Sửa đổi, bổ sung khoản 13 Điều 31 như sau:"
+      },
+      "expected_scope": "amendment_quote",
+      "expected_amendment_role": "quoted_provision",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\ng) Sửa đổi, bổ sung khoản 13 Điều 31 như sau:",
+      "context_after": "\r\n1. Quản lý danh mục hàng hóa nguy hiểm đối với loại 1, loại 2, loại 3, loại 4, loại 5, loại 8, loại 9, các loại xăng dầu, khí đốt và các hóa chất nguy hiểm, các hóa chất độc nguy hiểm còn lại theo quy định tại khoản 1 Điều 4 của Nghị định này.",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương VIII",
+        "### Điều 44. Sửa đổi, bổ sung, bãi bỏ một số điều của Nghị định số 67/2023/NĐ-CP ngày 06 tháng 9 năm 2023 quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới, bảo hiểm cháy, nổ bắt buộc, bảo hiểm bắt buộc trong hoạt động đầu tư xây dựng, Nghị định số 78/2021/NĐ-CP ngày 01 tháng 8 năm 2021 về thành lập và quản lý Quỹ phòng, chống thiên tai, Nghị định số 175/2024/NĐ-CP ngày 30 tháng 12 năm 2024 quy định chi tiết một số điều và biện pháp thi hành Luật Xây dựng về quản lý hoạt động xây dựng, Nghị định số 161/2024/NĐ-CP ngày 18 tháng 12 năm 2024 quy định danh mục hàng hóa nguy hiểm, vận chuyển hàng hóa nguy hiểm và trình tự, thủ tục cấp giấy phép, cấp giấy chứng nhận hoàn thành chương trình tập huấn cho người lái xe hoặc người áp tải vận chuyển hàng hóa nguy hiểm trên đường bộ, Nghị định số 34/2024/NĐ-CP ngày 31 tháng 3 năm 2024 quy định danh mục hàng hoá nguy hiểm, vận chuyển hàng hoá nguy hiểm bằng phương tiện giao thông cơ giới đường bộ và phương tiện thủy nội địa, Nghị định số 65/2018/NĐ-CP ngày 12 tháng 5 năm 2018 quy định chi tiết thi hành một số điều của Luật Đường sắt"
+      ],
+      "target_evidence": [
+        "source_line_1398:Nghị định số 67/2023/NĐ-CP",
+        "source_excerpt:Điều 26. Bộ Công Thương"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:157966:157990"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "LEGAL_SPECIALIST",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The source has an Article 26 in the main text and a quoted Article 26 under an amendment instruction; they belong to different source scopes. The quoted target is linked to Decree 67/2023 through the Article 44 clause context."
+    },
+    {
+      "fixture_id": "amendment-appendix-target-in-corpus",
+      "source_path": "source/19_Nghi_Dinh_347_2026_Sua_Doi_PCCC_ANTT.md",
+      "source_sha256": "97d15ee9d80b47b12d80a7df0473ee8387fce2224954cbd0b8e9e09a90675d9a",
+      "source_line": 349,
+      "source_span": [
+        29732,
+        29789
+      ],
+      "source_excerpt": "3. Bãi bỏ Phụ lục V kèm theo Nghị định số 105/2025/NĐ-CP.",
+      "expected_structure": "clause",
+      "expected_parent": {
+        "label_or_text": "Điều 30"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_IN_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n2. Bãi bỏ khoản 5 Điều 6; khoản 2 Điều 7; khoản 9 Điều 39; điểm d và điểm e khoản 3 Điều 41; khoản 3 Điều 44; khoản 5 Điều 46.",
+      "context_after": "\r\n4. Bãi bỏ Mẫu số PC15, Mẫu số PC16, Mẫu số PC17, Mẫu số PC19, Mẫu số PC20 và Mẫu số PC21 tại Phụ lục VIII kèm theo Nghị định số 105/2025/NĐ-CP.",
+      "observed_ancestor_chain": [
+        "# Sửa đổi, bổ sung một số điều của các Nghị định về dữ liệu, phòng cháy, chữa cháy và cứu nạn, cứu hộ, xử phạt vi phạm hành chính về an ninh, trật tự",
+        "## Chương II",
+        "### Điều 30. Bãi bỏ một số quy định, biểu mẫu, phụ lục"
+      ],
+      "target_evidence": [
+        "source_excerpt:Phụ lục V kèm theo Nghị định số 105/2025/NĐ-CP"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:29732:29789",
+        "version-links.json#/links/4/article_map/20/base_articles/7",
+        "corpus_frontmatter:17_Nghi_Dinh_105_2025_PCCC.md#/document_number"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "BOTH",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The clause explicitly names Appendix V of Decree 105/2025, which is present in the corpus; version-links maps this amendment Article to Appendix V. This evidence does not confirm legal effect."
+    },
+    {
+      "fixture_id": "appendix-root",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1524,
+      "source_span": [
+        164795,
+        164807
+      ],
+      "source_excerpt": "## PHỤ LỤC I",
+      "expected_structure": "appendix",
+      "expected_parent": null,
+      "expected_scope": "appendix",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\nBộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân các cấp và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Nghị định này.",
+      "context_after": "\r\n### DANH MỤC CƠ SỞ",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương VIII",
+        "### Điều 47. Trách nhiệm thi hành"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:164795:164807"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L1524 begins `## PHỤ LỤC I` after the enacting text; it is a new Appendix root and separate scope."
+    },
+    {
+      "fixture_id": "appendix-heading",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1526,
+      "source_span": [
+        164811,
+        164829
+      ],
+      "source_excerpt": "### DANH MỤC CƠ SỞ",
+      "expected_structure": "heading_context",
+      "expected_parent": {
+        "label_or_text": "PHỤ LỤC I"
+      },
+      "expected_scope": "appendix",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n## PHỤ LỤC I",
+      "context_after": "\r\n### THUỘC DIỆN QUẢN LÝ VỀ PHÒNG CHÁY, CHỮA CHÁY",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## PHỤ LỤC I"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:164811:164829"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L1526 is a subheading following the Appendix I root; preserve it as context rather than another Appendix root."
+    },
+    {
+      "fixture_id": "appendix-numbered-item",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1534,
+      "source_span": [
+        165118,
+        165149
+      ],
+      "source_excerpt": "1. Nhà chung cư; nhà ở tập thể.",
+      "expected_structure": "appendix_item",
+      "expected_parent": {
+        "label_or_text": "Cơ sở thuộc diện quản lý"
+      },
+      "expected_scope": "appendix",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\nCơ sở thuộc diện quản lý về phòng cháy, chữa cháy là các cơ sở được quy định tại khoản 7 Điều 2 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ, gồm:",
+      "context_after": "\r\n2. Nhà trẻ; trường mẫu giáo; trường mầm non; trường tiểu học; trường trung học cơ sở; trường trung học phổ thông; trường phổ thông có nhiều cấp học; trường đại học, trường cao đẳng; trường trung học chuyên nghiệp; trường dạy nghề; trường công nhân kỹ thuật; cơ sở giáo dục khác theo quy định của pháp luật về giáo dục.",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## PHỤ LỤC I",
+        "### THUỘC DIỆN QUẢN LÝ VỀ PHÒNG CHÁY, CHỮA CHÁY"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:165118:165149"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L1534 begins list item `1.` after a prose lead-in ending `gồm:`; the item belongs to Appendix I and the lead-in supplies shared context."
+    },
+    {
+      "fixture_id": "appendix-nested-letter-item",
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "source_line": 1870,
+      "source_span": [
+        183194,
+        183268
+      ],
+      "source_excerpt": "- **a)** Khách sạn, nhà khách, nhà nghỉ và các cơ sở dịch vụ lưu trú khác;",
+      "expected_structure": "appendix_item",
+      "expected_parent": {
+        "label_or_text": "7. Công trình cao từ 7 tầng trở lên hoặc có tổng diện tích sàn từ 3.000 m2 trở lên gồm:"
+      },
+      "expected_scope": "appendix",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n7. Công trình cao từ 7 tầng trở lên hoặc có tổng diện tích sàn từ 3.000 m2 trở lên gồm:",
+      "context_after": "\r\n- **b)** Bưu điện, bưu cục, cơ sở cung cấp dịch vụ bưu chính, viễn thông khác;",
+      "observed_ancestor_chain": [
+        "# Quy định chi tiết một số điều và biện pháp thi hành Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## PHỤ LỤC III",
+        "### DANH MỤC CÔNG TRÌNH, PHƯƠNG TIỆN GIAO THÔNG THUỘC DIỆN THẨM ĐỊNH THIẾT KẾ VỀ PHÒNG CHÁY VÀ CHỮA CHÁY DO CƠ QUAN QUẢN LÝ CHUYÊN NGÀNH THẨM ĐỊNH"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:183194:183268"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "L1870 is a lettered list item following numbered item 7's `gồm:` lead-in in Appendix III; retain Appendix list status, not legal Point status."
+    },
+    {
+      "fixture_id": "multiple-amendment-targets",
+      "source_path": "source/11_Nghi_Dinh_54_2026_Nha_O_BDS.md",
+      "source_sha256": "aa71df5aa76920aa3825bf738066d05de3d284c0221a3fbc49c62e692be411c8",
+      "source_line": 104,
+      "source_span": [
+        6218,
+        6271
+      ],
+      "source_excerpt": "### Điều 12. Sửa đổi, bổ sung, thay thế một số cụm từ",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA NGHỊ ĐỊNH SỐ 96/2024/NĐ-CP NGÀY 24 THÁNG 7 NĂM 2024 CỦA CHÍNH PHỦ QUY ĐỊNH CHI TIẾT MỘT SỐ ĐIỀU CỦA LUẬT KINH DOANH BẤT ĐỘNG SẢN"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "UNRESOLVED",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\nBãi bỏ đoạn “Trường hợp dự án thực hiện điều chỉnh chủ trương đầu tư theo quy định pháp luật sau thời điểm Luật Kinh doanh bất động sản có hiệu lực thi hành thì thực hiện theo chủ trương đầu tư của dự án được chấp thuận điều chỉnh.”",
+      "context_after": "\r\nSửa đổi, bổ sung, thay thế một số cụm từ sau:",
+      "observed_ancestor_chain": [
+        "# Sửa đổi, bổ sung một số điều của các Nghị định trong lĩnh vực nhà ở, kinh doanh bất động sản",
+        "## Chương I",
+        "### Điều 11. Sửa đổi, bổ sung Điều 38"
+      ],
+      "target_evidence": [
+        "source_excerpt:Điều 12 names phrase changes but does not itself enumerate target documents"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:6218:6271",
+        "source_frontmatter#/legal_amends (document-level only; no Article mapping)"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "BOTH",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-30T07:03:04+07:00",
+      "rationale": "Heading tại dòng 26 nêu sửa đổi Nghị định 96/2024/NĐ-CP, nằm dưới Chương I và bao trùm Điều 12 tại dòng 104. Reviewer xác nhận heading context là parent trực tiếp; không suy ra thêm target Khoản/Điểm từ quan hệ này."
+    },
+    {
+      "fixture_id": "amendment-clause-with-quote",
+      "source_path": "source/03_Luat_Sua_Doi_Lien_Quan_Den_Luat_Nha_O_2024.md",
+      "source_sha256": "3c796d511403ea1430166280127773540edab3f74a4f0f5a771a0611f7ce64e4",
+      "source_line": 26,
+      "source_span": [
+        202,
+        247
+      ],
+      "source_excerpt": "1. Sửa đổi, bổ sung khoản 2 Điều 251 như sau:",
+      "expected_structure": "clause",
+      "expected_parent": {
+        "label_or_text": "Điều 1"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\n### Điều 1. Sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15",
+      "context_after": "\r\n“2. Bãi bỏ Nghị quyết số 132/2020/QH14 ngày 17 tháng 11 năm 2020 của Quốc hội thí điểm một số chính sách để tháo gỡ vướng mắc, tồn đọng trong quản lý, sử dụng đất quốc phòng, an ninh kết hợp với hoạt động lao động sản xuất, xây dựng kinh tế từ ngày 01 tháng 01 năm 2025.”.",
+      "observed_ancestor_chain": [
+        "# Luật sửa đổi, bổ sung một số điều của Luật Đất đai, Luật Nhà ở, Luật Kinh doanh bất động sản và Luật Các tổ chức tín dụng",
+        "### Điều 1. Sửa đổi, bổ sung một số điều của Luật Đất đai số 31/2024/QH15"
+      ],
+      "target_evidence": [
+        "ancestor Article 1 names Luật Đất đai số 31/2024/QH15"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:202:247"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "BOTH",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The immediate parent Article names the amended statute and the clause addresses Article 251; target classification is a source-based draft only, not a legal-effect conclusion."
+    },
+    {
+      "fixture_id": "penalty-decree-article-1",
+      "source_path": "source/17_Nghi_Dinh_106_2025_Xu_Phat_PCCC.md",
+      "source_sha256": "4fb306309c0a0569dddafc30c24c82a6f1edcc96be6208771a9c46e62d890885",
+      "source_line": 29,
+      "source_span": [
+        139,
+        169
+      ],
+      "source_excerpt": "### Điều 1. Phạm vi điều chỉnh",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "QUY ĐỊNH CHUNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": null,
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### QUY ĐỊNH CHUNG",
+      "context_after": "\r\n1. Nghị định này quy định xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ, bao gồm: hành vi vi phạm hành chính, hình thức, mức xử phạt, biện pháp khắc phục hậu quả đối với từng hành vi vi phạm hành chính, thẩm quyền lập biên bản, thẩm quyền xử phạt, mức phạt tiền cụ thể theo từng chức danh đối với hành vi vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ.",
+      "observed_ancestor_chain": [
+        "# Quy định xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+        "## Chương I",
+        "### QUY ĐỊNH CHUNG"
+      ],
+      "target_evidence": [],
+      "evidence_refs": [
+        "source_markdown_body_span:139:169"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "MARKDOWN_STRUCTURE",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-30T07:03:04+07:00",
+      "rationale": "Nguồn có Chương I tại dòng 25, heading QUY ĐỊNH CHUNG tại dòng 27 và Điều 1 tại dòng 29. Reviewer xác nhận dùng heading context làm parent trực tiếp trong AST và giữ Chương I là ancestor; quyết định mới thay thế quyết định trước đây chọn Chương I."
+    },
+    {
+      "fixture_id": "explicit-in-corpus-amendment",
+      "source_path": "source/18_Nghi_Dinh_69_2026_Sua_Doi_Xu_Phat_PCCC.md",
+      "source_sha256": "7e8ad81fec213c9ab097f396c67d27114d3015ad738eb287b1c523b5d734bcd8",
+      "source_line": 25,
+      "source_span": [
+        155,
+        214
+      ],
+      "source_excerpt": "### Điều 1. Sửa đổi, bổ sung điểm i khoản 2 Điều 2 như sau:",
+      "expected_structure": "article",
+      "expected_parent": null,
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_IN_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n# Sửa đổi, bổ sung một số điều của Nghị định số 106/2025/NĐ-CP về xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+      "context_after": "\r\n“i) Tổ chức được giao trực tiếp quản lý cơ sở, tổ chức hoạt động trong phạm vi một cơ sở theo quy định của pháp luật về phòng cháy, chữa cháy và cứu nạn, cứu hộ;”.",
+      "observed_ancestor_chain": [
+        "# Sửa đổi, bổ sung một số điều của Nghị định số 106/2025/NĐ-CP về xử phạt vi phạm hành chính trong lĩnh vực phòng cháy, chữa cháy và cứu nạn, cứu hộ"
+      ],
+      "target_evidence": [
+        "source Article 1 names Nghị định 106/2025/NĐ-CP"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:155:214",
+        "source_frontmatter#/corpus_amends/0",
+        "source_frontmatter#/document_number"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "BOTH",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The source Article explicitly names Decree 106/2025 and frontmatter lists it as corpus_amends; mapping is document-level and does not establish current legal effect."
+    },
+    {
+      "fixture_id": "amendment-multiple-scope-article",
+      "source_path": "source/19_Nghi_Dinh_347_2026_Sua_Doi_PCCC_ANTT.md",
+      "source_sha256": "97d15ee9d80b47b12d80a7df0473ee8387fce2224954cbd0b8e9e09a90675d9a",
+      "source_line": 29,
+      "source_span": [
+        367,
+        411
+      ],
+      "source_excerpt": "### Điều 1. Sửa đổi, bổ sung khoản 5 Điều 31",
+      "expected_structure": "article",
+      "expected_parent": {
+        "label_or_text": "SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA NGHỊ ĐỊNH SỐ 169/2025/NĐ-CP NGÀY 30 THÁNG 6 NĂM 2025 CỦA CHÍNH PHỦ QUY ĐỊNH HOẠT ĐỘNG KHOA HỌC, CÔNG NGHỆ, ĐỔI MỚI SÁNG TẠO VÀ SẢN PHẨM, DỊCH VỤ VỀ DỮ LIỆU"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "amendment_instruction",
+      "expected_target_classification": "TARGET_OUTSIDE_CORPUS",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n### SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA NGHỊ ĐỊNH SỐ 169/2025/NĐ-CP NGÀY 30 THÁNG 6 NĂM 2025 CỦA CHÍNH PHỦ QUY ĐỊNH HOẠT ĐỘNG KHOA HỌC, CÔNG NGHỆ, ĐỔI MỚI SÁNG TẠO VÀ SẢN PHẨM, DỊCH VỤ VỀ DỮ LIỆU",
+      "context_after": "\r\n“5. Tổ chức cung cấp sản phẩm, dịch vụ phân tích, tổng hợp dữ liệu phải gửi thông báo về Trung tâm dữ liệu quốc gia trước khi hoạt động và báo cáo định kỳ về việc cung cấp sản phẩm, dịch vụ theo Mẫu BC01 tại Phụ lục ban hành kèm theo Nghị định này cho Bộ Công an (qua Trung tâm dữ liệu quốc gia) trước ngày 20 tháng 12 hằng năm (số liệu báo cáo tính từ ngày 15 tháng 12 năm trước đến hết ngày 14 tháng 12 năm báo cáo) hoặc báo cáo đột xuất khi được yêu cầu. Việc gửi thông báo và báo cáo định kỳ được thực hiện bằng một trong các phương thức: trực tiếp, qua dịch vụ bưu chính hoặc trực tuyến.",
+      "observed_ancestor_chain": [
+        "# Sửa đổi, bổ sung một số điều của các Nghị định về dữ liệu, phòng cháy, chữa cháy và cứu nạn, cứu hộ, xử phạt vi phạm hành chính về an ninh, trật tự",
+        "## Chương I",
+        "### SỬA ĐỔI, BỔ SUNG MỘT SỐ ĐIỀU CỦA NGHỊ ĐỊNH SỐ 169/2025/NĐ-CP NGÀY 30 THÁNG 6 NĂM 2025 CỦA CHÍNH PHỦ QUY ĐỊNH HOẠT ĐỘNG KHOA HỌC, CÔNG NGHỆ, ĐỔI MỚI SÁNG TẠO VÀ SẢN PHẨM, DỊCH VỤ VỀ DỮ LIỆU"
+      ],
+      "target_evidence": [
+        "source_line_27:Nghị định số 169/2025/NĐ-CP",
+        "source_excerpt:khoản 5 Điều 31"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:367:411"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "LEGAL_SPECIALIST",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-29T22:57:26+07:00",
+      "rationale": "The source ancestor names Decree 169/2025 and this Article names Clause 5 of Article 31; no document with that target number is present in the source corpus. This does not verify legal effect."
+    },
+    {
+      "fixture_id": "negative-civil-amendment-language",
+      "source_path": "source/01_BLDS_2015.md",
+      "source_sha256": "e2c7cef65700a1cc9b73b30764b9c9f341d2c4d51ab3dda65289f72e63ec999e",
+      "source_line": 3456,
+      "source_span": [
+        217299,
+        217356
+      ],
+      "source_excerpt": "### Điều 392. Sửa đổi đề nghị do bên được đề nghị đề xuất",
+      "expected_structure": "not_amendment_instruction",
+      "expected_parent": {
+        "label_or_text": "Tiểu mục 1. GIAO KẾT HỢP ĐỒNG"
+      },
+      "expected_scope": "main",
+      "expected_amendment_role": "none",
+      "expected_target_classification": "NOT_APPLICABLE",
+      "legal_effect_review_status": "NOT_REVIEWED",
+      "context_before": "\r\n6. Theo thỏa thuận của bên đề nghị và bên được đề nghị trong thời hạn chờ bên được đề nghị trả lời.",
+      "context_after": "\r\nKhi bên được đề nghị đã chấp nhận giao kết hợp đồng nhưng có nêu điều kiện hoặc sửa đổi đề nghị thì coi như người này đã đưa ra đề nghị mới.",
+      "observed_ancestor_chain": [
+        "# Bộ luật dân sự",
+        "## Chương XV",
+        "### Điều 391. Chấm dứt đề nghị giao kết hợp đồng"
+      ],
+      "target_evidence": [
+        "source heading says 'Sửa đổi đề nghị', immediately about an offer in contract formation"
+      ],
+      "evidence_refs": [
+        "source_markdown_body_span:217299:217356"
+      ],
+      "confidence": "LOW",
+      "reviewer_type": "BOTH",
+      "review_options": [
+        "APPROVE",
+        "CORRECT",
+        "REJECT",
+        "NEEDS_MORE_EVIDENCE"
+      ],
+      "review_status": "APPROVED",
+      "reviewed_by": "quangphucngo",
+      "reviewed_at": "2026-10-30T07:03:04+07:00",
+      "rationale": "Tiểu mục 1. GIAO KẾT HỢP ĐỒNG tại dòng 3390 bao trùm Điều 392 tại dòng 3456. Reviewer xác nhận Tiểu mục là parent trực tiếp, còn Chương XV là ancestor. Nội dung sửa đổi đề nghị giao kết hợp đồng không phải instruction sửa văn bản quy phạm pháp luật."
+    }
+  ]
+}

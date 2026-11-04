@@ -145,6 +145,53 @@ Chi tiết và hạn chế tại [MVP_IMPLEMENTATION](../../docs/backend/MVP_IMP
 tự deploy `drafts/0003_legal_vector_corpus.sql`: số draft là lịch sử, không nằm chuỗi trên.
 Các ghi chú “agent chưa chạy SQL local” phía dưới là checkpoint cũ, không phải trạng thái r4.
 
+## Legal RAG migrations renumbered to 0015 / 0016 (Git rename only)
+
+The AI branch's Legal RAG files were first published as `0004_legal_rag_storage.sql` and
+`0005_legal_rag_lexical_search.sql`, which collided in number (not in SQL objects) with the Backend
+`0004_account_listing_api` and `0005_contract_review_lifecycle`. Owner decision: keep the Backend chain
+0001–0014 unchanged and renumber the Legal RAG files. This is a **file rename in Git only**; the SQL bytes
+are identical (SHA-256 below).
+
+| Old name | New name | SHA-256 (before = after) |
+|---|---|---|
+| `0004_legal_rag_storage.sql` | `0015_legal_rag_storage.sql` | `190968344959981a6900216adbfa01417cd6ce130ae5fdfe812adc0dbf42c04c` |
+| `0005_legal_rag_lexical_search.sql` | `0016_legal_rag_lexical_search.sql` | `cba5dc6a42f4f750c74ff88c2e9fa38104ecd8de8e958c09510686c72036acf1` |
+| `tests/0004_legal_rag_preflight.sql` | `tests/0015_legal_rag_preflight.sql` | `635c4a48b7a1bc4cf829578426b8fd20bd2a9d6c6c9469d4d2d6c155755a6b13` |
+| `tests/0004_legal_rag_smoke.sql` | `tests/0015_legal_rag_smoke.sql` | `7db50ee700a5600ce99924fefb0d0edfae3e1ba8601a19a3b1b7d149948d3d82` |
+
+Comments inside the two test SQL files still say "migration 0004"; they mean `0015_legal_rag_storage` (bytes were
+deliberately not edited). Dependency order: 0015 before 0016; both are independent of Backend 0004–0014.
+`0017_review_provenance_gemini_identity.sql` is **reserved for Phase III** (replaces `record_review_component_event` for
+Gemini embedding identity). No 0017 file exists yet.
+
+Numbering evidence (checked 2026-11-04): no migration numbered 0015 or higher exists in the working tree or on any of the
+nine `origin` heads (`dev`, `main`, `feat/backend-db-storage`, `feat/backend-mvp-completion-dev`, `feature/RAG-Legal-System`,
+`feature/ai-engine-clean-pr`, `feature/contract-ocr-gemini`, `feature/frontend`, `feature/frontend-page-A`). The only mentions of
+0015/0016 are the Backend drafts saying they are "not migration 0015/0016". No script scans the directory
+(`local_mvp_stack.py` uses an explicit list; CI does not reference migrations).
+
+**DB EXECUTION HISTORY UNVERIFIED.** No database was queried. `origin/dev` already carries the old-named files with the
+same blobs, and the AI notes below say the schema was applied to the development project `fntbymywgrjrdghqmixp`
+("DevelopmentRAG"); that is documentation, not verified history. If that database records migration labels or checksums,
+the DB owner must reconcile old label → new label by a read-only comparison (see
+`docs/backend/AI_INTEGRATION_MIGRATION_RECONCILIATION.md`, section 2). **Do not re-run 0015/0016** against a database that
+already has the `legal_rag_*` objects: the files are not idempotent. Nothing here applies SQL.
+
+## Legal RAG (AI branch) — `0015_legal_rag_storage` / `0016_legal_rag_lexical_search`
+
+`0015_legal_rag_storage.sql` (first published as 0004) implements Gemini Embedding 2 storage (`vector(768)`),
+versioned namespaces, source/context records, ingestion checkpoints and backend-only search RPCs.
+The AI branch documents that it was applied to the owner-approved development project `fntbymywgrjrdghqmixp` after a
+read-only preflight. The migration was verified there with the synthetic transactional smoke
+test. Do not apply it to another project without its own preflight and explicit authorization.
+
+The old BKAI draft is not a prerequisite and must not be applied for Phase 3C. Migration 0015
+uses `legal_rag_*` names, pgvector >= 0.8.0 in `extensions`, existing Supabase roles, and no
+foreign keys into unrelated application tables. It does not rerun or alter 0001–0003.
+The full-corpus ingestion worker is resumable and uses this schema. See
+[Phase 3C handoff](../../docs/ai/LEGAL_INGESTION_PHASE3C.md) for commands, manifests and limits.
+
 ## Contract extractions 0003 — implementation nội bộ, chưa áp dụng shared database
 
 `0003_contract_extractions.sql` là migration tuần tự hiện tại, áp dụng sau 0002 khi được
@@ -152,7 +199,7 @@ duyệt bởi database owner. Migration tạo `contract_extractions` để lưu 
 đường dẫn private đến page/block text; không tạo endpoint, worker review hay pipeline RAG.
 Migration chưa được chạy trên `safenest-ai-dev` hoặc cloud trong phạm vi implementation OCR.
 
-## Vector corpus draft — chỉ đã kiểm thử scratch local
+## Legacy BKAI vector schema draft — chỉ đã kiểm thử scratch local
 
 BKAI `bkai-foundation-models/vietnamese-bi-encoder`, 768 chiều, PostgreSQL + pgvector đã được
 người dùng chốt; decision ID riêng cần đồng bộ vì D-16 trên dev hiện dành OCR. Schema/quyền/

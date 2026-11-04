@@ -241,8 +241,8 @@ Chain Backend hiện có: **0001 → 0002 → 0003_contract_extractions → 0004
 Đối chiếu catalog/schema và lịch sử migration trước, không chạy lại migration đã có.
 `drafts/0003_legal_vector_corpus.sql` **không thuộc chuỗi này**, giữ DRAFT, không tự deploy.
 Citation ledger Phase 2A/registry loader cũng là SQL draft, không tự promote hoặc bật worker v3.
-`dev` có `0004_legal_rag_storage` / `0005_legal_rag_lexical_search` khác nghĩa với Backend:
-**BLOCKED — TEAM SCHEMA APPROVAL** trước combined-dev deployment. Phúc/Lead/DB owner phải
+`dev` có `0004_legal_rag_storage` / `0005_legal_rag_lexical_search` khác nghĩa với Backend. Trong nhánh tích hợp AI, hai tệp này được đổi tên (chỉ trong Git, SQL không đổi) thành `0015_legal_rag_storage` / `0016_legal_rag_lexical_search` (xem `backend/migrations/README.md`); lịch sử thực thi trên DB vẫn **UNVERIFIED**.
+**BLOCKED — TEAM SCHEMA APPROVAL** (đối chiếu lịch sử/checksum) trước combined-dev deployment. Phúc/Lead/DB owner phải
 chốt per-target filename/checksum/history; danh sách trên không phải phép chạy lại SQL trên shared dev.
 Không sửa/chạy lại migration cũ để cài prototype. Database owner thực hiện DDL sau review;
 app startup không tự migrate. Không dùng bootstrap Auth tối giản hoặc smoke trên hosted.

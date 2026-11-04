@@ -1,0 +1,104 @@
+{
+  "annotation_set": "markdown-corpus-structure-sample-v0.1",
+  "review_status": "DRAFT",
+  "reviewed_by": null,
+  "annotation_note": "Source-anchored independent draft labels prepared for parser evaluation. Not human-approved gold; verify before using as an accuracy benchmark.",
+  "critical_token_cases": [
+    {"source_path": "source/02_Luat_Nha_O_2023.md", "source_sha256": "4e120764c141645f7b040de225396ba23bf7768769ee2820c1e3d443cdde3cfb", "line": 31, "text": "1. Luật này quy định về sở hữu, phát triển, quản lý vận hành, sử dụng nhà ở, giao dịch về nhà ở và quản lý nhà nước về nhà ở tại Việt Nam, trừ trường hợp quy định tại khoản 2 Điều này.", "markers": ["trừ trường hợp", "khoản 2 Điều này"]},
+    {"source_path": "source/02_Luat_Nha_O_2023.md", "source_sha256": "4e120764c141645f7b040de225396ba23bf7768769ee2820c1e3d443cdde3cfb", "line": 80, "text": "22. Thuê mua nhà ở là việc người thuê mua thanh toán trước cho bên cho thuê mua một tỷ lệ phần trăm nhất định của giá trị nhà ở thuê mua theo thỏa thuận nhưng không quá 50% giá trị hợp đồng thuê mua nhà ở; số tiền còn lại được tính thành tiền thuê nhà để trả hằng tháng cho bên cho thuê mua trong một thời hạn nhất định do các bên thỏa thuận; sau khi hết thời hạn thuê mua nhà ở và khi đã trả hết số tiền còn lại thì người thuê mua có quyền sở hữu đối với nhà ở đó.", "markers": ["không quá 50%", "theo thỏa thuận"]},
+    {"source_path": "source/03_Luat_Sua_Doi_Lien_Quan_Den_Luat_Nha_O_2024.md", "source_sha256": "3c796d511403ea1430166280127773540edab3f74a4f0f5a771a0611f7ce64e4", "line": 64, "text": "“2. Khoản 3 Điều 200 và khoản 15 Điều 210 của Luật này có hiệu lực thi hành từ ngày 01 tháng 8 năm 2024.”.", "markers": ["Khoản 3 Điều 200", "khoản 15 Điều 210", "01 tháng 8 năm 2024"]},
+    {"source_path": "source/18_Nghi_Dinh_69_2026_Sua_Doi_Xu_Phat_PCCC.md", "source_sha256": "7e8ad81fec213c9ab097f396c67d27114d3015ad738eb287b1c523b5d734bcd8", "line": 57, "text": "“4. Phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng đối với hành vi tổ chức, cá nhân sử dụng đối tượng quy định tại các điểm c, d, đ, e và điểm g khoản 1 Điều 45 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ thực hiện nhiệm vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ nhưng chưa có văn bản thông báo kết quả huấn luyện nghiệp vụ phòng cháy, chữa cháy, cứu nạn, cứu hộ.”.", "markers": ["6.000.000 đồng", "8.000.000 đồng", "khoản 1 Điều 45", "chưa có"]},
+    {"source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md", "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210", "line": 1538, "text": "3. Cơ sở nghiên cứu vũ trụ, trung tâm cơ sở dữ liệu chuyên ngành và cơ sở nghiên cứu chuyên ngành khác có nhà cao từ 2 tầng trở lên hoặc có tổng diện tích sàn từ 300 m2 trở lên.", "markers": ["2 tầng", "300 m2"]}
+  ],
+  "documents": [
+    {
+      "source_path": "source/02_Luat_Nha_O_2023.md",
+      "source_sha256": "4e120764c141645f7b040de225396ba23bf7768769ee2820c1e3d443cdde3cfb",
+      "windows": [[29, 35], [80, 80]],
+      "nodes": [
+        {"line": 29, "kind": "article", "text": "### Điều 1. Phạm vi điều chỉnh", "parent_line": null, "scope": "main"},
+        {"line": 31, "kind": "clause", "text": "1. Luật này quy định về sở hữu, phát triển, quản lý vận hành, sử dụng nhà ở, giao dịch về nhà ở và quản lý nhà nước về nhà ở tại Việt Nam, trừ trường hợp quy định tại khoản 2 Điều này.", "parent_line": 29, "scope": "main"},
+        {"line": 33, "kind": "clause", "text": "2. Giao dịch mua bán, cho thuê mua, cho thuê nhà ở thương mại của doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã có chức năng kinh doanh bất động sản, giao dịch chuyển nhượng hợp đồng mua bán nhà ở được thực hiện theo quy định của pháp luật về kinh doanh bất động sản.", "parent_line": 29, "scope": "main"},
+        {"line": 35, "kind": "article", "text": "### Điều 2. Giải thích từ ngữ", "parent_line": null, "scope": "main"},
+        {"line": 80, "kind": "clause", "text": "22. Thuê mua nhà ở là việc người thuê mua thanh toán trước cho bên cho thuê mua một tỷ lệ phần trăm nhất định của giá trị nhà ở thuê mua theo thỏa thuận nhưng không quá 50% giá trị hợp đồng thuê mua nhà ở; số tiền còn lại được tính thành tiền thuê nhà để trả hằng tháng cho bên cho thuê mua trong một thời hạn nhất định do các bên thỏa thuận; sau khi hết thời hạn thuê mua nhà ở và khi đã trả hết số tiền còn lại thì người thuê mua có quyền sở hữu đối với nhà ở đó.", "parent_line": 35, "scope": "main"}
+      ],
+      "critical_source_text": [
+        "trừ trường hợp quy định tại khoản 2 Điều này.",
+        "không quá 50% giá trị hợp đồng thuê mua nhà ở",
+        "theo thỏa thuận"
+      ]
+    },
+    {
+      "source_path": "source/01_BLDS_2015.md",
+      "source_sha256": "e2c7cef65700a1cc9b73b30764b9c9f341d2c4d51ab3dda65289f72e63ec999e",
+      "windows": [[22, 35], [1610, 1618]],
+      "nodes": [
+        {"line": 22, "kind": "chapter", "text": "## Chương I", "parent_line": null, "scope": "main"},
+        {"line": 24, "kind": "heading_context", "text": "### NHỮNG QUY ĐỊNH CHUNG", "parent_line": 22, "scope": "main"},
+        {"line": 26, "kind": "article", "text": "### Điều 1. Phạm vi điều chỉnh", "parent_line": 24, "scope": "main"},
+        {"line": 30, "kind": "article", "text": "### Điều 2. Công nhận, tôn trọng, bảo vệ và bảo đảm quyền dân sự", "parent_line": 24, "scope": "main"},
+        {"line": 32, "kind": "clause", "text": "1. Ở nước Cộng hòa xã hội chủ nghĩa Việt Nam, các quyền dân sự được công nhận, tôn trọng, bảo vệ và bảo đảm theo Hiến pháp và pháp luật.", "parent_line": 30, "scope": "main"},
+        {"line": 34, "kind": "clause", "text": "2. Quyền dân sự chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng.", "parent_line": 30, "scope": "main"},
+        {"line": 1610, "kind": "part", "text": "## Phần thứ hai", "parent_line": null, "scope": "main"},
+        {"line": 1612, "kind": "heading_context", "text": "### QUYỀN SỞ HỮU VÀ QUYỀN KHÁC ĐỐI VỚI TÀI SẢN", "parent_line": 1610, "scope": "main"},
+        {"line": 1614, "kind": "chapter", "text": "## Chương XI", "parent_line": 1610, "scope": "main"},
+        {"line": 1616, "kind": "heading_context", "text": "### QUY ĐỊNH CHUNG", "parent_line": 1614, "scope": "main"},
+        {"line": 1618, "kind": "section", "text": "#### Mục 1. NGUYÊN TẮC XÁC LẬP, THỰC HIỆN QUYỀN SỞ HỮU, QUYỀN KHÁC ĐỐI VỚI TÀI SẢN", "parent_line": 1616, "scope": "main"}
+      ],
+      "critical_source_text": [
+        "2. Quyền dân sự chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do quốc phòng, an ninh quốc gia, trật tự, an toàn xã hội, đạo đức xã hội, sức khỏe của cộng đồng."
+      ]
+    },
+    {
+      "source_path": "source/03_Luat_Sua_Doi_Lien_Quan_Den_Luat_Nha_O_2024.md",
+      "source_sha256": "3c796d511403ea1430166280127773540edab3f74a4f0f5a771a0611f7ce64e4",
+      "windows": [[60, 70]],
+      "nodes": [
+        {"line": 60, "kind": "article", "text": "### Điều 4. Sửa đổi, bổ sung khoản 2 Điều 209 của Luật Các tổ chức tín dụng số 32/2024/QH15", "parent_line": null, "scope": "main", "amendment_role": "amendment_instruction"},
+        {"line": 62, "kind": "amendment_instruction", "text": "Sửa đổi, bổ sung khoản 2 Điều 209 như sau:", "parent_line": 60, "scope": "main", "amendment_role": "amendment_instruction"},
+        {"line": 64, "kind": "clause", "text": "“2. Khoản 3 Điều 200 và khoản 15 Điều 210 của Luật này có hiệu lực thi hành từ ngày 01 tháng 8 năm 2024.”.", "parent_line": 62, "scope": "quoted_target:unspecified", "amendment_role": "quoted_provision"},
+        {"line": 66, "kind": "article", "text": "### Điều 5. Hiệu lực thi hành", "parent_line": null, "scope": "main", "amendment_role": null},
+        {"line": 68, "kind": "prose", "text": "Luật này có hiệu lực thi hành từ ngày 01 tháng 8 năm 2024.", "parent_line": 66, "scope": "main", "amendment_role": null}
+      ],
+      "critical_source_text": [
+        "“2. Khoản 3 Điều 200 và khoản 15 Điều 210 của Luật này có hiệu lực thi hành từ ngày 01 tháng 8 năm 2024.”.",
+        "Luật này có hiệu lực thi hành từ ngày 01 tháng 8 năm 2024."
+      ],
+      "quotation_boundary": {"opens_at": 64, "closes_at": 64, "next_unquoted_line": 66}
+    },
+    {
+      "source_path": "source/11_Nghi_Dinh_54_2026_Nha_O_BDS.md",
+      "source_sha256": "aa71df5aa76920aa3825bf738066d05de3d284c0221a3fbc49c62e692be411c8",
+      "windows": [[124, 138]],
+      "nodes": [
+        {"line": 124, "kind": "article", "text": "### Điều 13. Bổ sung Điều 2a", "parent_line": 120, "scope": "main", "amendment_role": "amendment_instruction"},
+        {"line": 126, "kind": "amendment_instruction", "text": "Bổ sung Điều 2a sau Điều 2 như sau:", "parent_line": 124, "scope": "main", "amendment_role": "amendment_instruction"},
+        {"line": 128, "kind": "article", "text": "“Điều 2a. Nguyên tắc giải quyết thủ tục hành chính", "parent_line": 126, "scope": "quoted_target:95/2024/NĐ-CP", "amendment_role": "quoted_provision"},
+        {"line": 130, "kind": "clause", "text": "1. Hồ sơ đề nghị giải quyết thủ tục hành chính được gửi bằng hình thức trực tiếp, trực tuyến hoặc thông qua dịch vụ bưu chính.", "parent_line": 128, "scope": "quoted_target:95/2024/NĐ-CP", "amendment_role": "quoted_provision"},
+        {"line": 132, "kind": "clause", "text": "2. Mẫu đơn, tờ khai, thành phần hồ sơ tại khoản 1 Điều 6, khoản 2, khoản 3 Điều 65, khoản 1 Điều 75, khoản 1 Điều 77, khoản 2 Điều 84 của Nghị định này có quy định về các thông tin đã có trong cơ sở dữ liệu quốc gia về dân cư hoặc cơ sở dữ liệu chuyên ngành thì các thông tin này được thay thế bằng mã số định danh cá nhân hoặc mã số chuyên ngành thể hiện trong mẫu đơn, tờ khai khi cơ sở dữ liệu quốc gia về dân cư hoặc cơ sở dữ liệu chuyên ngành được vận hành.", "parent_line": 128, "scope": "quoted_target:95/2024/NĐ-CP", "amendment_role": "quoted_provision"},
+        {"line": 136, "kind": "clause", "text": "3. Kết quả giải quyết thủ tục hành chính được trả bằng bản điện tử; trường hợp cá nhân, tổ chức có yêu cầu nhận bản giấy thì cơ quan giải quyết thủ tục hành chính có trách nhiệm trả đồng thời cả bản điện tử và bản giấy. Kết quả giải quyết thủ tục hành chính bản điện tử có giá trị pháp lý như kết quả giải quyết thủ tục hành chính bằng văn bản giấy.”", "parent_line": 128, "scope": "quoted_target:95/2024/NĐ-CP", "amendment_role": "quoted_provision"},
+        {"line": 138, "kind": "article", "text": "### Điều 14. Sửa đổi, bổ sung Điều 4", "parent_line": 120, "scope": "main", "amendment_role": "amendment_instruction"}
+      ],
+      "critical_source_text": [
+        "Trường hợp người Việt Nam định cư ở nước ngoài và người nước ngoài đang cư trú ở Việt Nam chưa được cấp mã số định danh cá nhân hoặc thông tin chưa có trên cơ sở dữ liệu thì được tiếp tục nộp bản sao giấy tờ, tài liệu theo yêu cầu của thủ tục hành chính."
+      ]
+    },
+    {
+      "source_path": "source/16_Nghi_Dinh_105_2025_PCCC.md",
+      "source_sha256": "5bd4d733b516db0ff20a8a45d2281a4d055bf4398d5ea46854fa52929017b210",
+      "windows": [[1524, 1538]],
+      "nodes": [
+        {"line": 1524, "kind": "appendix", "text": "## PHỤ LỤC I", "parent_line": null, "scope": "appendix:1"},
+        {"line": 1526, "kind": "heading_context", "text": "### DANH MỤC CƠ SỞ", "parent_line": 1524, "scope": "appendix:1"},
+        {"line": 1532, "kind": "prose", "text": "Cơ sở thuộc diện quản lý về phòng cháy, chữa cháy là các cơ sở được quy định tại khoản 7 Điều 2 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ, gồm:", "parent_line": 1524, "scope": "appendix:1"},
+        {"line": 1534, "kind": "appendix_item", "text": "1. Nhà chung cư; nhà ở tập thể.", "parent_line": 1524, "scope": "appendix:1"},
+        {"line": 1536, "kind": "appendix_item", "text": "2. Nhà trẻ; trường mẫu giáo; trường mầm non; trường tiểu học; trường trung học cơ sở; trường trung học phổ thông; trường phổ thông có nhiều cấp học; trường đại học, trường cao đẳng; trường trung học chuyên nghiệp; trường dạy nghề; trường công nhân kỹ thuật; cơ sở giáo dục khác theo quy định của pháp luật về giáo dục.", "parent_line": 1524, "scope": "appendix:1"},
+        {"line": 1538, "kind": "appendix_item", "text": "3. Cơ sở nghiên cứu vũ trụ, trung tâm cơ sở dữ liệu chuyên ngành và cơ sở nghiên cứu chuyên ngành khác có nhà cao từ 2 tầng trở lên hoặc có tổng diện tích sàn từ 300 m2 trở lên.", "parent_line": 1524, "scope": "appendix:1"}
+      ],
+      "critical_source_text": [
+        "Cơ sở thuộc diện quản lý về phòng cháy, chữa cháy là các cơ sở được quy định tại khoản 7 Điều 2 Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ, gồm:",
+        "3. Cơ sở nghiên cứu vũ trụ, trung tâm cơ sở dữ liệu chuyên ngành và cơ sở nghiên cứu chuyên ngành khác có nhà cao từ 2 tầng trở lên hoặc có tổng diện tích sàn từ 300 m2 trở lên."
+      ]
+    }
+  ]
+}
