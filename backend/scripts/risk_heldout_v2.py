@@ -623,7 +623,7 @@ _FINGERPRINT_EXCLUDED = {
         "legal_chunker", "legal_ingestion", "legal_markdown_parser", "legal_parser",
         "legal_retrieval")},
     **{f"app.services.{name}": _CORPUS for name in (
-        "legal_amendment_resolution", "legal_chunker", "legal_corpus_activation",
+        "legal_amendment_resolution", "legal_chunker", "legal_corpus_activation", "legal_lexical_query",
         "legal_embedding_input", "legal_markdown_acceptance", "legal_markdown_chunker",
         "legal_markdown_context", "legal_parser_readiness", "legal_retrieval")},
 }

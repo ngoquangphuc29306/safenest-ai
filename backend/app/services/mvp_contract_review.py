@@ -64,6 +64,7 @@ from app.services.contract_risk_presentation import (
     has_selectable_text,
     render_clause,
 )
+from app.services.legal_lexical_query import LegalLexicalQueryBuilder, lexical_builder_from_env
 from app.services.legal_query_planning import _IDENTIFIER, _source_identity
 from app.services.legal_reasoning_mvp import (
     keyword_picks,
@@ -302,7 +303,7 @@ def _reference_contexts(contexts: list[SourceCheckedReferenceContext]) -> list[M
                         reference.scope_id, reference.source_span.block_index,
                         reference.source_span.start, reference.source_span.end)
             found.setdefault(identity, reference)
-    return list(found.values())[:24]
+    return list(found.values())     # no cap here: the cap is applied after ranking (see below)
 
 
 def _is_structural_reference_excerpt(excerpt: str) -> bool:
@@ -315,10 +316,10 @@ def _is_structural_reference_excerpt(excerpt: str) -> bool:
     )
 
 
-def _rank_reasoning_references(
+def _ranked_reasoning_references(
     candidates: list[tuple[str, MvpLegalReference | MvpReferenceContext]],
 ) -> list[MvpLegalReference | MvpReferenceContext]:
-    """Select source-checked excerpts relevant to the accepted retrieval query."""
+    """Every eligible excerpt, best first (relevant to the accepted retrieval query)."""
     ranked = []
     seen = set()
     for query, reference in candidates:
@@ -343,7 +344,135 @@ def _rank_reasoning_references(
         seen.add(identity)
         ranked.append((matches, coverage, reference))
     ranked.sort(key=lambda item: (item[0], item[1]), reverse=True)
-    return [reference for _, _, reference in ranked[:2]]
+    return [reference for _, _, reference in ranked]
+
+
+def _rank_reasoning_references(
+    candidates: list[tuple[str, MvpLegalReference | MvpReferenceContext]],
+) -> list[MvpLegalReference | MvpReferenceContext]:
+    """The two best excerpts on their own (kept for the scripts that read saved reports)."""
+    return _ranked_reasoning_references(candidates)[:2]
+
+
+# ---- list items and their lead-in ------------------------------------------------------------
+MAX_REASONING_REFERENCES = 2        # the model reads at most two excerpts ...
+MAX_REASONING_EXCERPT_CHARS = 2000  # ... of at most this many characters (limits unchanged)
+_POINT_LETTERS = "abcdđeghiklmnopqrstuvxy"      # Vietnamese list letters, in order
+_POINT_ITEM = re.compile(r"^([a-zđ])\)\s")
+
+
+def _point_letter(excerpt: str) -> str | None:
+    """The list letter of an item such as ``d) …`` (a format check, not a reading of the text)."""
+    match = _POINT_ITEM.match(excerpt.strip())
+    return match.group(1) if match and match.group(1) in _POINT_LETTERS else None
+
+
+def _context_key(reference: MvpReferenceContext) -> tuple:
+    return (reference.namespace_id, reference.chunk_id, reference.document_id,
+            reference.source_sha256, reference.scope_id)
+
+
+def _find_lead_in(point: MvpReferenceContext,
+                  pool: dict[tuple, dict[int, MvpReferenceContext]]) -> MvpReferenceContext | None:
+    """The block that introduces the list ``point`` belongs to, or None when that cannot be proven.
+
+    Walks back through the source one block at a time. Every step must be the very next block
+    before (``block_index - 1``, so nothing can hide in a gap), in the same context, document, hash
+    and scope, and every list item passed must be the letter right before the one after it. The
+    first block that is not a list item is the lead-in only if the walk reached ``a)``, it is not a
+    heading, ends with a colon and is within the excerpt limit. Anything else (a gap, a paragraph
+    in between, a missing or repeated letter, a heading) means the item is an orphan.
+    """
+    letter = _point_letter(point.excerpt)
+    blocks = pool.get(_context_key(point))
+    if letter is None or blocks is None:
+        return None
+    index = point.source_span.block_index
+    while True:
+        previous = blocks.get(index - 1)
+        if previous is None or _context_key(previous) != _context_key(point):
+            return None
+        previous_letter = _point_letter(previous.excerpt)
+        if previous_letter is not None:
+            if _POINT_LETTERS.index(previous_letter) != _POINT_LETTERS.index(letter) - 1:
+                return None
+            index, letter = index - 1, previous_letter
+            continue
+        text = previous.excerpt.strip()
+        if (letter != "a" or text.startswith("#") or _is_structural_reference_excerpt(text)
+                or not text.endswith(":") or len(previous.excerpt) > MAX_REASONING_EXCERPT_CHARS):
+            return None
+        return previous
+
+
+def _select_reasoning_references(
+    candidates: list[tuple[str, MvpLegalReference | MvpReferenceContext]],
+    pool_references: Sequence[MvpReferenceContext],
+) -> list[MvpLegalReference | MvpReferenceContext]:
+    """What the model reads: the best excerpts, a list item always together with its lead-in.
+
+    Candidates are taken in the existing ranking order. A list item becomes the pair
+    ``[lead-in, item]`` (two separate verbatim excerpts, never joined) or, when its lead-in cannot
+    be proven, is skipped and the next candidate is tried. Anything else is one excerpt, as before.
+    At most two excerpts are returned. ``pool_references`` is every source-checked block of the
+    clause, not only the ranked ones, so a lead-in need not rank at all.
+    """
+    pool: dict[tuple, dict[int, MvpReferenceContext]] = {}
+    for reference in pool_references:
+        pool.setdefault(_context_key(reference), {}).setdefault(reference.source_span.block_index, reference)
+    chosen: list[MvpLegalReference | MvpReferenceContext] = []
+    seen: set[tuple] = set()
+    for reference in _ranked_reasoning_references(candidates):
+        if len(chosen) >= MAX_REASONING_REFERENCES:
+            break
+        unit = [reference]
+        if isinstance(reference, MvpReferenceContext) and _point_letter(reference.excerpt) is not None:
+            lead_in = _find_lead_in(reference, pool)
+            if lead_in is None:
+                continue                      # an orphan list item is never sent (fail closed)
+            unit = [lead_in, reference]
+        unit = [item for item in unit if _reference_identity(item) not in seen]
+        if not unit or len(chosen) + len(unit) > MAX_REASONING_REFERENCES:
+            continue
+        chosen.extend(unit)
+        seen.update(_reference_identity(item) for item in unit)
+    return chosen
+
+
+MAX_REFERENCE_CONTEXTS = 24     # DTO limit of reference_contexts; unchanged
+
+
+def _reference_identity(reference: MvpLegalReference | MvpReferenceContext) -> tuple:
+    return (reference.document_id, reference.source_sha256, reference.scope_id,
+            reference.source_span.block_index, reference.source_span.start, reference.source_span.end)
+
+
+def _select_reference_contexts(
+    candidates: list[tuple[str | None, MvpReferenceContext]], keep: Sequence = (),
+    limit: int = MAX_REFERENCE_CONTEXTS,
+) -> tuple[list[MvpReferenceContext], bool]:
+    """Rank every passage first, keep at most ``limit``, and say whether any was left out.
+
+    ``candidates`` are (retrieval query, passage) in retrieval order. Within the limit nothing changes.
+    Over it, passages are ranked by content before structure, then by overlap with their own query,
+    then by original position (so ties are deterministic). Passages in ``keep`` (what the model reads)
+    are always kept. The survivors are returned in their original order.
+    """
+    if len(candidates) <= limit:
+        return [reference for _, reference in candidates], False
+    pinned = {_reference_identity(reference) for reference in keep}
+
+    def rank(index: int) -> tuple:
+        query, reference = candidates[index]
+        excerpt = reference.excerpt.strip()
+        terms = _query_terms(query) if query else set()
+        matches = len(terms & _query_terms(excerpt)) if terms else 0
+        structural = not excerpt or _is_structural_reference_excerpt(excerpt)
+        return (_reference_identity(reference) not in pinned, structural, -matches,
+                -(matches / len(terms) if terms else 0.0), index)
+
+    kept = sorted(sorted(range(len(candidates)), key=rank)[:limit])
+    return [candidates[index][1] for index in kept], True
 
 
 @dataclass
@@ -428,7 +557,8 @@ class MvpContractReviewService:
                  max_reasoning_clauses: int = 20,
                  max_retrieval_queries_per_clause: int = 3,
                  reasoning_input_token_limit: int = 2048,
-                 screening_limits: ScreeningLimits | None = None):
+                 screening_limits: ScreeningLimits | None = None,
+                 lexical_query_builder: LegalLexicalQueryBuilder | None = None):
         if max_rewrites_per_query != MAX_RETRIEVAL_REWRITES_PER_QUERY:
             raise ValueError("MVP retrieval allows at most one rewrite per query")
         if max_reasoning_clauses < 0:
@@ -447,6 +577,7 @@ class MvpContractReviewService:
         self.max_retrieval_queries_per_clause = max_retrieval_queries_per_clause
         self.reasoning_input_token_limit = reasoning_input_token_limit
         self.screening_limits = screening_limits or ScreeningLimits.from_environ()
+        self.lexical_query_builder = lexical_query_builder     # None (default) = one query for both branches
 
     def review_saved_contract(self, owner_id: UUID, contract_id: UUID, extraction_service) -> MvpContractRiskReport:
         """Load an owned private contract, persist OCR using the existing service, then review it."""
@@ -610,7 +741,7 @@ class MvpContractReviewService:
 
         attempts: list[MvpRetrievalAttempt] = []
         references: list[MvpLegalReference] = []
-        checked_references: list[MvpReferenceContext] = []
+        checked_references: list[tuple[str | None, MvpReferenceContext]] = []
         reasoning_reference_candidates: list[
             tuple[str, MvpLegalReference | MvpReferenceContext]
         ] = []
@@ -674,7 +805,8 @@ class MvpContractReviewService:
                 None,
             )
             checked_items = _reference_contexts(checked)
-            checked_references.extend(checked_items)
+            rank_query = checked_query or (query_attempts[-1].query_text if query_attempts else original.text)
+            checked_references.extend((rank_query, item) for item in checked_items)
             if checked_query is not None:
                 reasoning_reference_candidates.extend(
                     (checked_query, reference) for reference in checked_items
@@ -690,10 +822,12 @@ class MvpContractReviewService:
         unique_references = {(item.document_id, item.source_sha256, item.scope_id,
                               item.source_span.block_index, item.source_span.start,
                               item.source_span.end): item for item in references}
-        unique_checked = {(item.namespace_id, item.chunk_id, item.document_id,
-                           item.scope_id, item.source_span.block_index,
-                           item.source_span.start, item.source_span.end): item
-                          for item in checked_references}
+        unique_checked: dict[tuple, tuple[str | None, MvpReferenceContext]] = {}
+        for rank_query, item in checked_references:
+            unique_checked.setdefault((
+                item.namespace_id, item.chunk_id, item.document_id, item.scope_id,
+                item.source_span.block_index, item.source_span.start, item.source_span.end,
+            ), (rank_query, item))
         if len(unique_references) > 24:
             flags.append("MVP_REFERENCE_BUDGET_EXCEEDED")
         retrieved_count = sum(attempt.retrieved_candidate_count for attempt in attempts)
@@ -701,11 +835,17 @@ class MvpContractReviewService:
             bool(unique_references), bool(unique_checked),
         )
         legal_references = list(unique_references.values())[:24]
-        reference_contexts = list(unique_checked.values())[:24]
-        reasoning_references = [reference for reference in _rank_reasoning_references(
+        # What the model reads is chosen from EVERY passage (2 excerpts, <= 2,000 characters: unchanged);
+        # what the report shows is the best 24 of them, and the report says when some were left out.
+        reasoning_references = _select_reasoning_references(
             [(query, reference) for query, reference in reasoning_reference_candidates
-             if len(reference.excerpt) <= 2000]
-        )]
+             if len(reference.excerpt) <= MAX_REASONING_EXCERPT_CHARS],
+            [reference for _, reference in unique_checked.values()],
+        )
+        reference_contexts, truncated = _select_reference_contexts(
+            list(unique_checked.values()), keep=reasoning_references)
+        if truncated:
+            flags.append("MVP_REFERENCE_CONTEXT_TRUNCATED")
         if reference_contexts and not reasoning_references:
             flags.append("REFERENCE_CONTEXT_NOT_RELEVANT")
         if (legal_references or reference_contexts) and not reasoning_references:
@@ -857,6 +997,14 @@ class MvpContractReviewService:
         )
         return item, ClauseTrace(clause.clause_id, rendered.traces, rendered.dropped)
 
+    def _lexical_arguments(self, clause: ContractClause, semantic_query: str) -> dict[str, str]:
+        """A short lexical phrase from the clause's own text, or nothing (old behaviour). Only reached for
+        queries that already passed the source gate."""
+        if self.lexical_query_builder is None:
+            return {}
+        concept = self.lexical_query_builder.build(clause.source_text, semantic_query)
+        return {"lexical_query": concept.phrase} if concept is not None else {}
+
     def _retrieve_query(self, clause: ContractClause, ocr_run_id: UUID,
                         original: LegalQuery, issue_tags: list[str]
                         ) -> tuple[list[MvpRetrievalAttempt], list[ValidatedEvidence],
@@ -874,7 +1022,7 @@ class MvpContractReviewService:
                 parent_query_id=parent, rewrite_depth=depth, bound_issue_codes=issue_tags,
             )
             try:
-                candidates = self.retrieval.retrieve(current.text)
+                candidates = self.retrieval.retrieve(current.text, **self._lexical_arguments(clause, current.text))
                 selected = candidates[:MAX_EXPANDED_PER_QUERY]
                 contexts = self.retrieval.expand(selected)
             except (*_SERVICE_ERRORS, *_DATA_ERRORS) as exc:
@@ -930,10 +1078,17 @@ class MvpContractReviewService:
         return records, accepted, accepted_checked, None
 
 
+_FROM_ENV = object()
+
+
 def build_mvp_contract_review_service(namespace: VectorNamespace, *,
                                       supabase_client=None,
-                                      generator=None, reasoner=None) -> MvpContractReviewService:
-    """Wire existing Gemini v1, Embedding 2 and Supabase components to an approved namespace."""
+                                      generator=None, reasoner=None,
+                                      lexical_query_builder=_FROM_ENV) -> MvpContractReviewService:
+    """Wire existing Gemini v1, Embedding 2 and Supabase components to an approved namespace.
+
+    ``lexical_query_builder`` defaults to the feature flag (OFF unless
+    ``LEGAL_RAG_SOURCE_GROUNDED_LEXICAL_ENABLED`` is explicitly truthy); pass None to force it off."""
     from app.core.config import GeminiEmbeddingSettings
 
     query_generator = generator if generator is not None else GeminiLegalQueryGenerator(
@@ -948,4 +1103,5 @@ def build_mvp_contract_review_service(namespace: VectorNamespace, *,
     live_reasoner = reasoner if reasoner is not None else GeminiLegalReasoner(
         GeminiReasoningSettings.from_env()
     )
-    return MvpContractReviewService(query_generator, retrieval, reasoner=live_reasoner)
+    builder = lexical_builder_from_env() if lexical_query_builder is _FROM_ENV else lexical_query_builder
+    return MvpContractReviewService(query_generator, retrieval, reasoner=live_reasoner, lexical_query_builder=builder)
