@@ -9,9 +9,10 @@ Source quotes are a separate evidence channel, not authored legal conclusions.
 
 import re
 import unicodedata
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
 from app.schemas.reviews import LLMCandidateReport
+from app.services.review_quotes import appears_verbatim
 
 
 class CandidatePolicyViolation(Exception):
@@ -68,6 +69,29 @@ _AUX_QUESTION = re.compile(rf"^(?:is|could|might|can|would)\s+{_SUBJECT}\s+{_LIN
 _NEGATION = re.compile(r"\b(?:khong|chua|not|never|cannot)\b")
 
 
+# --- contract wording inside AI prose ---------------------------------------------------------------------------
+# The AI core builds student-facing sentences from reviewed frames with ONE slot that holds a verbatim contract quote,
+# delimited by « » (focus) or “ ” (resolved cross-reference text). Delimiters alone prove nothing -- the model can type
+# them anywhere. A quote is exempt from the ruling/assurance scan only when ALL of these hold, otherwise it is
+# ordinary AI prose and is judged as before:
+#   1. the trusted extraction text really contains it (``appears_verbatim``);
+#   2. it is a substantial phrase (>= MIN_QUOTE_WORDS words), so a bare "vo hieu" cannot be laundered as a quote;
+#   3. it is the ONLY exempt quote of its sentence, so verified fragments cannot be strung into a new assertion;
+#   4. the words around it are a neutral frame: a question, or an explicit ask-to-clarify/check/refer wording;
+#   5. the delimiters are balanced and not nested.
+# The frame itself is always scanned: an outcome or assurance word OUTSIDE the quote still rejects the field.
+_QUOTE_SPAN = re.compile(r"«([^«»]*)»|“([^“”]*)”")
+_DELIMITERS = re.compile(r"[«»“”]")
+_PLACEHOLDER = "quoteplaceholder"
+MIN_QUOTE_WORDS = 3
+_NEUTRAL_FRAME = re.compile(
+    r"\b(?:can lam ro|lam ro|hoi|kiem tra|xac dinh|xem xet|trao doi|xac nhan|doi chieu|giai thich|dan chieu)\b"
+)
+_YES_NO_PREFIX = re.compile(
+    rf"(?:lieu\s+)?(?:{_SUBJECT}\s+)?co\s+(?:(?:bi|la|duoc coi la|duoc xem la|duoc|be|is|become|be considered)\s+)*"
+)
+
+
 def _policy_text(text: str) -> str:
     # Analyze a canonical copy only; accepted output/source text is never changed.
     # Reject invisible/control-character cloaking rather than silently cleaning it.
@@ -87,7 +111,11 @@ def _governed_by(prefix: str, pattern: re.Pattern) -> bool:
 def _question(prefix: str, suffix: str, *, interrogative: bool) -> bool:
     if _governed_by(prefix, _QUESTION):
         return bool(re.fullmatch(r"\s*(?:hay )?khong\s*", suffix)) or interrogative
-    return interrogative and bool(_AUX_QUESTION.fullmatch(prefix.strip() + " "))
+    if interrogative and _AUX_QUESTION.fullmatch(prefix.strip() + " "):
+        return True
+    # Plain yes/no form "[subject] co <outcome> khong?": it asks, it does not assert. Nothing may precede it
+    # ("tai sao ...", "neu ..."), nothing may follow the closing "khong", and assurance words are rejected earlier.
+    return interrogative and bool(_YES_NO_PREFIX.fullmatch(prefix)) and bool(re.fullmatch(r"\s*khong\s*", suffix))
 
 
 def _words(clause: str) -> str:
@@ -156,9 +184,50 @@ def _authored_fields(candidate: LLMCandidateReport) -> Iterator[str]:
     # are search terms, not displayed assertions; neither channel can grant authority.
 
 
-def validate_candidate_policy(candidate: LLMCandidateReport) -> None:
+def _sensitive(canonical_words: str) -> bool:
+    return bool(_outcomes(canonical_words) or _ASSURANCE.search(canonical_words) or _ENTITLEMENT.search(canonical_words))
+
+
+def _mask_verified_quotes(text: str, source_pages: Mapping[int, str] | None) -> str:
+    """Replace each exempt sensitive quote by a neutral placeholder word; leave everything else exactly as written."""
+    if not source_pages:
+        return text
+    masked = 0
+
+    def replace(match: re.Match) -> str:
+        nonlocal masked
+        content = match.group(1) if match.group(1) is not None else match.group(2)
+        if not _sensitive(_words(_policy_text(content))):
+            return match.group(0)  # nothing to exempt: judged as ordinary text, like before
+        if len(content.split()) < MIN_QUOTE_WORDS or not appears_verbatim(content, source_pages):
+            return match.group(0)
+        masked += 1
+        return f" {_PLACEHOLDER.upper()} "
+
+    result = _QUOTE_SPAN.sub(replace, text)
+    if masked and _DELIMITERS.search(_QUOTE_SPAN.sub("", text)):
+        raise CandidatePolicyViolation("SCHEMA_VALIDATION_FAILED")  # unbalanced or nested delimiters: no exemption
+    return result
+
+
+def _require_neutral_frames(canonical: str) -> None:
+    for match in re.finditer(r"[^.!?\n]+[.!?]?", canonical):
+        sentence = match.group()
+        if _PLACEHOLDER not in sentence:
+            continue
+        if sentence.count(_PLACEHOLDER) != 1 or not (
+            sentence.rstrip().endswith("?") or _NEUTRAL_FRAME.search(_words(sentence))
+        ):
+            raise CandidatePolicyViolation("SCHEMA_VALIDATION_FAILED")
+
+
+def validate_candidate_policy(
+    candidate: LLMCandidateReport, *, source_pages: Mapping[int, str] | None = None
+) -> None:
+    """``source_pages`` is the TRUSTED extraction text (never candidate-supplied). Without it nothing is exempt."""
     for text in _authored_fields(candidate):
-        canonical = _policy_text(text)
+        canonical = _policy_text(_mask_verified_quotes(text, source_pages))
+        _require_neutral_frames(canonical)
         for sentence in re.findall(r"[^.!?;\n]+[.!?;]?", canonical):
             interrogative = sentence.rstrip().endswith("?")
             clauses = [_words(clause) for clause in _CLAUSE_BREAK.split(sentence)]

@@ -21,7 +21,7 @@ from app.schemas.legal_ingestion import (
 from app.schemas.legal_retrieval import RetrievedCandidate
 
 logger = logging.getLogger(__name__)
-_SQLSTATE = re.compile(r"^[A-Z0-9]{5}$")
+_SQLSTATE = re.compile(r"^(?:[A-Z0-9]{5}|PGRST[0-9]{3})$")  # SQLSTATE or a PostgREST code
 
 
 class LegalVectorStoreError(RuntimeError):

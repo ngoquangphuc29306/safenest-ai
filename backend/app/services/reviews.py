@@ -8,11 +8,11 @@ from app.core.review_config import ReviewSettings
 from app.repositories.reviews import ReviewRepository
 from app.schemas.contracts import ContractCreated, ContractPage
 from app.schemas.reviews import (
-    ContractReviewResponse,
     DeletionAccepted,
     DeletionResponse,
     ReviewAccepted,
     ReviewPage,
+    VersionedContractReviewResponse,
 )
 from app.services.operations import operation
 
@@ -34,10 +34,11 @@ class ReviewService:
                 fingerprint,
                 self.settings.corpus_version,
                 self.settings.max_attempts,
+                schema_version=self.settings.schema_version,
             )
             if type(data.get("created")) is not bool:
                 raise ValueError("Invalid create response")
-            review = ContractReviewResponse.model_validate(data["review"])
+            review = VersionedContractReviewResponse.model_validate(data["review"])
             if review.contract_id != contract_id:
                 raise ValueError("Unexpected contract")
             return ReviewAccepted(
@@ -49,9 +50,9 @@ class ReviewService:
 
         return operation(create)
 
-    def get(self, actor: UUID, review_id: UUID) -> ContractReviewResponse:
+    def get(self, actor: UUID, review_id: UUID) -> VersionedContractReviewResponse:
         def read():
-            review = ContractReviewResponse.model_validate(
+            review = VersionedContractReviewResponse.model_validate(
                 self.repository.get_review(actor, review_id)
             )
             if review.review_id != review_id:
@@ -85,7 +86,7 @@ class ReviewService:
             if any(UUID(row["contract_id"]) != contract_id for row in rows):
                 raise ValueError("Unexpected review contract")
             return ReviewPage(
-                items=[ContractReviewResponse.model_validate(r) for r in rows[:limit]],
+                items=[VersionedContractReviewResponse.model_validate(r) for r in rows[:limit]],
                 limit=limit,
                 offset=offset,
                 has_more=len(rows) > limit,

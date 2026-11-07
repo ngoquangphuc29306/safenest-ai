@@ -26,6 +26,22 @@ from scripts.local_api_examples import LocalApiExamples
 from scripts.local_mvp_stack import LocalMvpStack
 
 
+def worker_command():
+    """The explicit demo worker; with MVP_HTTP_DIAG the failing exception's traceback is printed (synthetic MOCK data only)."""
+    command = [sys.executable, "-B", "-m", "scripts.run_contract_worker", "--allow-demo"]
+    if not os.environ.get("MVP_HTTP_DIAG"):
+        return command
+    wrapper = chr(10).join([
+        "import runpy,sys,traceback;import app.workers.contracts as c;o=c.ContractWorker._finish",
+        "def f(self,task,status,error,report):",
+        "    if error: traceback.print_exc()",
+        "    return o(self,task,status,error,report)",
+        "c.ContractWorker._finish=f;sys.argv=['run_contract_worker','--allow-demo']",
+        "runpy.run_module('scripts.run_contract_worker',run_name='__main__')",
+    ])
+    return [sys.executable, "-B", "-c", wrapper]
+
+
 class ValidationFailure(RuntimeError):
     pass
 
@@ -101,7 +117,11 @@ class Validation:
         response = self.http.request(method, "/api/v1" + path, headers=headers, **kw)
         if response.status_code != expected:
             # No response body/URL/token/exception; status is a checked integer.
-            print(f"HTTP mismatch expected={expected} actual={response.status_code}", flush=True)
+            try:
+                code = response.json()["error"]["code"]
+            except Exception:  # noqa: BLE001 - diagnostic only; the envelope code is not a secret
+                code = "none"
+            print(f"HTTP mismatch expected={expected} actual={response.status_code} error_code={code}", flush=True)
             raise ValidationFailure(self.stage)
         return response
 
@@ -119,7 +139,7 @@ class Validation:
     def worker(self):
         self.stage = "local_mock_worker"
         result = subprocess.run(
-            [sys.executable, "-B", "-m", "scripts.run_contract_worker", "--allow-demo"],
+            worker_command(),
             cwd=self.stack.backend,
             env=self.app_env,
             capture_output=True,
@@ -127,6 +147,9 @@ class Validation:
             timeout=45,
             check=False,
         )
+        if os.environ.get("MVP_HTTP_DIAG"):  # synthetic MOCK run only
+            print("DIAG worker", result.returncode, result.stdout[-600:].replace(chr(10), " | "),
+                  result.stderr[-1200:].replace(chr(10), " | "), flush=True)
         if result.returncode:
             import re
 
@@ -180,11 +203,39 @@ class Validation:
 
         from app.main import create_app
 
+        if os.environ.get("MVP_HTTP_DIAG"):  # diagnostic only: safe provider code/status, never the message or payload
+            from app.services import failures
+
+            original = failures.error_metadata
+
+            def traced(exc):
+                data = original(exc)
+                print(f"DIAG {type(exc).__name__} {data}", flush=True)
+                return data
+
+            failures.error_metadata = traced
+
+            import sys
+            import traceback
+
+            from app.middleware import http_safety
+
+            real_response = http_safety.api_error_response
+
+            def traced_response(error):
+                kind, _, tb = sys.exc_info()
+                if kind is not None:  # exception class and code location only
+                    frame = traceback.extract_tb(tb)[-1]
+                    print(f"DIAG unhandled {kind.__name__} at {Path(frame.filename).name}:{frame.lineno} {frame.name}", flush=True)
+                return real_response(error)
+
+            http_safety.api_error_response = traced_response
+
         listener = socket.socket()
         listener.bind(("127.0.0.1", 0))
         listener.listen(128)
         server = uvicorn.Server(
-            uvicorn.Config(create_app(), log_level="critical", access_log=False)
+            uvicorn.Config(create_app(), log_level=os.environ.get("MVP_HTTP_LOG_LEVEL", "critical"), access_log=False)
         )
         thread = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         thread.start()
@@ -1008,6 +1059,10 @@ class Validation:
             "ContractReviewResponse",
         )
         report = report_response.json()
+        if os.environ.get("MVP_HTTP_DIAG"):  # synthetic MOCK data only
+            body = report.get("report") or {}
+            print("DIAG mock_review", report.get("status"), report.get("error_code"), (body.get("overall_assessment") or {}).get("overall_risk_level"),
+                  [x[:60] for x in (body.get("overall_assessment") or {}).get("limitations", [])], flush=True)
         self.check(
             "real_worker_pipeline_explicit_mock",
             report["status"] == "needs_attention"
@@ -1446,7 +1501,7 @@ def main():
         validator.stage = "apply_migrations"
         stack.apply_migrations()
         validator.stage = "validate_sql"
-        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 29)
+        validator.check("original_bootstrap_migrations_smokes", stack.validate_sql() == 33)  # +0017, 0019 and their smokes
         passed = validator.run()
         print(f"PASS local_http_assertions={len(passed)}", flush=True)
         result = 0

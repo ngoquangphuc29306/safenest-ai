@@ -10,6 +10,8 @@ from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
+from app.schemas.coverage import CoverageLedger
+
 
 class ReviewStatusEnum(StrEnum):
     QUEUED = "queued"
@@ -147,6 +149,23 @@ class ContractReviewReport(StrictModel):
         return self
 
 
+class ContractReviewReportV1_1(ContractReviewReport):
+    """Schema 1.1 = the unchanged 1.0 report plus a mandatory Coverage Ledger (spec 2026-11-06). A subclass, so every consumer
+    typed against ``ContractReviewReport`` keeps working; a 1.1 payload never validates as 1.0 and vice versa."""
+
+    schema_version: Literal["1.1"]
+    coverage: CoverageLedger
+
+    @model_validator(mode="after")
+    def ledger_links_findings(self) -> Self:
+        linked = sorted(item.finding_id for item in self.coverage.items if item.finding_id is not None)
+        if linked != sorted(finding.finding_id for finding in self.findings):
+            raise ValueError("every finding is linked by exactly one risk_accepted clause, and only findings are linked")
+        return self
+
+
+AnyContractReviewReport = Annotated[ContractReviewReport | ContractReviewReportV1_1, Field(discriminator="schema_version")]
+
 class ContractReviewResponse(StrictModel):
     review_id: UUID
     contract_id: UUID
@@ -192,6 +211,13 @@ class ContractReviewResponse(StrictModel):
         return self
 
 
+class VersionedContractReviewResponse(ContractReviewResponse):
+    """What the HTTP API returns: a stored review of either report version (1.0, or 1.1 with its Coverage Ledger).
+    ``ContractReviewResponse`` stays the frozen 1.0 shape of the exported contract_review-1.0 schema."""
+
+    model_config = ConfigDict(extra="forbid", title="VersionedContractReviewResponse")
+    report: AnyContractReviewReport | None
+
 class LLMCandidateFinding(StrictModel):
     category: FindingCategoryEnum
     severity: FindingSeverityEnum
@@ -224,7 +250,7 @@ class ReviewAccepted(StrictModel):
 
 
 class ReviewPage(StrictModel):
-    items: list[ContractReviewResponse]
+    items: list[VersionedContractReviewResponse]
     limit: int
     offset: int
     has_more: bool

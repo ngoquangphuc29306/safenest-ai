@@ -5,6 +5,7 @@ from typing import Protocol
 from uuid import UUID
 
 from app.integrations.ai.provenance import ComponentMetadata, operation
+from app.schemas.coverage import CoverageDraft
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 
 
@@ -18,6 +19,8 @@ class AnalysisContext:
     timeout_seconds: int
     work_dir: str | None = None
     run_id: UUID | None = None
+    # The review row's report schema version (claim task); decides whether a Coverage Ledger draft is produced.
+    schema_version: str = "1.0"
 
 
 @dataclass(frozen=True)
@@ -34,6 +37,8 @@ class AnalysisEvidence:
 class PipelineOutput:
     candidate: dict
     evidence: AnalysisEvidence
+    # Report schema 1.1 only: built deterministically in the child, untrusted until the parent validates it.
+    coverage_draft: CoverageDraft | None = None
 
 
 class AIAdapter(Protocol):

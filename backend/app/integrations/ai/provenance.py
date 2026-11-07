@@ -46,6 +46,9 @@ class ComponentMetadata(BaseModel):
     dimension: Literal[768] | None = None
     embedding_model: Identifier | None = None
     embedding_revision: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")] | None = None
+    # Gemini identity: Gemini reports no revision, so none is ever recorded for it.
+    input_policy_version: Identifier | None = None
+    embedding_namespace_id: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None
 
     @model_validator(mode="after")
     def identifiers_only(self):
@@ -54,7 +57,31 @@ class ComponentMetadata(BaseModel):
                 ("eyJ", "sk-", "sb_secret_", "sb_publishable_")
             ):
                 raise ValueError("Credential-shaped metadata is forbidden")
-        if self.stage == "embedding" and any(
+        if (
+            self.input_policy_version is not None or self.embedding_namespace_id is not None
+        ) and (self.provider != "gemini" or self.stage not in ("embedding", "retrieval")):
+            raise ValueError("Gemini embedding identity belongs to gemini embedding/retrieval only")
+        if self.embedding_model is not None and self.stage != "retrieval" and (
+            self.provider == "gemini"
+        ):
+            raise ValueError("An index model identity is only valid on the retrieval stage")
+        if self.provider == "gemini" and (
+            self.stage == "embedding" or self.embedding_model is not None
+        ):
+            # Not the legacy BKAI shape: no revision, segmenter or preprocessing may be invented.
+            required = ["dimension", "corpus_version", "input_policy_version", "embedding_namespace_id"]
+            required.append("requested_model" if self.stage == "embedding" else "embedding_model")
+            if self.stage == "embedding" and self.embedding_model is not None:
+                raise ValueError("Gemini embedding identity must be complete and revision-free")
+            forbidden = (
+                "requested_revision", "embedding_revision", "preprocessing_version",
+                "segmenter_id", "segmenter_version",
+            )
+            if any(getattr(self, name) is None for name in required) or any(
+                getattr(self, name) is not None for name in forbidden
+            ):
+                raise ValueError("Gemini embedding identity must be complete and revision-free")
+        elif self.stage == "embedding" and any(
             getattr(self, name) is None
             for name in (
                 "requested_model",

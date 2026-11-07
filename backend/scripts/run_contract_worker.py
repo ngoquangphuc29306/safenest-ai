@@ -10,6 +10,7 @@ from supabase import ClientOptions, create_client
 from app.core.config import get_supabase_settings
 from app.core.review_config import ReviewSettings
 from app.integrations.ai.factory import create_adapter
+from app.integrations.ai.legal_rag_parent import retrieval_wiring_from_env
 from app.integrations.supabase.contract_storage import ContractStorage
 from app.integrations.supabase.errors import error_metadata
 from app.repositories.reviews import ReviewRepository
@@ -66,6 +67,9 @@ def main() -> int:
                 return 2
         phase = "workspace_recovery"
         recover_workspaces(apply=True)
+        # Default OFF: None unless LEGAL_RAG_RETRIEVAL_ENABLED=true; then misconfiguration stops the worker (fail closed).
+        phase = "retrieval_configuration"
+        retrieval = retrieval_wiring_from_env(os.environ)
         phase = "sdk_initialization"
         client = create_client(
             config.url,
@@ -78,7 +82,9 @@ def main() -> int:
             ),
         )
         worker = ContractWorker(
-            ReviewRepository(client), ContractStorage(client), adapter, settings
+            ReviewRepository(client), ContractStorage(client), adapter, settings,
+            retrieval_factory=retrieval.factory,
+            retrieval_timeout_seconds=retrieval.retrieval_timeout_seconds,
         )
         mode_name = (
             "MOCK AI, not legal analysis" if args.allow_demo else "operator-selected adapter"

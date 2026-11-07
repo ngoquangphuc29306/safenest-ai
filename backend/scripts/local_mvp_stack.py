@@ -4,6 +4,7 @@ import json
 import os
 import re
 import shutil
+import socket
 import subprocess
 import tomllib
 from pathlib import Path
@@ -29,6 +30,8 @@ MIGRATIONS = (
     "0013_listing_coordinate_validation.sql",
     "0014_review_provenance.sql",
 )
+# The worker (post AI merge) records Gemini identity fields that only 0017 accepts; validate_sql runs its smoke too.
+STACK_MIGRATIONS = (*MIGRATIONS, "0017_review_provenance_gemini_identity.sql", "0019_review_report_schema_v1_1.sql")
 
 
 class LocalStackError(RuntimeError):
@@ -103,6 +106,36 @@ def configure_local_project(text: str, project: str) -> str:
     return text
 
 
+PORTS = (55320, 55321, 55322)  # shadow DB, API, DB: the ports configure_local_project assigns
+PROJECT_PATTERN = re.compile(r"safenest-mvp-http-[0-9a-f]{12}")
+_SECRET_PATTERNS = (
+    re.compile(r"eyJ[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]{5,}\.[A-Za-z0-9_-]*"),  # JWT (anon / service_role / user tokens)
+    re.compile(r"sb_(?:secret|publishable)_[A-Za-z0-9_-]+"),
+    re.compile(r"AIza[0-9A-Za-z_-]{20,}"),  # Google API key
+    re.compile(r"(?i)\b(?:postgres(?:ql)?|https?)://[^\s'\"]+"),  # connection strings and URLs (may embed credentials)
+    re.compile(r"(?i)\bbearer\s+\S+"),
+    re.compile(r"(?i)\b(?:api[_-]?key|secret|password|token|jwt|key)\b\s*[=:]\s*\S+"),
+    re.compile(r"[A-Za-z0-9+/_=-]{40,}"),  # any other long opaque string
+)
+
+
+def redact(text: str) -> str:
+    """Removes anything that looks like a key, token, URL or connection string from diagnostic text."""
+    for pattern in _SECRET_PATTERNS:
+        text = pattern.sub("<redacted>", text)
+    return text
+
+
+def busy_ports(ports=PORTS) -> list[int]:
+    busy = []
+    for port in ports:
+        with socket.socket() as probe:
+            probe.settimeout(0.5)
+            if probe.connect_ex(("127.0.0.1", port)) == 0:
+                busy.append(port)
+    return busy
+
+
 class LocalMvpStack:
     def __init__(self, backend: Path):
         self.backend = backend.resolve()
@@ -111,6 +144,33 @@ class LocalMvpStack:
         self.db_container = "supabase_db_" + self.project
         self.env = clean_environment()
         self.started = False
+        self.stage = "init"
+        self.last_failure: dict | None = None
+
+    def _record_failure(self, args, returncode, stderr):
+        """Safe diagnostics only: command label, exit code and the redacted tail of stderr (never stdout, which holds local keys)."""
+        label = " ".join([Path(str(args[0])).stem, *[a for a in args[1:4] if re.fullmatch(r"[a-z][a-z-]*", str(a))]])
+        tail = [redact(line)[:240] for line in (stderr or "").strip().splitlines()[-12:]]
+        self.last_failure = {"stage": self.stage, "command": label, "exit_code": returncode, "stderr_tail": tail}
+
+    def orphans(self) -> list[str]:
+        """Stacks of this runner's naming scheme that are present now (never the current project)."""
+        names = self.docker("ps", "-a", "--filter", "name=supabase_db_safenest-mvp-http-", "--format", "{{.Names}}")
+        found = {n.removeprefix("supabase_db_") for n in names.split() if PROJECT_PATTERN.fullmatch(n.removeprefix("supabase_db_"))}
+        return sorted(found - {self.project})
+
+    def cleanup_orphan(self, project: str) -> None:
+        """Stops and removes ONE earlier stack of this runner, only with evidence it is ours: the name pattern, a project directory under
+        backend/tmp and a config.toml naming exactly that project. Nothing else is touched."""
+        root = (self.backend / "tmp" / project).resolve()
+        config = root / "supabase/config.toml"
+        if (not PROJECT_PATTERN.fullmatch(project) or root.parent != (self.backend / "tmp").resolve() or not config.is_file()
+                or tomllib.loads(config.read_text(encoding="utf-8")).get("project_id") != project):
+            raise LocalStackError("orphan_not_provably_ours")
+        self.run(["supabase", "stop", "--workdir", str(root), "--no-backup"], timeout=180)
+        if self.docker("ps", "-a", "--filter", "name=" + project, "--format", "{{.Names}}").strip():
+            raise LocalStackError("orphan_cleanup_incomplete")
+        shutil.rmtree(root)
 
     def run(self, args, *, input=None, timeout=120):
         # Captured stdout can contain LOCAL ephemeral keys. It is NEVER printed or saved.
@@ -127,6 +187,7 @@ class LocalMvpStack:
             check=False,
         )
         if result.returncode:
+            self._record_failure(args, result.returncode, result.stderr)
             # psql SQLSTATE verbosity is safe to classify; never expose its statement/body.
             match = re.search(r"ERROR:\s+([0-9A-Z]{5})\s*(?:\n|$)", result.stderr)
             suffix = "_sqlstate_" + match.group(1) if match else ""
@@ -140,6 +201,7 @@ class LocalMvpStack:
         return self.run(["docker", "--context", CONTEXT, *args], **kw)
 
     def start(self):
+        self.stage = "docker_preflight"
         endpoint = self.run(
             ["docker", "context", "inspect", CONTEXT, "--format", "{{.Endpoints.docker.Host}}"]
         ).strip()
@@ -150,7 +212,14 @@ class LocalMvpStack:
             self.docker("info", "--format", "{{.ServerVersion}}")
         except LocalStackError:
             raise LocalStackError("local_engine_unavailable") from None
+        self.stage = "port_preflight"
+        busy = busy_ports()
+        if busy:
+            # A running stack of an earlier attempt keeps these ports; report it instead of failing inside `supabase start`.
+            self.last_failure = {"stage": self.stage, "busy_ports": busy, "earlier_stacks_of_this_runner": self.orphans()}
+            raise LocalStackError("ports_in_use")
         # mkdir must fail if a path already exists: never reuse another project's state.
+        self.stage = "supabase_init"
         self.root.mkdir(parents=True, exist_ok=False)
         self.run(["supabase", "init", "--workdir", str(self.root)])
         config = self.root / "supabase/config.toml"
@@ -162,9 +231,11 @@ class LocalMvpStack:
             raise LocalStackError("linked_project_refused")
         # The project id/ports are ours even if start fails partially; finally must stop it.
         self.started = True
+        self.stage = "supabase_start"
         self.run(
             ["supabase", "start", "--workdir", str(self.root), "--exclude", EXCLUDED], timeout=480
         )
+        self.stage = "container_identity"
         name = self.docker("inspect", self.db_container, "--format", "{{.Name}}").strip()
         if name != "/" + self.db_container:
             raise LocalStackError("container_identity_mismatch")
@@ -191,13 +262,17 @@ class LocalMvpStack:
             input=statement,
         )
 
-    def apply_migrations(self):
+    def apply_migrations(self, migrations=None):
+        """``migrations``: an ordered prefix of STACK_MIGRATIONS (upgrade tests apply the rest later)."""
+        migrations = STACK_MIGRATIONS if migrations is None else tuple(migrations)
+        if migrations != STACK_MIGRATIONS[:len(migrations)]:
+            raise LocalStackError("migrations_not_a_prefix")
         rows = self.sql(
             "SELECT count(*) FROM pg_class WHERE relnamespace='public'::regnamespace AND relname IN ('profiles','contracts','listings');"
         )
         if rows.strip() != "0":
             raise LocalStackError("fresh_stack_required")
-        for name in MIGRATIONS:
+        for name in migrations:
             try:
                 self.sql((self.backend / "migrations" / name).read_text(encoding="utf-8"))
             except LocalStackError as exc:
@@ -226,7 +301,7 @@ class LocalMvpStack:
         files = [self.backend / "migrations/tests/bootstrap_minimal_supabase.sql"]
         # Historical smoke tests run at their schema version. Protocol v2 deliberately
         # revokes v1 claims; never rewrite old migrations/tests to conceal that boundary.
-        for name in MIGRATIONS:
+        for name in STACK_MIGRATIONS:
             files.append(self.backend / "migrations" / name)
             smoke = self.backend / "migrations/tests" / name.replace(".sql", "_smoke.sql")
             if smoke.exists():

@@ -174,6 +174,8 @@ Runtime: `app/schemas/reviews.py`; artifact chia sẻ:
 [contract_review-1.0.json](../ai/schemas/contract_review-1.0.json). Test kiểm tra artifact
 khớp runtime; không dùng JSON mẫu làm kết quả AI thật.
 
+Report schema 1.1 (Coverage Ledger, chưa bật mặc định): đọc `report.schema_version`; với `1.1` có thêm `report.coverage` mô tả trạng thái sàng lọc của từng điều khoản đã tách (không phải xác minh pháp lý, không khẳng định OCR đọc đủ). Hợp đồng: [contract_review-1.1.json](../ai/schemas/contract_review-1.1.json), [API contract §8.4a](../api/API_CONTRACT.md).
+
 - `AIAdapter.analyze(context, regeneration=False)` trả `PipelineOutput(candidate, evidence)`.
 - Context chứa IDs do server tạo, corpus server pin, source bytes/type, deadline và work_dir.
   Đây là dữ liệu private trong RAM, không ghi log/telemetry.

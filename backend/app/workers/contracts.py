@@ -1,7 +1,9 @@
 """Review and deletion execution with database lease fencing, never HTTP background tasks."""
 
 import logging
+import math
 from contextlib import nullcontext
+from typing import Literal
 from uuid import UUID, uuid4
 
 import httpx
@@ -14,7 +16,12 @@ from app.integrations.supabase.contract_storage import ContractStorage
 from app.repositories.reviews import ReviewRepository
 from app.schemas.reviews import LegalReference
 from app.services.review_reports import InvalidCandidate, generate_validated_report
-from app.workers.bounded_ai import BoundedAdapter, TransientAIError
+from app.workers.bounded_ai import (
+    DEFAULT_RETRIEVAL_TIMEOUT_SECONDS,
+    BoundedAdapter,
+    TransientAIError,
+)
+from app.workers.failure_diagnostics import clean, describe, log_failure
 from app.workers.journal_workspaces import JournalWorkspace, recover_journals
 from app.workers.provenance import ProvenanceRecorder
 from app.workers.workspaces import remove_contract_workspaces
@@ -34,6 +41,8 @@ class ReviewTask(BaseModel):
     size_bytes: int = Field(ge=1, le=20 * 1024 * 1024)
     attempt_count: int = Field(ge=1)
     run_id: UUID
+    # Absent from tasks claimed before migration 0019; an unknown value is refused before any analysis.
+    schema_version: Literal["1.0", "1.1"] = "1.0"
 
 
 class ContractWorker:
@@ -47,10 +56,30 @@ class ContractWorker:
         bounded: bool = True,
         resolve_references=None,
         cleanup_workspaces=remove_contract_workspaces,
+        retrieval_factory=None,
+        retrieval_timeout_seconds=None,
     ):
+        if retrieval_factory is not None and not bounded:
+            raise ValueError("Legal RAG retrieval requires the isolated bounded child process")
+        if retrieval_timeout_seconds is not None and retrieval_factory is None:
+            raise ValueError("A retrieval timeout was configured without a retrieval factory")
+        if retrieval_factory is not None:
+            # One read must fit strictly inside one AI attempt; the job and attempt deadlines still cap the sum.
+            effective = DEFAULT_RETRIEVAL_TIMEOUT_SECONDS if retrieval_timeout_seconds is None else retrieval_timeout_seconds
+            if (isinstance(effective, bool) or not isinstance(effective, (int, float)) or not math.isfinite(effective)
+                    or not 0 < effective < settings.ai_timeout_seconds):
+                raise ValueError("The retrieval timeout must be positive and shorter than one AI attempt")
+        corpus = getattr(retrieval_factory, "corpus_version", None)
+        if corpus is not None and settings.corpus_version.strip() and corpus != settings.corpus_version:
+            # Otherwise every review would run and silently lose its legal retrieval (RETRIEVAL_CORPUS_MISMATCH).
+            raise ValueError("The review corpus version differs from the Legal RAG retrieval corpus version")
         self.repository = repository
         self.storage = storage
-        self.adapter = BoundedAdapter(adapter) if bounded else adapter
+        # The parent-owned broker factory is optional; None keeps the legacy adapter path byte-for-byte.
+        timeout = {} if retrieval_timeout_seconds is None else {"retrieval_timeout_seconds": retrieval_timeout_seconds}
+        self.adapter = BoundedAdapter(adapter, retrieval=retrieval_factory, **timeout) if bounded else adapter
+        # An adapter may declare a single candidate attempt (no whole-pipeline regeneration); everyone else keeps two.
+        self.candidate_attempts = getattr(adapter, "candidate_attempts", 2)
         self.settings = settings
         self.worker_id = uuid4()
         self.cleanup_workspaces = cleanup_workspaces
@@ -151,6 +180,7 @@ class ContractWorker:
                     self.settings.ai_timeout_seconds,
                     str(execution.path),
                     task.run_id,
+                    schema_version=task.schema_version,
                 )
                 session = (
                     self.adapter.session(context)
@@ -162,6 +192,7 @@ class ContractWorker:
                         FencedAdapter(adapter, lambda: self._current(execution)),
                         context,
                         self.resolve_references,
+                        candidate_attempts=self.candidate_attempts,
                     )
                 self._current(execution)
                 self._finish(
@@ -172,11 +203,13 @@ class ContractWorker:
                 )
             except StaleExecution:
                 pass
-            except InvalidCandidate:
+            except InvalidCandidate as exc:
+                log_failure(logger, task.review_id, "candidate_validation", describe(exc))
                 self._finish(task, "failed", "SCHEMA_VALIDATION_FAILED", None)
             except (TimeoutError, TransientAIError, httpx.TransportError) as exc:
                 # Retry classification uses exception type only, never a raw provider message.
                 code = "LLM_TIMEOUT" if isinstance(exc, TimeoutError) else "PIPELINE_ERROR"
+                log_failure(logger, task.review_id, "retry", [*describe(exc), *clean(getattr(exc, "child_diagnostic", None))])
                 self.repository.rpc(
                     "retry_review_job",
                     p_job_id=str(task.job_id),
@@ -184,7 +217,9 @@ class ContractWorker:
                     p_error_code=code,
                     p_delay_seconds=min(60, 2 ** min(task.attempt_count, 5)),
                 )
-            except Exception:
+            except Exception as exc:
+                # Class names, codes and code locations only (never messages or payloads); see failure_diagnostics.
+                log_failure(logger, task.review_id, "pipeline", [*describe(exc), *clean(getattr(exc, "child_diagnostic", None))])
                 self._finish(task, "failed", "PIPELINE_ERROR", None)
         return True
 

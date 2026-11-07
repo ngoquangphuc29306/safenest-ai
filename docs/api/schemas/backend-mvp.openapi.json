@@ -204,91 +204,445 @@
         "title": "ContractReviewReport",
         "type": "object"
       },
-      "ContractReviewResponse": {
+      "ContractReviewReportV1_1": {
+        "additionalProperties": false,
+        "description": "Schema 1.1 = the unchanged 1.0 report plus a mandatory Coverage Ledger (spec 2026-11-06). A subclass, so every consumer\ntyped against ``ContractReviewReport`` keeps working; a 1.1 payload never validates as 1.0 and vice versa.",
+        "properties": {
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/CoverageLedger"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "document_summary": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Document Summary",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "maxItems": 30,
+            "title": "Findings",
+            "type": "array"
+          },
+          "input_quality": {
+            "$ref": "#/components/schemas/InputQualityEnum"
+          },
+          "overall_assessment": {
+            "$ref": "#/components/schemas/OverallAssessment"
+          },
+          "schema_version": {
+            "const": "1.1",
+            "title": "Schema Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "corpus_version",
+          "input_quality",
+          "document_summary",
+          "findings",
+          "overall_assessment",
+          "disclaimer",
+          "coverage"
+        ],
+        "title": "ContractReviewReportV1_1",
+        "type": "object"
+      },
+      "CoverageEntry": {
         "additionalProperties": false,
         "properties": {
-          "completed_at": {
+          "article_number": {
             "anyOf": [
               {
-                "format": "date-time",
+                "maximum": 999.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Article Number"
+          },
+          "clause_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Clause Id",
+            "type": "string"
+          },
+          "completion": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "title": "Completion",
+            "type": "string"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._-]{1,64}$",
                 "type": "string"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Completed At"
+            "title": "Finding Id"
           },
-          "contract_id": {
-            "format": "uuid",
-            "title": "Contract Id",
-            "type": "string"
+          "incomplete_reasons": {
+            "items": {
+              "enum": [
+                "no_reasoner",
+                "source_blocked",
+                "budget_exhausted",
+                "provider_error",
+                "unit_too_long",
+                "items_rejected",
+                "no_selectable_text",
+                "not_recorded",
+                "presentation_excluded"
+              ],
+              "type": "string"
+            },
+            "maxItems": 9,
+            "title": "Incomplete Reasons",
+            "type": "array"
           },
-          "created_at": {
-            "format": "date-time",
-            "title": "Created At",
-            "type": "string"
-          },
-          "error_code": {
-            "anyOf": [
-              {
-                "enum": [
-                  "DOCUMENT_UNREADABLE",
-                  "SCHEMA_VALIDATION_FAILED",
-                  "LLM_TIMEOUT",
-                  "PIPELINE_ERROR",
-                  "REVIEW_CANCELLED"
-                ],
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
+          "outcome": {
+            "enum": [
+              "risk_accepted",
+              "risk_rejected",
+              "no_risk_selected",
+              "not_screened"
             ],
-            "title": "Error Code"
+            "title": "Outcome",
+            "type": "string"
           },
-          "report": {
+          "quote": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/ContractReviewReport"
+                "$ref": "#/components/schemas/CoverageQuote"
               },
               {
                 "type": "null"
               }
             ]
           },
-          "review_id": {
-            "format": "uuid",
-            "title": "Review Id",
+          "quote_scope": {
+            "default": "none",
+            "enum": [
+              "clause",
+              "first_segment",
+              "none"
+            ],
+            "title": "Quote Scope",
             "type": "string"
           },
-          "started_at": {
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/CoverageSpan"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "clear",
+              "ocr_uncertain"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "clause_id",
+          "segments",
+          "outcome",
+          "completion",
+          "source"
+        ],
+        "title": "CoverageEntry",
+        "type": "object"
+      },
+      "CoverageExtraction": {
+        "additionalProperties": false,
+        "properties": {
+          "clauses_extracted": {
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Clauses Extracted",
+            "type": "integer"
+          },
+          "numbering_gap_count": {
+            "minimum": 0.0,
+            "title": "Numbering Gap Count",
+            "type": "integer"
+          },
+          "numbering_gaps": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 20,
+            "title": "Numbering Gaps",
+            "type": "array"
+          },
+          "pages": {
+            "minimum": 1.0,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "preamble": {
+            "$ref": "#/components/schemas/CoveragePreamble"
+          },
+          "structure": {
+            "enum": [
+              "article_headings",
+              "no_article_headings"
+            ],
+            "title": "Structure",
+            "type": "string"
+          },
+          "uncertain_spans": {
+            "minimum": 0.0,
+            "title": "Uncertain Spans",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "pages",
+          "clauses_extracted",
+          "structure",
+          "uncertain_spans",
+          "numbering_gap_count",
+          "preamble"
+        ],
+        "title": "CoverageExtraction",
+        "type": "object"
+      },
+      "CoverageLedger": {
+        "additionalProperties": false,
+        "properties": {
+          "extraction": {
+            "$ref": "#/components/schemas/CoverageExtraction"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CoverageEntry"
+            },
+            "maxItems": 20,
+            "title": "Items",
+            "type": "array"
+          },
+          "ledger_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Ledger Version",
+            "type": "string"
+          },
+          "legal_verification": {
+            "const": "not_performed",
+            "default": "not_performed",
+            "title": "Legal Verification",
+            "type": "string"
+          },
+          "scope": {
+            "const": "extracted_clauses",
+            "default": "extracted_clauses",
+            "title": "Scope",
+            "type": "string"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/CoverageSummary"
+          }
+        },
+        "required": [
+          "extraction",
+          "summary",
+          "items"
+        ],
+        "title": "CoverageLedger",
+        "type": "object"
+      },
+      "CoveragePreamble": {
+        "additionalProperties": false,
+        "description": "Text before the first article heading. Only its shape class and location are kept, never the text (privacy).",
+        "properties": {
+          "analysed": {
+            "const": false,
+            "default": false,
+            "title": "Analysed",
+            "type": "boolean"
+          },
+          "classification": {
+            "enum": [
+              "none",
+              "title_only",
+              "party_details",
+              "substantive",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "end_page_offset": {
+            "minimum": 0.0,
+            "title": "End Page Offset",
+            "type": "integer"
+          },
+          "pages": {
+            "minimum": 0.0,
+            "title": "Pages",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "classification",
+          "pages",
+          "end_page_offset"
+        ],
+        "title": "CoveragePreamble",
+        "type": "object"
+      },
+      "CoverageQuote": {
+        "additionalProperties": false,
+        "description": "Verbatim contract text bound to one page; never cut and never joined across pages.",
+        "properties": {
+          "page": {
             "anyOf": [
               {
-                "format": "date-time",
-                "type": "string"
+                "minimum": 1.0,
+                "type": "integer"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Started At"
+            "title": "Page"
           },
-          "status": {
-            "$ref": "#/components/schemas/ReviewStatusEnum"
+          "quote_status": {
+            "enum": [
+              "verified",
+              "uncertain",
+              "unavailable"
+            ],
+            "title": "Quote Status",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
           }
         },
         "required": [
-          "review_id",
-          "contract_id",
-          "status",
-          "error_code",
-          "created_at",
-          "started_at",
-          "completed_at",
-          "report"
+          "text",
+          "quote_status"
         ],
-        "title": "ContractReviewResponse",
+        "title": "CoverageQuote",
+        "type": "object"
+      },
+      "CoverageSpan": {
+        "additionalProperties": false,
+        "description": "One source segment, in block coordinates (traceability) and page-string coordinates (``evidence.pages``).",
+        "properties": {
+          "block_end": {
+            "exclusiveMinimum": 0.0,
+            "title": "Block End",
+            "type": "integer"
+          },
+          "block_index": {
+            "minimum": 0.0,
+            "title": "Block Index",
+            "type": "integer"
+          },
+          "block_start": {
+            "minimum": 0.0,
+            "title": "Block Start",
+            "type": "integer"
+          },
+          "page": {
+            "minimum": 1.0,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_end": {
+            "exclusiveMinimum": 0.0,
+            "title": "Page End",
+            "type": "integer"
+          },
+          "page_start": {
+            "minimum": 0.0,
+            "title": "Page Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "page_start",
+          "page_end",
+          "block_index",
+          "block_start",
+          "block_end"
+        ],
+        "title": "CoverageSpan",
+        "type": "object"
+      },
+      "CoverageSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "incomplete_clauses": {
+            "minimum": 0.0,
+            "title": "Incomplete Clauses",
+            "type": "integer"
+          },
+          "no_risk_selected": {
+            "minimum": 0.0,
+            "title": "No Risk Selected",
+            "type": "integer"
+          },
+          "not_screened": {
+            "minimum": 0.0,
+            "title": "Not Screened",
+            "type": "integer"
+          },
+          "ocr_uncertain_clauses": {
+            "minimum": 0.0,
+            "title": "Ocr Uncertain Clauses",
+            "type": "integer"
+          },
+          "risk_accepted": {
+            "minimum": 0.0,
+            "title": "Risk Accepted",
+            "type": "integer"
+          },
+          "risk_rejected": {
+            "minimum": 0.0,
+            "title": "Risk Rejected",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "risk_accepted",
+          "risk_rejected",
+          "no_risk_selected",
+          "not_screened",
+          "incomplete_clauses",
+          "ocr_uncertain_clauses"
+        ],
+        "title": "CoverageSummary",
         "type": "object"
       },
       "DeletionAccepted": {
@@ -1881,7 +2235,7 @@
           },
           "items": {
             "items": {
-              "$ref": "#/components/schemas/ContractReviewResponse"
+              "$ref": "#/components/schemas/VersionedContractReviewResponse"
             },
             "title": "Items",
             "type": "array"
@@ -2455,6 +2809,109 @@
           "has_more"
         ],
         "title": "VersionPage",
+        "type": "object"
+      },
+      "VersionedContractReviewResponse": {
+        "additionalProperties": false,
+        "description": "What the HTTP API returns: a stored review of either report version (1.0, or 1.1 with its Coverage Ledger).\n``ContractReviewResponse`` stays the frozen 1.0 shape of the exported contract_review-1.0 schema.",
+        "properties": {
+          "completed_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "contract_id": {
+            "format": "uuid",
+            "title": "Contract Id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "enum": [
+                  "DOCUMENT_UNREADABLE",
+                  "SCHEMA_VALIDATION_FAILED",
+                  "LLM_TIMEOUT",
+                  "PIPELINE_ERROR",
+                  "REVIEW_CANCELLED"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "report": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "1.0": "#/components/schemas/ContractReviewReport",
+                    "1.1": "#/components/schemas/ContractReviewReportV1_1"
+                  },
+                  "propertyName": "schema_version"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/ContractReviewReport"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ContractReviewReportV1_1"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report"
+          },
+          "review_id": {
+            "format": "uuid",
+            "title": "Review Id",
+            "type": "string"
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ReviewStatusEnum"
+          }
+        },
+        "required": [
+          "review_id",
+          "contract_id",
+          "status",
+          "error_code",
+          "created_at",
+          "started_at",
+          "completed_at",
+          "report"
+        ],
+        "title": "VersionedContractReviewResponse",
         "type": "object"
       }
     },
@@ -9303,7 +9760,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ContractReviewResponse"
+                  "$ref": "#/components/schemas/VersionedContractReviewResponse"
                 }
               }
             },

@@ -145,6 +145,17 @@ def _page_matches(quote: str, source: str) -> tuple[bool, bool]:
     return found, found
 
 
+def appears_verbatim(text: str | None, pages: dict[int, str] | None) -> bool:
+    """Provenance only (NOT quote verification): does this phrase really occur in the trusted extraction text?
+
+    Same normalization and word-boundary rules as ``verify_quote``; completeness of the surrounding statement is not
+    required because the caller only needs to know the words are the contract's, not that they are a whole statement."""
+    quote = normalized(text) if isinstance(text, str) else ""
+    if not quote or not pages:
+        return False
+    return any(_page_matches(quote, normalized(source))[0] for source in pages.values())
+
+
 def verify_quote(
     text: str | None, page: int | None, pages: dict[int, str], uncertain_pages: tuple[int, ...] = ()
 ) -> ContractQuote:

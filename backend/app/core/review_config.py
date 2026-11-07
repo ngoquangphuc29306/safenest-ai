@@ -15,6 +15,7 @@ class ReviewSettings:
     max_attempts: int = 3
     lease_seconds: int = 180
     ai_timeout_seconds: int = 60
+    schema_version: str = "1.0"  # report schema stamped on NEW reviews; 1.1 needs migration 0019 and a compatible worker
 
     def __post_init__(self):
         for name in ("max_attempts", "lease_seconds", "ai_timeout_seconds"):
@@ -23,6 +24,8 @@ class ReviewSettings:
                 raise ValueError(f"REVIEW_{name.upper()} must be positive")
         if self.max_attempts > 10 or self.lease_seconds > 3600:
             raise ValueError("Worker settings exceed supported database bounds")
+        if self.schema_version not in ("1.0", "1.1"):
+            raise ValueError("REVIEW_SCHEMA_VERSION must be 1.0 or 1.1")
         if self.lease_seconds < 2 * self.ai_timeout_seconds + 60:
             raise ValueError("Lease must cover two candidate attempts and I/O cleanup")
         for name in ("ip_requests", "ip_window_seconds", "user_requests", "user_window_seconds"):
@@ -42,6 +45,7 @@ class ReviewSettings:
         values = {
             "enabled": raw_enabled == "true",
             "corpus_version": os.getenv("REVIEW_CORPUS_VERSION", ""),
+            "schema_version": os.getenv("REVIEW_SCHEMA_VERSION", "1.0"),
         }
         for name in (
             "ip_requests",

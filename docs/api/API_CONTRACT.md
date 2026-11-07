@@ -275,6 +275,35 @@ The standardized error codes for `failed` are:
 
 When deletion is accepted, access to the deleted contract and its review report must be blocked immediately, regardless of the progress of physical deletion.
 
+### 8.4a. Report schema versions and the Coverage Ledger (`schema_version` 1.0 / 1.1)
+
+`GET /reviews/{review_id}` and `GET /contracts/{contract_id}/reviews` return `VersionedContractReviewResponse`: `report` is a
+`ContractReviewReport` (`schema_version: "1.0"`, unchanged) or a `ContractReviewReportV1_1` (`schema_version: "1.1"`), chosen by
+`schema_version`. Stored 1.0 reports are never rewritten. A 1.1 report is the 1.0 report plus a mandatory `coverage` object:
+
+- `coverage.scope = "extracted_clauses"`: it describes only the clauses the system extracted from the OCR text; it never claims that
+  OCR read the whole contract. `coverage.legal_verification = "not_performed"`: screening coverage is not legal verification.
+- One `items[]` entry per extracted clause: `outcome` (`risk_accepted` | `risk_rejected` | `no_risk_selected` | `not_screened`),
+  `completion` (`complete` | `incomplete`), `incomplete_reasons` (closed codes, e.g. `items_rejected`), `source` (`clear` |
+  `ocr_uncertain`), every source segment (page and block coordinates), `finding_id` of the linked finding (only for
+  `risk_accepted`) and, for clauses that need attention, a verbatim `quote` with `quote_scope` (`clause` | `first_segment`).
+- Field names (OpenAPI schemas `CoverageLedger`, `CoverageEntry`, `CoverageSpan`, `CoverageQuote`, `CoverageExtraction`,
+  `CoveragePreamble`, `CoverageSummary`): `coverage.ledger_version` (`"1"`); `coverage.items` has at most 20 entries (the
+  clause limit); each span has `page`, `page_start`, `page_end`, `block_index`, `block_start`, `block_end`;
+  `coverage.extraction` has `pages`, `clauses_extracted`, `structure`, `uncertain_spans`, `numbering_gap_count`,
+  `numbering_gaps` (at most 20 listed) and `preamble` (`classification`, `pages`, `end_page_offset`, `analysed`);
+  `coverage.summary` has `risk_accepted`, `risk_rejected`, `no_risk_selected`, `not_screened`, `incomplete_clauses`,
+  `ocr_uncertain_clauses`.
+- `source = "ocr_uncertain"` applies to every clause on a page that contains an illegible/uncertain OCR span (page level, the same
+  rule that marks a quote `uncertain`); a clause is never `clear` on such a page. `items_rejected` covers every reason the
+  automatic checks rejected an AI suggestion (quote binding or structure), not only a quote mismatch.
+- `no_risk_selected` means the AI selected no point from the current catalogue; it never means the clause is safe or lawful.
+- `extraction` carries counters, `numbering_gaps` (article numbers missing between the headings that were seen) and the preamble
+  class (`none`, `title_only`, `party_details`, `substantive`, `unclassified`); preamble text is never copied into the report.
+- The ledger is part of the validated, digest-bound report. Schemas: [contract_review-1.1.json](../ai/schemas/contract_review-1.1.json);
+  example: [review-v1.1.synthetic.json](examples/review-v1.1.synthetic.json). New reviews use 1.1 only after migration 0019 and
+  `REVIEW_SCHEMA_VERSION=1.1` (deployment order: compatible worker, then 0019, then the setting).
+
 ### 8.5. Report Payload Enums and Approved Contract Limits
 
 When `report` is non-null (`ContractReviewReport`), it adheres to the following confirmed enums and approved project contract limits:

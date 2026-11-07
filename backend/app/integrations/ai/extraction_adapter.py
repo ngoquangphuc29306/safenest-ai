@@ -4,6 +4,7 @@ Factories/callables must be spawn-picklable. Live Gemini clients are constructed
 inside the bounded child. This does not change AIAdapter or the HTTP/report contracts.
 """
 
+import dataclasses
 import hashlib
 import json
 import os
@@ -17,6 +18,7 @@ from app.integrations.ai.adapter import AnalysisContext, AnalysisEvidence, Pipel
 from app.integrations.ai.extraction_evidence import evidence_from_extraction
 from app.integrations.ai.gemini_ocr import GeminiVisionOcrProvider, OcrProviderError
 from app.integrations.ai.provenance import extraction_calls, reuse_extraction
+from app.schemas.coverage import CoverageDraft
 from app.schemas.extractions import ContractExtractionResult
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 from app.services.extractions import DocumentExtractionError, build_extraction_orchestrator
@@ -28,7 +30,25 @@ class CandidateAssessment:
     candidate: dict
     evidence_sufficient: bool
     assessed_risk: OverallRiskLevelEnum
+    # Optional quality of the REPORT (e.g. lowered when essential prose was omitted). It may only lower the
+    # extraction's quality, never raise it: an omission must never be reported as a cleaner input.
+    input_quality: InputQualityEnum | None = None
+    coverage_draft: CoverageDraft | None = None  # report schema 1.1 only
 
+
+_QUALITY_RANK = {InputQualityEnum.UNREADABLE: 0, InputQualityEnum.DEGRADED: 1, InputQualityEnum.ACCEPTABLE: 2}
+
+
+SCHEMA_VERSIONS = ("1.0", "1.1")
+
+
+def require_coverage_for_version(schema_version: str, draft: CoverageDraft | None, input_quality: InputQualityEnum) -> None:
+    """A v1.1 report needs a coverage draft; v1.0 and unreadable documents (no report at all) must not carry one."""
+    if schema_version not in SCHEMA_VERSIONS:
+        raise ValueError("Unsupported report schema version")
+    expected = schema_version == "1.1" and InputQualityEnum(input_quality) != InputQualityEnum.UNREADABLE
+    if (draft is not None) != expected:
+        raise ValueError("Coverage draft does not match the report schema version")
 
 class CandidateGenerator(Protocol):
     def __call__(
@@ -90,15 +110,18 @@ class ExtractionReviewAdapter:
             or type(assessment.evidence_sufficient) is not bool
         ):
             raise ValueError("Invalid candidate assessment")
-        return PipelineOutput(
-            assessment.candidate,
-            evidence_from_extraction(
-                extracted,
-                contract_id=context.contract_id,
-                evidence_sufficient=assessment.evidence_sufficient,
-                assessed_risk=OverallRiskLevelEnum(assessment.assessed_risk),
-            ),
+        evidence = evidence_from_extraction(
+            extracted,
+            contract_id=context.contract_id,
+            evidence_sufficient=assessment.evidence_sufficient,
+            assessed_risk=OverallRiskLevelEnum(assessment.assessed_risk),
         )
+        if assessment.input_quality is not None:
+            if _QUALITY_RANK[InputQualityEnum(assessment.input_quality)] > _QUALITY_RANK[evidence.input_quality]:
+                raise ValueError("Assessment cannot raise input quality")
+            evidence = dataclasses.replace(evidence, input_quality=InputQualityEnum(assessment.input_quality))
+        require_coverage_for_version(context.schema_version, assessment.coverage_draft, evidence.input_quality)
+        return PipelineOutput(assessment.candidate, evidence, coverage_draft=assessment.coverage_draft)
 
     def _extract(self, context: AnalysisContext, directory: Path) -> ContractExtractionResult:
         fingerprint = {

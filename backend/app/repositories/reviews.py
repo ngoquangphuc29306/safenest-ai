@@ -21,9 +21,9 @@ class ReviewRepository:
         fingerprint: str,
         corpus_version: str,
         max_attempts: int,
+        schema_version: str = "1.0",
     ) -> dict:
-        return self.rpc(
-            "create_contract_review",
+        parameters = dict(
             p_actor_id=str(actor),
             p_contract_id=str(contract_id),
             p_key_hash=key_hash,
@@ -31,6 +31,10 @@ class ReviewRepository:
             p_corpus_version=corpus_version,
             p_max_attempts=max_attempts,
         )
+        if schema_version != "1.0":
+            # Only after migration 0019: the 6-argument function of 0005 has no such parameter.
+            parameters["p_schema_version"] = schema_version
+        return self.rpc("create_contract_review", **parameters)
 
     def get_review(self, actor: UUID, review_id: UUID) -> dict:
         return self.rpc("get_my_review", p_actor_id=str(actor), p_review_id=str(review_id))

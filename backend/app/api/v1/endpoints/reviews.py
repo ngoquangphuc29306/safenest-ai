@@ -12,12 +12,12 @@ from app.core.security import get_current_user_id
 from app.repositories.reviews import ReviewRepository
 from app.schemas.contracts import ContractCreated, ContractPage
 from app.schemas.reviews import (
-    ContractReviewResponse,
     DeletionAccepted,
     DeletionResponse,
     ReviewAccepted,
     ReviewCreateRequest,
     ReviewPage,
+    VersionedContractReviewResponse,
 )
 from app.services.reviews import ReviewService, require_enabled
 
@@ -118,7 +118,7 @@ def create_review(
     return result
 
 
-@router.get("/reviews/{review_id}", response_model=ContractReviewResponse)
+@router.get("/reviews/{review_id}", response_model=VersionedContractReviewResponse)
 def get_review(review_id: UUID, actor: Actor, service: Service):
     return service.get(actor, review_id)
 

@@ -162,10 +162,21 @@ are identical (SHA-256 below).
 
 Comments inside the two test SQL files still say "migration 0004"; they mean `0015_legal_rag_storage` (bytes were
 deliberately not edited). Dependency order: 0015 before 0016; both are independent of Backend 0004–0014.
-`0017_review_provenance_gemini_identity.sql` is **reserved for Phase III** (replaces `record_review_component_event` for
-Gemini embedding identity). No 0017 file exists yet.
+`0017_review_provenance_gemini_identity.sql` **now exists** (Phase III; replaces `record_review_component_event` for Gemini
+embedding identity, depends on 0014; smoke: `tests/0017_review_provenance_gemini_identity_smoke.sql`). Its application to any
+database is UNVERIFIED. Phase III-H4.1 added `tests/0016_legal_rag_lexical_search_smoke.sql` (prepared, NOT executed) and a
+statement-timeout PROPOSAL in `drafts/` that is not part of the chain.
 
-Numbering evidence (checked 2026-11-04): no migration numbered 0015 or higher exists in the working tree or on any of the
+### 0018 — server-side time limit for the three Legal RAG read RPCs (Phase III-H4.4)
+
+`0018_legal_rag_read_statement_timeout.sql` sets `statement_timeout='3s'` on `legal_rag_search`, `legal_rag_lexical_search` and
+`legal_rag_exact_lookup` only (no role/database setting, no body/signature/ACL change, ingestion RPCs untouched). It limits a request
+served by **PostgREST** (which applies a function's own settings in its per-request prelude); a plain SQL session is not limited.
+Rollback: `rollbacks/0018_legal_rag_read_statement_timeout_rollback.sql` (RESET only). State check:
+`tests/0018_legal_rag_read_statement_timeout_smoke.sql`. Verified on a disposable LOCAL Supabase stack (PostgreSQL 17.11, PostgREST
+16.5) over HTTP; **applied to no hosted project, Cloud behaviour UNVERIFIED.** Needs 0015 and 0016 first.
+
+Numbering evidence (historical, checked 2026-11-04, before 0017 was added): no migration numbered 0015 or higher existed in the working tree or on any of the
 nine `origin` heads (`dev`, `main`, `feat/backend-db-storage`, `feat/backend-mvp-completion-dev`, `feature/RAG-Legal-System`,
 `feature/ai-engine-clean-pr`, `feature/contract-ocr-gemini`, `feature/frontend`, `feature/frontend-page-A`). The only mentions of
 0015/0016 are the Backend drafts saying they are "not migration 0015/0016". No script scans the directory
@@ -462,3 +473,13 @@ Deletion purge ledger trước job/review/execution trong cùng transaction. Kh�
 để rollback vận hành: dừng worker, giữ lịch sử và lập kế hoạch tương thích riêng nếu cần.
 Không tự áp migration này lên cloud. Chi tiết metadata, ACK, quyền, tests và rollout:
 [AI_PROVENANCE.md](../../docs/backend/AI_PROVENANCE.md).
+
+### 0019 — report schema v1.1 with a Coverage Ledger
+
+`0019_review_report_schema_v1_1.sql` (forward-only, after 0014/0017): `contract_reviews.schema_version` accepts `1.0` and `1.1`; a 1.1
+report must carry a `coverage` object; `create_contract_review` gains `p_schema_version text DEFAULT '1.0'` (the 6-argument
+signature is dropped in the same transaction, so PostgREST sees one function and callers that omit the argument keep `1.0`);
+`claim_review_job_v2` also returns the review's `schema_version`. `finish_review_job`, the `result_json` CHECK,
+`canonical_review_json` and all provenance functions are unchanged. Smoke: `tests/0019_review_report_schema_v1_1_smoke.sql`.
+Rollback: `rollbacks/0019_review_report_schema_v1_1_rollback.sql` refuses (55000) while any 1.1 review exists; stored 1.1 reports
+are never downgraded. Order: compatible worker → 0019 → `REVIEW_SCHEMA_VERSION=1.1`. Not applied to any shared database here.
