@@ -37,7 +37,7 @@ function OnboardingLogo() {
   )
 }
 
-function Onboarding() {
+function Onboarding({ onComplete }: { onComplete: () => void }) {
   const [activeSlide, setActiveSlide] = useState(0)
   const [notice, setNotice] = useState('')
 
@@ -53,7 +53,7 @@ function Onboarding() {
     <main className="onboarding" aria-label="Giới thiệu SafeNest">
       <header className="onboarding__header">
         <OnboardingLogo />
-        <button className="onboarding__skip" type="button" onClick={() => setActiveSlide(slides.length - 1)}>Bỏ qua</button>
+        <button className="onboarding__skip" type="button" onClick={onComplete}>Bỏ qua</button>
       </header>
 
       <section className="onboarding__slide" aria-live="polite" aria-label={`Giới thiệu ${activeSlide + 1} trên ${slides.length}`}>
@@ -78,7 +78,7 @@ function Onboarding() {
       <button
         className="onboarding__next"
         type="button"
-        onClick={() => activeSlide < slides.length - 1 ? setActiveSlide(activeSlide + 1) : setNotice('Màn hình tiếp theo đang được phát triển.')}
+        onClick={() => activeSlide < slides.length - 1 ? setActiveSlide(activeSlide + 1) : onComplete()}
       >
         {activeSlide === slides.length - 1 ? 'Bắt đầu ngay' : 'Tiếp theo'}
       </button>
