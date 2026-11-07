@@ -2,6 +2,11 @@
 
 # SYSTEM ARCHITECTURE — SAFENEST AI
 
+> Code checkpoint 2026-10-29: [MVP implementation](../backend/MVP_IMPLEMENTATION.md).
+> User đã chốt BKAI 768; D-16 hiện trên dev dành OCR, khác lịch sử D-16 embedding trong
+> AGENTS. Chờ nhóm trưởng cấp decision ID riêng và AI duyệt pipeline/schema rollout;
+> không xóa OCR hoặc xem draft vector là đã triển khai cloud.
+
 **Version:** 1.0  
 **Status:** MVP Baseline  
 **Scope:** System architecture and component responsibilities  
@@ -162,7 +167,7 @@ Gemini is an external dependency for OCR fallback and LLM analysis.
 - Treat uploaded contract text as untrusted input, not as system instructions.
 - Do not fabricate legal citations or claim that an AI report is legal advice.
 
-The proposed embedding model is `bkai-foundation-models/vietnamese-bi-encoder`, with 768-dimensional vectors stored in PostgreSQL + pgvector on Supabase. It is not approved by D-16, which governs Gemini Vision OCR. If the proposal is approved, it would replace the previous `dangvantuan/vietnamese-embedding` baseline; existing vectors, if any outside this repo, must not be reused across checkpoints without re-embedding.
+The user selected `bkai-foundation-models/vietnamese-bi-encoder`, 768 dimensions, PostgreSQL + pgvector. A separate decision ID must reconcile the earlier embedding D-16 with current dev's OCR D-16; do not overwrite the OCR decision. Schema/pipeline rollout remains DRAFT. The previous `dangvantuan/vietnamese-embedding` is not an alias; existing vectors, if any outside this repo, must not be reused across checkpoints without re-embedding.
 
 Direct Sentence-Transformers usage requires Vietnamese word segmentation. Corpus ingestion and queries must share the same pinned model revision and versioned normalization/segmentation/tokenization/pooling pipeline. The segmenter, revision, chunking rules and retrieval tuning still require AI-team approval. See [legal vector storage proposal](../backend/LEGAL_VECTOR_STORAGE.md). The local SQL draft does not implement retrieval, OCR, LLM or a worker.
 

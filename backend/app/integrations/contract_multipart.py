@@ -1,5 +1,8 @@
 """Starlette multipart parsing with actual streamed request and file byte limits."""
 
+from tempfile import SpooledTemporaryFile
+from uuid import uuid4
+
 from fastapi import Request
 from python_multipart.multipart import parse_options_header
 from starlette.datastructures import FormData, UploadFile
@@ -8,6 +11,7 @@ from starlette.requests import ClientDisconnect
 
 from app.core.errors import ApiError
 from app.integrations.contract_files import COPY_CHUNK, MAX_FILE_BYTES
+from app.workers.journal_workspaces import upload_workspace
 
 MAX_REQUEST_BYTES = MAX_FILE_BYTES + 64 * 1024
 
@@ -17,6 +21,16 @@ class UploadTooLarge(MultiPartException):
 
 
 class LimitedMultipartParser(MultiPartParser):
+    def on_headers_finished(self) -> None:
+        super().on_headers_finished()
+        if self._current_part.file is not None and self.workspace is not None:
+            # Starlette's just-created spool is still empty: replace BEFORE any data callback.
+            old = self._current_part.file.file
+            spool = SpooledTemporaryFile(max_size=self.spool_max_size, dir=self.workspace.path)
+            self._current_part.file.file = spool
+            self._files_to_close_on_error.append(spool)
+            old.close()
+
     def on_header_field(self, data: bytes, start: int, end: int) -> None:
         self._header_bytes += end - start
         if self._header_bytes > 16 * 1024:
@@ -47,8 +61,9 @@ class LimitedMultipartParser(MultiPartParser):
                 raise UploadTooLarge("File limit exceeded")
         super().on_part_data(data, start, end)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, workspace=None, **kwargs):
         super().__init__(*args, **kwargs)
+        self.workspace = workspace
         self._file_bytes = 0
         self._header_bytes = 0
         self._complete = False
@@ -85,9 +100,20 @@ async def read_contract_form(request: Request) -> FormData:
             for offset in range(0, len(chunk), COPY_CHUNK):
                 yield chunk[offset : offset + COPY_CHUNK]
 
-    parser = LimitedMultipartParser(request.headers, bounded_stream(), max_files=1, max_fields=0)
+    workspace = upload_workspace(uuid4())
+    workspace.__enter__()
+    parser = LimitedMultipartParser(
+        request.headers, bounded_stream(), max_files=1, max_fields=0, workspace=workspace
+    )
     try:
-        form = await parser.parse()
+        try:
+            form = await parser.parse()
+        except BaseException:
+            # Cancellation/disconnect can bypass Starlette's MultiPartException cleanup.
+            for file in parser._files_to_close_on_error:
+                file.close()
+            workspace.__exit__(None, None, None)
+            raise
     except UploadTooLarge:
         raise ApiError(413, "FILE_TOO_LARGE", "Maximum file size is 20 MiB.") from None
     except (MultiPartException, ClientDisconnect):
@@ -95,5 +121,18 @@ async def read_contract_form(request: Request) -> FormData:
     items = form.multi_items()
     if len(items) != 1 or items[0][0] != "file" or not isinstance(items[0][1], UploadFile):
         await form.close()
+        workspace.__exit__(None, None, None)
         raise ApiError(422, "VALIDATION_ERROR", "Exactly one file field is required.")
-    return form
+    return ManagedForm(form.multi_items(), workspace)
+
+
+class ManagedForm(FormData):
+    def __init__(self, items, workspace):
+        super().__init__(items)
+        self.workspace = workspace
+
+    async def close(self):
+        if self.workspace is not None:
+            await super().close()
+            workspace, self.workspace = self.workspace, None
+            workspace.__exit__(None, None, None)

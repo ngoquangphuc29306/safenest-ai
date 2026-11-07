@@ -21,10 +21,25 @@ from app.integrations.ai.runtime import (
 from app.schemas.contract_legal_queries import ContractClause, LegalQuery, LegalQueryGeneration
 
 PROMPT_VERSION = "contract-legal-query-v1"
+# A generated query must not cite a legal identifier the clause does not prove. Matching is scoped
+# per alternative: an inline (?i:) group for the numbered or fixed forms, and case-sensitive matching
+# where capitalisation is the evidence (a capitalised "Luật Nhà ở" is a statute name, a lowercase
+# "pháp luật quy định" is an ordinary phrase). "pháp luật" and "luật pháp" are never names. A
+# lowercase statute is recognised only by a known subject; an unknown lowercase name is not caught
+# by a regex (it is a topic word, not a number or a title), which is the accepted trade-off.
+# The group names let a diagnostic tell WHICH kind matched without copying these rules.
+_STATUTE_SUBJECTS = (
+    "nhà ở", "dân sự", "đất đai", "xây dựng", "kinh doanh bất động sản", "cư trú",
+    "hôn nhân và gia đình", "thuế", "lao động", "hình sự", "công chứng",
+    "bảo vệ quyền lợi người tiêu dùng", "phòng cháy và chữa cháy",
+)
 _REFERENCE = re.compile(
-    r"\b(?:điều|khoản)\s*\d+|\bđiểm\s*[a-zđ](?=\s|$)|\b\d+/\d{4}/[\w-]+"
-    r"|\b(?:bộ luật|luật)\s+[A-ZÀ-Ỹ]|\b(?:nghị định|thông tư|quyết định)\s+(?:số|\d)",
-    re.IGNORECASE,
+    r"(?i:(?P<article>\b(?:điều|khoản)\s*\d+)|(?P<point>\bđiểm\s*[a-zđ](?=\s|$))"
+    r"|(?P<document_number>\b\d+/\d{4}/[\w-]+)|(?P<code_name>\bbộ luật\s+\S)"
+    r"|(?P<decree>\b(?:nghị định|thông tư|quyết định)\s+(?:số|\d)))"
+    r"|(?P<law_name_capitalised>(?<!pháp )(?<!Pháp )\b[Ll]uật\s+[A-ZÀ-Ỹ])"
+    r"|(?i:(?P<law_name_known_subject>(?<!pháp )\bluật\s+(?:"
+    + "|".join(_STATUTE_SUBJECTS) + r")\b))"
 )
 _ISSUE_TYPES = {"deposit", "termination", "repair", "compensation", "privacy",
                 "electricity", "water", "tenant_obligation", "landlord_obligation", "other"}

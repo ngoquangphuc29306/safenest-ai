@@ -1,5 +1,10 @@
 # SAFENEST AI 🏠🤖
 
+> Checkpoint Backend MVP local 2026-10-29: [kiểm toán/trạng thái](docs/backend/MVP_IMPLEMENTATION.md)
+> và [bàn giao Frontend/AI](docs/backend/MVP_FRONTEND_AI_HANDOFF.md). Code tiếp nối nằm trên
+> `feat/backend-mvp-completion-dev` nền dev `4019ddb`; review/verification/media mặc định tắt,
+> exact DTO/policies còn chờ duyệt. Chưa nghiệm thu MVP/cloud hoặc có CI cho code chưa commit.
+
 > Nền tảng tìm trọ xác thực và hỗ trợ sinh viên rà soát hợp đồng thuê phòng trọ thông minh ứng dụng Trí tuệ Nhân tạo (AI).
 
 [![Backend CI](https://github.com/ngoquangphuc29306/safenest-ai/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/ngoquangphuc29306/safenest-ai/actions/workflows/backend-ci.yml)
@@ -31,9 +36,9 @@
 - **Cơ sở dữ liệu & Dịch vụ:** [Supabase](https://supabase.com/) (PostgreSQL + RLS, Supabase Auth, Supabase Storage).
 - **Kiểm thử & CI/CD:** Pytest, Ruff, ESLint, GitHub Actions.
 
-Đề xuất embedding BKAI/pgvector được ghi trong
-[LEGAL_VECTOR_STORAGE.md](docs/backend/LEGAL_VECTOR_STORAGE.md) và vẫn cần một quyết định kiến trúc
-riêng trước khi triển khai cloud. Quyết định OCR MVP là Gemini Vision
+Model BKAI 768/pgvector đã được người dùng chốt; schema/pipeline rollout tại
+[LEGAL_VECTOR_STORAGE.md](docs/backend/LEGAL_VECTOR_STORAGE.md) vẫn DRAFT và cần decision ID
+riêng vì D-16 hiện trên dev dành OCR (khác lịch sử embedding trong AGENTS). Quyết định OCR là Gemini Vision
 kết hợp PyMuPDF theo [D-16](docs/architecture/DECISION_LOG.md#d-16--gemini-vision-as-the-mvp-ocr-provider).
 Tên `dek21` từng có trong README chưa xác định được model/revision gốc; không coi đây là alias của BKAI.
 Thiết kế ba bảng vector và migration **nháp, chỉ đã thử trên scratch local, chưa triển khai cloud**

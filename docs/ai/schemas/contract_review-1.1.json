@@ -1,0 +1,2104 @@
+{
+  "VersionedContractReviewResponse": {
+    "$defs": {
+      "ContractQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "$ref": "#/$defs/QuoteStatusEnum"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "ContractQuote",
+        "type": "object"
+      },
+      "ContractReviewReport": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "1.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          },
+          "input_quality": {
+            "$ref": "#/$defs/InputQualityEnum"
+          },
+          "document_summary": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Document Summary",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/Finding"
+            },
+            "maxItems": 30,
+            "title": "Findings",
+            "type": "array"
+          },
+          "overall_assessment": {
+            "$ref": "#/$defs/OverallAssessment"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema_version",
+          "corpus_version",
+          "input_quality",
+          "document_summary",
+          "findings",
+          "overall_assessment",
+          "disclaimer"
+        ],
+        "title": "ContractReviewReport",
+        "type": "object"
+      },
+      "ContractReviewReportV1_1": {
+        "additionalProperties": false,
+        "description": "Schema 1.1 = the unchanged 1.0 report plus a mandatory Coverage Ledger (spec 2026-11-06). A subclass, so every consumer\ntyped against ``ContractReviewReport`` keeps working; a 1.1 payload never validates as 1.0 and vice versa.",
+        "properties": {
+          "schema_version": {
+            "const": "1.1",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          },
+          "input_quality": {
+            "$ref": "#/$defs/InputQualityEnum"
+          },
+          "document_summary": {
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Document Summary",
+            "type": "string"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/$defs/Finding"
+            },
+            "maxItems": 30,
+            "title": "Findings",
+            "type": "array"
+          },
+          "overall_assessment": {
+            "$ref": "#/$defs/OverallAssessment"
+          },
+          "disclaimer": {
+            "title": "Disclaimer",
+            "type": "string"
+          },
+          "coverage": {
+            "$ref": "#/$defs/CoverageLedger"
+          }
+        },
+        "required": [
+          "schema_version",
+          "corpus_version",
+          "input_quality",
+          "document_summary",
+          "findings",
+          "overall_assessment",
+          "disclaimer",
+          "coverage"
+        ],
+        "title": "ContractReviewReportV1_1",
+        "type": "object"
+      },
+      "CoverageEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "clause_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Clause Id",
+            "type": "string"
+          },
+          "article_number": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Article Number"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/$defs/CoverageSpan"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          },
+          "outcome": {
+            "enum": [
+              "risk_accepted",
+              "risk_rejected",
+              "no_risk_selected",
+              "not_screened"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "completion": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "title": "Completion",
+            "type": "string"
+          },
+          "incomplete_reasons": {
+            "items": {
+              "enum": [
+                "no_reasoner",
+                "source_blocked",
+                "budget_exhausted",
+                "provider_error",
+                "unit_too_long",
+                "items_rejected",
+                "no_selectable_text",
+                "not_recorded",
+                "presentation_excluded"
+              ],
+              "type": "string"
+            },
+            "maxItems": 9,
+            "title": "Incomplete Reasons",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "clear",
+              "ocr_uncertain"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CoverageQuote"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "quote_scope": {
+            "default": "none",
+            "enum": [
+              "clause",
+              "first_segment",
+              "none"
+            ],
+            "title": "Quote Scope",
+            "type": "string"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._-]{1,64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Finding Id"
+          }
+        },
+        "required": [
+          "clause_id",
+          "segments",
+          "outcome",
+          "completion",
+          "source"
+        ],
+        "title": "CoverageEntry",
+        "type": "object"
+      },
+      "CoverageExtraction": {
+        "additionalProperties": false,
+        "properties": {
+          "pages": {
+            "minimum": 1,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "clauses_extracted": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Clauses Extracted",
+            "type": "integer"
+          },
+          "structure": {
+            "enum": [
+              "article_headings",
+              "no_article_headings"
+            ],
+            "title": "Structure",
+            "type": "string"
+          },
+          "uncertain_spans": {
+            "minimum": 0,
+            "title": "Uncertain Spans",
+            "type": "integer"
+          },
+          "numbering_gap_count": {
+            "minimum": 0,
+            "title": "Numbering Gap Count",
+            "type": "integer"
+          },
+          "numbering_gaps": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 20,
+            "title": "Numbering Gaps",
+            "type": "array"
+          },
+          "preamble": {
+            "$ref": "#/$defs/CoveragePreamble"
+          }
+        },
+        "required": [
+          "pages",
+          "clauses_extracted",
+          "structure",
+          "uncertain_spans",
+          "numbering_gap_count",
+          "preamble"
+        ],
+        "title": "CoverageExtraction",
+        "type": "object"
+      },
+      "CoverageLedger": {
+        "additionalProperties": false,
+        "properties": {
+          "ledger_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Ledger Version",
+            "type": "string"
+          },
+          "scope": {
+            "const": "extracted_clauses",
+            "default": "extracted_clauses",
+            "title": "Scope",
+            "type": "string"
+          },
+          "legal_verification": {
+            "const": "not_performed",
+            "default": "not_performed",
+            "title": "Legal Verification",
+            "type": "string"
+          },
+          "extraction": {
+            "$ref": "#/$defs/CoverageExtraction"
+          },
+          "summary": {
+            "$ref": "#/$defs/CoverageSummary"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/CoverageEntry"
+            },
+            "maxItems": 20,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "extraction",
+          "summary",
+          "items"
+        ],
+        "title": "CoverageLedger",
+        "type": "object"
+      },
+      "CoveragePreamble": {
+        "additionalProperties": false,
+        "description": "Text before the first article heading. Only its shape class and location are kept, never the text (privacy).",
+        "properties": {
+          "classification": {
+            "enum": [
+              "none",
+              "title_only",
+              "party_details",
+              "substantive",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "pages": {
+            "minimum": 0,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "end_page_offset": {
+            "minimum": 0,
+            "title": "End Page Offset",
+            "type": "integer"
+          },
+          "analysed": {
+            "const": false,
+            "default": false,
+            "title": "Analysed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "classification",
+          "pages",
+          "end_page_offset"
+        ],
+        "title": "CoveragePreamble",
+        "type": "object"
+      },
+      "CoverageQuote": {
+        "additionalProperties": false,
+        "description": "Verbatim contract text bound to one page; never cut and never joined across pages.",
+        "properties": {
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "enum": [
+              "verified",
+              "uncertain",
+              "unavailable"
+            ],
+            "title": "Quote Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "CoverageQuote",
+        "type": "object"
+      },
+      "CoverageSpan": {
+        "additionalProperties": false,
+        "description": "One source segment, in block coordinates (traceability) and page-string coordinates (``evidence.pages``).",
+        "properties": {
+          "page": {
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_start": {
+            "minimum": 0,
+            "title": "Page Start",
+            "type": "integer"
+          },
+          "page_end": {
+            "exclusiveMinimum": 0,
+            "title": "Page End",
+            "type": "integer"
+          },
+          "block_index": {
+            "minimum": 0,
+            "title": "Block Index",
+            "type": "integer"
+          },
+          "block_start": {
+            "minimum": 0,
+            "title": "Block Start",
+            "type": "integer"
+          },
+          "block_end": {
+            "exclusiveMinimum": 0,
+            "title": "Block End",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "page_start",
+          "page_end",
+          "block_index",
+          "block_start",
+          "block_end"
+        ],
+        "title": "CoverageSpan",
+        "type": "object"
+      },
+      "CoverageSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "risk_accepted": {
+            "minimum": 0,
+            "title": "Risk Accepted",
+            "type": "integer"
+          },
+          "risk_rejected": {
+            "minimum": 0,
+            "title": "Risk Rejected",
+            "type": "integer"
+          },
+          "no_risk_selected": {
+            "minimum": 0,
+            "title": "No Risk Selected",
+            "type": "integer"
+          },
+          "not_screened": {
+            "minimum": 0,
+            "title": "Not Screened",
+            "type": "integer"
+          },
+          "incomplete_clauses": {
+            "minimum": 0,
+            "title": "Incomplete Clauses",
+            "type": "integer"
+          },
+          "ocr_uncertain_clauses": {
+            "minimum": 0,
+            "title": "Ocr Uncertain Clauses",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "risk_accepted",
+          "risk_rejected",
+          "no_risk_selected",
+          "not_screened",
+          "incomplete_clauses",
+          "ocr_uncertain_clauses"
+        ],
+        "title": "CoverageSummary",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/$defs/FindingCategoryEnum"
+          },
+          "severity": {
+            "$ref": "#/$defs/FindingSeverityEnum"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "contract_quote": {
+            "$ref": "#/$defs/ContractQuote"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 20,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "legal_references": {
+            "items": {
+              "$ref": "#/$defs/LegalReference"
+            },
+            "maxItems": 5,
+            "title": "Legal References",
+            "type": "array"
+          },
+          "recommended_questions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Questions",
+            "type": "array"
+          },
+          "recommended_actions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Actions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "finding_id",
+          "category",
+          "severity",
+          "title",
+          "contract_quote",
+          "explanation",
+          "legal_references",
+          "recommended_questions",
+          "recommended_actions",
+          "limitations"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "FindingCategoryEnum": {
+        "enum": [
+          "deposit",
+          "termination",
+          "rent_and_fees",
+          "repair_and_damages",
+          "party_obligations",
+          "contract_term",
+          "unusual_clause",
+          "other"
+        ],
+        "title": "FindingCategoryEnum",
+        "type": "string"
+      },
+      "FindingSeverityEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "informational"
+        ],
+        "title": "FindingSeverityEnum",
+        "type": "string"
+      },
+      "InputQualityEnum": {
+        "enum": [
+          "acceptable",
+          "degraded",
+          "unreadable"
+        ],
+        "title": "InputQualityEnum",
+        "type": "string"
+      },
+      "LegalReference": {
+        "additionalProperties": false,
+        "properties": {
+          "legal_document_id": {
+            "format": "uuid",
+            "title": "Legal Document Id",
+            "type": "string"
+          },
+          "document_number": {
+            "title": "Document Number",
+            "type": "string"
+          },
+          "article_number": {
+            "title": "Article Number",
+            "type": "string"
+          },
+          "clause_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clause Number"
+          },
+          "source_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Source Url",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "legal_document_id",
+          "document_number",
+          "article_number",
+          "clause_number",
+          "source_url",
+          "corpus_version"
+        ],
+        "title": "LegalReference",
+        "type": "object"
+      },
+      "OverallAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "maxLength": 1500,
+            "minLength": 20,
+            "title": "Summary",
+            "type": "string"
+          },
+          "overall_risk_level": {
+            "$ref": "#/$defs/OverallRiskLevelEnum"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary",
+          "overall_risk_level",
+          "limitations"
+        ],
+        "title": "OverallAssessment",
+        "type": "object"
+      },
+      "OverallRiskLevelEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "undetermined"
+        ],
+        "title": "OverallRiskLevelEnum",
+        "type": "string"
+      },
+      "QuoteStatusEnum": {
+        "enum": [
+          "verified",
+          "uncertain",
+          "unavailable"
+        ],
+        "title": "QuoteStatusEnum",
+        "type": "string"
+      },
+      "ReviewStatusEnum": {
+        "enum": [
+          "queued",
+          "processing",
+          "completed",
+          "needs_attention",
+          "failed",
+          "cancelled"
+        ],
+        "title": "ReviewStatusEnum",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "What the HTTP API returns: a stored review of either report version (1.0, or 1.1 with its Coverage Ledger).\n``ContractReviewResponse`` stays the frozen 1.0 shape of the exported contract_review-1.0 schema.",
+    "properties": {
+      "review_id": {
+        "format": "uuid",
+        "title": "Review Id",
+        "type": "string"
+      },
+      "contract_id": {
+        "format": "uuid",
+        "title": "Contract Id",
+        "type": "string"
+      },
+      "status": {
+        "$ref": "#/$defs/ReviewStatusEnum"
+      },
+      "error_code": {
+        "anyOf": [
+          {
+            "enum": [
+              "DOCUMENT_UNREADABLE",
+              "SCHEMA_VALIDATION_FAILED",
+              "LLM_TIMEOUT",
+              "PIPELINE_ERROR",
+              "REVIEW_CANCELLED"
+            ],
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Error Code"
+      },
+      "created_at": {
+        "format": "date-time",
+        "title": "Created At",
+        "type": "string"
+      },
+      "started_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Started At"
+      },
+      "completed_at": {
+        "anyOf": [
+          {
+            "format": "date-time",
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Completed At"
+      },
+      "report": {
+        "anyOf": [
+          {
+            "discriminator": {
+              "mapping": {
+                "1.0": "#/$defs/ContractReviewReport",
+                "1.1": "#/$defs/ContractReviewReportV1_1"
+              },
+              "propertyName": "schema_version"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ContractReviewReport"
+              },
+              {
+                "$ref": "#/$defs/ContractReviewReportV1_1"
+              }
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Report"
+      }
+    },
+    "required": [
+      "review_id",
+      "contract_id",
+      "status",
+      "error_code",
+      "created_at",
+      "started_at",
+      "completed_at",
+      "report"
+    ],
+    "title": "VersionedContractReviewResponse",
+    "type": "object"
+  },
+  "ContractReviewReportV1_1": {
+    "$defs": {
+      "ContractQuote": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "$ref": "#/$defs/QuoteStatusEnum"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "ContractQuote",
+        "type": "object"
+      },
+      "CoverageEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "clause_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Clause Id",
+            "type": "string"
+          },
+          "article_number": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Article Number"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/$defs/CoverageSpan"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          },
+          "outcome": {
+            "enum": [
+              "risk_accepted",
+              "risk_rejected",
+              "no_risk_selected",
+              "not_screened"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "completion": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "title": "Completion",
+            "type": "string"
+          },
+          "incomplete_reasons": {
+            "items": {
+              "enum": [
+                "no_reasoner",
+                "source_blocked",
+                "budget_exhausted",
+                "provider_error",
+                "unit_too_long",
+                "items_rejected",
+                "no_selectable_text",
+                "not_recorded",
+                "presentation_excluded"
+              ],
+              "type": "string"
+            },
+            "maxItems": 9,
+            "title": "Incomplete Reasons",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "clear",
+              "ocr_uncertain"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CoverageQuote"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "quote_scope": {
+            "default": "none",
+            "enum": [
+              "clause",
+              "first_segment",
+              "none"
+            ],
+            "title": "Quote Scope",
+            "type": "string"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._-]{1,64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Finding Id"
+          }
+        },
+        "required": [
+          "clause_id",
+          "segments",
+          "outcome",
+          "completion",
+          "source"
+        ],
+        "title": "CoverageEntry",
+        "type": "object"
+      },
+      "CoverageExtraction": {
+        "additionalProperties": false,
+        "properties": {
+          "pages": {
+            "minimum": 1,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "clauses_extracted": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Clauses Extracted",
+            "type": "integer"
+          },
+          "structure": {
+            "enum": [
+              "article_headings",
+              "no_article_headings"
+            ],
+            "title": "Structure",
+            "type": "string"
+          },
+          "uncertain_spans": {
+            "minimum": 0,
+            "title": "Uncertain Spans",
+            "type": "integer"
+          },
+          "numbering_gap_count": {
+            "minimum": 0,
+            "title": "Numbering Gap Count",
+            "type": "integer"
+          },
+          "numbering_gaps": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 20,
+            "title": "Numbering Gaps",
+            "type": "array"
+          },
+          "preamble": {
+            "$ref": "#/$defs/CoveragePreamble"
+          }
+        },
+        "required": [
+          "pages",
+          "clauses_extracted",
+          "structure",
+          "uncertain_spans",
+          "numbering_gap_count",
+          "preamble"
+        ],
+        "title": "CoverageExtraction",
+        "type": "object"
+      },
+      "CoverageLedger": {
+        "additionalProperties": false,
+        "properties": {
+          "ledger_version": {
+            "const": "1",
+            "default": "1",
+            "title": "Ledger Version",
+            "type": "string"
+          },
+          "scope": {
+            "const": "extracted_clauses",
+            "default": "extracted_clauses",
+            "title": "Scope",
+            "type": "string"
+          },
+          "legal_verification": {
+            "const": "not_performed",
+            "default": "not_performed",
+            "title": "Legal Verification",
+            "type": "string"
+          },
+          "extraction": {
+            "$ref": "#/$defs/CoverageExtraction"
+          },
+          "summary": {
+            "$ref": "#/$defs/CoverageSummary"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/$defs/CoverageEntry"
+            },
+            "maxItems": 20,
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "extraction",
+          "summary",
+          "items"
+        ],
+        "title": "CoverageLedger",
+        "type": "object"
+      },
+      "CoveragePreamble": {
+        "additionalProperties": false,
+        "description": "Text before the first article heading. Only its shape class and location are kept, never the text (privacy).",
+        "properties": {
+          "classification": {
+            "enum": [
+              "none",
+              "title_only",
+              "party_details",
+              "substantive",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "pages": {
+            "minimum": 0,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "end_page_offset": {
+            "minimum": 0,
+            "title": "End Page Offset",
+            "type": "integer"
+          },
+          "analysed": {
+            "const": false,
+            "default": false,
+            "title": "Analysed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "classification",
+          "pages",
+          "end_page_offset"
+        ],
+        "title": "CoveragePreamble",
+        "type": "object"
+      },
+      "CoverageQuote": {
+        "additionalProperties": false,
+        "description": "Verbatim contract text bound to one page; never cut and never joined across pages.",
+        "properties": {
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "enum": [
+              "verified",
+              "uncertain",
+              "unavailable"
+            ],
+            "title": "Quote Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "CoverageQuote",
+        "type": "object"
+      },
+      "CoverageSpan": {
+        "additionalProperties": false,
+        "description": "One source segment, in block coordinates (traceability) and page-string coordinates (``evidence.pages``).",
+        "properties": {
+          "page": {
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_start": {
+            "minimum": 0,
+            "title": "Page Start",
+            "type": "integer"
+          },
+          "page_end": {
+            "exclusiveMinimum": 0,
+            "title": "Page End",
+            "type": "integer"
+          },
+          "block_index": {
+            "minimum": 0,
+            "title": "Block Index",
+            "type": "integer"
+          },
+          "block_start": {
+            "minimum": 0,
+            "title": "Block Start",
+            "type": "integer"
+          },
+          "block_end": {
+            "exclusiveMinimum": 0,
+            "title": "Block End",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "page_start",
+          "page_end",
+          "block_index",
+          "block_start",
+          "block_end"
+        ],
+        "title": "CoverageSpan",
+        "type": "object"
+      },
+      "CoverageSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "risk_accepted": {
+            "minimum": 0,
+            "title": "Risk Accepted",
+            "type": "integer"
+          },
+          "risk_rejected": {
+            "minimum": 0,
+            "title": "Risk Rejected",
+            "type": "integer"
+          },
+          "no_risk_selected": {
+            "minimum": 0,
+            "title": "No Risk Selected",
+            "type": "integer"
+          },
+          "not_screened": {
+            "minimum": 0,
+            "title": "Not Screened",
+            "type": "integer"
+          },
+          "incomplete_clauses": {
+            "minimum": 0,
+            "title": "Incomplete Clauses",
+            "type": "integer"
+          },
+          "ocr_uncertain_clauses": {
+            "minimum": 0,
+            "title": "Ocr Uncertain Clauses",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "risk_accepted",
+          "risk_rejected",
+          "no_risk_selected",
+          "not_screened",
+          "incomplete_clauses",
+          "ocr_uncertain_clauses"
+        ],
+        "title": "CoverageSummary",
+        "type": "object"
+      },
+      "Finding": {
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": {
+            "title": "Finding Id",
+            "type": "string"
+          },
+          "category": {
+            "$ref": "#/$defs/FindingCategoryEnum"
+          },
+          "severity": {
+            "$ref": "#/$defs/FindingSeverityEnum"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "contract_quote": {
+            "$ref": "#/$defs/ContractQuote"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 20,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "legal_references": {
+            "items": {
+              "$ref": "#/$defs/LegalReference"
+            },
+            "maxItems": 5,
+            "title": "Legal References",
+            "type": "array"
+          },
+          "recommended_questions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Questions",
+            "type": "array"
+          },
+          "recommended_actions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Actions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "finding_id",
+          "category",
+          "severity",
+          "title",
+          "contract_quote",
+          "explanation",
+          "legal_references",
+          "recommended_questions",
+          "recommended_actions",
+          "limitations"
+        ],
+        "title": "Finding",
+        "type": "object"
+      },
+      "FindingCategoryEnum": {
+        "enum": [
+          "deposit",
+          "termination",
+          "rent_and_fees",
+          "repair_and_damages",
+          "party_obligations",
+          "contract_term",
+          "unusual_clause",
+          "other"
+        ],
+        "title": "FindingCategoryEnum",
+        "type": "string"
+      },
+      "FindingSeverityEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "informational"
+        ],
+        "title": "FindingSeverityEnum",
+        "type": "string"
+      },
+      "InputQualityEnum": {
+        "enum": [
+          "acceptable",
+          "degraded",
+          "unreadable"
+        ],
+        "title": "InputQualityEnum",
+        "type": "string"
+      },
+      "LegalReference": {
+        "additionalProperties": false,
+        "properties": {
+          "legal_document_id": {
+            "format": "uuid",
+            "title": "Legal Document Id",
+            "type": "string"
+          },
+          "document_number": {
+            "title": "Document Number",
+            "type": "string"
+          },
+          "article_number": {
+            "title": "Article Number",
+            "type": "string"
+          },
+          "clause_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clause Number"
+          },
+          "source_url": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "title": "Source Url",
+            "type": "string"
+          },
+          "corpus_version": {
+            "title": "Corpus Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "legal_document_id",
+          "document_number",
+          "article_number",
+          "clause_number",
+          "source_url",
+          "corpus_version"
+        ],
+        "title": "LegalReference",
+        "type": "object"
+      },
+      "OverallAssessment": {
+        "additionalProperties": false,
+        "properties": {
+          "summary": {
+            "maxLength": 1500,
+            "minLength": 20,
+            "title": "Summary",
+            "type": "string"
+          },
+          "overall_risk_level": {
+            "$ref": "#/$defs/OverallRiskLevelEnum"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "summary",
+          "overall_risk_level",
+          "limitations"
+        ],
+        "title": "OverallAssessment",
+        "type": "object"
+      },
+      "OverallRiskLevelEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "undetermined"
+        ],
+        "title": "OverallRiskLevelEnum",
+        "type": "string"
+      },
+      "QuoteStatusEnum": {
+        "enum": [
+          "verified",
+          "uncertain",
+          "unavailable"
+        ],
+        "title": "QuoteStatusEnum",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Schema 1.1 = the unchanged 1.0 report plus a mandatory Coverage Ledger (spec 2026-11-06). A subclass, so every consumer\ntyped against ``ContractReviewReport`` keeps working; a 1.1 payload never validates as 1.0 and vice versa.",
+    "properties": {
+      "schema_version": {
+        "const": "1.1",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "corpus_version": {
+        "title": "Corpus Version",
+        "type": "string"
+      },
+      "input_quality": {
+        "$ref": "#/$defs/InputQualityEnum"
+      },
+      "document_summary": {
+        "maxLength": 1000,
+        "minLength": 10,
+        "title": "Document Summary",
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "$ref": "#/$defs/Finding"
+        },
+        "maxItems": 30,
+        "title": "Findings",
+        "type": "array"
+      },
+      "overall_assessment": {
+        "$ref": "#/$defs/OverallAssessment"
+      },
+      "disclaimer": {
+        "title": "Disclaimer",
+        "type": "string"
+      },
+      "coverage": {
+        "$ref": "#/$defs/CoverageLedger"
+      }
+    },
+    "required": [
+      "schema_version",
+      "corpus_version",
+      "input_quality",
+      "document_summary",
+      "findings",
+      "overall_assessment",
+      "disclaimer",
+      "coverage"
+    ],
+    "title": "ContractReviewReportV1_1",
+    "type": "object"
+  },
+  "CoverageLedger": {
+    "$defs": {
+      "CoverageEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "clause_id": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Clause Id",
+            "type": "string"
+          },
+          "article_number": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Article Number"
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/$defs/CoverageSpan"
+            },
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Segments",
+            "type": "array"
+          },
+          "outcome": {
+            "enum": [
+              "risk_accepted",
+              "risk_rejected",
+              "no_risk_selected",
+              "not_screened"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "completion": {
+            "enum": [
+              "complete",
+              "incomplete"
+            ],
+            "title": "Completion",
+            "type": "string"
+          },
+          "incomplete_reasons": {
+            "items": {
+              "enum": [
+                "no_reasoner",
+                "source_blocked",
+                "budget_exhausted",
+                "provider_error",
+                "unit_too_long",
+                "items_rejected",
+                "no_selectable_text",
+                "not_recorded",
+                "presentation_excluded"
+              ],
+              "type": "string"
+            },
+            "maxItems": 9,
+            "title": "Incomplete Reasons",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "clear",
+              "ocr_uncertain"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/CoverageQuote"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "quote_scope": {
+            "default": "none",
+            "enum": [
+              "clause",
+              "first_segment",
+              "none"
+            ],
+            "title": "Quote Scope",
+            "type": "string"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Za-z0-9._-]{1,64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Finding Id"
+          }
+        },
+        "required": [
+          "clause_id",
+          "segments",
+          "outcome",
+          "completion",
+          "source"
+        ],
+        "title": "CoverageEntry",
+        "type": "object"
+      },
+      "CoverageExtraction": {
+        "additionalProperties": false,
+        "properties": {
+          "pages": {
+            "minimum": 1,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "clauses_extracted": {
+            "maximum": 20,
+            "minimum": 0,
+            "title": "Clauses Extracted",
+            "type": "integer"
+          },
+          "structure": {
+            "enum": [
+              "article_headings",
+              "no_article_headings"
+            ],
+            "title": "Structure",
+            "type": "string"
+          },
+          "uncertain_spans": {
+            "minimum": 0,
+            "title": "Uncertain Spans",
+            "type": "integer"
+          },
+          "numbering_gap_count": {
+            "minimum": 0,
+            "title": "Numbering Gap Count",
+            "type": "integer"
+          },
+          "numbering_gaps": {
+            "items": {
+              "type": "integer"
+            },
+            "maxItems": 20,
+            "title": "Numbering Gaps",
+            "type": "array"
+          },
+          "preamble": {
+            "$ref": "#/$defs/CoveragePreamble"
+          }
+        },
+        "required": [
+          "pages",
+          "clauses_extracted",
+          "structure",
+          "uncertain_spans",
+          "numbering_gap_count",
+          "preamble"
+        ],
+        "title": "CoverageExtraction",
+        "type": "object"
+      },
+      "CoveragePreamble": {
+        "additionalProperties": false,
+        "description": "Text before the first article heading. Only its shape class and location are kept, never the text (privacy).",
+        "properties": {
+          "classification": {
+            "enum": [
+              "none",
+              "title_only",
+              "party_details",
+              "substantive",
+              "unclassified"
+            ],
+            "title": "Classification",
+            "type": "string"
+          },
+          "pages": {
+            "minimum": 0,
+            "title": "Pages",
+            "type": "integer"
+          },
+          "end_page_offset": {
+            "minimum": 0,
+            "title": "End Page Offset",
+            "type": "integer"
+          },
+          "analysed": {
+            "const": false,
+            "default": false,
+            "title": "Analysed",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "classification",
+          "pages",
+          "end_page_offset"
+        ],
+        "title": "CoveragePreamble",
+        "type": "object"
+      },
+      "CoverageQuote": {
+        "additionalProperties": false,
+        "description": "Verbatim contract text bound to one page; never cut and never joined across pages.",
+        "properties": {
+          "text": {
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Page"
+          },
+          "quote_status": {
+            "enum": [
+              "verified",
+              "uncertain",
+              "unavailable"
+            ],
+            "title": "Quote Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "quote_status"
+        ],
+        "title": "CoverageQuote",
+        "type": "object"
+      },
+      "CoverageSpan": {
+        "additionalProperties": false,
+        "description": "One source segment, in block coordinates (traceability) and page-string coordinates (``evidence.pages``).",
+        "properties": {
+          "page": {
+            "minimum": 1,
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_start": {
+            "minimum": 0,
+            "title": "Page Start",
+            "type": "integer"
+          },
+          "page_end": {
+            "exclusiveMinimum": 0,
+            "title": "Page End",
+            "type": "integer"
+          },
+          "block_index": {
+            "minimum": 0,
+            "title": "Block Index",
+            "type": "integer"
+          },
+          "block_start": {
+            "minimum": 0,
+            "title": "Block Start",
+            "type": "integer"
+          },
+          "block_end": {
+            "exclusiveMinimum": 0,
+            "title": "Block End",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "page_start",
+          "page_end",
+          "block_index",
+          "block_start",
+          "block_end"
+        ],
+        "title": "CoverageSpan",
+        "type": "object"
+      },
+      "CoverageSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "risk_accepted": {
+            "minimum": 0,
+            "title": "Risk Accepted",
+            "type": "integer"
+          },
+          "risk_rejected": {
+            "minimum": 0,
+            "title": "Risk Rejected",
+            "type": "integer"
+          },
+          "no_risk_selected": {
+            "minimum": 0,
+            "title": "No Risk Selected",
+            "type": "integer"
+          },
+          "not_screened": {
+            "minimum": 0,
+            "title": "Not Screened",
+            "type": "integer"
+          },
+          "incomplete_clauses": {
+            "minimum": 0,
+            "title": "Incomplete Clauses",
+            "type": "integer"
+          },
+          "ocr_uncertain_clauses": {
+            "minimum": 0,
+            "title": "Ocr Uncertain Clauses",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "risk_accepted",
+          "risk_rejected",
+          "no_risk_selected",
+          "not_screened",
+          "incomplete_clauses",
+          "ocr_uncertain_clauses"
+        ],
+        "title": "CoverageSummary",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "ledger_version": {
+        "const": "1",
+        "default": "1",
+        "title": "Ledger Version",
+        "type": "string"
+      },
+      "scope": {
+        "const": "extracted_clauses",
+        "default": "extracted_clauses",
+        "title": "Scope",
+        "type": "string"
+      },
+      "legal_verification": {
+        "const": "not_performed",
+        "default": "not_performed",
+        "title": "Legal Verification",
+        "type": "string"
+      },
+      "extraction": {
+        "$ref": "#/$defs/CoverageExtraction"
+      },
+      "summary": {
+        "$ref": "#/$defs/CoverageSummary"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/$defs/CoverageEntry"
+        },
+        "maxItems": 20,
+        "title": "Items",
+        "type": "array"
+      }
+    },
+    "required": [
+      "extraction",
+      "summary",
+      "items"
+    ],
+    "title": "CoverageLedger",
+    "type": "object"
+  },
+  "LLMCandidateReport": {
+    "$defs": {
+      "FindingCategoryEnum": {
+        "enum": [
+          "deposit",
+          "termination",
+          "rent_and_fees",
+          "repair_and_damages",
+          "party_obligations",
+          "contract_term",
+          "unusual_clause",
+          "other"
+        ],
+        "title": "FindingCategoryEnum",
+        "type": "string"
+      },
+      "FindingSeverityEnum": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "informational"
+        ],
+        "title": "FindingSeverityEnum",
+        "type": "string"
+      },
+      "LLMCandidateFinding": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "$ref": "#/$defs/FindingCategoryEnum"
+          },
+          "severity": {
+            "$ref": "#/$defs/FindingSeverityEnum"
+          },
+          "title": {
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Title",
+            "type": "string"
+          },
+          "quote_candidate_text": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Candidate Text"
+          },
+          "quote_candidate_page": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Candidate Page"
+          },
+          "explanation": {
+            "maxLength": 2000,
+            "minLength": 20,
+            "title": "Explanation",
+            "type": "string"
+          },
+          "cited_law_keywords": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Cited Law Keywords",
+            "type": "array"
+          },
+          "recommended_questions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Questions",
+            "type": "array"
+          },
+          "recommended_actions": {
+            "items": {
+              "maxLength": 300,
+              "type": "string"
+            },
+            "maxItems": 5,
+            "title": "Recommended Actions",
+            "type": "array"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Limitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "category",
+          "severity",
+          "title",
+          "quote_candidate_text",
+          "quote_candidate_page",
+          "explanation",
+          "cited_law_keywords",
+          "recommended_questions",
+          "recommended_actions",
+          "limitations"
+        ],
+        "title": "LLMCandidateFinding",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "document_summary": {
+        "maxLength": 1000,
+        "minLength": 10,
+        "title": "Document Summary",
+        "type": "string"
+      },
+      "findings": {
+        "items": {
+          "$ref": "#/$defs/LLMCandidateFinding"
+        },
+        "maxItems": 30,
+        "title": "Findings",
+        "type": "array"
+      },
+      "overall_summary": {
+        "maxLength": 1500,
+        "minLength": 20,
+        "title": "Overall Summary",
+        "type": "string"
+      },
+      "overall_limitations": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Overall Limitations",
+        "type": "array"
+      }
+    },
+    "required": [
+      "document_summary",
+      "findings",
+      "overall_summary",
+      "overall_limitations"
+    ],
+    "title": "LLMCandidateReport",
+    "type": "object"
+  }
+}

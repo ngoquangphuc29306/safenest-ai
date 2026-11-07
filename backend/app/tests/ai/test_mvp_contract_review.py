@@ -9,11 +9,9 @@ from uuid import uuid4
 
 import pytest
 
-from app.integrations.ai.gemini_legal_reasoning import (
-    GeminiReasoningCandidate,
-    GeminiReasoningResult,
-)
+from app.integrations.ai.gemini_legal_reasoning import RiskSelectionResult
 from app.schemas.contract_legal_queries import ContractClause, LegalQuery, LegalQueryGeneration
+from app.schemas.contract_risk_selection import RiskSelectionCandidate
 from app.schemas.extractions import (
     ContractExtractionResult,
     ExtractedBlock,
@@ -142,7 +140,7 @@ def test_source_checked_reference_reaches_reasoner_without_citation_permission(m
     seen = []
 
     class Reasoner:
-        def generate(self, _clause, _risks, references):
+        def generate_selection(self, _clause, _topics, references, **_kwargs):
             seen.extend(references)
             raise mvp_module.GeminiReasoningError("provider_unavailable")
 
@@ -169,9 +167,11 @@ def test_unchecked_expansion_never_reaches_reasoner(monkeypatch):
     monkeypatch.setattr(mvp_module, "validate_expanded_evidence", lambda _item: None)
     monkeypatch.setattr(mvp_module, "validate_reference_context", lambda _item: None)
     seen = []
+    calls = []
 
     class Reasoner:
-        def generate(self, _clause, _risks, references):
+        def generate_selection(self, _clause, _topics, references, **_kwargs):
+            calls.append(len(references))
             seen.extend(references)
             raise mvp_module.GeminiReasoningError("provider_unavailable")
 
@@ -189,7 +189,7 @@ def test_unchecked_expansion_never_reaches_reasoner(monkeypatch):
         Retrieval(candidates=[evidence.expanded.candidate], contexts=[expanded]),
         reasoner=Reasoner(),
     ).review_clauses([source], contract_id=source.contract_id, ocr_run_id=uuid4())
-    assert seen == []
+    assert calls == [0] and seen == []          # the model was asked, with no reference at all
     assert report.items[0].retrieval_status == "candidates_not_validated"
     assert not report.items[0].reference_contexts
 
@@ -200,15 +200,12 @@ def test_reference_without_gemini_legal_note_stays_partial(monkeypatch):
     monkeypatch.setattr(mvp_module, "validate_reference_context",
                         lambda _item: SourceCheckedReferenceContext(expanded=expanded))
     class Reasoner:
-        def generate(self, _clause, _risks, _references):
-            return GeminiReasoningResult(GeminiReasoningCandidate(
-                status="ready", explanation="Điều khoản nói về tiền đặt cọc.",
-                risks=[{"issue_code": "deposit",
-                        "exact_quote": "Tiền đặt cọc được hoàn trả khi hợp đồng kết thúc.",
-                        "description": "Cần làm rõ thời điểm hoàn tiền cọc.",
-                        "reason": "Điều khoản nêu hoàn trả tiền cọc khi kết thúc."}],
-                questions=["Chủ trọ hoàn cọc khi nào?"], legal_notes=[],
-            ), 120, 150, 2)
+        def generate_selection(self, _clause, _topics, _references, **_kwargs):
+            return RiskSelectionResult(RiskSelectionCandidate.model_validate({
+                "items": [{"issue_code": "deposit", "risk_type": "deposit_terms",
+                           "focus_quote": "hoàn trả khi hợp đồng kết thúc", "related_quotes": []}],
+                "legal_notes": [],
+            }), 120, 150, 2)
 
     text = "Tiền đặt cọc được hoàn trả khi hợp đồng kết thúc."
     source = ContractClause(
@@ -245,22 +242,13 @@ def test_paraphrased_source_checked_note_remains_for_human_review(monkeypatch):
     )
 
     class Reasoner:
-        def generate(self, _clause, _risks, references):
+        def generate_selection(self, _clause, _topics, references, **_kwargs):
             assert len(references) == 1 and references[0].excerpt == excerpt
-            return GeminiReasoningResult(GeminiReasoningCandidate(
-                status="ready", explanation="Điều khoản nói về việc hoàn tiền đặt cọc.",
-                risks=[{
-                    "issue_code": "deposit",
-                    "exact_quote": "Tiền đặt cọc được hoàn trả khi hợp đồng kết thúc.",
-                    "description": "Cần làm rõ thời điểm hoàn tiền cọc.",
-                    "reason": "Điều khoản nêu hoàn trả tiền cọc khi kết thúc hợp đồng.",
-                }],
-                questions=["Chủ trọ hoàn tiền cọc khi nào?"],
-                legal_notes=[{
-                    "reference_index": 0, "exact_quote": excerpt,
-                    "observation": "Tài liệu nêu tiền cọc có thể được hoàn lại khi hợp đồng kết thúc.",
-                }],
-            ), 120, 150, 2)
+            return RiskSelectionResult(RiskSelectionCandidate.model_validate({
+                "items": [{"issue_code": "deposit", "risk_type": "deposit_terms",
+                           "focus_quote": "hoàn trả khi hợp đồng kết thúc", "related_quotes": []}],
+                "legal_notes": [{"reference_index": 0, "exact_quote": excerpt}],
+            }), 120, 150, 2)
 
     source_text = "Tiền đặt cọc được hoàn trả khi hợp đồng kết thúc."
     source = ContractClause(
@@ -308,7 +296,7 @@ def test_reasoner_receives_relevant_excerpt_instead_of_structural_headings(monke
     seen = []
 
     class Reasoner:
-        def generate(self, _clause, _risks, references):
+        def generate_selection(self, _clause, _topics, references, **_kwargs):
             seen.extend(references)
             raise mvp_module.GeminiReasoningError("offline-test")
 
@@ -341,9 +329,11 @@ def test_irrelevant_source_checked_contexts_are_not_sent_to_reasoner(monkeypatch
         lambda item: SourceCheckedReferenceContext(expanded=item),
     )
     seen = []
+    calls = []
 
     class Reasoner:
-        def generate(self, _clause, _risks, references):
+        def generate_selection(self, _clause, _topics, references, **_kwargs):
+            calls.append(len(references))
             seen.extend(references)
             raise mvp_module.GeminiReasoningError("offline-test")
 
@@ -354,7 +344,7 @@ def test_irrelevant_source_checked_contexts_are_not_sent_to_reasoner(monkeypatch
         ).review_extraction(extraction("Điều 1. Bên thuê có quyền đơn phương chấm dứt hợp đồng."))
 
     item = report.items[0]
-    assert seen == []
+    assert calls == [0] and seen == []          # the model was asked, but no unrelated excerpt reached it
     assert item.reference_contexts == []
     assert item.retrieval_status == "candidates_not_validated"
     assert all(attempt.outcome in {"retry", "abstain"} for attempt in item.query_attempts)
@@ -434,7 +424,10 @@ def test_one_source_anchored_retry_then_insufficient_information(monkeypatch):
     assert item.retrieval_status == "insufficient_information"
     assert item.legal_context_status == "no_validated_reference"
     assert "chưa có kết luận pháp lý" in item.legal_context_explanation
-    assert item.potential_risks[0].source_spans[0].source_text == "Tiền đặt cọc"
+    span = item.potential_risks[0].source_spans[0]
+    # The report now shows the whole display unit around the anchor phrase, never the bare phrase.
+    assert span.source_text == text and "Tiền đặt cọc" in span.source_text
+    assert text[span.start_offset:span.end_offset] == span.source_text
     assert report.status == "needs_review"
 
 

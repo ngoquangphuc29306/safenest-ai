@@ -1,5 +1,10 @@
 # SAFENEST AI — AI Interface Contract
 
+> 2026-10-29: runtime Pydantic tại `backend/app/schemas/reviews.py`, artifact
+> [contract_review-1.0.json](schemas/contract_review-1.0.json) và [adapter/worker handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md).
+> Đã có prototype lifecycle/mock và test local; không phải actual RAG/LLM hoặc approval mới
+> cho HTTP details. OCR dev được giữ nguyên; worker chưa nối persistence helper cũ.
+
 **Version:** 1.1  
 **Status:** MVP baseline  
 **Schema version:** `1.0`

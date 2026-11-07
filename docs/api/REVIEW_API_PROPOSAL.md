@@ -1,7 +1,9 @@
 # Contract review — đề xuất tối thiểu để Backend / AI / Frontend duyệt
 
-Ngày đối chiếu: **2026-10-27**. **Chưa phê duyệt các mục đề xuất; chưa có endpoint/model review chạy thật.**
-Tài liệu này hoàn thiện phần thống nhất giao diện Backend Tuần 1, không triển khai Tuần 2.
+Ngày đối chiếu baseline: **2026-10-27**; checkpoint MVP local **2026-10-29**.
+**Các mục P chưa phê duyệt.** Đã có endpoint/model/worker prototype opt-in và test local theo
+yêu cầu MVP mới, không còn giới hạn triển khai Week 1. Xem [handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md)
+và [bằng chứng](../backend/MVP_IMPLEMENTATION.md); chưa có actual RAG/LLM hoặc deploy cloud.
 Checklist và bằng chứng: [WEEK1_STATUS.md](../backend/WEEK1_STATUS.md).
 
 ## 1. Phân biệt baseline và đề xuất
@@ -17,7 +19,7 @@ Checklist và bằng chứng: [WEEK1_STATUS.md](../backend/WEEK1_STATUS.md).
 | Owner-only, kiểm tra backend, không lộ hợp đồng người khác, chặn đọc ngay khi nhận xóa | B | D-04/D-06/D-11/D-15; DATA_RETENTION |
 | Envelope lỗi có code/message/request_id/details; UUID, ISO 8601 UTC | B | API_CONTRACT §1/9; `app/core/errors.py` đã có code dùng chung |
 | JSON tạo review, tên `status_url`, replay HTTP 200, định dạng key, lỗi chưa ready | P | Mục 2–4 bên dưới; không được coi là đã duyệt |
-| Kiểu Pydantic cụ thể, timestamp/page semantics bổ sung và artifact dùng chung | P | Mục 5; chưa có mã Pydantic review trong repo backend |
+| Kiểu Pydantic cụ thể, timestamp/page semantics bổ sung và artifact dùng chung | P | Mục 5; đã có runtime/artifact/test local, exact semantics P vẫn chờ đối chiếu |
 
 Đối chiếu [API contract](API_CONTRACT.md), [AI contract](../ai/AI_INTERFACE_CONTRACT.md),
 [database design](../architecture/DATABASE.md), [Decision Log](../architecture/DECISION_LOG.md)
@@ -57,8 +59,8 @@ timestamp hay model/corpus hiện tại của server, để retry không đổi 
 Phạm vi unique key theo user + resource_type, nên cùng key đổi contract cũng là conflict.
 
 **P:** chỉ nhận contract của user đã xác minh, `upload_status=ready` và `deletion_status=active`.
-Chỉ trả 202 sau khi review/job/idempotency được ghi nguyên tử; đây là yêu cầu thiết kế cho Tuần 2,
-không phải transaction/migration đã có. Replay vẫn phải qua xác thực và kiểm tra truy cập hiện tại;
+Chỉ trả 202 sau khi review/job/idempotency được ghi nguyên tử; prototype migration 0005 đã có
+và được thử PostgreSQL local, chưa approved/deploy cloud. Replay vẫn qua xác thực và truy cập hiện tại;
 idempotency không được bỏ qua trạng thái xóa. Commit timeout có kết quả chưa rõ cần retry cùng key,
 không tự dùng key mới để tạo lần phân tích thứ hai.
 
@@ -144,9 +146,9 @@ Policy rate limit review còn chờ chốt; không tự áp 5 upload/phút hoặ
 
 ## 5. Đặc tả model Pydantic cần nhóm AI / Backend đối chiếu
 
-Đây là **thiết kế model**, không phải module Pydantic đã triển khai/kiểm thử. Hiện backend
-chỉ có schema phòng, upload và lỗi; chưa có `ContractReviewResponse`, `ContractReviewReport`
-hoặc `LLMCandidateReport`. Chưa kết luận nhóm AI có hay chưa có model ở repo riêng.
+Thiết kế dưới đây đã có runtime tại `backend/app/schemas/reviews.py`: `ContractReviewResponse`,
+`ContractReviewReport` và `LLMCandidateReport`, cùng [artifact JSON Schema](../ai/schemas/contract_review-1.0.json)
+có test drift. Không suy ra các P semantics hoặc code ở repo AI riêng đã được nhóm xác nhận.
 
 **B:** model dùng `ConfigDict(extra="forbid")`; ba tầng tách riêng. Danh mục dự kiến:
 
@@ -198,7 +200,7 @@ export JSON Schema và fixture synthetic từ artifact đó. Không coi bảng t
 - [ ] Frontend xác nhận GET chung cho polling/report và ma trận null/error/terminal.
 - [ ] Nhóm trưởng xác nhận contract Tuần 1; chỉ rõ owner/version cho các điểm P được duyệt.
 
-Không đánh dấu các ô này chỉ vì agent soạn tài liệu. Quota review, lịch polling cụ thể và
-thực thi transaction/job/pipeline là quyết định/triển khai tiếp theo, không được tự làm trong lượt này.
-Tuần 2 mới triển khai endpoint, kiểm thử ownership/idempotency đồng thời, state machine,
-Pydantic runtime/schema tests và tích hợp worker; OCR/LLM/RAG không thuộc thay đổi hiện tại.
+Không đánh dấu các ô này chỉ vì có tài liệu/code/test. Prototype transaction/jobs/worker và
+schema đã được triển khai theo yêu cầu MVP mới; quota review phải được cấu hình rõ khi bật,
+không có mặc định mượn upload. Lịch polling, exact P details và production rollout vẫn chờ
+nhóm duyệt. OCR dev được giữ; actual RAG/LLM thuộc nhóm AI, mock không là phân tích pháp lý.

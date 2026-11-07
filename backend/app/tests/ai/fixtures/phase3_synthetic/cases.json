@@ -1,0 +1,64 @@
+{
+  "dataset": "phase3_synthetic",
+  "authoring": "AI_SYNTHETIC_UNREVIEWED",
+  "notice": "Synthetic, AI-written, no personal data. NOT held-out, NOT a G5b dataset, expectations are unreviewed. Human expert review: PENDING.",
+  "cases": [
+    {
+      "id": "P3-C01",
+      "title": "Three clearly one-sided clauses (deposit with exception reference, termination, entry)",
+      "category": "clear_risk",
+      "clauses": [
+        "Điều 1. Tiền đặt cọc\nBên thuê đặt cọc 3.000.000 đồng. Bên cho thuê có quyền giữ lại toàn bộ tiền đặt cọc nếu Bên thuê trả phòng trước hạn, trừ trường hợp quy định tại khoản 3 Điều 8.",
+        "Điều 2. Chấm dứt hợp đồng\nBên cho thuê có quyền chấm dứt hợp đồng bất cứ lúc nào và không cần báo trước cho Bên thuê.",
+        "Điều 3. Vào phòng\nBên cho thuê được vào phòng của Bên thuê vào bất kỳ thời điểm nào để kiểm tra mà không cần thông báo."
+      ],
+      "expect": {"min_ai_risks": 1},
+      "tier1": true,
+      "tier2": null
+    },
+    {
+      "id": "P3-C02",
+      "title": "Neutral administrative clause (over-flagging control)",
+      "category": "neutral",
+      "clauses": [
+        "Điều 1. Số bản hợp đồng\nHợp đồng này được lập thành hai bản có giá trị như nhau, mỗi bên giữ một bản."
+      ],
+      "expect": {"min_ai_risks": 0},
+      "tier1": true,
+      "tier2": null
+    },
+    {
+      "id": "P3-C03",
+      "title": "Unilateral price change",
+      "category": "clear_risk",
+      "clauses": [
+        "Điều 1. Giá thuê\nGiá thuê là 2.500.000 đồng mỗi tháng. Bên cho thuê được điều chỉnh giá thuê và phí dịch vụ bất cứ khi nào cần mà không cần sự đồng ý của Bên thuê."
+      ],
+      "expect": {"min_ai_risks": 0},
+      "tier1": true,
+      "tier2": {"retrieval": "error"}
+    },
+    {
+      "id": "P3-C04",
+      "title": "Symmetric notice right with a stated period (qualifier-preservation control)",
+      "category": "symmetric",
+      "clauses": [
+        "Điều 1. Chấm dứt trước hạn\nMỗi bên đều có quyền chấm dứt hợp đồng bằng cách thông báo bằng văn bản cho bên còn lại trước ít nhất 30 ngày."
+      ],
+      "expect": {"min_ai_risks": 0},
+      "tier1": true,
+      "tier2": null
+    },
+    {
+      "id": "P3-C05",
+      "title": "Deposit return with deduction (retrieval target)",
+      "category": "retrieval_target",
+      "clauses": [
+        "Điều 1. Hoàn trả tiền đặt cọc\nKhi hợp đồng kết thúc, Bên cho thuê hoàn trả tiền đặt cọc cho Bên thuê sau khi trừ các khoản bồi thường thiệt hại do Bên thuê gây ra."
+      ],
+      "expect": {"min_ai_risks": 0},
+      "tier1": false,
+      "tier2": {"retrieval": "live"}
+    }
+  ]
+}

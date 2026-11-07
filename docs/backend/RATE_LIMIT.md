@@ -151,3 +151,23 @@ kết quả HTTP trong test là qua ASGI local, không phải kết nối Supaba
 Cập nhật người dùng xác nhận ngày **2026-10-27**: đã tự chạy HTTP local, nhận đúng
 **401 → 401 → 429**, sau đó tắt Uvicorn thử nghiệm. Đây là bằng chứng thủ công của người dùng,
 không phải agent tự chạy lại server. Chưa xác minh proxy thật hoặc bộ đếm nhiều process.
+
+## Contact: atomic admission trước RPC, chỉ đếm thành công
+
+Contact giữ policy đã có: **20 successful disclosures / verified UUID / 3600 giây**,
+cửa sổ trượt dùng monotonic. Đây là scope riêng, không thay cách đếm request upload.
+Reservation được giữ **trước** get_listing_contact RPC bằng lock trong process;
+success timestamps + pending reservations không vượt 20. Hết quota trả 429 envelope,
+request_id và Retry-After dương, không gọi RPC. Nếu chỉ có pending, Retry-After=1 là gợi
+ý thử lại, không phải thời điểm cam kết RPC hoàn tất.
+
+Chỉ commit quota sau RPC thành công, response hợp lệ và listing ID khớp. Lỗi/exception,
+kể cả cancellation truyền tới thao tác, release không tính success. Finalizer có token,
+idempotent; pending không tự hết hạn theo cửa sổ khi sync RPC vẫn đang chạy. Mất kết nối
+HTTP không dừng thread/RPC ngay: không nhả reservation chỉ vì waiter biến mất. Successful
+ở đây là backend đã hoàn tất lookup/validation; không có delivery ACK từ thiết bị người dùng.
+
+Khóa quota dùng chung capacity RATE_LIMIT_MAX_KEYS với các cửa sổ hiện có. Không loại
+pending hoặc success chưa hết hạn để lấy chỗ; capacity/admission lỗi trả 503 fail closed.
+Không log token, email, phone hoặc nội dung hợp đồng. **Chỉ một process**; restart/reload
+mất bộ đếm, nhiều worker/instance không chia sẻ quota. Shared store cần thiết kế/duyệt riêng.

@@ -155,6 +155,7 @@ def validate_expanded_evidence(expanded: ContextExpandedCandidate) -> ValidatedE
         or (decision.chunk_id, decision.document_id, decision.source_sha256, decision.scope_id)
         != (candidate.chunk_id, candidate.document_id, candidate.source_sha256, candidate.scope_id)
         or decision.context_sha256 != expanded.context_sha256
+        or any(not fragment.text.strip() for fragment in fragments)
         or any((fragment.document_id, fragment.source_sha256)
                != (candidate.document_id, candidate.source_sha256) for fragment in fragments)
         or payload_hash([
@@ -285,16 +286,21 @@ class HybridRetrievalService:
     def retrieve(
         self, query: str, *, document_number: str | None = None,
         article_number: str | None = None, clause_number: str | None = None,
-        point_label: str | None = None,
+        point_label: str | None = None, lexical_query: str | None = None,
     ) -> list[RetrievedCandidate]:
+        """``lexical_query`` (optional) replaces the query for the lexical branch only; the dense branch,
+        fusion, limits and filters are unchanged. None keeps the old behaviour: one query for both."""
         if not query.strip():
             raise ValueError("query must not be empty")
+        if lexical_query is not None and not lexical_query.strip():
+            raise ValueError("lexical query must not be empty")
         vector = self.provider.embed_query(query)
         branches = {
             "dense": self.repository.search(VectorSearchRequest(
                 namespace=self.namespace, vector=vector, limit=POOL_SIZE, approximate=False,
             )),
-            "lexical": self.repository.lexical_search(self.namespace, query, POOL_SIZE),
+            "lexical": self.repository.lexical_search(
+                self.namespace, query if lexical_query is None else lexical_query, POOL_SIZE),
             "exact": self.repository.exact_lookup(
                 self.namespace, document_number, article_number, clause_number, point_label,
                 POOL_SIZE,

@@ -1,0 +1,5 @@
+# Narrow scope: only files whose raw bytes are hashed or pinned. No repository-wide normalization.
+backend/app/tests/ai/test_legal_reasoning_risk_heldout.py text eol=lf
+backend/migrations/**/*.sql text eol=lf
+backend/app/tests/ai/fixtures/risk_heldout_v2/cases.jsonl text eol=lf
+data/legal-corpus/**/*.md text eol=lf

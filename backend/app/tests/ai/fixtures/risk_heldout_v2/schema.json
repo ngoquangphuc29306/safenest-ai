@@ -1,0 +1,338 @@
+{
+  "$defs": {
+    "HeldoutClause": {
+      "additionalProperties": false,
+      "description": "A clause written either as one page (``page_number`` + ``text``) or as ``segments``.\n\nAll offsets in a case refer to ``full_text``: the segment texts joined by one ``\"\\n\"``,\nexactly as ``ContractClause.source_text`` is assembled.",
+      "properties": {
+        "clause_id": {
+          "minLength": 1,
+          "title": "Clause Id",
+          "type": "string"
+        },
+        "page_number": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Number"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "maxLength": 20000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Text"
+        },
+        "segments": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/HeldoutSegment"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Segments"
+        }
+      },
+      "required": [
+        "clause_id"
+      ],
+      "title": "HeldoutClause",
+      "type": "object"
+    },
+    "HeldoutGold": {
+      "additionalProperties": false,
+      "properties": {
+        "no_risk": {
+          "title": "No Risk",
+          "type": "boolean"
+        },
+        "risky_units": {
+          "items": {
+            "$ref": "#/$defs/RiskyUnit"
+          },
+          "title": "Risky Units",
+          "type": "array"
+        },
+        "reviewer_notes": {
+          "default": "",
+          "title": "Reviewer Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "no_risk"
+      ],
+      "title": "HeldoutGold",
+      "type": "object"
+    },
+    "HeldoutSegment": {
+      "additionalProperties": false,
+      "description": "Text of one clause on one page, as an OCR block would provide it.",
+      "properties": {
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "text": {
+          "maxLength": 20000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "page_number",
+        "text"
+      ],
+      "title": "HeldoutSegment",
+      "type": "object"
+    },
+    "QualifierSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "negation",
+            "condition",
+            "exception",
+            "time",
+            "amount"
+          ],
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "kind"
+      ],
+      "title": "QualifierSpan",
+      "type": "object"
+    },
+    "ReferenceExpectation": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "expected": {
+          "enum": [
+            "found",
+            "not_found"
+          ],
+          "title": "Expected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "expected"
+      ],
+      "title": "ReferenceExpectation",
+      "type": "object"
+    },
+    "RiskyUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "severity": {
+          "enum": [
+            "must_flag",
+            "nice_to_flag"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "acceptable_risk_types": {
+          "items": {
+            "enum": [
+              "condition_trigger",
+              "discretion",
+              "responsibility_scope",
+              "amount_basis",
+              "deposit_terms",
+              "time_or_notice",
+              "termination_exit",
+              "penalty_or_compensation",
+              "entry_privacy",
+              "price_change",
+              "exception_reference",
+              "vague_term",
+              "possible_conflict"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Acceptable Risk Types",
+          "type": "array"
+        },
+        "acceptable_topics": {
+          "items": {
+            "enum": [
+              "deposit",
+              "termination",
+              "repair",
+              "compensation",
+              "privacy",
+              "electricity",
+              "water",
+              "tenant_obligation",
+              "landlord_obligation",
+              "price_change"
+            ],
+            "type": "string"
+          },
+          "title": "Acceptable Topics",
+          "type": "array"
+        },
+        "qualifier_spans": {
+          "items": {
+            "$ref": "#/$defs/QualifierSpan"
+          },
+          "title": "Qualifier Spans",
+          "type": "array"
+        },
+        "references": {
+          "items": {
+            "$ref": "#/$defs/ReferenceExpectation"
+          },
+          "title": "References",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "severity",
+        "acceptable_risk_types"
+      ],
+      "title": "RiskyUnit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "author": {
+      "minLength": 1,
+      "title": "Author",
+      "type": "string"
+    },
+    "phenomena": {
+      "items": {
+        "enum": [
+          "normal",
+          "negation",
+          "exception_inline",
+          "exception_reference_present",
+          "exception_reference_absent",
+          "condition_adjacent",
+          "condition_cross_page",
+          "condition_cross_window",
+          "symmetric_right",
+          "party_labels_custom",
+          "multiple_periods",
+          "vague_term",
+          "conflict",
+          "paraphrase"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Phenomena",
+      "type": "array"
+    },
+    "topics": {
+      "items": {
+        "enum": [
+          "deposit",
+          "termination",
+          "repair",
+          "compensation",
+          "privacy",
+          "electricity",
+          "water",
+          "tenant_obligation",
+          "landlord_obligation",
+          "price_change"
+        ],
+        "type": "string"
+      },
+      "title": "Topics",
+      "type": "array"
+    },
+    "clauses": {
+      "items": {
+        "$ref": "#/$defs/HeldoutClause"
+      },
+      "minItems": 1,
+      "title": "Clauses",
+      "type": "array"
+    },
+    "target_clause_id": {
+      "title": "Target Clause Id",
+      "type": "string"
+    },
+    "gold": {
+      "$ref": "#/$defs/HeldoutGold"
+    }
+  },
+  "required": [
+    "case_id",
+    "author",
+    "phenomena",
+    "topics",
+    "clauses",
+    "target_clause_id",
+    "gold"
+  ],
+  "title": "HeldoutCase",
+  "type": "object"
+}

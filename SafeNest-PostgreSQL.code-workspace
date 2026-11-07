@@ -1,0 +1,14 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+  "settings": {
+    "files.associations": {
+      "**/backend/migrations/**/*.sql": "postgres"
+    },
+    "plpgsqlLanguageServer.enableExecuteFileQueryCommand": false
+  },
+  "extensions": {
+    "recommendations": ["uniquevision.vscode-plpgsql-lsp"]
+  }
+}
