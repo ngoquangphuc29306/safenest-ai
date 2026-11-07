@@ -8,7 +8,7 @@
   color: #fff;
   background: linear-gradient(180deg, #0eecb1 0%, #1c4433 100%);
   container-type: size;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--safenest-font-family);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

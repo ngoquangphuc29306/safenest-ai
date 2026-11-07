@@ -6,7 +6,20 @@
   font-display: swap;
 }
 
+:root {
+  --safenest-font-family: 'Inter', sans-serif;
+  font-family: var(--safenest-font-family);
+  font-synthesis: none;
+}
+
 * { box-sizing: border-box; }
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
 
 html, body, #root {
   width: 100%;
@@ -17,7 +30,7 @@ html, body, #root {
 
 body {
   min-height: 100svh;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--safenest-font-family);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }

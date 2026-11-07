@@ -1,0 +1,42 @@
+.safenest-centered-header {
+  --safenest-centered-header-inset: max(28px, env(safe-area-inset-top));
+  padding-block-start: var(--safenest-centered-header-inset);
+}
+
+.safenest-landlord-header {
+  --safenest-landlord-header-inset: calc(env(safe-area-inset-top) + 16px);
+  --safenest-landlord-header-height: calc(88px + env(safe-area-inset-top));
+  height: var(--safenest-landlord-header-height);
+  padding-top: var(--safenest-landlord-header-inset);
+}
+
+.safenest-brand {
+  --safenest-brand-frame-height: 72px;
+  --safenest-brand-image-top: 13px;
+  --safenest-brand-image-left: calc(50% - 66.5px);
+  --safenest-brand-image-width: min(210px, calc(100vw - 32px));
+  position: relative;
+  height: var(--safenest-brand-frame-height);
+  margin: 0 auto;
+}
+
+.safenest-brand--landlord {
+  --safenest-brand-frame-height: 44px;
+  --safenest-brand-image-top: 5px;
+  --safenest-brand-image-left: 0px;
+  --safenest-brand-image-width: min(210px, calc(100vw - 80px));
+  flex: none;
+  margin: 0;
+}
+
+.safenest-brand img {
+  position: absolute;
+  top: var(--safenest-brand-image-top);
+  /* The source SVG has a large blank area on the right; offset the viewBox
+     so the visible logo artwork, rather than the image box, is centered. */
+  left: var(--safenest-brand-image-left);
+  display: block;
+  width: var(--safenest-brand-image-width);
+  height: auto;
+  object-fit: contain;
+}
