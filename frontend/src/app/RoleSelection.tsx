@@ -1,0 +1,127 @@
+import { useState } from 'react'
+import '../RoleSelection.css'
+import SmallBrandLogo from './SmallBrandLogo'
+import { BackArrowIcon } from './Login'
+
+export type Role = 'tenant' | 'landlord'
+
+type RoleSelectionProps = {
+  selectedRole: Role | null
+  onRoleChange: (role: Role) => void
+  onBack: () => void
+  onComplete: (role: Role) => string | void
+}
+
+const roleOptions: { role: Role; title: string; features: string[] }[] = [
+  {
+    role: 'tenant',
+    title: 'Người thuê trọ',
+    features: [
+      'Tìm phòng SafeRoom an toàn, minh bạch 100%',
+      'AI tự động rà soát bẫy cọc & điều khoản hợp đồng',
+      'Liên hệ trực tiếp chủ nhà đã được xác minh pháp lý',
+    ],
+  },
+  {
+    role: 'landlord',
+    title: 'Chủ cho thuê',
+    features: [
+      'Đăng tin cho thuê theo quy trình 5 bước chuẩn hoá',
+      'Xác thực CCCD & giấy tờ nhà (Sổ đỏ chính chủ)',
+      'Tiếp cận mạng lưới người thuê văn minh',
+    ],
+  },
+]
+
+function TenantIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="currentColor" />
+      <circle cx="12" cy="9" r="3.1" fill="var(--role-icon-cutout)" />
+      <path d="M6.1 17.5c.8-3.1 2.8-4.5 5.9-4.5s5.1 1.4 5.9 4.5A8.1 8.1 0 0 1 12 20a8.1 8.1 0 0 1-5.9-2.5Z" fill="var(--role-icon-cutout)" />
+    </svg>
+  )
+}
+
+function LandlordIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 21h16M6 21V3h12v18M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M11 21v-3h2v3" />
+    </svg>
+  )
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 17 17" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m3.1 8.7 3.3 3.2 7.4-7.3" />
+    </svg>
+  )
+}
+
+function RoleSelection({ selectedRole, onRoleChange, onBack, onComplete }: RoleSelectionProps) {
+  const [feedback, setFeedback] = useState('')
+
+  function chooseRole(role: Role) {
+    onRoleChange(role)
+    setFeedback('')
+  }
+
+  function finishSelection() {
+    if (!selectedRole) return
+    const message = onComplete(selectedRole)
+    if (message) setFeedback(message)
+  }
+
+  return (
+    <main className="role-selection" aria-label="Chọn vai trò SafeNest">
+      <header className="role-selection__top">
+        <button className="role-selection__back" type="button" aria-label="Quay lại đăng ký" onClick={onBack}>
+          <BackArrowIcon />
+        </button>
+        <SmallBrandLogo className="role-selection__logo" />
+      </header>
+
+      <div className="role-selection__heading">
+        <h1 id="role-selection-title">Chọn vai trò của bạn</h1>
+        <p>Bạn tham gia SafeNest với mục đích gì?</p>
+      </div>
+
+      <fieldset className="role-selection__choices" aria-labelledby="role-selection-title">
+        {roleOptions.map(({ role, title, features }) => (
+          <label className={`role-card role-card--${role}${selectedRole === role ? ' role-card--selected' : ''}`} key={role}>
+            <input
+              className="role-card__input"
+              type="radio"
+              name="safenest-role"
+              value={role}
+              checked={selectedRole === role}
+              onChange={() => chooseRole(role)}
+            />
+            <span className="role-card__indicator" aria-hidden="true" />
+            <span className="role-card__header">
+              <span className="role-card__icon">{role === 'tenant' ? <TenantIcon /> : <LandlordIcon />}</span>
+              <span className="role-card__title">{title}</span>
+            </span>
+            <span className="role-card__features">
+              {features.map((feature) => (
+                <span className="role-card__feature" key={feature}>
+                  <CheckIcon />
+                  <span>{feature}</span>
+                </span>
+              ))}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      <button className="role-selection__finish" type="button" disabled={!selectedRole} onClick={finishSelection}>
+        Hoàn tất &amp; Bắt đầu
+      </button>
+      {feedback && <p className="role-selection__feedback" role="status">{feedback}</p>}
+      <p className="role-selection__note">Bạn có thể chuyển đổi vai trò trong mục Cài đặt</p>
+    </main>
+  )
+}
+
+export default RoleSelection

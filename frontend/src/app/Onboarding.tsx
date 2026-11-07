@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
 import '../Onboarding.css'
-import logoShield from '../assets/onboarding-logo-shield.svg'
-import logoHouse from '../assets/onboarding-logo-house.svg'
+import SmallBrandLogo from './SmallBrandLogo'
 import safeRoom from '../assets/onboarding-safe-room.svg'
-import contract from '../assets/onboarding-contract.svg'
-import roommates from '../assets/onboarding-roommates.svg'
+import contract from '../assets/onboarding-contract-original.svg'
+import roommatesCircle from '../assets/roommates-circle.svg'
+import roommatesAccent from '../assets/roommates-accent.svg'
+import roommatesRoof from '../assets/roommates-roof.svg'
+import roommatesChimney from '../assets/roommates-chimney.svg'
+import roommatesPersonOne from '../assets/roommates-person-one.svg'
+import roommatesPersonTwo from '../assets/roommates-person-two.svg'
+import roommatesHandshake from '../assets/roommates-handshake.svg'
 
 const slides = [
   {
@@ -20,26 +25,36 @@ const slides = [
     description: <>SafeNest bảo vệ tiền cọc của bạn, chỉ giải<br />ngân khi phòng nhận đúng cam kết</>,
   },
   {
-    image: roommates,
+    image: null,
     imageClass: 'onboarding__art--roommates',
     title: <>Kết nối ở ghép,<br />chia sẻ chi phí</>,
     description: <>Tìm bạn cùng phòng văn minh, chia đôi<br />tiền phòng, nhân đôi tiện ích</>,
   },
 ] as const
 
-function OnboardingLogo() {
+function RoommatesIllustration() {
   return (
-    <div className="onboarding__logo" role="img" aria-label="SafeNest">
-      <span className="onboarding__logo-word"><span>afe</span><span>est</span></span>
-      <img className="onboarding__logo-shield" src={logoShield} width="37" height="42" alt="" />
-      <img className="onboarding__logo-house" src={logoHouse} width="36" height="42" alt="" />
+    <div className="onboarding__art onboarding__art--roommates" aria-hidden="true">
+      <img className="roommates__circle" src={roommatesCircle} alt="" />
+      <img className="roommates__accent" src={roommatesAccent} alt="" />
+      <img className="roommates__roof" src={roommatesRoof} alt="" />
+      <img className="roommates__chimney" src={roommatesChimney} alt="" />
+      <img className="roommates__person-one" src={roommatesPersonOne} alt="" />
+      <img className="roommates__person-two" src={roommatesPersonTwo} alt="" />
+      <img className="roommates__handshake" src={roommatesHandshake} alt="" />
+      <span className="roommates__emoji">🤝</span>
     </div>
   )
 }
 
-function Onboarding() {
-  const [activeSlide, setActiveSlide] = useState(0)
-  const [notice, setNotice] = useState('')
+type OnboardingProps = {
+  initialSlide?: number
+  onLogin: (slideIndex: number) => void
+  onRegister: (slideIndex: number) => void
+}
+
+function Onboarding({ initialSlide = 0, onLogin, onRegister }: OnboardingProps) {
+  const [activeSlide, setActiveSlide] = useState(initialSlide)
 
   useEffect(() => {
     if (activeSlide === slides.length - 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -52,12 +67,14 @@ function Onboarding() {
   return (
     <main className="onboarding" aria-label="Giới thiệu SafeNest">
       <header className="onboarding__header">
-        <OnboardingLogo />
+        <SmallBrandLogo className="onboarding__logo" />
         <button className="onboarding__skip" type="button" onClick={() => setActiveSlide(slides.length - 1)}>Bỏ qua</button>
       </header>
 
       <section className="onboarding__slide" aria-live="polite" aria-label={`Giới thiệu ${activeSlide + 1} trên ${slides.length}`}>
-        <img className={`onboarding__art ${slide.imageClass}`} src={slide.image} alt="" />
+        {slide.image
+          ? <img className={`onboarding__art ${slide.imageClass}`} src={slide.image} alt="" />
+          : <RoommatesIllustration />}
         <h1 className="onboarding__title">{slide.title}</h1>
         <p className="onboarding__description">{slide.description}</p>
       </section>
@@ -78,12 +95,11 @@ function Onboarding() {
       <button
         className="onboarding__next"
         type="button"
-        onClick={() => activeSlide < slides.length - 1 ? setActiveSlide(activeSlide + 1) : setNotice('Màn hình tiếp theo đang được phát triển.')}
+        onClick={() => activeSlide < slides.length - 1 ? setActiveSlide(activeSlide + 1) : onRegister(activeSlide)}
       >
         {activeSlide === slides.length - 1 ? 'Bắt đầu ngay' : 'Tiếp theo'}
       </button>
-      <p className="onboarding__login">Bạn đã có tài khoản? <button type="button" onClick={() => setNotice('Màn hình đăng nhập đang được phát triển.')}>Đăng nhập</button></p>
-      <p className="onboarding__notice" role="status">{notice}</p>
+      <p className="onboarding__login">Bạn đã có tài khoản? <button type="button" onClick={() => onLogin(activeSlide)}>Đăng nhập</button></p>
     </main>
   )
 }
