@@ -9,6 +9,28 @@ from PIL import Image
 from scripts import mvp_real_ai_e2e as tool
 
 
+def test_font_resolution_is_cross_platform_and_checks_vietnamese_coverage(tmp_path, monkeypatch):
+    found = tool.resolve_font()  # Windows (Arial) or Linux/macOS (DejaVu, Liberation, ...): any host that can run the suite
+    assert found.is_file() and tool.covers_vietnamese(found)
+    monkeypatch.setenv(tool.FONT_ENV, str(found))
+    assert tool.resolve_font() == found
+    monkeypatch.setenv(tool.FONT_ENV, str(tmp_path / "missing.ttf"))  # an explicit override is never silently replaced
+    with pytest.raises(tool.E2EError, match="vietnamese_font_missing"):
+        tool.resolve_font()
+    monkeypatch.delenv(tool.FONT_ENV)
+    monkeypatch.setattr(tool, "FONT_CANDIDATES", (str(tmp_path / "nope.ttf"),))
+    with pytest.raises(tool.E2EError, match="vietnamese_font_missing"):
+        tool.resolve_font()
+
+
+def test_a_font_without_vietnamese_glyphs_is_refused(tmp_path, monkeypatch):
+    # Pillow's built-in bitmap fallback has no Vietnamese diacritics: it must never be used to render a contract for OCR.
+    assert not tool.covers_vietnamese(None)
+    monkeypatch.setenv(tool.FONT_ENV, str(tmp_path))  # a directory, not a font file
+    with pytest.raises(tool.E2EError, match="vietnamese_font_missing"):
+        tool.resolve_font()
+
+
 def test_every_synthetic_contract_has_article_headings_and_fits_one_page():
     for articles in (a for _, a in tool.CASES.values()):
         assert all(title.startswith("Điều ") for title, _ in articles)

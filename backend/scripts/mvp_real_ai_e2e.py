@@ -50,7 +50,16 @@ REVIEW_LIMITS = {"REVIEW_MAX_ATTEMPTS": "1", "REVIEW_AI_TIMEOUT_SECONDS": "600",
 TERMINAL_REVIEW_STATUSES = ("completed", "needs_attention", "failed", "cancelled")
 MODEL = "gemini-3.5-flash-lite"  # the model recorded by the previous live run (run_ai_engine_live_mvp.py); owner may override
 PRICES_USD_PER_MILLION = {MODEL: (0.30, 2.50), "gemini-embedding-2": (0.20, 0.0)}
-FONT = Path(r"C:\Windows\Fonts\arial.ttf")
+FONT_ENV = "SAFENEST_E2E_FONT"  # explicit override: a TrueType file with Vietnamese glyphs
+FONT_CANDIDATES = (  # first one that exists AND covers Vietnamese wins: Windows, Debian/Ubuntu, Fedora, macOS
+    r"C:\Windows\Fonts\arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "/Library/Fonts/Arial Unicode.ttf",
+)
+_VIETNAMESE_SAMPLE = "ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệ"
 
 CASES = {
     "A": ("Normal rental contract", [
@@ -243,12 +252,37 @@ def citation_probe(stack: LocalMvpStack, manifest: Path, url: str, service: str)
 
 
 # ---------------------------------------------------------------- synthetic contract images
+def covers_vietnamese(path: Path | None) -> bool:
+    """True when the font has a real glyph for every sample character (a missing glyph renders as the same .notdef box)."""
+    def glyph(font, char: str) -> bytes:
+        canvas = Image.new("L", (64, 64), 0)
+        ImageDraw.Draw(canvas).text((8, 8), char, fill=255, font=font)
+        return canvas.tobytes()
+
+    try:
+        font = ImageFont.truetype(str(path), 28)
+        missing = glyph(font, "￿")
+        return all(glyph(font, char) != missing for char in _VIETNAMESE_SAMPLE)
+    except (OSError, TypeError, ValueError):
+        return False
+
+
+def resolve_font() -> Path:
+    """The font used to draw the synthetic contracts. Never falls back to Pillow's built-in font: it has no Vietnamese
+    diacritics, and a contract drawn without them would be sent to the paid OCR as garbage."""
+    override = os.environ.get(FONT_ENV)
+    for candidate in ([override] if override else list(FONT_CANDIDATES)):  # an explicit override is never replaced silently
+        path = Path(candidate)
+        if path.is_file() and covers_vietnamese(path):
+            return path
+    raise E2EError("vietnamese_font_missing")
+
+
 def render_contract(articles: list[tuple[str, str]]) -> bytes:
     import io
 
-    if not FONT.exists():
-        raise E2EError("vietnamese_font_missing")
-    heading, body = ImageFont.truetype(str(FONT), 34), ImageFont.truetype(str(FONT), 28)
+    font = resolve_font()
+    heading, body = ImageFont.truetype(str(font), 34), ImageFont.truetype(str(font), 28)
     image = Image.new("RGB", (1240, 1754), "white")
     draw, y = ImageDraw.Draw(image), 80
     draw.text((80, y), "HỢP ĐỒNG THUÊ PHÒNG TRỌ (MẪU TỔNG HỢP)", fill="black", font=heading)
