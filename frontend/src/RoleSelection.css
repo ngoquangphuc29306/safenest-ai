@@ -1,0 +1,158 @@
+.role-selection {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, 390px);
+  height: min(100svh, 844px);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 44px 15px 62px;
+  border-radius: 24px;
+  background: #faf9f6;
+  color: #1b4332;
+  container-type: size;
+  scrollbar-width: none;
+}
+
+.role-selection::-webkit-scrollbar { display: none; }
+.role-selection button { font: inherit; color: inherit; cursor: pointer; }
+.role-selection button:focus-visible,
+.role-card:has(input:focus-visible) { outline: 2px solid #40916c; outline-offset: 3px; }
+
+.role-selection__top { position: relative; flex: none; height: 44px; }
+.role-selection__logo {
+  left: calc(50% - 15.641cqw + 6px);
+  top: 0;
+  transform: scale(1.13);
+  transform-origin: center top;
+}
+
+.role-selection__back {
+  position: absolute;
+  left: 3px;
+  top: 27px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 3px 4px #0002);
+}
+
+.role-selection__heading { flex: none; margin: 27px 0 0 5px; }
+.role-selection__heading h1 { margin: 0; font-size: 24px; font-weight: 700; line-height: 29px; }
+.role-selection__heading p { margin: 5px 0 0; font-size: 12px; line-height: 15px; }
+
+.role-selection__choices {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 48px;
+  min-width: 0;
+  margin: 30px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.role-card {
+  position: relative;
+  display: block;
+  width: calc(100% - 1px);
+  min-height: 200px;
+  padding: 11px 10px 20px;
+  border: 1px solid #dad7cd;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.role-card--landlord { margin-left: -1px; }
+.role-card--landlord:not(.role-card--selected) { padding-left: 24px; }
+.role-card--selected { border: 3px solid #0eecb1; }
+
+.role-card__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.role-card__indicator {
+  position: absolute;
+  top: 22px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #dad7cd;
+  border-radius: 50%;
+  background: #faf9f6;
+}
+
+.role-card--selected .role-card__indicator {
+  top: 22px;
+  right: 22px;
+  border-color: #0eecb1;
+  background: #0eecb1;
+}
+
+.role-card--selected .role-card__indicator::after {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #1b4332;
+  content: '';
+}
+
+.role-card__header { display: flex; align-items: center; gap: 9px; }
+.role-card__icon {
+  --role-icon-cutout: #dad7cd;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 5px;
+  background: #dad7cd;
+  color: #fff;
+}
+
+.role-card--selected .role-card__icon {
+  --role-icon-cutout: #d8f3dc;
+  background: rgba(216, 243, 220, .6);
+  color: #1b4332;
+}
+
+.role-card__title { font-size: 20px; font-weight: 600; line-height: 24px; }
+.role-card__features { display: grid; gap: 16px; margin: 21px 0 0 5px; }
+.role-card__feature { display: flex; align-items: flex-start; gap: 1px; min-height: 17px; font-size: 12px; line-height: 15px; }
+.role-card__feature svg { flex: none; }
+.role-card__feature span { padding-top: 1px; }
+
+.role-selection .role-selection__finish {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(100% - 14px);
+  height: 50px;
+  margin: 44px 0 0 7px;
+  border: 1px solid #000;
+  border-radius: 15px;
+  background: rgba(14, 236, 177, .6);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.role-selection__finish:disabled { cursor: not-allowed; opacity: .5; }
+.role-selection__feedback { flex: none; margin: 12px 7px 0; text-align: center; font-size: 12px; line-height: 16px; }
+.role-selection__note { flex: none; margin: auto 0 0; padding-top: 16px; text-align: center; font-size: 14px; font-weight: 300; line-height: 17px; }
+
+@media (max-width: 350px) {
+  .role-selection__choices { gap: 24px; }
+  .role-card { min-height: 200px; }
+  .role-card__title { font-size: 18px; }
+  .role-selection__finish { margin-top: 30px; }
+}

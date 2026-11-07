@@ -28,43 +28,13 @@
 .onboarding__description,
 .onboarding__pagination,
 .onboarding__next,
-.onboarding__login,
-.onboarding__notice {
+.onboarding__login {
   position: absolute;
 }
 
 .onboarding__logo {
   left: 4.615cqw;
   top: 5.213cqh;
-  width: 53.846cqw;
-  height: 5.213cqh;
-}
-
-.onboarding__logo-shield,
-.onboarding__logo-house {
-  position: absolute;
-  top: 0;
-  display: block;
-  height: auto;
-}
-
-.onboarding__logo-shield { left: 0; width: 9.487cqw; }
-.onboarding__logo-house { left: 16.154cqw; width: 9.231cqw; }
-
-.onboarding__logo-word {
-  position: absolute;
-  left: 7.179cqw;
-  top: 2.251cqh;
-  display: flex;
-  gap: 7.436cqw;
-  background: linear-gradient(90deg, #11702f, #03ca5d);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  font-size: 6.154cqw;
-  font-weight: 800;
-  line-height: 7.436cqw;
-  white-space: nowrap;
 }
 
 .onboarding__skip {
@@ -91,11 +61,42 @@
   width: 133.077cqw;
 }
 
-.onboarding__art--contract,
-.onboarding__art--roommates {
-  left: 0;
+.onboarding__art--contract {
+  left: -16.154cqw;
   top: 16.469cqh;
-  width: 100cqw;
+  width: 133.077cqw;
+}
+
+.onboarding__art--roommates {
+  left: -16.667cqw;
+  top: 15.521cqh;
+  width: 133.077cqw;
+  aspect-ratio: 519 / 407;
+  overflow: hidden;
+}
+
+.onboarding__art--roommates img,
+.roommates__emoji {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.roommates__circle { left: 17.19%; top: 9.62%; width: 65.62%; }
+.roommates__accent { left: 17.19%; top: 19.23%; width: 28.12%; }
+.roommates__roof { left: 26.13%; top: 10.99%; width: 47.74%; }
+.roommates__chimney { left: 63.72%; top: 14.95%; width: 4.42%; }
+.roommates__person-one { left: 25.38%; top: 33.15%; width: 17.98%; }
+.roommates__person-two { left: 56.59%; top: 33.1%; width: 18.08%; }
+.roommates__handshake { left: 40.44%; top: 59.37%; width: 19.14%; }
+
+.roommates__emoji {
+  left: 47.81%;
+  top: 61.54%;
+  color: #fff;
+  font-size: 3.59cqw;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .onboarding__title {
@@ -128,7 +129,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8.205cqw;
+  gap: 4.103cqw;
 }
 
 .onboarding__page {
@@ -178,17 +179,8 @@
   font-weight: 700;
 }
 
-.onboarding__notice {
-  bottom: 1cqh;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  font-size: 3.077cqw;
-}
-
 @media (max-height: 620px) {
   .onboarding__art--safe-room { width: 120cqw; left: -10cqw; }
   .onboarding__art--contract,
-  .onboarding__art--roommates { width: 90cqw; left: 5cqw; }
+  .onboarding__art--roommates { width: 120cqw; left: -10cqw; }
 }

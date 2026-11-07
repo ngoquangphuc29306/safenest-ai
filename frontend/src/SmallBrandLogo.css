@@ -1,0 +1,32 @@
+.small-brand-logo {
+  position: absolute;
+  width: 53.846cqw;
+  height: 5.213cqh;
+}
+
+.small-brand-logo__shield,
+.small-brand-logo__house {
+  position: absolute;
+  top: 0;
+  display: block;
+  height: auto;
+}
+
+.small-brand-logo__shield { left: 0; width: 9.487cqw; }
+.small-brand-logo__house { left: 16.154cqw; width: 9.231cqw; }
+
+.small-brand-logo__word {
+  position: absolute;
+  left: 7.179cqw;
+  top: 2.251cqh;
+  display: flex;
+  gap: 7.436cqw;
+  background: linear-gradient(90deg, #11702f, #03ca5d);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  font-size: 6.154cqw;
+  font-weight: 800;
+  line-height: 7.436cqw;
+  white-space: nowrap;
+}
