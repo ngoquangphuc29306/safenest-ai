@@ -13,6 +13,8 @@ interface SavedContractsScreenProps {
   records: SavedContractRecord[]
   onRemove: (recordId: string) => void
   onNavigate: (destination: SafeRoomNavigationDestination) => void
+  /** Development preview only (fixture records, delete request, sample report). False for a real signed-in session. */
+  preview?: boolean
 }
 
 function DocumentIcon({ className = '' }: { className?: string }) {
@@ -29,7 +31,8 @@ function reviewSummaryLine(review: ReviewResponse | undefined): string | null {
     : findings
 }
 
-function SavedContractCard({ record, onView, onRemove }: {
+function SavedContractCard({ record, onView, onRemove, preview }: {
+  preview: boolean
   record: SavedContractRecord
   onView: () => void
   onRemove: () => void
@@ -73,7 +76,7 @@ function SavedContractCard({ record, onView, onRemove }: {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>
           Xem kết quả
         </button>
-        {import.meta.env.DEV && (
+        {import.meta.env.DEV && preview && (
           <button className="saved-contract-card__remove" type="button" onClick={requestRemoval}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg>
             Yêu cầu xóa
@@ -84,7 +87,7 @@ function SavedContractCard({ record, onView, onRemove }: {
   )
 }
 
-export default function SavedContractsScreen({ records, onRemove, onNavigate }: SavedContractsScreenProps) {
+export default function SavedContractsScreen({ records, onRemove, onNavigate, preview = false }: SavedContractsScreenProps) {
   const [selectedRecord, setSelectedRecord] = useState<SavedContractRecord | null>(null)
   const [ReportScreen, setReportScreen] = useState<ReportScreenComponent | null>(null)
   const [review, setReview] = useState<ReviewResponse | null>(null)
@@ -92,7 +95,7 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate }: 
   async function viewRecord(record: SavedContractRecord) {
     setSelectedRecord(record)
     setReview(record.review ?? null)
-    if (record.review && import.meta.env.DEV) {
+    if (record.review && import.meta.env.DEV && preview) {
       const module = await import('../contract-review/ReportScreen')
       setReportScreen(() => module.default)
     }
@@ -138,7 +141,7 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate }: 
         </div>
       </header>
 
-      {import.meta.env.DEV && <p className="saved-contracts__dev-note">DEV PREVIEW · Hồ sơ và tóm tắt minh họa, chỉ lưu trong bộ nhớ phiên này.</p>}
+      {import.meta.env.DEV && preview && <p className="saved-contracts__dev-note">DEV PREVIEW · Hồ sơ và tóm tắt minh họa, chỉ lưu trong bộ nhớ phiên này.</p>}
 
       {records.length ? (
         <section className="saved-contracts__list" aria-label="Danh sách hồ sơ đã lưu" aria-live="polite">
@@ -148,6 +151,7 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate }: 
               record={record}
               onView={() => { void viewRecord(record) }}
               onRemove={() => onRemove(record.id)}
+              preview={preview}
             />
           ))}
         </section>

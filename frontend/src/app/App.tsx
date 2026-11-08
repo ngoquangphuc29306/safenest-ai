@@ -2,20 +2,25 @@ import { useEffect, useState } from 'react'
 import '../App.css'
 import Onboarding from './Onboarding'
 import Login from './Login'
-import Register, { type RegisterValues } from './Register'
+import Register from './Register'
 import RoleSelection, { type Role } from './RoleSelection'
 import ForgotPassword from './ForgotPassword'
+import ConfirmEmail from './ConfirmEmail'
+import ResetPassword from './ResetPassword'
+import AccountError from './AccountError'
 import HomePage from './HomePage'
 import SearchPage from './SearchPage'
 import SearchResultsPage from './SearchResultsPage'
 import RoomDetailPage from './RoomDetailPage'
+import { activeRoleOf, landingFor, pathByScreen, resolveScreen, screenForPath, type GuardAccount, type Screen, type ShellRole } from './navigation'
 import { clearPreviewRole, frontendPreviewEnabled, getPreviewRole, savePreviewRole } from './frontendPreview'
+import { useAuth } from '../lib/auth/useAuth'
 import SafeRoom, { type SafeRoomNavigationDestination } from '../features/safe-room/SafeRoom'
 import ContractReviewFlow from '../features/contract-review/ContractReviewFlow'
 import type { ReportPreviewData } from '../features/contract-review/types'
 import SavedContractsScreen from '../features/contracts/SavedContractsScreen'
 import type { SavedContractRecord } from '../features/contracts/types'
-import AccountScreen from '../features/account/AccountScreen'
+import AccountScreen, { type RealAccountActions } from '../features/account/AccountScreen'
 import type { AccountProfile, AccountRole } from '../features/account/types'
 import LandlordDashboard from '../features/landlord/LandlordDashboard'
 import CreateListingScreen from '../features/landlord/CreateListingScreen'
@@ -58,36 +63,18 @@ function Splash() {
   )
 }
 
-type Screen =
-  | 'splash' | 'onboarding' | 'login' | 'register' | 'role-selection' | 'forgot-password'
-  | 'home' | 'search' | 'search-results' | 'room-detail'
-  | 'safe-room' | 'ai-review' | 'contracts' | 'account'
-  | 'landlord-home' | 'landlord-rooms' | 'landlord-create-listing'
+const TENANT_SCREENS = new Set<Screen>(['safe-room', 'ai-review', 'contracts'])
 
-// Screens behind the signed-in area. There is no real authentication yet, so they are reachable ONLY in the development
-// preview (`frontendPreviewEnabled`, which grants no API permission); a production build stops at onboarding/login/register.
-const previewScreenPaths: Record<string, Screen> = {
-  '/home': 'home',
-  '/search': 'search',
-  '/search/results': 'search-results',
-  '/safe-room': 'safe-room',
-  '/ai-review': 'ai-review',
-  '/contracts': 'contracts',
-  '/account': 'account',
-  '/landlord': 'landlord-home',
-  '/landlord/rooms': 'landlord-rooms',
-  '/landlord/create-listing': 'landlord-create-listing',
+/** Supabase reports a bad/expired email link in the URL fragment. Only a fixed message is shown; the fragment is never echoed. */
+function readLinkError(): string {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+  return params.has('error_code') || params.has('error') ? 'Liên kết đã hết hạn hoặc không hợp lệ. Hãy yêu cầu liên kết mới.' : ''
 }
-const pathByScreen = Object.fromEntries(Object.entries(previewScreenPaths).map(([path, screen]) => [screen, path])) as Partial<Record<Screen, string>>
-const isRoomPath = (path: string) => /^\/rooms\/[^/]+$/.test(path)
-const isPreviewPath = (path: string) => Object.hasOwn(previewScreenPaths, path) || isRoomPath(path)
-const isPreviewScreen = (screen: Screen) => screen === 'room-detail' || Object.hasOwn(pathByScreen, screen)
 
-function previewScreenForPath(path: string): Screen | null {
-  if (!frontendPreviewEnabled) return null
-  if (isRoomPath(path)) return 'room-detail'
-  return Object.hasOwn(previewScreenPaths, path) ? previewScreenPaths[path] : null
-}
+const NOTICE_TEXT = {
+  session_expired: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+  session_unreadable: 'Không đọc được phiên đăng nhập. Vui lòng đăng nhập lại.',
+} as const
 
 const landlordDestinationByScreen: Partial<Record<Screen, LandlordNavigationDestination>> = {
   'landlord-home': 'home', 'landlord-rooms': 'rooms', 'landlord-create-listing': 'create-listing',
@@ -113,23 +100,51 @@ function currentRoomId(): string {
 }
 
 function App() {
-  const [initialScreen] = useState<Screen>(() => previewScreenForPath(window.location.pathname) ?? 'splash')
-  const [screen, setScreen] = useState<Screen>(initialScreen)
+  const { state: auth, controller } = useAuth()
+  const [linkError] = useState(readLinkError)
+  // The screen the person asked for (button or URL). What is SHOWN is decided by `resolveScreen` below.
+  const [requested, setRequested] = useState<Screen>(() => (linkError ? 'forgot-password' : screenForPath(window.location.pathname) ?? 'splash'))
+  const [initialScreen] = useState<Screen>(requested)
   const [lastOnboardingSlide, setLastOnboardingSlide] = useState(0)
   const [registerBackTarget, setRegisterBackTarget] = useState<'onboarding' | 'login'>('login')
-  const [registerValues, setRegisterValues] = useState<RegisterValues>({
-    fullName: '', email: '', phone: '', password: '', confirmPassword: '',
-  })
+  const [pendingEmail, setPendingEmail] = useState('')
+  // The role view picked this session. Keyed by user so it can never reach another account; the backend decides the roles.
+  const [roleChoice, setRoleChoice] = useState<{ userId: string; role: ShellRole } | null>(null)
   const [selectedRole, setSelectedRole] = useState<Role | null>(getPreviewRole)
   // Development-preview data (mock). Loaded only when `frontendPreviewEnabled`; never mixed with real API data.
   const [savedContracts, setSavedContracts] = useState<SavedContractRecord[]>([])
-  const [profile, setProfile] = useState<AccountProfile | null>(null)
-  const [profileLoading, setProfileLoading] = useState(frontendPreviewEnabled)
+  const [previewProfile, setPreviewProfile] = useState<AccountProfile | null>(null)
+  const [previewProfileLoading, setPreviewProfileLoading] = useState(frontendPreviewEnabled)
   const [landlordData, setLandlordData] = useState<LandlordDashboardPreviewData>({ listings: [], notices: [], verificationStatus: 'unverified' })
   const [landlordNotice, setLandlordNotice] = useState('')
   const [showNotifications, setShowNotifications] = useState(false)
   const [notificationsByRole, setNotificationsByRole] = useState<NotificationsByRole>({ tenant: [], landlord: [] })
   const [readNotificationIdsByContext, setReadNotificationIdsByContext] = useState<Record<string, string[]>>({})
+
+  const signedIn = auth.status === 'signed_in'
+  // A real session switches the preview off completely: fixture screens and data exist for signed-out development only.
+  const previewActive = frontendPreviewEnabled && !signedIn
+  const userId = auth.user?.id ?? null
+  const backendProfile = auth.account?.status === 'ready' ? auth.account.profile : null
+  const roles = backendProfile?.roles ?? []
+  const preferredRole = roleChoice !== null && roleChoice.userId === userId ? roleChoice.role : null
+  const guardAccount: GuardAccount = auth.account === null ? null
+    : auth.account.status === 'ready' ? { status: 'ready', roles }
+      : { status: auth.account.status }
+  const resolved = resolveScreen({ requested, status: auth.status, recovery: auth.recovery, account: guardAccount, preferredRole, previewEnabled: frontendPreviewEnabled })
+  // After an involuntary sign-out the person lands on the login screen, which says why.
+  const screen = auth.notice && resolved.screen === 'onboarding' ? 'login' : resolved.screen
+
+  // The role view that matches the screen being shown (the guard already checked the roles), else the user's active role.
+  const activeRole = activeRoleOf(roles, preferredRole)
+  const viewRole: ShellRole = screen.startsWith('landlord-') ? 'landlord' : TENANT_SCREENS.has(screen as Screen) ? 'tenant' : activeRole ?? 'tenant'
+  const profile: AccountProfile | null = signedIn
+    ? backendProfile && {
+      fullName: backendProfile.full_name ?? '', phone: backendProfile.phone ?? '', email: auth.user?.email ?? '',
+      schoolOrArea: '', dateOfBirth: '', gender: 'other', avatarDataUrl: null, role: viewRole,
+    }
+    : previewProfile
+  const profileLoading = signedIn ? false : previewProfileLoading
   const currentRole: AccountRole = profile?.role ?? selectedRole ?? 'tenant'
   const notificationContext = `${currentRole}:${profile?.email.trim().toLowerCase() || 'current-account'}`
   const currentNotifications = notificationsByRole[currentRole]
@@ -139,7 +154,7 @@ function App() {
   function openRoom(roomId: string, origin: RoomOrigin) {
     if (!frontendPreviewEnabled || !roomId.trim()) return
     window.history.pushState({ roomOrigin: origin, scrollY: window.scrollY }, '', `/rooms/${encodeURIComponent(roomId)}${window.location.search}`)
-    setScreen('room-detail')
+    setRequested('room-detail')
     window.scrollTo(0, 0)
   }
 
@@ -147,44 +162,60 @@ function App() {
     const { origin, scrollY } = roomNavigationState()
     const path = origin === 'home' ? '/home' : '/search/results'
     window.history.replaceState(null, '', `${path}${window.location.search}`)
-    setScreen(origin)
+    setRequested(origin)
     window.requestAnimationFrame(() => window.scrollTo(0, scrollY))
   }
 
-  // Preview-only navigation to a signed-in screen: one history entry per screen so the browser back button keeps working.
+  // Navigation to a signed-in screen: one history entry per screen so the browser back button keeps working.
+  // The guard decides what is actually shown for the screen asked for.
   function goTo(next: Screen) {
-    if (!frontendPreviewEnabled) return
     const path = pathByScreen[next]
     if (path && window.location.pathname !== path) window.history.pushState(null, '', `${path}${window.location.search}`)
+    if (signedIn && userId) {
+      const role = next.startsWith('landlord-') ? 'landlord' : TENANT_SCREENS.has(next) ? 'tenant' : next === 'account' ? viewRole : null
+      if (role) setRoleChoice({ userId, role })
+    }
+    controller.dismissNotice()
     setShowNotifications(false)
-    setScreen(next)
+    setRequested(next)
     window.scrollTo(0, 0)
   }
 
+  // Pre-login screens have no URL of their own.
+  function showAuthScreen(next: Screen) {
+    controller.dismissNotice()
+    setRequested(next)
+  }
+
   useEffect(() => {
-    if (previewScreenForPath(window.location.pathname)) return
-    if (!frontendPreviewEnabled) {
-      clearPreviewRole()
-      if (isPreviewPath(window.location.pathname)) window.history.replaceState(null, '', '/')
-    }
-    const timer = window.setTimeout(() => setScreen('onboarding'), 1800)
+    if (linkError) window.history.replaceState(null, '', window.location.pathname + window.location.search) // drop the fragment
+    if (!frontendPreviewEnabled) clearPreviewRole()
+    if (initialScreen !== 'splash') return
+    const timer = window.setTimeout(() => setRequested((current) => (current === 'splash' ? 'onboarding' : current)), 1800)
     return () => window.clearTimeout(timer)
-  }, [])
+  }, [initialScreen, linkError])
 
   useEffect(() => {
     function handleHistoryChange() {
       setShowNotifications(false)
-      const next = previewScreenForPath(window.location.pathname)
-      if (next) setScreen(next)
-      else setScreen((current) => isPreviewScreen(current) ? 'role-selection' : current)
+      const next = screenForPath(window.location.pathname)
+      // A path without a screen is the public entry; the guard sends signed-in users to their landing screen.
+      setRequested((current) => next ?? (pathByScreen[current] || current === 'room-detail' ? 'onboarding' : current))
     }
     window.addEventListener('popstate', handleHistoryChange)
     return () => window.removeEventListener('popstate', handleHistoryChange)
   }, [])
 
+  // Keep the address bar equal to the screen the guard shows (a deep link to a screen the person may not open is corrected).
+  useEffect(() => {
+    if (resolved.path !== null && window.location.pathname !== resolved.path) {
+      window.history.replaceState(window.history.state, '', `${resolved.path}${window.location.search}`)
+    }
+  }, [resolved.path])
+
   useEffect(() => {
     // The literal DEV check lets the bundler drop this whole block (and every mock-data chunk) from production builds.
-    if (!import.meta.env.DEV || !frontendPreviewEnabled) return
+    if (!import.meta.env.DEV || !frontendPreviewEnabled || signedIn) return
     let active = true
     void Promise.all([
       import('../features/contracts/devSavedContracts'),
@@ -194,19 +225,19 @@ function App() {
       import('../features/notifications/devData'),
     ]).then(([savedModule, reportModule, profileModule, landlordModule, notificationModule]) => {
       if (active) {
-        // The preview role is the one picked on the role screen (or implied by a landlord deep link), never an API value.
+        // The preview role is the one picked in the preview (or implied by a landlord deep link), never an API value.
         const previewRole: Role = getPreviewRole() ?? (initialScreen.startsWith('landlord-') ? 'landlord' : 'tenant')
         savePreviewRole(previewRole)
         setSelectedRole(previewRole)
         setSavedContracts(savedModule.createDevSavedContracts(reportModule.default.report))
-        setProfile({ ...profileModule.createDevProfile(), role: previewRole })
-        setProfileLoading(false)
+        setPreviewProfile({ ...profileModule.createDevProfile(), role: previewRole })
+        setPreviewProfileLoading(false)
         setLandlordData(landlordModule.createDevLandlordDashboardData())
         setNotificationsByRole(notificationModule.createDevNotificationsByRole())
       }
     })
     return () => { active = false }
-  }, [initialScreen])
+  }, [initialScreen, signedIn])
 
   function navigateFromBottom(destination: SafeRoomNavigationDestination) {
     goTo(destination)
@@ -217,19 +248,52 @@ function App() {
     goTo(landlordScreenByDestination[destination])
   }
 
-  function updateProfile(updated: AccountProfile) {
-    const roleChanged = profile !== null && profile.role !== updated.role
-    setProfile(updated)
+  function updatePreviewProfile(updated: AccountProfile) {
+    if (signedIn) return // a real profile changes only through the backend (see `realAccount`)
+    const roleChanged = previewProfile !== null && previewProfile.role !== updated.role
+    setPreviewProfile(updated)
     if (roleChanged) {
       setSelectedRole(updated.role)
       savePreviewRole(updated.role)
-      // A role switch lands on that role's default screen (tenant: SafeRoom, landlord: dashboard), as before the merge.
+      // A role switch lands on that role's default screen (tenant: SafeRoom, landlord: dashboard).
       goTo(updated.role === 'landlord' ? 'landlord-home' : 'safe-room')
     }
   }
 
+  function clearUserState() {
+    setShowNotifications(false)
+    setLandlordNotice('')
+    setPendingEmail('')
+    setRoleChoice(null)
+  }
+
+  async function signOut(): Promise<string | void> {
+    const result = await controller.signOut()
+    if (!result.ok) return result.message
+    clearUserState()
+    setRequested('onboarding')
+  }
+
+  const realAccount: RealAccountActions | undefined = signedIn && userId
+    ? {
+      ownedRoles: roles.filter((role): role is ShellRole => role === 'tenant' || role === 'landlord'),
+      onSwitchRole: (role) => goTo(role === 'landlord' ? 'landlord-home' : 'safe-room'),
+      onActivateRole: async (role) => {
+        const result = await controller.activateRole(role)
+        if (!result.ok) return result.message
+        goTo(role === 'landlord' ? 'landlord-home' : 'safe-room')
+      },
+      onSaveProfile: async (patch) => {
+        const result = await controller.updateProfile(patch)
+        if (!result.ok) return result.message
+      },
+      onSignOut: signOut,
+    }
+    : undefined
+
   function openNotifications() {
-    setShowNotifications(true)
+    if (previewActive) setShowNotifications(true)
+    else setLandlordNotice('Trung tâm thông báo chưa được kết nối với dịch vụ thật.')
   }
 
   function markNotificationRead(id: string) {
@@ -263,15 +327,24 @@ function App() {
   }
 
   async function saveDevPreviewReport(report: ReportPreviewData) {
-    if (!import.meta.env.DEV || !frontendPreviewEnabled) return
+    if (!import.meta.env.DEV || !previewActive) return
     const { createDevSavedReviewRecord } = await import('../features/contracts/devSavedContracts')
     const record = createDevSavedReviewRecord(report)
     setSavedContracts((current) => current.some((saved) => saved.id === record.id) ? current : [record, ...current])
     goTo('contracts')
   }
 
-  if (screen === 'splash') return <Splash />
-  if (frontendPreviewEnabled && showNotifications) {
+  if (screen === 'splash' || screen === 'session-loading') return <Splash />
+  if (screen === 'account-error') {
+    return (
+      <AccountError
+        httpStatus={auth.account?.status === 'error' ? auth.account.httpStatus : 0}
+        onRetry={() => { void controller.refreshAccount() }}
+        onSignOut={() => { void signOut() }}
+      />
+    )
+  }
+  if (previewActive && showNotifications) {
     return (
       <NotificationCenter
         role={currentRole}
@@ -285,38 +358,40 @@ function App() {
       />
     )
   }
-  // The signed-in screens exist only in the development preview, so the search flow links to them only there.
-  const previewNavigate = frontendPreviewEnabled ? navigateFromBottom : undefined
-  if (screen === 'home') return <HomePage onNavigate={previewNavigate} onOpenNotifications={frontendPreviewEnabled ? openNotifications : undefined} onOpenRoom={(roomId) => openRoom(roomId, 'home')} onOpenSearch={() => {
+  // Fixture-backed screens (home/search/rooms) exist only in the signed-out development preview.
+  const previewNavigate = previewActive ? navigateFromBottom : undefined
+  const tenantNavigation: SafeRoomNavigationDestination[] = previewActive ? ['home', 'contracts', 'account'] : ['contracts', 'account']
+  if (screen === 'home') return <HomePage onNavigate={previewNavigate} onOpenNotifications={previewActive ? openNotifications : undefined} onOpenRoom={(roomId) => openRoom(roomId, 'home')} onOpenSearch={() => {
     window.history.pushState(null, '', `/search${window.location.search}`)
-    setScreen('search')
+    setRequested('search')
   }} onShowResults={() => {
     window.history.pushState(null, '', `/search/results${window.location.search}`)
-    setScreen('search-results')
+    setRequested('search-results')
   }} />
   if (screen === 'search') return <SearchPage onNavigate={previewNavigate} onBack={() => {
     window.history.pushState(null, '', `/home${window.location.search}`)
-    setScreen('home')
+    setRequested('home')
   }} onResults={() => {
     window.history.pushState(null, '', `/search/results${window.location.search}`)
-    setScreen('search-results')
+    setRequested('search-results')
   }} />
   if (screen === 'search-results') return <SearchResultsPage onNavigate={previewNavigate} onBack={() => {
     window.history.pushState(null, '', `/search${window.location.search}`)
-    setScreen('search')
+    setRequested('search')
   }} onHome={() => {
     window.history.pushState(null, '', `/home${window.location.search}`)
-    setScreen('home')
+    setRequested('home')
   }} onOpenRoom={(roomId) => openRoom(roomId, 'search-results')} />
   if (screen === 'room-detail') return <RoomDetailPage roomId={currentRoomId()} backDestination={roomNavigationState().origin} onBack={returnFromRoom} />
   if (screen === 'safe-room') {
-    return <SafeRoom activeDestination="safe-room" enabledDestinations={['home', 'contracts', 'account']} onNavigate={navigateFromBottom} />
+    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} />
   }
-  if (screen === 'ai-review') return <ContractReviewFlow onBack={() => goTo('safe-room')} onSavePreviewReport={saveDevPreviewReport} />
+  if (screen === 'ai-review') return <ContractReviewFlow preview={previewActive} onBack={() => goTo('safe-room')} onSavePreviewReport={saveDevPreviewReport} />
   if (screen === 'contracts') {
     return (
       <SavedContractsScreen
-        records={savedContracts}
+        records={previewActive ? savedContracts : []}
+        preview={previewActive}
         onRemove={(recordId) => setSavedContracts((current) => current.filter((record) => record.id !== recordId))}
         onNavigate={navigateFromBottom}
       />
@@ -328,23 +403,24 @@ function App() {
         onNavigate={navigateFromBottom}
         profile={profile}
         profileLoading={profileLoading}
-        onProfileChange={updateProfile}
+        onProfileChange={updatePreviewProfile}
         landlordMode={profile?.role === 'landlord'}
         onLandlordNavigate={navigateLandlord}
         onOpenNotifications={openNotifications}
+        real={realAccount}
       />
     )
   }
   const landlordDestination = landlordDestinationByScreen[screen]
   if (landlordDestination) {
     if (profile?.role !== 'landlord') {
-      // Profile still loading, or the stored preview role is not landlord: never show landlord data to a tenant preview.
+      // Preview only (the guard never gives a real account a landlord screen without the role): never show landlord data to a tenant preview.
       return profileLoading
         ? <main role="status" aria-live="polite">Đang tải dữ liệu xem thử…</main>
-        : <SafeRoom activeDestination="safe-room" enabledDestinations={['home', 'contracts', 'account']} onNavigate={navigateFromBottom} />
+        : <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} />
     }
     if (landlordDestination === 'rooms') {
-      return <LandlordRoomsScreen data={landlordData} activeDestination={landlordDestination} onNavigate={navigateLandlord} />
+      return <LandlordRoomsScreen data={landlordData} activeDestination={landlordDestination} onNavigate={navigateLandlord} preview={previewActive} />
     }
     if (landlordDestination === 'create-listing') {
       return <CreateListingScreen activeDestination={landlordDestination} onNavigate={navigateLandlord} />
@@ -359,55 +435,78 @@ function App() {
         onDismissNotice={() => setLandlordNotice('')}
         unreadNotificationCount={unreadNotificationCount}
         onOpenNotifications={openNotifications}
+        preview={previewActive}
       />
     )
   }
-  if (screen === 'login') return <Login onBack={() => setScreen('onboarding')} onForgotPassword={() => setScreen('forgot-password')} onRegister={() => {
-    setRegisterBackTarget('login')
-    setScreen('register')
-  }} />
-  if (screen === 'forgot-password') return <ForgotPassword onBack={() => setScreen('login')} />
-  if (screen === 'register') return <Register
-    values={registerValues}
-    onValuesChange={setRegisterValues}
-    onNext={() => setScreen('role-selection')}
-    onBack={() => setScreen(registerBackTarget)}
-    onLogin={() => setScreen('login')}
-  />
-  if (screen === 'role-selection') return <RoleSelection
-    selectedRole={selectedRole}
-    onRoleChange={(role) => {
-      setSelectedRole(role)
-      savePreviewRole(role)
-    }}
-    onBack={() => setScreen('register')}
-    onComplete={(role) => {
-      if (frontendPreviewEnabled) {
-        savePreviewRole(role)
-        setProfile((current) => current && { ...current, role })
-        if (role === 'tenant') {
-          window.history.pushState(null, '', '/home')
-          setScreen('home')
-        } else {
-          goTo('landlord-home')
+  if (screen === 'login') {
+    return <Login
+      notice={auth.notice ? NOTICE_TEXT[auth.notice] : undefined}
+      onBack={() => showAuthScreen('onboarding')}
+      onForgotPassword={() => showAuthScreen('forgot-password')}
+      onRegister={() => {
+        setRegisterBackTarget('login')
+        showAuthScreen('register')
+      }}
+      onSignIn={(email, password) => controller.signIn(email, password)}
+    />
+  }
+  if (screen === 'forgot-password') {
+    return <ForgotPassword notice={linkError} onBack={() => showAuthScreen('login')} onRequestReset={(email) => controller.requestPasswordReset(email)} />
+  }
+  if (screen === 'register') {
+    return <Register
+      onSubmit={async (values) => {
+        const result = await controller.signUp({ email: values.email, password: values.password, fullName: values.fullName, phone: values.phone })
+        // No session means the email must be confirmed first: the person is NOT signed in.
+        if (result.ok && !result.value.sessionCreated) {
+          setPendingEmail(values.email.trim())
+          showAuthScreen('confirm-email')
         }
-        return
-      }
-      return 'Đã lưu lựa chọn trong phiên này. Chưa thể hoàn tất đăng ký vì xác thực và tích hợp vai trò chưa sẵn sàng.'
-    }}
-  />
+        return result
+      }}
+      onBack={() => showAuthScreen(registerBackTarget)}
+      onLogin={() => showAuthScreen('login')}
+    />
+  }
+  if (screen === 'confirm-email') return <ConfirmEmail email={pendingEmail} onLogin={() => showAuthScreen('login')} />
+  if (screen === 'reset-password') {
+    return <ResetPassword
+      onSubmit={async (password) => {
+        const result = await controller.updatePassword(password)
+        if (result.ok) setRequested('login') // the guard sends a signed-in person to their landing screen
+        return result
+      }}
+      onCancel={() => { void signOut().then(() => setRequested('login')) }}
+    />
+  }
+  if (screen === 'role-selection') {
+    return <RoleSelection
+      selectedRole={preferredRole ?? (signedIn ? null : selectedRole)}
+      onRoleChange={(role) => {
+        if (userId) setRoleChoice({ userId, role })
+      }}
+      backLabel="Đăng xuất và quay lại"
+      onBack={() => { void signOut() }}
+      onComplete={async (role) => {
+        const result = await controller.activateRole(role)
+        if (!result.ok) return result.message
+        goTo(landingFor([role], role))
+      }}
+    />
+  }
 
   return (
     <Onboarding
       initialSlide={lastOnboardingSlide}
       onLogin={(slideIndex) => {
         setLastOnboardingSlide(slideIndex)
-        setScreen('login')
+        showAuthScreen('login')
       }}
       onRegister={(slideIndex) => {
         setLastOnboardingSlide(slideIndex)
         setRegisterBackTarget('onboarding')
-        setScreen('register')
+        showAuthScreen('register')
       }}
     />
   )

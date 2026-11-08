@@ -7,6 +7,16 @@ import LandlordNavigation from '../landlord/LandlordNavigation'
 import type { LandlordNavigationDestination } from '../landlord/types'
 import './account.css'
 
+/** Present only for a real signed-in account: roles come from the backend, saves go to `PATCH /me`, logout ends the session. */
+export interface RealAccountActions {
+  ownedRoles: readonly AccountRole[]
+  onSwitchRole: (role: AccountRole) => void
+  /** Adds a role to the account via the backend; resolves with an error message, or nothing on success. */
+  onActivateRole: (role: AccountRole) => Promise<string | void>
+  onSaveProfile: (patch: { full_name?: string; phone?: string }) => Promise<string | void>
+  onSignOut: () => Promise<string | void>
+}
+
 interface AccountScreenProps {
   onNavigate: (destination: SafeRoomNavigationDestination) => void
   profile: AccountProfile | null
@@ -15,15 +25,25 @@ interface AccountScreenProps {
   landlordMode?: boolean
   onLandlordNavigate?: (destination: LandlordNavigationDestination) => void
   onOpenNotifications: () => void
+  real?: RealAccountActions
 }
 
-export default function AccountScreen({ onNavigate, profile, profileLoading, onProfileChange, landlordMode = false, onLandlordNavigate, onOpenNotifications }: AccountScreenProps) {
+export default function AccountScreen({ onNavigate, profile, profileLoading, onProfileChange, landlordMode = false, onLandlordNavigate, onOpenNotifications, real }: AccountScreenProps) {
   const [editing, setEditing] = useState(false)
   const [notificationsEnabled, setNotificationsEnabled] = useState(true)
   const [message, setMessage] = useState('')
+  const [pendingRole, setPendingRole] = useState<AccountRole | null>(null)
+  const [busy, setBusy] = useState(false)
 
   if (editing && profile) {
-    return <EditProfileScreen profile={profile} onSave={(updated) => { onProfileChange(updated); setEditing(false) }} onCancel={() => setEditing(false)} />
+    return <EditProfileScreen profile={profile} real={real ? { onSave: real.onSaveProfile } : undefined} onSave={(updated) => { onProfileChange(updated); setEditing(false) }} onCancel={() => setEditing(false)} />
+  }
+
+  async function run(action: () => Promise<string | void>) {
+    setBusy(true)
+    const failure = await action()
+    setBusy(false)
+    if (failure) setMessage(failure)
   }
 
   function showUnavailable(feature: string) {
@@ -38,12 +58,12 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
           <p className="account-screen__state" role="status">Đang tải hồ sơ xem trước…</p>
         ) : profile ? (
           <>
-            {import.meta.env.DEV && <p className="account-preview-note">Bản xem trước phát triển · Dữ liệu minh họa, chưa kết nối tài khoản thật.</p>}
+            {!real && import.meta.env.DEV && <p className="account-preview-note">Bản xem trước phát triển · Dữ liệu minh họa, chưa kết nối tài khoản thật.</p>}
             <section className="account-card account-profile-card">
               <ProfileAvatar profile={profile} />
               <div className="account-profile-card__details">
-                <h1>{profile.fullName}</h1>
-                <p><PhoneIcon /> {profile.phone}</p>
+                <h1>{profile.fullName || 'Chưa cập nhật tên'}</h1>
+                <p><PhoneIcon /> {profile.phone || 'Chưa cập nhật số điện thoại'}</p>
                 <p><MailIcon /> {profile.email}</p>
                 <span className="account-status account-status--preview"><ShieldIcon /> Chưa xác minh danh tính hoặc liên hệ</span>
               </div>
@@ -52,12 +72,24 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
 
             <section className="account-card account-role-card">
               <h2><SwitchIcon /> Vai trò hiện tại</h2>
-              <p>{profile.role === 'tenant' ? 'Chuyển đổi linh hoạt giữa Người tìm trọ và Chủ trọ' : 'Chế độ xem trước vai trò Chủ cho thuê'}</p>
-              <div className="account-role-card__options" role="group" aria-label="Vai trò xem trước">
-                <RoleButton role="tenant" currentRole={profile.role} onSelect={(role) => onProfileChange({ ...profile, role })} />
-                <RoleButton role="landlord" currentRole={profile.role} onSelect={(role) => onProfileChange({ ...profile, role })} />
+              <p>{profile.role === 'tenant' ? 'Chuyển đổi linh hoạt giữa Người tìm trọ và Chủ trọ' : real ? 'Bạn đang dùng vai trò Chủ cho thuê' : 'Chế độ xem trước vai trò Chủ cho thuê'}</p>
+              <div className="account-role-card__options" role="group" aria-label={real ? 'Vai trò' : 'Vai trò xem trước'}>
+                {(['tenant', 'landlord'] as const).map((role) => (
+                  <RoleButton key={role} role={role} currentRole={profile.role} disabled={busy}
+                    onSelect={real
+                      ? (picked) => (real.ownedRoles.includes(picked) ? real.onSwitchRole(picked) : setPendingRole(picked))
+                      : (picked) => onProfileChange({ ...profile, role: picked })} />
+                ))}
               </div>
-              <div className="account-role-card__notice"><InfoIcon /><span>Vai trò chỉ thay đổi trong bản xem trước này; quyền truy cập chưa được máy chủ xác nhận.</span></div>
+              {real && pendingRole && (
+                <div className="account-role-card__notice" role="alert">
+                  <InfoIcon />
+                  <span>Thêm vai trò {pendingRole === 'landlord' ? 'Chủ cho thuê' : 'Người thuê trọ'} vào tài khoản? Vai trò đã thêm không thể gỡ.</span>
+                  <button type="button" disabled={busy} onClick={() => { const role = pendingRole; setPendingRole(null); void run(() => real.onActivateRole(role)) }}>Xác nhận</button>
+                  <button type="button" disabled={busy} onClick={() => setPendingRole(null)}>Huỷ</button>
+                </div>
+              )}
+              <div className="account-role-card__notice"><InfoIcon /><span>{real ? 'Vai trò được máy chủ xác nhận cho tài khoản của bạn.' : 'Vai trò chỉ thay đổi trong bản xem trước này; quyền truy cập chưa được máy chủ xác nhận.'}</span></div>
             </section>
 
             <section className="account-security">
@@ -66,20 +98,20 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
                 <button type="button" className="account-setting" onClick={() => showUnavailable('Đổi mật khẩu')}>
                   <span className="account-setting__icon"><ResetIcon /></span><span className="account-setting__copy"><b>Đổi mật khẩu</b></span><ChevronIcon />
                 </button>
-                <div className="account-setting">
+                {!real && <div className="account-setting">
                   <span className="account-setting__icon"><BellIcon /></span><span className="account-setting__copy"><b>Thông báo</b><small>Thay đổi cục bộ trong bản xem trước</small></span>
                   <button className={`account-switch${notificationsEnabled ? ' is-on' : ''}`} type="button" role="switch" aria-checked={notificationsEnabled} aria-label="Thông báo trong bản xem trước" onClick={() => setNotificationsEnabled((enabled) => !enabled)}><span /></button>
-                </div>
-                <button type="button" className="account-setting" onClick={onOpenNotifications}>
+                </div>}
+                {!real && <button type="button" className="account-setting" onClick={onOpenNotifications}>
                   <span className="account-setting__icon"><NotificationIcon /></span><span className="account-setting__copy"><b>Trung tâm thông báo</b><small>Xem hoạt động và cập nhật</small></span><ChevronIcon />
-                </button>
+                </button>}
                 <button type="button" className="account-setting" onClick={() => showUnavailable('Cài đặt ứng dụng & ngôn ngữ')}>
                   <span className="account-setting__icon"><GlobeIcon /></span><span className="account-setting__copy"><b>Cài đặt ứng dụng &amp; Ngôn ngữ</b><small>Tiếng Việt (VN)</small></span><ChevronIcon />
                 </button>
               </div>
             </section>
 
-            <button className="account-logout" type="button" onClick={() => showUnavailable('Đăng xuất tài khoản')}><LogoutIcon /> Đăng xuất tài khoản</button>
+            <button className="account-logout" type="button" disabled={busy} onClick={real ? () => void run(real.onSignOut) : () => showUnavailable('Đăng xuất tài khoản')}><LogoutIcon /> Đăng xuất tài khoản</button>
           </>
         ) : (
           <section className="account-screen__state" aria-live="polite">
@@ -100,9 +132,9 @@ function ProfileAvatar({ profile }: { profile: AccountProfile }) {
   return <div className="account-profile-avatar">{profile.avatarDataUrl ? <img src={profile.avatarDataUrl} alt="" /> : <span>{profile.fullName.trim().slice(0, 1) || 'S'}</span>}</div>
 }
 
-function RoleButton({ role, currentRole, onSelect }: { role: AccountRole; currentRole: AccountRole; onSelect: (role: AccountRole) => void }) {
+function RoleButton({ role, currentRole, onSelect, disabled }: { role: AccountRole; currentRole: AccountRole; onSelect: (role: AccountRole) => void; disabled?: boolean }) {
   const selected = role === currentRole
-  return <button className={selected ? 'is-selected' : ''} type="button" aria-pressed={selected} onClick={() => onSelect(role)}>
+  return <button className={selected ? 'is-selected' : ''} type="button" aria-pressed={selected} disabled={disabled} onClick={() => onSelect(role)}>
     {role === 'tenant' ? <TenantIcon /> : <LandlordIcon />}<span>{role === 'tenant' ? 'Người thuê trọ' : 'Chủ cho thuê'}</span>{selected && <CheckIcon />}
   </button>
 }

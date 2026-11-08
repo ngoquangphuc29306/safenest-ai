@@ -13,7 +13,9 @@ type DevData = { scenarios: DevReviewScenario[]; notice: string }
  * The upload screen plus, in the development preview only, the status and report screens fed by synthetic backend DTOs.
  * Nothing here fetches or polls: P0-4/P1 will pass real review data into the same screens.
  */
-export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
+export default function ContractReviewFlow({ onBack, onSavePreviewReport, preview = false }: {
+  /** Development preview only: enables the synthetic status/report screens. False for a real signed-in session. */
+  preview?: boolean
   onBack: () => void
   onSavePreviewReport?: (review: ReviewResponse) => void
 }) {
@@ -27,12 +29,12 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
   const [ReportScreen, setReportScreen] = useState<ReportScreenComponent | null>(null)
 
   useEffect(() => {
-    if (!import.meta.env.DEV) return
+    if (!import.meta.env.DEV || !preview) return
     void import('./DevPreviewNav').then((module) => setDevPreviewNav(() => module.DevPreviewNav))
-  }, [])
+  }, [preview])
 
   async function openPreview(destination: PreviewScreenName) {
-    if (!import.meta.env.DEV) return
+    if (!import.meta.env.DEV || !preview) return
     if (destination === 'upload') {
       setScreen('upload')
       return
@@ -49,7 +51,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
   }
 
   const scenario = dev?.scenarios.find((candidate) => candidate.id === scenarioId) ?? dev?.scenarios[0]
-  const devControls = (active: PreviewScreenName) => import.meta.env.DEV && DevPreviewNav && dev
+  const devControls = (active: PreviewScreenName) => import.meta.env.DEV && preview && DevPreviewNav && dev
     ? (
       <DevPreviewNav
         activeScreen={active}
@@ -61,7 +63,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
     )
     : undefined
 
-  if (import.meta.env.DEV && screen === 'processing' && dev && scenario && ProcessingScreen) {
+  if (import.meta.env.DEV && preview && screen === 'processing' && dev && scenario && ProcessingScreen) {
     return (
       <ProcessingScreen
         review={scenario.review}
@@ -73,7 +75,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
       />
     )
   }
-  if (import.meta.env.DEV && screen === 'report' && dev && scenario && ReportScreen) {
+  if (import.meta.env.DEV && preview && screen === 'report' && dev && scenario && ReportScreen) {
     return (
       <ReportScreen
         review={scenario.review}
@@ -93,7 +95,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
       onSelectedFileChange={setSelectedFile}
       validationMessage={validationMessage}
       onValidationMessageChange={setValidationMessage}
-      devPreviewControls={import.meta.env.DEV && DevPreviewNav
+      devPreviewControls={import.meta.env.DEV && preview && DevPreviewNav
         ? <DevPreviewNav activeScreen="upload" onSelect={openPreview} />
         : undefined}
     />

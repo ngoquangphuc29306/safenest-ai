@@ -1,8 +1,11 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import type { AccountProfile, ProfileField } from './types'
+import { normalizePhone } from '../../lib/api/accountApi'
 
 interface EditProfileScreenProps {
   profile: AccountProfile
+  /** Real account: only name and phone are stored by the backend; the rest of the preview form is not shown. */
+  real?: { onSave: (patch: { full_name?: string; phone?: string }) => Promise<string | void> }
   onSave: (profile: AccountProfile) => void
   onCancel: () => void
 }
@@ -28,7 +31,8 @@ function ShieldIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 19 5v6.2c0 4.6-3 8.2-7 10.3-4-2.1-7-5.7-7-10.3V5z" /><path d="M9 12h6M12 9v6" /></svg>
 }
 
-function Field({ label, name, value, type = 'text', trailing, onChange, error }: {
+function Field({ label, name, value, type = 'text', trailing, onChange, error, readOnly }: {
+  readOnly?: boolean
   label: string
   name: ProfileField
   value: string
@@ -51,6 +55,7 @@ function Field({ label, name, value, type = 'text', trailing, onChange, error }:
         type={type}
         value={value}
         onChange={(event) => onChange(name, event.target.value)}
+        readOnly={readOnly}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
         autoComplete={name === 'fullName' ? 'name' : name === 'phone' ? 'tel' : name === 'email' ? 'email' : undefined}
@@ -60,11 +65,12 @@ function Field({ label, name, value, type = 'text', trailing, onChange, error }:
   )
 }
 
-export default function EditProfileScreen({ profile, onSave, onCancel }: EditProfileScreenProps) {
+export default function EditProfileScreen({ profile, real, onSave, onCancel }: EditProfileScreenProps) {
   const [draft, setDraft] = useState(profile)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [avatarError, setAvatarError] = useState('')
   const [notice, setNotice] = useState('')
+  const [busy, setBusy] = useState(false)
 
   function updateField(name: ProfileField, value: string) {
     setDraft((current) => ({ ...current, [name]: value }))
@@ -89,6 +95,34 @@ export default function EditProfileScreen({ profile, onSave, onCancel }: EditPro
     }
     reader.onerror = () => setAvatarError('Không thể đọc ảnh đã chọn.')
     reader.readAsDataURL(file)
+  }
+
+  function validateReal(): FieldErrors {
+    const next: FieldErrors = {}
+    const name = draft.fullName.trim()
+    if (name.length < 2 || name.length > 200) next.fullName = 'Nhập họ và tên hợp lệ.'
+    if (draft.phone.trim() && !normalizePhone(draft.phone)) next.phone = 'Nhập số điện thoại hợp lệ.'
+    return next
+  }
+
+  async function submitReal(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (busy || !real) return
+    const nextErrors = validateReal()
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length) return setNotice('Vui lòng kiểm tra các trường được đánh dấu.')
+    const patch: { full_name?: string; phone?: string } = {}
+    const name = draft.fullName.trim()
+    const phone = draft.phone.trim() ? normalizePhone(draft.phone) : null
+    if (name !== profile.fullName) patch.full_name = name
+    if (phone && phone !== profile.phone) patch.phone = phone
+    if (Object.keys(patch).length === 0) return onCancel()
+    setBusy(true)
+    setNotice('')
+    const failure = await real.onSave(patch)
+    setBusy(false)
+    if (failure) setNotice(failure)
+    else onSave({ ...profile, fullName: name, phone: phone ?? profile.phone })
   }
 
   function validate(): FieldErrors {
@@ -120,6 +154,20 @@ export default function EditProfileScreen({ profile, onSave, onCancel }: EditPro
         <h1>Chỉnh sửa hồ sơ</h1>
         <span aria-hidden="true" />
       </header>
+      {real ? (
+      <form className="edit-profile__scroll" onSubmit={submitReal} noValidate>
+        <div className="edit-profile__fields">
+          <Field label="Họ và tên" name="fullName" value={draft.fullName} onChange={updateField} error={errors.fullName} />
+          <Field label="Số điện thoại" name="phone" value={draft.phone} type="tel" trailing="Chưa xác minh OTP" onChange={updateField} error={errors.phone} />
+          <Field label="Email" name="email" value={draft.email} type="email" trailing="Không thể thay đổi tại đây" onChange={updateField} readOnly />
+        </div>
+        {notice && <p className="edit-profile__notice" role="alert">{notice}</p>}
+        <div className="edit-profile__actions">
+          <button className="account-button account-button--primary" type="submit" disabled={busy} aria-busy={busy}><SaveIcon /> {busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>
+          <button className="account-button account-button--secondary" type="button" onClick={onCancel}>Hủy bỏ và quay lại</button>
+        </div>
+      </form>
+      ) : (
       <form className="edit-profile__scroll" onSubmit={submit} noValidate>
         <section className="edit-profile__avatar-section" aria-label="Ảnh đại diện">
           <UserAvatar profile={draft} onCameraClick={() => document.getElementById('profile-avatar-file')?.click()} />
@@ -151,13 +199,14 @@ export default function EditProfileScreen({ profile, onSave, onCancel }: EditPro
             ))}
           </div>
         </fieldset>
-        <p className="account-preview-note" role="status">Bản xem trước phát triển · Thông tin chỉ lưu trong bộ nhớ phiên này.</p>
+        {import.meta.env.DEV && <p className="account-preview-note" role="status">Bản xem trước phát triển · Thông tin chỉ lưu trong bộ nhớ phiên này.</p>}
         {notice && <p className="edit-profile__notice" role="status">{notice}</p>}
         <div className="edit-profile__actions">
           <button className="account-button account-button--primary" type="submit"><SaveIcon /> Lưu thay đổi</button>
           <button className="account-button account-button--secondary" type="button" onClick={onCancel}>Hủy bỏ và quay lại</button>
         </div>
       </form>
+      )}
     </main>
   )
 }

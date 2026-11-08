@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import '../Register.css'
 import SmallBrandLogo from './SmallBrandLogo'
 import { BackArrowIcon, GoogleIcon, VisibilityIcon } from './Login'
+import type { ActionResult } from '../lib/auth/actions'
 
 export type RegisterValues = {
   fullName: string
@@ -15,12 +16,13 @@ type FieldName = keyof RegisterValues
 type RegisterErrors = Partial<Record<FieldName, string>>
 
 type RegisterProps = {
-  values: RegisterValues
-  onValuesChange: (values: RegisterValues) => void
-  onNext: () => void
+  /** Resolves with the outcome; on success the app moves on (confirm-email screen or signed-in flow). */
+  onSubmit: (values: RegisterValues) => Promise<ActionResult<unknown>>
   onBack: () => void
   onLogin: () => void
 }
+
+const EMPTY: RegisterValues = { fullName: '', email: '', phone: '', password: '', confirmPassword: '' }
 
 const fields: {
   name: FieldName
@@ -52,19 +54,23 @@ function validate(values: RegisterValues): RegisterErrors {
   return errors
 }
 
-function Register({ values, onValuesChange, onNext, onBack, onLogin }: RegisterProps) {
+function Register({ onSubmit, onBack, onLogin }: RegisterProps) {
+  // Values (including passwords) live only in this form; they are never lifted into app-level state.
+  const [values, setValues] = useState<RegisterValues>(EMPTY)
   const [errors, setErrors] = useState<RegisterErrors>({})
   const [visiblePasswords, setVisiblePasswords] = useState({ password: false, confirmPassword: false })
   const [feedback, setFeedback] = useState('')
+  const [busy, setBusy] = useState(false)
 
   function updateField(name: FieldName, value: string) {
-    onValuesChange({ ...values, [name]: value })
+    setValues((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: undefined }))
     setFeedback('')
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (busy) return
     const nextErrors = validate(values)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
@@ -72,7 +78,12 @@ function Register({ values, onValuesChange, onNext, onBack, onLogin }: RegisterP
       return
     }
     setFeedback('')
-    onNext()
+    setBusy(true)
+    const result = await onSubmit(values)
+    setBusy(false)
+    // Passwords are dropped as soon as they have been sent, whatever the outcome.
+    setValues((current) => ({ ...current, password: '', confirmPassword: '' }))
+    if (!result.ok) setFeedback(result.message)
   }
 
   return (
@@ -133,7 +144,7 @@ function Register({ values, onValuesChange, onNext, onBack, onLogin }: RegisterP
             )
           })}
         </div>
-        <button className="register__submit" type="submit">Tiếp</button>
+        <button className="register__submit" type="submit" disabled={busy} aria-busy={busy}>{busy ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}</button>
       </form>
 
       <div className="register__divider" aria-hidden="true"><span>hoặc</span></div>

@@ -6,7 +6,7 @@ import { AuthSessionError, createAuthSession, type AuthClientLike, type AuthEven
 const CONFIGURED = { configured: true as const, config: { url: 'http://127.0.0.1:54321', anonKey: 'public' } }
 const UNCONFIGURED = { configured: false as const, missing: ['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY'] }
 const TOKEN = 'ACCESS-TOKEN-SECRET.payload.signature'
-const SESSION = { access_token: TOKEN, refresh_token: 'REFRESH-SECRET', expires_at: 1_900_000_000, user: { id: 'user-1', email: 'private@example.test' } } as unknown as Session
+const SESSION = { access_token: TOKEN, refresh_token: 'REFRESH-SECRET', expires_at: 1_900_000_000, user: { id: 'user-1', email: 'private@example.test', user_metadata: { full_name: 'Nguyễn Văn A', phone: '0901234567', role: 'admin' } } } as unknown as Session
 
 type Callback = (event: AuthChangeEvent, session: Session | null) => void
 
@@ -62,9 +62,10 @@ test('signed in: the token is returned on request only, the snapshot carries no 
   const { client } = fakeClient({ session: SESSION })
   const { getAuthSnapshot, getAccessToken } = configured(client)
   const snapshot = await getAuthSnapshot()
-  assert.deepEqual(snapshot, { status: 'signed_in', userId: 'user-1', expiresAt: 1_900_000_000 })
+  // The snapshot carries the user's own email and registration hints, never a token; a role in metadata is ignored.
+  assert.deepEqual(snapshot, { status: 'signed_in', userId: 'user-1', email: 'private@example.test', profileHints: { fullName: 'Nguyễn Văn A', phone: '0901234567' }, expiresAt: 1_900_000_000 })
   const printed = JSON.stringify(snapshot)
-  for (const secret of [TOKEN, 'REFRESH-SECRET', 'private@example.test']) assert.equal(printed.includes(secret), false)
+  for (const secret of [TOKEN, 'REFRESH-SECRET', 'admin']) assert.equal(printed.includes(secret), false)
   assert.equal(await getAccessToken(), TOKEN)
 })
 
@@ -91,12 +92,13 @@ test('sign-in, token-refresh and sign-out events are mapped and delivered outsid
   emit('SIGNED_IN', SESSION)
   emit('TOKEN_REFRESHED', SESSION)
   emit('USER_UPDATED', SESSION)
+  emit('PASSWORD_RECOVERY', SESSION)
   emit('SIGNED_OUT', null)
   assert.equal(events.length, 0, 'the listener must not run inside the SDK callback (deadlock-safe)')
   await tick()
-  assert.deepEqual(events.map((event) => event.kind), ['initial', 'signed_in', 'token_refreshed', 'other', 'signed_out'])
-  assert.deepEqual(events[1].snapshot, { status: 'signed_in', userId: 'user-1', expiresAt: 1_900_000_000 })
-  assert.deepEqual(events[4].snapshot, { status: 'signed_out' })
+  assert.deepEqual(events.map((event) => event.kind), ['initial', 'signed_in', 'token_refreshed', 'other', 'password_recovery', 'signed_out'])
+  assert.equal(events[1].snapshot.status, 'signed_in')
+  assert.deepEqual(events[5].snapshot, { status: 'signed_out' })
   assert.equal(JSON.stringify(events).includes(TOKEN), false)
 })
 

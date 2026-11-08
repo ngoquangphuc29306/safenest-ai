@@ -1,11 +1,15 @@
 import { useState, type FormEvent } from 'react'
 import '../Login.css'
 import SmallBrandLogo from './SmallBrandLogo'
+import type { ActionResult } from '../lib/auth/actions'
 
 type LoginProps = {
   onBack: () => void
   onRegister: () => void
   onForgotPassword: () => void
+  onSignIn: (email: string, password: string) => Promise<ActionResult>
+  /** Why the user is back here (e.g. the session expired). */
+  notice?: string
 }
 
 export function BackArrowIcon() {
@@ -41,15 +45,29 @@ export function GoogleIcon() {
   )
 }
 
-function Login({ onBack, onRegister, onForgotPassword }: LoginProps) {
-  const [username, setUsername] = useState('')
+function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: LoginProps) {
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [feedback, setFeedback] = useState('')
+  const [busy, setBusy] = useState(false)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setFeedback(username.trim() && password ? 'Đăng nhập hiện chưa khả dụng.' : 'Vui lòng nhập tên đăng nhập và mật khẩu.')
+    if (busy) return
+    if (!email.trim() || !password) {
+      setFeedback('Vui lòng nhập email và mật khẩu.')
+      return
+    }
+    setBusy(true)
+    setFeedback('')
+    const result = await onSignIn(email, password)
+    // On success the app switches screens (this component unmounts); only a failure stays here.
+    if (!result.ok) {
+      setBusy(false)
+      setPassword('')
+      setFeedback(result.message)
+    }
   }
 
   return (
@@ -64,15 +82,16 @@ function Login({ onBack, onRegister, onForgotPassword }: LoginProps) {
 
       <form className="login__form" onSubmit={handleSubmit} noValidate>
         <div className="login__field login__field--username">
-          <label htmlFor="login-username">Tên đăng nhập</label>
+          <label htmlFor="login-username">Email</label>
           <input
             id="login-username"
-            type="text"
-            name="username"
+            type="email"
+            name="email"
             autoComplete="username"
-            placeholder="SDT/email"
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
+            inputMode="email"
+            placeholder="email@example.com"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
         </div>
 
@@ -100,7 +119,7 @@ function Login({ onBack, onRegister, onForgotPassword }: LoginProps) {
         </div>
 
         <button className="login__forgot" type="button" onClick={onForgotPassword}>Quên mật khẩu?</button>
-        <button className="login__submit" type="submit">Đăng nhập</button>
+        <button className="login__submit" type="submit" disabled={busy} aria-busy={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
       </form>
 
       <div className="login__divider" aria-hidden="true"><span>hoặc</span></div>
@@ -108,7 +127,7 @@ function Login({ onBack, onRegister, onForgotPassword }: LoginProps) {
         <GoogleIcon />
         Tiếp tục với Google
       </button>
-      <p className="login__feedback" role="status">{feedback}</p>
+      <p className="login__feedback" role="status">{feedback || notice}</p>
       <p className="login__register">Chưa có tài khoản? <button type="button" onClick={onRegister}>Đăng ký ngay</button></p>
     </main>
   )

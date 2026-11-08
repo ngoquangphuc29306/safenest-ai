@@ -14,6 +14,8 @@ interface LandlordDashboardProps {
   onDismissNotice: () => void
   unreadNotificationCount: number
   onOpenNotifications: () => void
+  /** Development preview data only; false for a real signed-in landlord. */
+  preview?: boolean
 }
 
 const statusCopy = {
@@ -22,7 +24,7 @@ const statusCopy = {
   rejected: 'Bị từ chối',
 } satisfies Record<LandlordListingPreview['moderationStatus'], string>
 
-export default function LandlordDashboard({ profile, data, activeDestination, onNavigate, notice, onDismissNotice, unreadNotificationCount, onOpenNotifications }: LandlordDashboardProps) {
+export default function LandlordDashboard({ profile, data, activeDestination, onNavigate, notice, onDismissNotice, unreadNotificationCount, onOpenNotifications, preview = false }: LandlordDashboardProps) {
   const counts = data.listings.reduce((total, listing) => {
     total[listing.moderationStatus] += 1
     return total
@@ -105,7 +107,7 @@ export default function LandlordDashboard({ profile, data, activeDestination, on
             )) : <p className="landlord-dashboard__notice-empty">Bạn chưa có thông báo mới.</p>}
           </section>
         )}
-        {import.meta.env.DEV && <p className="landlord-dashboard__preview-note">Bản xem trước phát triển · Dữ liệu minh họa, chưa kết nối dịch vụ Chủ trọ</p>}
+        {import.meta.env.DEV && preview && <p className="landlord-dashboard__preview-note">Bản xem trước phát triển · Dữ liệu minh họa, chưa kết nối dịch vụ Chủ trọ</p>}
         {notice && <div className="landlord-dashboard__toast" role="status"><span>{notice}</span><button type="button" aria-label="Đóng thông báo" onClick={onDismissNotice}>×</button></div>}
       </section>
 

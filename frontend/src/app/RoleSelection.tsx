@@ -9,7 +9,10 @@ type RoleSelectionProps = {
   selectedRole: Role | null
   onRoleChange: (role: Role) => void
   onBack: () => void
-  onComplete: (role: Role) => string | void
+  /** Returns an error message to show, or nothing when the app navigates away. */
+  onComplete: (role: Role) => Promise<string | void> | string | void
+  /** Accessible name of the back button; omit `onBack` consumers' default wording for signed-in users. */
+  backLabel?: string
 }
 
 const roleOptions: { role: Role; title: string; features: string[] }[] = [
@@ -59,24 +62,28 @@ function CheckIcon() {
   )
 }
 
-function RoleSelection({ selectedRole, onRoleChange, onBack, onComplete }: RoleSelectionProps) {
+function RoleSelection({ selectedRole, onRoleChange, onBack, onComplete, backLabel = 'Quay lại' }: RoleSelectionProps) {
   const [feedback, setFeedback] = useState('')
+  const [busy, setBusy] = useState(false)
 
   function chooseRole(role: Role) {
     onRoleChange(role)
     setFeedback('')
   }
 
-  function finishSelection() {
-    if (!selectedRole) return
-    const message = onComplete(selectedRole)
+  async function finishSelection() {
+    if (!selectedRole || busy) return
+    setBusy(true)
+    setFeedback('')
+    const message = await onComplete(selectedRole)
+    setBusy(false)
     if (message) setFeedback(message)
   }
 
   return (
     <main className="role-selection" aria-label="Chọn vai trò SafeNest">
       <header className="role-selection__top">
-        <button className="role-selection__back" type="button" aria-label="Quay lại đăng ký" onClick={onBack}>
+        <button className="role-selection__back" type="button" aria-label={backLabel} onClick={onBack}>
           <BackArrowIcon />
         </button>
         <SmallBrandLogo className="role-selection__logo" />
@@ -115,8 +122,8 @@ function RoleSelection({ selectedRole, onRoleChange, onBack, onComplete }: RoleS
         ))}
       </fieldset>
 
-      <button className="role-selection__finish" type="button" disabled={!selectedRole} onClick={finishSelection}>
-        Hoàn tất &amp; Bắt đầu
+      <button className="role-selection__finish" type="button" disabled={!selectedRole || busy} aria-busy={busy} onClick={finishSelection}>
+        {busy ? 'Đang lưu…' : <>Hoàn tất &amp; Bắt đầu</>}
       </button>
       {feedback && <p className="role-selection__feedback" role="status">{feedback}</p>}
       <p className="role-selection__note">Bạn có thể chuyển đổi vai trò trong mục Cài đặt</p>

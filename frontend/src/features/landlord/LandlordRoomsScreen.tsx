@@ -10,6 +10,7 @@ interface LandlordRoomsScreenProps {
   data: LandlordDashboardPreviewData
   activeDestination: LandlordNavigationDestination
   onNavigate: (destination: LandlordNavigationDestination) => void
+  preview?: boolean
 }
 
 const tabs: Array<{ id: RoomsTab; label: string }> = [
@@ -26,7 +27,7 @@ const emptyMessages: Record<RoomsTab, string> = {
   rejected: 'Không có phòng bị từ chối.',
 }
 
-export default function LandlordRoomsScreen({ data, activeDestination, onNavigate }: LandlordRoomsScreenProps) {
+export default function LandlordRoomsScreen({ data, activeDestination, onNavigate, preview = false }: LandlordRoomsScreenProps) {
   const [selectedTab, setSelectedTab] = useState<RoomsTab>('published')
   const visibleListings = data.listings.filter((listing) => matchesTab(listing, selectedTab))
 
@@ -55,7 +56,7 @@ export default function LandlordRoomsScreen({ data, activeDestination, onNavigat
       </div>
 
       <section className="landlord-rooms__content" aria-label={`${tabs.find((tab) => tab.id === selectedTab)?.label} phòng`}>
-        {import.meta.env.DEV && <p className="landlord-rooms__preview-note">Dữ liệu xem trước trong môi trường phát triển</p>}
+        {import.meta.env.DEV && preview && <p className="landlord-rooms__preview-note">Dữ liệu xem trước trong môi trường phát triển</p>}
         {visibleListings.length ? (
           <div className="landlord-rooms__list" aria-live="polite">
             {visibleListings.map((listing) => <LandlordRoomCard key={listing.id} listing={listing} selectedTab={selectedTab} />)}

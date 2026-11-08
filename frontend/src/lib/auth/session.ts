@@ -11,13 +11,19 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js'
 import { getSupabaseClient, getSupabaseConfigStatus, type SupabaseConfigResult } from './supabaseClient.ts'
 
+/** Name/phone typed at registration (Supabase user metadata). Only used to fill an EMPTY backend profile; never an authority. */
+export interface ProfileHints {
+  fullName: string | null
+  phone: string | null
+}
+
 /** `unconfigured` (public Supabase variables missing/invalid) is distinct from `signed_out` (configured, no session). */
 export type AuthSnapshot =
   | { status: 'unconfigured'; missing: string[] }
   | { status: 'signed_out' }
-  | { status: 'signed_in'; userId: string; expiresAt: number | null }
+  | { status: 'signed_in'; userId: string; email: string | null; profileHints: ProfileHints; expiresAt: number | null }
 
-export type AuthEventKind = 'signed_in' | 'signed_out' | 'token_refreshed' | 'initial' | 'other'
+export type AuthEventKind = 'signed_in' | 'signed_out' | 'token_refreshed' | 'password_recovery' | 'initial' | 'other'
 
 export interface AuthEvent {
   kind: AuthEventKind
@@ -51,8 +57,20 @@ export interface AuthSessionDeps {
   getConfigStatus: () => SupabaseConfigResult
 }
 
+function text(value: unknown): string | null {
+  return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null
+}
+
 function snapshotOf(session: Session | null): AuthSnapshot {
-  return session ? { status: 'signed_in', userId: session.user.id, expiresAt: session.expires_at ?? null } : { status: 'signed_out' }
+  if (!session) return { status: 'signed_out' }
+  const metadata: Record<string, unknown> = session.user.user_metadata ?? {}
+  return {
+    status: 'signed_in',
+    userId: session.user.id,
+    email: text(session.user.email),
+    profileHints: { fullName: text(metadata.full_name), phone: text(metadata.phone) },
+    expiresAt: session.expires_at ?? null,
+  }
 }
 
 function kindOf(event: AuthChangeEvent): AuthEventKind {
@@ -60,6 +78,7 @@ function kindOf(event: AuthChangeEvent): AuthEventKind {
     case 'SIGNED_IN': return 'signed_in'
     case 'SIGNED_OUT': return 'signed_out'
     case 'TOKEN_REFRESHED': return 'token_refreshed'
+    case 'PASSWORD_RECOVERY': return 'password_recovery'
     case 'INITIAL_SESSION': return 'initial'
     default: return 'other'
   }
