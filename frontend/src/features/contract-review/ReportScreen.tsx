@@ -1,10 +1,34 @@
-import type { FindingSeverity, ReportPreviewData } from './types'
-import { DevPreviewNav, type PreviewScreenName } from './DevPreviewNav'
+import type { ReactNode } from 'react'
+import CoverageLedgerSection from './CoverageLedger'
+import type { ContractReviewReport, Finding, FindingSeverity, ReviewResponse } from './types'
+import {
+  AI_NOTICE,
+  LEGACY_REPORT_NOTE,
+  NO_FINDINGS_NOTE,
+  NO_LEGAL_REFERENCES,
+  categoryLabel,
+  findingDomId,
+  formatDateTime,
+  inputQualityText,
+  overallRiskText,
+  quoteStatusLabel,
+  reviewErrorText,
+  reviewStatusDescription,
+  reviewStatusLabel,
+  safeHttpUrl,
+  severityLabel,
+} from './reportText'
+import './report.css'
 
 interface ReportScreenProps {
-  preview: ReportPreviewData
+  review: ReviewResponse
+  /** Shown only when the caller knows the file name; the review DTO does not carry it. */
+  fileName?: string
+  /** Development-only banner; never set for real data. */
+  devNotice?: string
+  /** Development-only scenario controls. */
+  devControls?: ReactNode
   onBack: () => void
-  onOpenPreview?: (screen: PreviewScreenName) => void
   onSavePreview?: () => void
   isSaved?: boolean
 }
@@ -23,85 +47,154 @@ function SeverityIcon({ severity }: { severity: FindingSeverity }) {
   return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4" /></svg>
 }
 
-function ReportFinding({ finding }: { finding: ReportPreviewData['findings'][number] }) {
-  if (finding.safeClause) {
-    return (
-      <article className="report-safe-clause">
-        <div className="report-safe-clause__top">
-          <span className="report-safe-clause__badge"><span aria-hidden="true">●</span> {finding.label}</span>
-          <span className="report-safe-clause__clause">{finding.clause}</span>
-        </div>
-        <div className="report-safe-clause__body">
-          <span className="report-safe-clause__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /><path d="m7 3 1 3h8l1-3" /></svg>
-          </span>
-          <div><h3>{finding.explanationTitle}</h3><p>{finding.explanation}</p></div>
-        </div>
-      </article>
-    )
-  }
-
+function TextList({ title, items, className = '' }: { title: string; items: string[]; className?: string }) {
+  if (items.length === 0) return null
   return (
-    <article className={`report-finding report-finding--${finding.severity}`}>
+    <section className={`report-list ${className}`}>
+      <h4>{title}</h4>
+      <ul>{items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul>
+    </section>
+  )
+}
+
+function ReportFinding({ finding }: { finding: Finding }) {
+  const quote = finding.contract_quote
+  return (
+    <article className={`report-finding report-finding--${finding.severity}`} id={findingDomId(finding.finding_id)}>
       <div className="report-finding__top">
-        <span className={severityClass(finding.severity)}><SeverityIcon severity={finding.severity} />{finding.label}</span>
-        <strong className="report-finding__clause">{finding.clause}</strong>
+        <span className={severityClass(finding.severity)}><SeverityIcon severity={finding.severity} />{severityLabel[finding.severity]}</span>
+        <strong className="report-finding__clause">{categoryLabel[finding.category]}</strong>
       </div>
+      <h3 className="report-finding__title">{finding.title}</h3>
+
       <section className="report-quote">
-        <h3><span aria-hidden="true">❞</span> Trích đoạn hợp đồng gốc:</h3>
-        <blockquote>{finding.quote}</blockquote>
+        <h4>
+          Trích đoạn hợp đồng{quote.page ? ` (trang ${quote.page})` : ''}
+          <span className={`report-chip report-chip--quote-${quote.quote_status}`}>{quoteStatusLabel[quote.quote_status]}</span>
+        </h4>
+        {quote.text ? <blockquote>{quote.text}</blockquote> : <p className="report-quote__none">Không có trích đoạn nguyên văn cho điểm này.</p>}
       </section>
+
       <section className="report-explanation">
         <span className={`report-explanation__icon report-explanation__icon--${finding.severity}`} aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.7 2.9 8.3 7 10 4.1-1.7 7-5.3 7-10V6z" /><path d="M12 8v5m0 3h.01" /></svg>
         </span>
-        <div><h3>{finding.explanationTitle}</h3><p>{finding.explanation}</p></div>
+        <div><h4>Giải thích của AI</h4><p>{finding.explanation}</p></div>
       </section>
-      {finding.legalBasis && (
-        <section className="report-legal-basis">
-          <h3><span aria-hidden="true">▤</span> Căn cứ pháp lý đối chiếu:</h3>
-          <p>{finding.legalBasis}</p>
-        </section>
-      )}
+
+      <TextList title="Câu hỏi nên làm rõ" items={finding.recommended_questions} />
+      <TextList title="Gợi ý hành động" items={finding.recommended_actions} />
+      <TextList title="Giới hạn của điểm này" items={finding.limitations} className="report-list--limits" />
+
+      <section className="report-legal-basis">
+        <h4>Văn bản pháp luật được dẫn kèm</h4>
+        {finding.legal_references.length === 0 ? (
+          <p>{NO_LEGAL_REFERENCES}</p>
+        ) : (
+          <ul>
+            {finding.legal_references.map((reference) => {
+              const href = safeHttpUrl(reference.source_url)
+              const label = `${reference.document_number}, Điều ${reference.article_number}${reference.clause_number ? `, khoản ${reference.clause_number}` : ''}`
+              return (
+                <li key={`${reference.legal_document_id}-${reference.article_number}-${reference.clause_number ?? ''}`}>
+                  {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
+                  <small> · nguồn do hệ thống cung cấp, chưa được xác minh trong ứng dụng này</small>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </section>
     </article>
   )
 }
 
-export default function ReportScreen({ preview, onBack, onOpenPreview, onSavePreview, isSaved = false }: ReportScreenProps) {
+function ReportBody({ report }: { report: ContractReviewReport }) {
+  const { overall_assessment: overall } = report
+  return (
+    <>
+      <section className="report-summary" aria-labelledby="report-summary-title">
+        <div className="review-report-section-title"><h2 id="report-summary-title">Tóm tắt</h2></div>
+        <p>{report.document_summary}</p>
+        <p>{overall.summary}</p>
+        <p className="report-summary__risk">{overallRiskText[overall.overall_risk_level]}</p>
+        <p className="report-summary__quality">{inputQualityText[report.input_quality]}</p>
+        {overall.limitations.length > 0 && (
+          <section className="report-list report-list--limits">
+            <h4>Giới hạn của báo cáo</h4>
+            <ul>{overall.limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
+          </section>
+        )}
+      </section>
+
+      <section aria-labelledby="report-findings-title">
+        <div className="review-report-section-title">
+          <h2 id="report-findings-title">Điểm cần chú ý</h2>
+          <span>{report.findings.length}</span>
+        </div>
+        {report.findings.length > 0
+          ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} />)}</div>
+          : <p className="report-note">{NO_FINDINGS_NOTE}</p>}
+      </section>
+
+      {report.schema_version === '1.1'
+        ? <CoverageLedgerSection coverage={report.coverage} findings={report.findings} />
+        : <p className="report-note" role="note">{LEGACY_REPORT_NOTE}</p>}
+
+      <section className="report-disclaimer" aria-label="Lưu ý về kết quả">
+        <p>{report.disclaimer}</p>
+      </section>
+    </>
+  )
+}
+
+export default function ReportScreen({ review, fileName, devNotice, devControls, onBack, onSavePreview, isSaved = false }: ReportScreenProps) {
+  const completedAt = formatDateTime(review.completed_at)
+  const { report } = review
+
   return (
     <main className="review-flow-screen review-report-screen">
       <header className="review-flow-header">
-        <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại màn hình rà soát">
+        <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
         </button>
         <h1>Báo cáo chi tiết</h1>
         <span aria-hidden="true" />
       </header>
 
-      {onOpenPreview && <DevPreviewNav activeScreen="report" onSelect={onOpenPreview} />}
+      {devControls}
 
-      <section className="review-flow-scroll review-report-scroll" aria-label="Báo cáo xem trước">
+      <section className="review-flow-scroll review-report-scroll" aria-label="Báo cáo rà soát">
         <article className="review-document-card review-report-document">
           <span className="review-report-document__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M8.5 12h8M8.5 15h8" /></svg>
             <b>PDF</b>
           </span>
-          <span className="review-document-card__details"><strong title={preview.fileName}>{preview.fileName}</strong><span>Dữ liệu tệp minh họa</span></span>
-          <button className="review-report-document__share" type="button" aria-label="Chia sẻ (chỉ xem trước)" disabled>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" /><path d="m8.3 10.8 7.4-4.5M8.3 13.2l7.4 4.5" /></svg>
-          </button>
+          <span className="review-document-card__details">
+            <strong title={fileName}>{fileName ?? 'Hợp đồng đã rà soát'}</strong>
+            <span>{completedAt ? `Kết thúc lúc ${completedAt}` : reviewStatusLabel[review.status]}</span>
+          </span>
         </article>
 
-        <div className="review-dev-disclaimer" role="note">DEV PREVIEW · {preview.previewDisclaimer}</div>
+        {devNotice && <div className="review-dev-disclaimer" role="note">DEV PREVIEW · {devNotice}</div>}
 
-        <div className="review-report-section-title">
-          <h2><span aria-hidden="true">⚒</span> Chi tiết điều khoản rà soát</h2>
-          <span>Bộ luật Dân sự 2015</span>
-        </div>
+        <section className={`report-outcome report-outcome--${review.status}`} aria-labelledby="report-outcome-title">
+          <h2 id="report-outcome-title">{reviewStatusLabel[review.status]}</h2>
+          <p>{reviewStatusDescription[review.status]}</p>
+          {review.error_code && <p>{reviewErrorText[review.error_code]}</p>}
+        </section>
 
-        <div className="report-findings">
-          {preview.findings.map((finding) => <ReportFinding key={finding.id} finding={finding} />)}
-        </div>
+        <section className="report-notice" role="note" aria-label="Lưu ý về AI">
+          <p>{AI_NOTICE}</p>
+        </section>
+
+        {report ? <ReportBody report={report} /> : (
+          <p className="report-note" role="status">
+            {review.status === 'queued' || review.status === 'processing'
+              ? 'Chưa có báo cáo vì rà soát chưa kết thúc.'
+              : 'Không có báo cáo cho lần rà soát này.'}
+          </p>
+        )}
       </section>
 
       <footer className="review-flow-footer review-report-footer">

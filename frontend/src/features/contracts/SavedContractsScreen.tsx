@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import SafeNestBrand from '../../components/SafeNestBrand'
-import type { ReportPreviewData } from '../contract-review/types'
+import type { ReviewResponse } from '../contract-review/types'
+import { reviewStatusLabel } from '../contract-review/reportText'
 import type { SafeRoomNavigationDestination } from '../safe-room/SafeRoom'
 import { BottomNavigation } from '../safe-room/SafeRoom'
 import type { SavedContractRecord } from './types'
@@ -16,6 +17,16 @@ interface SavedContractsScreenProps {
 
 function DocumentIcon({ className = '' }: { className?: string }) {
   return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 1v5h5M8 13h8M8 17h6" /></svg>
+}
+
+/** Counts taken straight from the stored review; no verdict, score or progress is derived from them. */
+function reviewSummaryLine(review: ReviewResponse | undefined): string | null {
+  const report = review?.report
+  if (!report) return null
+  const findings = `${report.findings.length} điểm cần chú ý`
+  return report.schema_version === '1.1'
+    ? `${findings} · ${report.coverage.summary.incomplete_clauses} điều khoản chưa sàng lọc đầy đủ`
+    : findings
 }
 
 function SavedContractCard({ record, onView, onRemove }: {
@@ -43,24 +54,18 @@ function SavedContractCard({ record, onView, onRemove }: {
         </div>
       </div>
 
-      {record.auditStatus ? (
-        <section className="saved-contract-card__audit" aria-label="Tóm tắt rà soát xem trước">
-          <h3><span aria-hidden="true">♧</span> SafeNest AI Audit <small>DEV</small></h3>
+      {record.reviewStatus ? (
+        <section className="saved-contract-card__audit" aria-label="Trạng thái rà soát">
+          <h3>Kết quả rà soát {record.isSample && <small>Dữ liệu minh họa</small>}</h3>
           <div className="saved-contract-card__audit-summary">
-            <span className={`saved-contract-card__status saved-contract-card__status--${record.auditStatus}`}>
-              <span aria-hidden="true">{record.auditStatus === 'moderate_risk' ? '⚠' : record.auditStatus === 'safe' ? '✓' : '•'}</span>
-              {record.auditStatusLabel}
+            <span className={`saved-contract-card__status saved-contract-card__status--${record.reviewStatus}`}>
+              {reviewStatusLabel[record.reviewStatus]}
             </span>
-            {record.auditSummary && <p>{record.auditSummary}</p>}
+            {reviewSummaryLine(record.review) && <p>{reviewSummaryLine(record.review)}</p>}
           </div>
-          {record.previewBarWidth !== undefined && (
-            <div className="saved-contract-card__bar" role="img" aria-label="Thanh minh họa trong dữ liệu xem trước">
-              <span style={{ width: `${record.previewBarWidth}%` }} />
-            </div>
-          )}
         </section>
       ) : (
-        <p className="saved-contract-card__no-audit">Bản xem trước chưa có dữ liệu tóm tắt cho hồ sơ này.</p>
+        <p className="saved-contract-card__no-audit">Chưa có dữ liệu rà soát cho hồ sơ này.</p>
       )}
 
       <div className="saved-contract-card__actions">
@@ -82,20 +87,28 @@ function SavedContractCard({ record, onView, onRemove }: {
 export default function SavedContractsScreen({ records, onRemove, onNavigate }: SavedContractsScreenProps) {
   const [selectedRecord, setSelectedRecord] = useState<SavedContractRecord | null>(null)
   const [ReportScreen, setReportScreen] = useState<ReportScreenComponent | null>(null)
-  const [report, setReport] = useState<ReportPreviewData | null>(null)
+  const [review, setReview] = useState<ReviewResponse | null>(null)
 
   async function viewRecord(record: SavedContractRecord) {
     setSelectedRecord(record)
-    setReport(record.previewReport ?? null)
-    if (record.previewReport && import.meta.env.DEV) {
+    setReview(record.review ?? null)
+    if (record.review && import.meta.env.DEV) {
       const module = await import('../contract-review/ReportScreen')
       setReportScreen(() => module.default)
     }
   }
 
   if (selectedRecord) {
-    if (report && ReportScreen) {
-      return <ReportScreen preview={report} onBack={() => setSelectedRecord(null)} isSaved />
+    if (review && ReportScreen) {
+      return (
+        <ReportScreen
+          review={review}
+          fileName={selectedRecord.fileName}
+          devNotice={selectedRecord.isSample ? 'Dữ liệu minh họa tổng hợp, không phải kết quả rà soát thật.' : undefined}
+          onBack={() => setSelectedRecord(null)}
+          isSaved
+        />
+      )
     }
     return (
       <main className="safe-room saved-contracts saved-contracts--detail" aria-label="Chi tiết hồ sơ đã rà soát">
@@ -108,7 +121,7 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate }: 
         <section className="saved-contracts__unavailable">
           <DocumentIcon />
           <h2>{selectedRecord.fileName}</h2>
-          <p>Không có dữ liệu báo cáo chi tiết cho hồ sơ xem trước này. Không có kết quả rà soát thật được tạo.</p>
+          <p>Chưa có dữ liệu báo cáo chi tiết cho hồ sơ này. Không có kết quả rà soát thật được tạo.</p>
           <button type="button" onClick={() => setSelectedRecord(null)}>Quay lại danh sách</button>
         </section>
       </main>

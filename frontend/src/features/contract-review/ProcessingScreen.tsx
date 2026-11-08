@@ -1,105 +1,83 @@
-import type { ProcessingPreviewData, PreviewStepState, ReviewStatus } from './types'
-import { DevPreviewNav, type PreviewScreenName } from './DevPreviewNav'
+import type { ReactNode } from 'react'
+import type { ReviewLifecycle } from './types'
+import { formatDateTime, hasReport, reviewErrorText, reviewStatusDescription, reviewStatusLabel } from './reportText'
+import './report.css'
 
 interface ProcessingScreenProps {
-  preview: ProcessingPreviewData
+  /** The lifecycle fields the API returns. Provided by the caller; this screen never fetches or polls. */
+  review: ReviewLifecycle
+  /** Shown only when the caller knows the file name; the review DTO does not carry it. */
+  fileName?: string
+  /** Development-only banner; never set for real data. */
+  devNotice?: string
+  /** Development-only scenario controls. */
+  devControls?: ReactNode
+  /** Enabled only for `completed`/`needs_attention`, and only when the caller has the report. */
+  onViewReport?: () => void
   onBack: () => void
-  onOpenPreview: (screen: PreviewScreenName) => void
 }
 
-const statusText: Record<ReviewStatus, string> = {
-  queued: 'Đang chờ xử lý',
-  processing: 'Đang xử lý',
-  completed: 'Đã hoàn tất',
-  needs_attention: 'Cần chú ý',
-  failed: 'Không thể hoàn tất',
-  cancelled: 'Đã hủy',
+function StatusMark({ status }: { status: ReviewLifecycle['status'] }) {
+  if (status === 'completed' || status === 'needs_attention') return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true">{status === 'completed' ? '✓' : '!'}</span>
+  if (status === 'failed' || status === 'cancelled') return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true">{status === 'failed' ? '!' : '×'}</span>
+  return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true"><i /></span>
 }
 
-function StepIcon({ state }: { state: PreviewStepState }) {
-  if (state === 'completed') {
-    return <span className="review-step__icon review-step__icon--completed" aria-hidden="true">✓</span>
-  }
-  if (state === 'active') {
-    return <span className="review-step__icon review-step__icon--active" aria-hidden="true"><span /></span>
-  }
-  if (state === 'failed') {
-    return <span className="review-step__icon review-step__icon--failed" aria-hidden="true">!</span>
-  }
-  if (state === 'cancelled') {
-    return <span className="review-step__icon review-step__icon--pending" aria-hidden="true">×</span>
-  }
-  return <span className="review-step__icon review-step__icon--pending" aria-hidden="true">⌛</span>
-}
-
-function stepStateLabel(state: PreviewStepState): string {
-  if (state === 'completed') return 'Xong'
-  if (state === 'active') return 'Đang xử lý'
-  if (state === 'failed') return 'Lỗi'
-  if (state === 'cancelled') return 'Đã hủy'
-  return 'Chờ'
-}
-
-export default function ProcessingScreen({ preview, onBack, onOpenPreview }: ProcessingScreenProps) {
-  const displaySteps = preview.status === 'queued'
-    ? preview.steps.map((step) => ({ ...step, state: 'pending' as const, progressPercent: undefined }))
-    : preview.steps
+export default function ProcessingScreen({ review, fileName, devNotice, devControls, onViewReport, onBack }: ProcessingScreenProps) {
+  const inProgress = review.status === 'queued' || review.status === 'processing'
+  const canViewReport = hasReport(review.status) && onViewReport !== undefined
+  const times: Array<[string, string | null]> = [
+    ['Tạo yêu cầu', formatDateTime(review.created_at)],
+    ['Bắt đầu xử lý', formatDateTime(review.started_at)],
+    ['Kết thúc', formatDateTime(review.completed_at)],
+  ]
 
   return (
     <main className="review-flow-screen">
       <header className="review-flow-header">
-        <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại màn hình tải lên">
+        <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
         </button>
-        <h1>Tiến hành rà soát</h1>
+        <h1>Trạng thái rà soát</h1>
         <span aria-hidden="true" />
       </header>
 
-      <DevPreviewNav activeScreen="processing" onSelect={onOpenPreview} />
+      {devControls}
 
-      <section className="review-flow-scroll" aria-label="Xem trước tiến trình rà soát">
+      <section className="review-flow-scroll" aria-label="Trạng thái rà soát hợp đồng">
         <article className="review-document-card">
           <span className="review-document-card__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M7 4H4v4m13-4h3v4M7 20H4v-4m13 4h3v-4M8 7h8v10H8zM10 10h4m-4 4h4" /></svg>
           </span>
           <span className="review-document-card__details">
-            <strong title={preview.fileName}>{preview.fileName}</strong>
-            <span>{preview.fileSummary}</span>
+            <strong title={fileName}>{fileName ?? 'Hợp đồng đang rà soát'}</strong>
           </span>
-          <span className="review-document-card__badge"><i aria-hidden="true" /> AI v3.2 Phân tích</span>
         </article>
 
-        <section className="review-progress-card" aria-labelledby="review-progress-title">
-          <h2 id="review-progress-title">Tiến trình rà soát pháp lý đa lớp</h2>
-          <p className="review-progress-card__status" role="status">Trạng thái xem trước: {statusText[preview.status]}</p>
-          {preview.statusMessage && <p className="review-progress-card__message">{preview.statusMessage}</p>}
-          <ol className="review-steps">
-            {displaySteps.map((step) => (
-              <li className={`review-step review-step--${step.state}`} key={step.id}>
-                <StepIcon state={step.state} />
-                <div className="review-step__copy">
-                  <strong>{step.title}</strong>
-                  <span>{step.detail}</span>
-                </div>
-                <span className="review-step__state">
-                  {step.state === 'active' && step.progressPercent !== undefined
-                    ? `${step.progressPercent}%`
-                    : stepStateLabel(step.state)}
-                </span>
-              </li>
+        {devNotice && <div className="review-dev-disclaimer" role="note">DEV PREVIEW · {devNotice}</div>}
+
+        <section className={`review-status review-status--${review.status}`} aria-busy={inProgress} aria-labelledby="review-status-title">
+          <div className="review-status__head" role="status">
+            <StatusMark status={review.status} />
+            <h2 id="review-status-title">{reviewStatusLabel[review.status]}</h2>
+          </div>
+          <p>{reviewStatusDescription[review.status]}</p>
+          {review.error_code && <p className="review-status__error">{reviewErrorText[review.error_code]}</p>}
+          <dl className="review-status__times">
+            {times.filter(([, value]) => value !== null).map(([label, value]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ))}
-          </ol>
+          </dl>
         </section>
       </section>
 
       <footer className="review-flow-footer review-processing-footer">
-        <p className="review-processing-footer__privacy"><span aria-hidden="true">◆</span> Đây là màn hình xem trước phát triển; không có xử lý tài liệu thật.</p>
-        <button className="review-processing-footer__primary" type="button" disabled>
-          <span className="review-processing-footer__label">Xem báo cáo rủi ro &amp; Căn cứ pháp lý</span>
+        <button className="review-processing-footer__primary" type="button" disabled={!canViewReport} onClick={onViewReport}>
+          <span className="review-processing-footer__label">Xem báo cáo</span>
           <span className="review-processing-footer__arrow" aria-hidden="true">→</span>
         </button>
         <button className="review-processing-footer__secondary" type="button" onClick={onBack}>
-          × Hủy và tải lại file khác
+          {inProgress ? 'Quay lại' : 'Chọn tệp khác'}
         </button>
       </footer>
     </main>

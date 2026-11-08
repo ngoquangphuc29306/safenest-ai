@@ -1,0 +1,93 @@
+/* Data-driven review report and status screens. Reuses the .review-flow-* / .report-* base styles of workflow-screens.css. */
+.review-report-screen, .review-flow-screen { overflow-wrap: anywhere; }
+
+/* Headings inside findings (the base styles target h3 for older markup). */
+.report-finding__title { margin: 0; color: #17212e; font-size: 14px; line-height: 1.35; }
+.report-quote h4, .report-explanation h4, .report-legal-basis h4, .report-list h4 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 5px; color: #2e3d37; font-size: 12px; font-weight: 700;
+}
+.report-quote blockquote { font-size: 13px; line-height: 1.5; }
+.report-quote__none { margin: 0; color: #5a6862; font-size: 12px; }
+.report-explanation p { font-size: 12px; line-height: 1.5; }
+.report-legal-basis p, .report-legal-basis li { margin: 0; color: #475650; font-size: 12px; line-height: 1.5; }
+.report-legal-basis ul, .report-list ul { margin: 0; padding-left: 18px; }
+.report-legal-basis small { color: #5a6862; font-size: 11px; }
+.report-legal-basis a { color: #006357; }
+.report-list { padding: 9px 11px; border: 1px solid #dce9e3; border-radius: 15px; background: #fff; }
+.report-list li { margin: 3px 0; color: #34433d; font-size: 12px; line-height: 1.5; }
+.report-list--limits { border-style: dashed; background: #fbfaf5; }
+
+/* Chips: quote status and coverage outcome. Text always carries the meaning; colour only reinforces it. */
+.report-chip { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; background: #e8efec; color: #34433d; font-size: 11px; font-weight: 600; line-height: 1.3; }
+.report-chip--quote-verified { background: #e1f5ed; color: #00634f; }
+.report-chip--quote-uncertain { background: #fff1c6; color: #7a4a00; }
+.report-chip--quote-unavailable { background: #eceeed; color: #4a5753; }
+.report-chip--risk_accepted { background: #e1f5ed; color: #00634f; }
+.report-chip--risk_rejected { background: #ffe9d6; color: #8a3d00; }
+.report-chip--no_risk_selected { background: #e8efec; color: #34433d; }
+.report-chip--not_screened { background: #fff1c6; color: #7a4a00; }
+
+/* Outcome, notices, summary. */
+.report-outcome { margin: 8px 0; padding: 10px 12px; border: 1px solid #dce9e3; border-radius: 15px; background: #fff; }
+.report-outcome h2 { margin: 0 0 4px; color: #174a38; font-size: 14px; }
+.report-outcome p { margin: 0 0 4px; color: #475650; font-size: 12px; line-height: 1.5; }
+.report-outcome--needs_attention { border-color: #ecd9a0; background: #fffaf0; }
+.report-outcome--failed, .report-outcome--cancelled { border-color: #f0c9c4; background: #fff7f6; }
+.report-notice { margin: 8px 0; padding: 9px 12px; border-radius: 12px; background: #eef6f3; }
+.report-notice p, .report-disclaimer p { margin: 0; color: #2f453d; font-size: 12px; line-height: 1.5; }
+.report-disclaimer { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid #dce9e3; }
+.report-summary { display: grid; gap: 7px; margin-top: 12px; }
+.report-summary > p { margin: 0; color: #2a3731; font-size: 13px; line-height: 1.5; }
+.report-summary .report-summary__risk, .report-summary .report-summary__quality { color: #475650; font-size: 12px; }
+.report-note { margin: 8px 0; padding: 9px 12px; border: 1px dashed #c8d8d1; border-radius: 12px; background: #fbfaf5; color: #40504a; font-size: 12px; line-height: 1.5; }
+.review-report-section-title > span { font-size: 12px; }
+
+/* Coverage Ledger. */
+.report-coverage { display: grid; gap: 8px; margin-top: 14px; }
+.report-coverage__scope { margin: 0; color: #40504a; font-size: 12px; line-height: 1.5; }
+.report-coverage__summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.report-coverage__summary div { padding: 7px 9px; border: 1px solid #dce9e3; border-radius: 12px; background: #fff; }
+.report-coverage__summary dt { color: #475650; font-size: 11px; line-height: 1.3; }
+.report-coverage__summary dd { margin: 2px 0 0; color: #17212e; font-size: 16px; font-weight: 700; }
+.report-coverage__extraction h3 { margin: 4px 0; color: #2e3d37; font-size: 12px; }
+.report-coverage__extraction ul { margin: 0; padding-left: 18px; }
+.report-coverage__extraction li { margin: 3px 0; color: #40504a; font-size: 12px; line-height: 1.5; }
+.report-coverage__items { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.report-coverage__item { display: grid; gap: 6px; padding: 10px 11px; border: 1px solid #dce9e3; border-radius: 15px; background: #fff; }
+.report-coverage__item--risk_rejected, .report-coverage__item--not_screened { border-color: #ecd9a0; background: #fffdf6; }
+.report-coverage__item p { margin: 0; color: #40504a; font-size: 12px; line-height: 1.5; }
+.report-coverage__item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.report-coverage__item-head h4 { margin: 0; color: #17212e; font-size: 13px; }
+.report-coverage__pages { color: #5a6862; }
+.report-coverage__incomplete { padding: 7px 9px; border-radius: 10px; background: #fff1d6; color: #6c4300; font-size: 12px; }
+.report-coverage__incomplete ul { margin: 4px 0 0; padding-left: 18px; }
+.report-coverage__incomplete li { margin: 2px 0; line-height: 1.45; }
+.report-coverage__uncertain { padding: 6px 9px; border-radius: 10px; background: #fff8dc; color: #6f5712 !important; }
+.report-coverage__quote { margin: 0; padding: 8px 10px; border: 1px solid #dce9e3; border-radius: 12px; background: #f9fbfa; }
+.report-coverage__quote figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; color: #45534f; font-size: 11px; }
+.report-coverage__quote blockquote { margin: 0; color: #182232; font-size: 12px; font-style: italic; line-height: 1.5; }
+.report-coverage__link { min-height: 44px; padding: 8px 12px; border: 1px solid #b9ddd0; border-radius: 12px; background: #eaf7f2; color: #00584a; font: inherit; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
+.report-coverage__link:focus-visible { outline: 3px solid #00c985; outline-offset: 2px; }
+
+/* Status screen (no stages, no percentages, no estimates). */
+.review-status { margin-top: 14px; padding: 12px; border: 1px solid #dce9e3; border-radius: 16px; background: #fff; }
+.review-status__head { display: flex; align-items: center; gap: 9px; }
+.review-status__head h2 { margin: 0; color: #174a38; font-size: 15px; }
+.review-status p { margin: 8px 0 0; color: #475650; font-size: 12px; line-height: 1.55; }
+.review-status .review-status__error { color: #8f2b24; font-weight: 600; }
+.review-status__mark { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: 50%; background: #e1f5ed; color: #00634f; font-weight: 800; }
+.review-status__mark i { width: 12px; height: 12px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: review-status-spin 1s linear infinite; }
+.review-status__mark--needs_attention { background: #fff1c6; color: #7a4a00; }
+.review-status__mark--failed, .review-status__mark--cancelled { background: #ffe2df; color: #8f2b24; }
+.review-status--needs_attention { border-color: #ecd9a0; background: #fffaf0; }
+.review-status--failed, .review-status--cancelled { border-color: #f0c9c4; background: #fff7f6; }
+.review-status__times { display: grid; gap: 4px; margin: 10px 0 0; }
+.review-status__times div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.review-status__times dt { color: #5a6862; }
+.review-status__times dd { margin: 0; color: #2a3731; }
+@keyframes review-status-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .review-status__mark i { animation: none; } }
+
+/* Development-only scenario selector inside the existing DEV navigation. */
+.review-dev-nav__scenario { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; font-size: 11px; }
+.review-dev-nav__scenario select { max-width: 230px; min-height: 28px; border: 1px solid #ead893; border-radius: 8px; background: #fffdf2; color: #5c4a00; font: inherit; font-size: 11px; }

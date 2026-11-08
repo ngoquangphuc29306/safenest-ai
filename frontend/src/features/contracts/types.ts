@@ -1,18 +1,19 @@
-import type { ReportPreviewData } from '../contract-review/types'
+import type { ReviewResponse, ReviewStatus } from '../contract-review/types'
 
-export type AuditPreviewStatus = 'moderate_risk' | 'safe' | 'unavailable'
-
-/** Frontend-only record shape; it is not a backend API contract. */
+/**
+ * Frontend list item. The contract list API (`GET /contracts`) returns only the file fields; the review fields below come
+ * from the review DTO (`GET /reviews/{id}`). There is no overall risk verdict and no score: do not invent one here.
+ */
 export interface SavedContractRecord {
   id: string
   fileName: string
   fileSizeLabel?: string
   savedAt: string
   pageCount?: number
-  auditStatus?: AuditPreviewStatus
-  auditStatusLabel?: string
-  auditSummary?: string
-  /** Illustrative only; widths are not real scores or processing progress. */
-  previewBarWidth?: number
-  previewReport?: ReportPreviewData
+  /** Lifecycle status of the latest review, when the record has one. */
+  reviewStatus?: ReviewStatus
+  /** The stored review (same DTO as the API); its report may be null. */
+  review?: ReviewResponse
+  /** True for development placeholders; they are labelled as examples in the UI. */
+  isSample?: boolean
 }

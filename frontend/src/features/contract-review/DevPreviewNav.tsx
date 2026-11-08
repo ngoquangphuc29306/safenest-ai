@@ -1,17 +1,26 @@
 export type PreviewScreenName = 'upload' | 'processing' | 'report'
 
+export interface DevPreviewScenarioOption {
+  id: string
+  label: string
+}
+
 export interface DevPreviewNavProps {
   activeScreen: PreviewScreenName
   onSelect: (screen: PreviewScreenName) => void
+  /** Scenario picker for the data-driven screens (processing/report). */
+  scenarios?: DevPreviewScenarioOption[]
+  activeScenarioId?: string
+  onSelectScenario?: (scenarioId: string) => void
 }
 
 const screens: Array<{ id: PreviewScreenName; label: string }> = [
   { id: 'upload', label: 'Tải lên' },
-  { id: 'processing', label: 'Đang xử lý' },
+  { id: 'processing', label: 'Trạng thái' },
   { id: 'report', label: 'Báo cáo' },
 ]
 
-export function DevPreviewNav({ activeScreen, onSelect }: DevPreviewNavProps) {
+export function DevPreviewNav({ activeScreen, onSelect, scenarios, activeScenarioId, onSelectScenario }: DevPreviewNavProps) {
   return (
     <nav className="review-dev-nav" aria-label="Điều hướng xem trước phát triển">
       <p className="review-dev-nav__label">DEV PREVIEW · DỮ LIỆU MINH HỌA</p>
@@ -28,6 +37,14 @@ export function DevPreviewNav({ activeScreen, onSelect }: DevPreviewNavProps) {
           </button>
         ))}
       </div>
+      {scenarios && onSelectScenario && activeScreen !== 'upload' && (
+        <label className="review-dev-nav__scenario">
+          Kịch bản
+          <select value={activeScenarioId} onChange={(event) => onSelectScenario(event.target.value)}>
+            {scenarios.map((scenario) => <option key={scenario.id} value={scenario.id}>{scenario.label}</option>)}
+          </select>
+        </label>
+      )}
     </nav>
   )
 }

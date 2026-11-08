@@ -22,14 +22,13 @@
 .saved-contract-card__audit { min-width: 0; padding: 10px 11px; border-radius: 17px; background: #effbf7; }
 .saved-contract-card__audit h3 { display: flex; align-items: center; gap: 5px; margin: 0 0 6px; color: #253632; font-size: 12px; font-weight: 600; }
 .saved-contract-card__audit h3 > span { color: #006e61; font-size: 15px; }
-.saved-contract-card__audit h3 small { margin-left: auto; color: #74827c; font-size: 7px; font-weight: 700; }
-.saved-contract-card__audit-summary { display: flex; min-width: 0; align-items: center; gap: 8px; }
-.saved-contract-card__status { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 999px; font-size: 10px; line-height: 1; white-space: nowrap; }
-.saved-contract-card__status--moderate_risk { background: #ffe2df; color: #bc211f; }
-.saved-contract-card__status--safe { background: #b3f6dc; color: #00704d; }
-.saved-contract-card__audit-summary p { overflow: hidden; min-width: 0; margin: 0; color: #43524c; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
-.saved-contract-card__bar { height: 6px; overflow: hidden; margin-top: 9px; border-radius: 99px; background: #dfe5f6; }
-.saved-contract-card__bar span { display: block; height: 100%; border-radius: inherit; background: #468b7b; }
+.saved-contract-card__audit h3 small { margin-left: auto; color: #5a6862; font-size: 11px; font-weight: 700; }
+.saved-contract-card__audit-summary { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; gap: 8px; }
+.saved-contract-card__status { display: inline-flex; flex: none; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 999px; background: #e8efec; color: #34433d; font-size: 12px; font-weight: 600; line-height: 1.2; }
+.saved-contract-card__status--completed { background: #e1f5ed; color: #00634f; }
+.saved-contract-card__status--needs_attention, .saved-contract-card__status--queued, .saved-contract-card__status--processing { background: #fff1c6; color: #7a4a00; }
+.saved-contract-card__status--failed, .saved-contract-card__status--cancelled { background: #ffe2df; color: #8f2b24; }
+.saved-contract-card__audit-summary p { min-width: 0; margin: 0; color: #43524c; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .saved-contract-card__no-audit { margin: 0; padding: 10px; border-radius: 14px; background: #f2faf7; color: #65746c; font-size: 10px; }
 .saved-contract-card__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .saved-contract-card__actions button { display: flex; min-width: 0; min-height: 38px; align-items: center; justify-content: center; gap: 6px; padding: 5px 8px; border: 0; border-radius: 999px; font-size: 11px; font-weight: 700; }

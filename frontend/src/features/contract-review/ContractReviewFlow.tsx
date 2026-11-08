@@ -1,20 +1,27 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import ContractReview from './ContractReview'
 import type { DevPreviewNavProps, PreviewScreenName } from './DevPreviewNav'
-import type { DevReviewPreview } from './types'
+import type { DevReviewScenario } from './devPreviewData'
+import type { ReviewResponse } from './types'
 import './workflow-screens.css'
 
 type ProcessingScreenComponent = (typeof import('./ProcessingScreen'))['default']
 type ReportScreenComponent = (typeof import('./ReportScreen'))['default']
+type DevData = { scenarios: DevReviewScenario[]; notice: string }
 
+/**
+ * The upload screen plus, in the development preview only, the status and report screens fed by synthetic backend DTOs.
+ * Nothing here fetches or polls: P0-4/P1 will pass real review data into the same screens.
+ */
 export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
   onBack: () => void
-  onSavePreviewReport?: (report: DevReviewPreview['report']) => void
+  onSavePreviewReport?: (review: ReviewResponse) => void
 }) {
   const [screen, setScreen] = useState<PreviewScreenName>('upload')
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [validationMessage, setValidationMessage] = useState('')
-  const [preview, setPreview] = useState<DevReviewPreview | null>(null)
+  const [dev, setDev] = useState<DevData | null>(null)
+  const [scenarioId, setScenarioId] = useState('v11-needs-attention')
   const [DevPreviewNav, setDevPreviewNav] = useState<ComponentType<DevPreviewNavProps> | null>(null)
   const [ProcessingScreen, setProcessingScreen] = useState<ProcessingScreenComponent | null>(null)
   const [ReportScreen, setReportScreen] = useState<ReportScreenComponent | null>(null)
@@ -30,34 +37,51 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport }: {
       setScreen('upload')
       return
     }
-    if (destination === 'processing') {
-      const [fixture, module] = await Promise.all([
-        import('./devPreviewData'),
-        import('./ProcessingScreen'),
-      ])
-      setPreview(fixture.default)
-      setProcessingScreen(() => module.default)
-    } else {
-      const [fixture, module] = await Promise.all([
-        import('./devPreviewData'),
-        import('./ReportScreen'),
-      ])
-      setPreview(fixture.default)
-      setReportScreen(() => module.default)
-    }
+    const [fixtures, processing, report] = await Promise.all([
+      import('./devPreviewData'),
+      import('./ProcessingScreen'),
+      import('./ReportScreen'),
+    ])
+    setDev({ scenarios: fixtures.devScenarios, notice: fixtures.DEV_NOTICE })
+    setProcessingScreen(() => processing.default)
+    setReportScreen(() => report.default)
     setScreen(destination)
   }
 
-  if (screen === 'processing' && preview && ProcessingScreen) {
-    return <ProcessingScreen preview={preview.processing} onBack={() => setScreen('upload')} onOpenPreview={openPreview} />
+  const scenario = dev?.scenarios.find((candidate) => candidate.id === scenarioId) ?? dev?.scenarios[0]
+  const devControls = (active: PreviewScreenName) => import.meta.env.DEV && DevPreviewNav && dev
+    ? (
+      <DevPreviewNav
+        activeScreen={active}
+        onSelect={openPreview}
+        scenarios={dev.scenarios}
+        activeScenarioId={scenario?.id}
+        onSelectScenario={setScenarioId}
+      />
+    )
+    : undefined
+
+  if (import.meta.env.DEV && screen === 'processing' && dev && scenario && ProcessingScreen) {
+    return (
+      <ProcessingScreen
+        review={scenario.review}
+        fileName={scenario.fileName}
+        devNotice={dev.notice}
+        devControls={devControls('processing')}
+        onViewReport={() => setScreen('report')}
+        onBack={() => setScreen('upload')}
+      />
+    )
   }
-  if (screen === 'report' && preview && ReportScreen) {
+  if (import.meta.env.DEV && screen === 'report' && dev && scenario && ReportScreen) {
     return (
       <ReportScreen
-        preview={preview.report}
+        review={scenario.review}
+        fileName={scenario.fileName}
+        devNotice={dev.notice}
+        devControls={devControls('report')}
         onBack={() => setScreen('processing')}
-        onOpenPreview={openPreview}
-        onSavePreview={import.meta.env.DEV && onSavePreviewReport ? () => onSavePreviewReport(preview.report) : undefined}
+        onSavePreview={onSavePreviewReport && scenario.review.report ? () => onSavePreviewReport(scenario.review) : undefined}
       />
     )
   }
