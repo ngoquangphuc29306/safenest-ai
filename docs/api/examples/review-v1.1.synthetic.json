@@ -1,0 +1,255 @@
+{
+  "review_id": "00000000-0000-4000-8000-0000000000a1",
+  "contract_id": "00000000-0000-4000-8000-0000000000c1",
+  "status": "needs_attention",
+  "error_code": null,
+  "created_at": "2026-11-07T00:00:00Z",
+  "started_at": "2026-11-07T00:00:05Z",
+  "completed_at": "2026-11-07T00:01:30Z",
+  "report": {
+    "schema_version": "1.1",
+    "corpus_version": "dev-legal-rag-local",
+    "input_quality": "degraded",
+    "document_summary": "AI \u0111\u00e3 s\u00e0ng l\u1ecdc 5 \u0111i\u1ec1u kho\u1ea3n c\u1ee7a h\u1ee3p \u0111\u1ed3ng; 3 \u0111i\u1ec1u kho\u1ea3n c\u00f3 \u0111i\u1ec3m n\u00ean ki\u1ec3m tra tr\u01b0\u1edbc khi k\u00fd.",
+    "findings": [
+      {
+        "finding_id": "finding-1",
+        "category": "rent_and_fees",
+        "severity": "informational",
+        "title": "\u0110i\u1ec1u kho\u1ea3n c\u1ea7n l\u00e0m r\u00f5: Thay \u0111\u1ed5i gi\u00e1",
+        "contract_quote": {
+          "text": "\u0110i\u1ec1u 3. T\u0103ng gi\u00e1\nB\u00ean A c\u00f3 quy\u1ec1n t\u0103ng gi\u00e1 thu\u00ea b\u1ea5t c\u1ee9 l\u00fac n\u00e0o m\u00e0 kh\u00f4ng c\u1ea7n b\u00e1o tr\u01b0\u1edbc cho B\u00ean B.",
+          "page": 1,
+          "quote_status": "uncertain"
+        },
+        "explanation": "\u0110i\u1ec1u kho\u1ea3n c\u00f3 1 \u0111i\u1ec3m n\u00ean ki\u1ec3m tra tr\u01b0\u1edbc khi k\u00fd: Thay \u0111\u1ed5i gi\u00e1. Thay \u0111\u1ed5i gi\u00e1: C\u1ea7n l\u00e0m r\u00f5 vi\u1ec7c \u0111i\u1ec1u ch\u1ec9nh li\u00ean quan \u0111\u1ebfn \u00abB\u00ean A c\u00f3 quy\u1ec1n t\u0103ng gi\u00e1 thu\u00ea b\u1ea5t c\u1ee9 l\u00fac n\u00e0o m\u00e0 kh\u00f4ng c\u1ea7n b\u00e1o tr\u01b0\u1edbc cho B\u00ean B.\u00bb. N\u1ebfu m\u1ee9c v\u00e0 th\u1eddi \u0111i\u1ec3m \u0111i\u1ec1u ch\u1ec9nh kh\u00f4ng r\u00f5, chi ph\u00ed thu\u00ea c\u00f3 th\u1ec3 t\u0103ng ngo\u00e0i d\u1ef1 t\u00ednh. \u0110i\u1ec3m n\u00e0y do AI ch\u1ecdn t\u1eeb nguy\u00ean v\u0103n; ch\u01b0a \u0111\u01b0\u1ee3c ng\u01b0\u1eddi ki\u1ec3m tra.",
+        "legal_references": [],
+        "recommended_questions": [
+          "C\u00f3 gi\u1edbi h\u1ea1n m\u1ee9c \u0111i\u1ec1u ch\u1ec9nh kh\u00f4ng; n\u1ebfu c\u00f3, l\u00e0 bao nhi\u00eau?",
+          "Vi\u1ec7c \u0111i\u1ec1u ch\u1ec9nh c\u00f3 \u0111\u01b0\u1ee3c b\u00e1o tr\u01b0\u1edbc kh\u00f4ng, v\u00e0 tr\u01b0\u1edbc bao l\u00e2u?"
+        ],
+        "recommended_actions": [
+          "C\u1ea7n l\u00e0m r\u00f5 vi\u1ec7c \u0111i\u1ec1u ch\u1ec9nh li\u00ean quan \u0111\u1ebfn \u00abB\u00ean A c\u00f3 quy\u1ec1n t\u0103ng gi\u00e1 thu\u00ea b\u1ea5t c\u1ee9 l\u00fac n\u00e0o m\u00e0 kh\u00f4ng c\u1ea7n b\u00e1o tr\u01b0\u1edbc cho B\u00ean B.\u00bb."
+        ],
+        "limitations": [
+          "M\u1ee9c l\u01b0u \u00fd c\u1ee7a AI: n\u00ean h\u1ecfi r\u00f5 n\u1ed9i dung n\u00e0y tr\u01b0\u1edbc khi k\u00fd.",
+          "Kh\u00f4ng c\u00f3 t\u00e0i li\u1ec7u ph\u00e1p lu\u1eadt tham kh\u1ea3o n\u00e0o \u0111\u01b0\u1ee3c \u0111\u01b0a v\u00e0o b\u00e1o c\u00e1o; nh\u1eadn x\u00e9t ch\u1ec9 d\u1ef1a tr\u00ean n\u1ed9i dung h\u1ee3p \u0111\u1ed3ng.",
+          "C\u1edd ki\u1ec3m tra c\u1ee7a AI: AI_RISK_SELECTION_UNVERIFIED.",
+          "Ch\u01b0a x\u00e1c minh \u0111\u01b0\u1ee3c c\u0103n c\u1ee9 ph\u00e1p lu\u1eadt t\u01b0\u01a1ng \u1ee9ng trong corpus \u0111\u00e3 ch\u1ecdn."
+        ]
+      },
+      {
+        "finding_id": "finding-2",
+        "category": "other",
+        "severity": "informational",
+        "title": "\u0110i\u1ec1u kho\u1ea3n c\u1ea7n l\u00e0m r\u00f5: Ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng; Ph\u1ea1t, b\u1ed3i th\u01b0\u1eddng",
+        "contract_quote": {
+          "text": "\u0110i\u1ec1u 4. Ch\u1ea5m d\u1ee9t\nB\u00ean A \u0111\u01b0\u1ee3c \u0111\u01a1n ph\u01b0\u01a1ng ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng v\u00e0 l\u1ea5y l\u1ea1i ph\u00f2ng b\u1ea5t c\u1ee9 l\u00fac n\u00e0o, kh\u00f4ng c\u1ea7n b\u00e1o tr\u01b0\u1edbc v\u00e0 kh\u00f4ng b\u1ed3i th\u01b0\u1eddng. B\u00ean B t\u1ef1 \u00fd r\u1eddi \u0111i ph\u1ea3i tr\u1ea3 ph\u1ea1t b\u1eb1ng s\u00e1u th\u00e1ng ti\u1ec1n thu\u00ea.",
+          "page": 1,
+          "quote_status": "uncertain"
+        },
+        "explanation": "\u0110i\u1ec1u kho\u1ea3n c\u00f3 2 \u0111i\u1ec3m n\u00ean ki\u1ec3m tra tr\u01b0\u1edbc khi k\u00fd: Ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng; Ph\u1ea1t, b\u1ed3i th\u01b0\u1eddng. Ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng: C\u1ea7n l\u00e0m r\u00f5 tr\u01b0\u1eddng h\u1ee3p ch\u1ea5m d\u1ee9t li\u00ean quan \u0111\u1ebfn \u00abB\u00ean A \u0111\u01b0\u1ee3c \u0111\u01a1n ph\u01b0\u01a1ng ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng v\u00e0 l\u1ea5y l\u1ea1i ph\u00f2ng b\u1ea5t c\u1ee9 l\u00fac n\u00e0o, kh\u00f4ng c\u1ea7n b\u00e1o tr\u01b0\u1edbc v\u00e0 kh\u00f4ng b\u1ed3i th\u01b0\u1eddng.\u00bb. N\u1ebfu \u0111i\u1ec1u ki\u1ec7n ch\u1ea5m d\u1ee9t kh\u00f4ng r\u00f5, vi\u1ec7c tr\u1ea3 ph\u00f2ng s\u1edbm ho\u1eb7c b\u1ecb y\u00eau c\u1ea7u tr\u1ea3 ph\u00f2ng d\u1ec5 g\u00e2y thi\u1ec7t h\u1ea1i. \u0110i\u1ec3m n\u00e0y do AI ch\u1ecdn t\u1eeb nguy\u00ean v\u0103n; ch\u01b0a \u0111\u01b0\u1ee3c ng\u01b0\u1eddi ki\u1ec3m tra. Ph\u1ea1t, b\u1ed3i th\u01b0\u1eddng: C\u1ea7n l\u00e0m r\u00f5 m\u1ee9c v\u00e0 c\u0103n c\u1ee9 c\u1ee7a \u00abB\u00ean B t\u1ef1 \u00fd r\u1eddi \u0111i ph\u1ea3i tr\u1ea3 ph\u1ea1t b\u1eb1ng s\u00e1u th\u00e1ng ti\u1ec1n thu\u00ea.\u00bb. N\u1ebfu m\u1ee9c ph\u1ea1t ho\u1eb7c c\u00e1ch t\u00ednh thi\u1ec7t h\u1ea1i kh\u00f4ng r\u00f5, kho\u1ea3n ph\u1ea3i tr\u1ea3 c\u00f3 th\u1ec3 l\u1edbn h\u01a1n d\u1ef1 t\u00ednh. \u0110i\u1ec3m n\u00e0y do AI ch\u1ecdn t\u1eeb nguy\u00ean v\u0103n; ch\u01b0a \u0111\u01b0\u1ee3c ng\u01b0\u1eddi ki\u1ec3m tra.",
+        "legal_references": [],
+        "recommended_questions": [
+          "Theo c\u00e2u n\u00e0y, b\u00ean n\u00e0o \u0111\u01b0\u1ee3c ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng, v\u00e0 c\u00f3 c\u1ea7n b\u00e1o tr\u01b0\u1edbc kh\u00f4ng?",
+          "Kho\u1ea3n li\u00ean quan \u0111\u1ebfn \u00abB\u00ean B t\u1ef1 \u00fd r\u1eddi \u0111i ph\u1ea3i tr\u1ea3 ph\u1ea1t b\u1eb1ng s\u00e1u th\u00e1ng ti\u1ec1n thu\u00ea.\u00bb \u0111\u01b0\u1ee3c t\u00ednh theo c\u0103n c\u1ee9 n\u00e0o?",
+          "N\u1ebfu c\u00f3 ti\u1ec1n c\u1ecdc ho\u1eb7c ti\u1ec1n thu\u00ea tr\u1ea3 tr\u01b0\u1edbc, khi ch\u1ea5m d\u1ee9t theo c\u00e2u n\u00e0y ch\u00fang \u0111\u01b0\u1ee3c x\u1eed l\u00fd th\u1ebf n\u00e0o?",
+          "C\u00f3 m\u1ee9c t\u1ed1i \u0111a cho kho\u1ea3n n\u00e0y kh\u00f4ng?"
+        ],
+        "recommended_actions": [
+          "C\u1ea7n l\u00e0m r\u00f5 tr\u01b0\u1eddng h\u1ee3p ch\u1ea5m d\u1ee9t li\u00ean quan \u0111\u1ebfn \u00abB\u00ean A \u0111\u01b0\u1ee3c \u0111\u01a1n ph\u01b0\u01a1ng ch\u1ea5m d\u1ee9t h\u1ee3p \u0111\u1ed3ng v\u00e0 l\u1ea5y l\u1ea1i ph\u00f2ng b\u1ea5t c\u1ee9 l\u00fac n\u00e0o, kh\u00f4ng c\u1ea7n b\u00e1o tr\u01b0\u1edbc v\u00e0 kh\u00f4ng b\u1ed3i th\u01b0\u1eddng.\u00bb.",
+          "C\u1ea7n l\u00e0m r\u00f5 m\u1ee9c v\u00e0 c\u0103n c\u1ee9 c\u1ee7a \u00abB\u00ean B t\u1ef1 \u00fd r\u1eddi \u0111i ph\u1ea3i tr\u1ea3 ph\u1ea1t b\u1eb1ng s\u00e1u th\u00e1ng ti\u1ec1n thu\u00ea.\u00bb."
+        ],
+        "limitations": [
+          "M\u1ee9c l\u01b0u \u00fd c\u1ee7a AI: n\u00ean h\u1ecfi r\u00f5 n\u1ed9i dung n\u00e0y tr\u01b0\u1edbc khi k\u00fd.",
+          "Kh\u00f4ng c\u00f3 t\u00e0i li\u1ec7u ph\u00e1p lu\u1eadt tham kh\u1ea3o n\u00e0o \u0111\u01b0\u1ee3c \u0111\u01b0a v\u00e0o b\u00e1o c\u00e1o; nh\u1eadn x\u00e9t ch\u1ec9 d\u1ef1a tr\u00ean n\u1ed9i dung h\u1ee3p \u0111\u1ed3ng.",
+          "C\u1edd ki\u1ec3m tra c\u1ee7a AI: AI_RISK_SELECTION_UNVERIFIED, QUERY_SOURCE_TOPIC_UNRESOLVED.",
+          "Ch\u01b0a x\u00e1c minh \u0111\u01b0\u1ee3c c\u0103n c\u1ee9 ph\u00e1p lu\u1eadt t\u01b0\u01a1ng \u1ee9ng trong corpus \u0111\u00e3 ch\u1ecdn."
+        ]
+      },
+      {
+        "finding_id": "finding-3",
+        "category": "other",
+        "severity": "informational",
+        "title": "\u0110i\u1ec1u kho\u1ea3n c\u1ea7n l\u00e0m r\u00f5: V\u00e0o ph\u00f2ng, ri\u00eang t\u01b0",
+        "contract_quote": {
+          "text": "\u0110i\u1ec1u 5. Ra v\u00e0o ph\u00f2ng\nB\u00ean A \u0111\u01b0\u1ee3c t\u1ef1 do v\u00e0o ph\u00f2ng c\u1ee7a B\u00ean B v\u00e0o m\u1ecdi th\u1eddi \u0111i\u1ec3m, k\u1ec3 c\u1ea3 khi B\u00ean B kh\u00f4ng c\u00f3 m\u1eb7t.",
+          "page": 1,
+          "quote_status": "verified"
+        },
+        "explanation": "\u0110i\u1ec1u kho\u1ea3n c\u00f3 1 \u0111i\u1ec3m n\u00ean ki\u1ec3m tra tr\u01b0\u1edbc khi k\u00fd: V\u00e0o ph\u00f2ng, ri\u00eang t\u01b0. V\u00e0o ph\u00f2ng, ri\u00eang t\u01b0: C\u1ea7n l\u00e0m r\u00f5 \u00abB\u00ean A \u0111\u01b0\u1ee3c t\u1ef1 do v\u00e0o ph\u00f2ng c\u1ee7a B\u00ean B v\u00e0o m\u1ecdi th\u1eddi \u0111i\u1ec3m, k\u1ec3 c\u1ea3 khi B\u00ean B kh\u00f4ng c\u00f3 m\u1eb7t.\u00bb li\u00ean quan th\u1ebf n\u00e0o \u0111\u1ebfn vi\u1ec7c v\u00e0o ph\u00f2ng. N\u1ebfu \u0111i\u1ec1u ki\u1ec7n v\u00e0o ph\u00f2ng kh\u00f4ng r\u00f5, quy\u1ec1n s\u1eed d\u1ee5ng ph\u00f2ng ri\u00eang c\u1ee7a b\u1ea1n c\u00f3 th\u1ec3 b\u1ecb \u1ea3nh h\u01b0\u1edfng. \u0110i\u1ec3m n\u00e0y do AI ch\u1ecdn t\u1eeb nguy\u00ean v\u0103n; ch\u01b0a \u0111\u01b0\u1ee3c ng\u01b0\u1eddi ki\u1ec3m tra.",
+        "legal_references": [],
+        "recommended_questions": [
+          "Vi\u1ec7c v\u00e0o ph\u00f2ng c\u00f3 c\u1ea7n b\u00e1o tr\u01b0\u1edbc v\u00e0 c\u00f3 c\u1ea7n b\u1ea1n c\u00f3 m\u1eb7t kh\u00f4ng?",
+          "C\u00f3 tr\u01b0\u1eddng h\u1ee3p ngo\u1ea1i l\u1ec7 n\u00e0o kh\u00f4ng; n\u1ebfu c\u00f3, g\u1ed3m nh\u1eefng tr\u01b0\u1eddng h\u1ee3p g\u00ec?"
+        ],
+        "recommended_actions": [
+          "C\u1ea7n l\u00e0m r\u00f5 \u00abB\u00ean A \u0111\u01b0\u1ee3c t\u1ef1 do v\u00e0o ph\u00f2ng c\u1ee7a B\u00ean B v\u00e0o m\u1ecdi th\u1eddi \u0111i\u1ec3m, k\u1ec3 c\u1ea3 khi B\u00ean B kh\u00f4ng c\u00f3 m\u1eb7t.\u00bb li\u00ean quan th\u1ebf n\u00e0o \u0111\u1ebfn vi\u1ec7c v\u00e0o ph\u00f2ng."
+        ],
+        "limitations": [
+          "M\u1ee9c l\u01b0u \u00fd c\u1ee7a AI: n\u00ean h\u1ecfi r\u00f5 n\u1ed9i dung n\u00e0y tr\u01b0\u1edbc khi k\u00fd.",
+          "Kh\u00f4ng c\u00f3 t\u00e0i li\u1ec7u ph\u00e1p lu\u1eadt tham kh\u1ea3o n\u00e0o \u0111\u01b0\u1ee3c \u0111\u01b0a v\u00e0o b\u00e1o c\u00e1o; nh\u1eadn x\u00e9t ch\u1ec9 d\u1ef1a tr\u00ean n\u1ed9i dung h\u1ee3p \u0111\u1ed3ng.",
+          "C\u1edd ki\u1ec3m tra c\u1ee7a AI: AI_RISK_SELECTION_UNVERIFIED, QUERY_SOURCE_TOPIC_UNRESOLVED.",
+          "Ch\u01b0a x\u00e1c minh \u0111\u01b0\u1ee3c c\u0103n c\u1ee9 ph\u00e1p lu\u1eadt t\u01b0\u01a1ng \u1ee9ng trong corpus \u0111\u00e3 ch\u1ecdn."
+        ]
+      }
+    ],
+    "overall_assessment": {
+      "summary": "K\u1ebft qu\u1ea3 s\u00e0ng l\u1ecdc c\u1ee7a AI c\u1ea7n \u0111\u01b0\u1ee3c ng\u01b0\u1eddi xem x\u00e9t. 3 trong 5 \u0111i\u1ec1u kho\u1ea3n c\u00f3 \u0111i\u1ec3m n\u00ean ki\u1ec3m tra tr\u01b0\u1edbc khi k\u00fd. \u0110\u00e2y ch\u1ec9 l\u00e0 g\u1ee3i \u00fd \u0111\u1ec3 h\u1ecfi l\u1ea1i tr\u01b0\u1edbc khi k\u00fd v\u00e0 kh\u00f4ng thay th\u1ebf \u00fd ki\u1ebfn c\u1ee7a ng\u01b0\u1eddi c\u00f3 chuy\u00ean m\u00f4n.",
+      "overall_risk_level": "undetermined",
+      "limitations": [
+        "M\u1ee9c l\u01b0u \u00fd ch\u1ec9 cho bi\u1ebft n\u1ed9i dung n\u00ean \u0111\u01b0\u1ee3c h\u1ecfi l\u1ea1i tr\u01b0\u1edbc khi k\u00fd.",
+        "B\u00e1o c\u00e1o n\u00e0y kh\u00f4ng tr\u00edch d\u1eabn v\u0103n b\u1ea3n ph\u00e1p lu\u1eadt; m\u1ecdi t\u00e0i li\u1ec7u ph\u00e1p lu\u1eadt do AI t\u00ecm \u0111\u01b0\u1ee3c \u0111\u1ec1u ch\u01b0a x\u00e1c minh.",
+        "B\u00e1o c\u00e1o n\u00e0y kh\u00f4ng \u0111\u00e1nh gi\u00e1 m\u1ee9c r\u1ee7i ro t\u1ed5ng th\u1ec3 c\u1ee7a h\u1ee3p \u0111\u1ed3ng.",
+        "2 \u0111i\u1ec1u kho\u1ea3n kh\u00f4ng n\u00eau \u0111\u01b0\u1ee3c \u0111i\u1ec3m c\u1ea7n ch\u00fa \u00fd theo danh m\u1ee5c hi\u1ec7n c\u00f3; b\u1ea1n v\u1eabn n\u00ean \u0111\u1ecdc k\u1ef9 nguy\u00ean v\u0103n.",
+        "1 \u0111i\u1ec1u kho\u1ea3n ch\u01b0a \u0111\u01b0\u1ee3c s\u00e0ng l\u1ecdc \u0111\u1ea7y \u0111\u1ee7; ch\u01b0a c\u00f3 k\u1ebft lu\u1eadn v\u1ec1 c\u00e1c \u0111i\u1ec1u kho\u1ea3n n\u00e0y.",
+        "C\u1edd ki\u1ec3m tra c\u1ee7a AI: AI_RISK_ITEM_REJECTED, AI_RISK_SELECTION_UNVERIFIED, ISSUE_ANCHOR_ONLY_IN_TITLE, ISSUE_SUGGESTION_NOT_SOURCE_MATCHED, QUERY_ISSUE_BINDING_UNRESOLVED, QUERY_SOURCE_TOPIC_UNRESOLVED.",
+        "M\u1ed9t s\u1ed1 n\u1ed9i dung gi\u1ea3i th\u00edch do AI so\u1ea1n kh\u00f4ng \u0111\u01b0\u1ee3c \u0111\u01b0a v\u00e0o b\u00e1o c\u00e1o; b\u00e1o c\u00e1o c\u1ea7n \u0111\u01b0\u1ee3c ng\u01b0\u1eddi xem x\u00e9t k\u1ef9.",
+        "Ch\u01b0a x\u00e1c minh \u0111\u01b0\u1ee3c c\u0103n c\u1ee9 ph\u00e1p lu\u1eadt t\u01b0\u01a1ng \u1ee9ng trong corpus \u0111\u00e3 ch\u1ecdn.",
+        "Ph\u1ea1m vi s\u00e0ng l\u1ecdc: b\u00e1o c\u00e1o ch\u1ec9 x\u00e9t c\u00e1c \u0111i\u1ec1u kho\u1ea3n h\u1ec7 th\u1ed1ng t\u00e1ch \u0111\u01b0\u1ee3c t\u1eeb v\u0103n b\u1ea3n OCR v\u00e0 kh\u00f4ng b\u1ea3o \u0111\u1ea3m OCR \u0111\u00e3 \u0111\u1ecdc \u0111\u1ee7 to\u00e0n b\u1ed9 h\u1ee3p \u0111\u1ed3ng. S\u00e0ng l\u1ecdc kh\u00f4ng ph\u1ea3i l\u00e0 x\u00e1c minh ph\u00e1p l\u00fd.",
+        "\u0110\u00e3 t\u00e1ch 5 \u0111i\u1ec1u kho\u1ea3n: 3 c\u00f3 \u0111i\u1ec3m n\u00ean h\u1ecfi l\u1ea1i, 1 c\u00f3 g\u1ee3i \u00fd c\u1ee7a AI b\u1ecb lo\u1ea1i v\u00ec kh\u00f4ng \u0111\u1ea1t ki\u1ec3m tra t\u1ef1 \u0111\u1ed9ng, 1 ch\u01b0a ghi nh\u1eadn \u0111i\u1ec3m c\u1ea7n ch\u00fa \u00fd, 0 ch\u01b0a \u0111\u01b0\u1ee3c s\u00e0ng l\u1ecdc."
+      ]
+    },
+    "disclaimer": "Th\u00f4ng tin ch\u1ec9 mang t\u00ednh ch\u1ea5t tham kh\u1ea3o, kh\u00f4ng ph\u1ea3i t\u01b0 v\u1ea5n ph\u00e1p l\u00fd ch\u00ednh th\u1ee9c.",
+    "coverage": {
+      "ledger_version": "1",
+      "scope": "extracted_clauses",
+      "legal_verification": "not_performed",
+      "extraction": {
+        "pages": 1,
+        "clauses_extracted": 5,
+        "structure": "article_headings",
+        "uncertain_spans": 0,
+        "numbering_gap_count": 0,
+        "numbering_gaps": [],
+        "preamble": {
+          "classification": "title_only",
+          "pages": 1,
+          "end_page_offset": 39,
+          "analysed": false
+        }
+      },
+      "summary": {
+        "risk_accepted": 3,
+        "risk_rejected": 1,
+        "no_risk_selected": 1,
+        "not_screened": 0,
+        "incomplete_clauses": 1,
+        "ocr_uncertain_clauses": 0
+      },
+      "items": [
+        {
+          "clause_id": "9c68b52bdaee9c4124ea14bb40a3ac2f1316f8fb47e89a7c363e1672b3a38445",
+          "article_number": 1,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 39,
+              "page_end": 97,
+              "block_index": 1,
+              "block_start": 0,
+              "block_end": 58
+            }
+          ],
+          "outcome": "no_risk_selected",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": null
+        },
+        {
+          "clause_id": "3e0dca0cafb359505ae176b0de518846b2a45ea95adef2726407e347f6ad4d5c",
+          "article_number": 2,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 98,
+              "page_end": 241,
+              "block_index": 2,
+              "block_start": 0,
+              "block_end": 143
+            }
+          ],
+          "outcome": "risk_rejected",
+          "completion": "incomplete",
+          "incomplete_reasons": [
+            "items_rejected"
+          ],
+          "source": "clear",
+          "quote": {
+            "text": "\u0110i\u1ec1u 2. Ti\u1ec1n \u0111\u1eb7t c\u1ecdc\nB\u00ean B \u0111\u1eb7t c\u1ecdc 12.000.000 \u0111\u1ed3ng, t\u01b0\u01a1ng \u0111\u01b0\u01a1ng b\u1ed1n th\u00e1ng ti\u1ec1n thu\u00ea. B\u00ean A kh\u00f4ng ho\u00e0n l\u1ea1i ti\u1ec1n c\u1ecdc trong b\u1ea5t k\u1ef3 tr\u01b0\u1eddng h\u1ee3p n\u00e0o.",
+            "page": 1,
+            "quote_status": "verified"
+          },
+          "quote_scope": "clause",
+          "finding_id": null
+        },
+        {
+          "clause_id": "d6b2cf59a6bffaf6785c8d5ad7692affce2f4c5d1092dc9f62963040268f7ef9",
+          "article_number": 3,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 242,
+              "page_end": 336,
+              "block_index": 3,
+              "block_start": 0,
+              "block_end": 94
+            }
+          ],
+          "outcome": "risk_accepted",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": "finding-1"
+        },
+        {
+          "clause_id": "2bca949e1ce1c2dbaae8c2d0b7b1c3fbaf09eeed3d49992384bdf43d695f8d5b",
+          "article_number": 4,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 337,
+              "page_end": 525,
+              "block_index": 4,
+              "block_start": 0,
+              "block_end": 188
+            }
+          ],
+          "outcome": "risk_accepted",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": "finding-2"
+        },
+        {
+          "clause_id": "d824bec309fdbab1d54d1d684b745c40358268ea61b33018ef6e3b168fe032c2",
+          "article_number": 5,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 526,
+              "page_end": 632,
+              "block_index": 5,
+              "block_start": 0,
+              "block_end": 106
+            }
+          ],
+          "outcome": "risk_accepted",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": "finding-3"
+        }
+      ]
+    }
+  }
+}

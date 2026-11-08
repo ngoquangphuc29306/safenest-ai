@@ -14,3 +14,10 @@ class ContractCreated(BaseModel):
     size_bytes: int = Field(gt=0, le=20 * 1024 * 1024)
     deletion_status: Literal["active"]
     created_at: datetime
+
+
+class ContractPage(BaseModel):
+    items: list[ContractCreated]
+    limit: int
+    offset: int
+    has_more: bool

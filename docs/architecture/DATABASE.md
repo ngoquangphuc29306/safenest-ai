@@ -1,5 +1,10 @@
 # SAFENEST AI — Database Design
 
+> Checkpoint local 2026-10-29: migrations mới 0004–0008 triển khai phần account/listings,
+> review lifecycle, verification và media/archive/bounded reads trong database validation
+> riêng; [trạng thái/bằng chứng](../backend/MVP_IMPLEMENTATION.md). Không tự xem logical
+> design bên dưới hoặc SQL local đạt là đã deploy Supabase cloud. Vector vẫn DRAFT.
+
 **Version:** 1.4
 **Status:** MVP baseline  
 **Database:** Supabase PostgreSQL  
@@ -216,16 +221,17 @@ Extraction output is sensitive derived data and must be covered by deletion poli
 [`0003_contract_extractions.sql`](../../backend/migrations/0003_contract_extractions.sql)
 creates this table after migration 0002. It stores only extraction metadata and a private
 `extracted_text_path`; the full page/block text is stored in the private object at that path,
-not in a JSONB report. `review_id` is currently nullable because the review runtime/schema is
-not yet implemented. The migration has not been applied to a shared/dev/cloud database as part
+not in a JSONB report. `review_id` remains nullable for extraction before a review; prototype
+0005 adds a same-contract review FK and parent/path guard without creating a second table.
+The migration has not been applied to a shared/dev/cloud database as part
 of the OCR implementation.
 
 ## 6. Legal corpus and vector search
 
-**Proposal awaiting a separate architecture decision:**
+**Model selected by user; schema/pipeline rollout awaiting approval and a separate decision ID:**
 `bkai-foundation-models/vietnamese-bi-encoder`, 768 dimensions, PostgreSQL + pgvector on
-Supabase, shared Vietnamese legal corpus. D-16 concerns Gemini Vision OCR and does not approve
-the embedding design.
+Supabase, shared Vietnamese legal corpus. Current dev D-16 concerns Gemini Vision OCR, conflicting
+with the earlier embedding D-16/AGENTS; do not overwrite OCR or infer schema approval from model selection.
 **Proposed schema; tested in disposable local scratch only, not deployed to cloud:**
 [0003 draft](../../backend/migrations/drafts/0003_legal_vector_corpus.sql).
 0001/0002 create no legal/vector tables; this section previously described design only.
@@ -334,3 +340,19 @@ Validate indexes with actual query plans before claiming performance gains.
 8. Test deletion and worker concurrency before real sensitive uploads.
 
 The migration suite must verify that public pointers only change to approved versions through the authorized publication service and that admin blocks cannot be cleared by landlords.
+
+## Prototype pre-PR: execution barrier 0010 và owner media 0011
+
+Migration mới, không sửa 0001–0009: `review_executions` lưu opaque execution/job/contract/host IDs,
+lease token, created/released timestamps; RLS default-deny, không cấp SELECT/DML trực tiếp cho
+service_role/anon/authenticated. Chỉ service-only RPC activation/current/release/claim v2.
+Không có FK vì journal phải sống qua lỗi/recovery; activation xác minh quan hệ dưới parent lock.
+Partial UNIQUE chặn hai active execution cùng job; index theo active contract chặn deletion.
+Lease hết hạn không thay thế cleanup ACK. Release tombstone ngăn activation đến muộn khi RPC
+timeout; ACK sau parent đã xóa không tạo lại metadata. Không có TTL/retention mới.
+0010 cần drain worker v1 trước rollout, không triển khai hai protocol song song.
+
+0011 thêm media_id nullable vào owner image projection, giữ snapshot id. Join asset theo
+listing/owner/ready và path; owner media list có bound/order ổn định, không trả path/owner.
+Không đổi public images hoặc cấp quyền trực tiếp cho client. Xem chi tiết/test/giới hạn tại
+[MVP_AUDIT_FIXES](../backend/MVP_AUDIT_FIXES.md); chưa áp dụng cloud hoặc tự phê duyệt policy.

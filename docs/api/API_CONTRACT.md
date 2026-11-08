@@ -1,18 +1,28 @@
 # SAFENEST AI — API Contract
 
+> Runtime snapshot P0-A, 2026-11-02: Backend `ec9d104` có **53 operations trên 43 paths**,
+> gồm review/status/history/deletion và Pydantic report `1.0`. Xem
+> [MVP handoff](../backend/MVP_FRONTEND_AI_HANDOFF.md) và [OpenAPI snapshot](schemas/backend-mvp.openapi.json).
+> Review, verification và media vẫn opt-in; ghi nhận implementation không phê duyệt các exact
+> DTO/policy prototype. [Final handoff](../backend/MVP_FINAL_HANDOFF.md) tách bằng chứng mới,
+> checkpoint lịch sử và các giới hạn. Không thay HTTP schema hoặc kích hoạt AI thật trong P0-A.
+
 **Version:** 1.3  
 **Base path:** `/api/v1`  
 **Status:** MVP baseline
 
 ## 1. Conventions
 
-- JSON request/response bodies unless uploading multipart files.
+- JSON request/response bodies, except multipart uploads, binary file responses and empty `204` responses.
 - UUID identifiers.
 - Timestamps in ISO 8601 UTC.
 - Field names use `snake_case`.
 - Protected endpoints require a valid Supabase Auth JWT.
 - Backend services enforce roles, ownership, resource state, and consent.
-- Private file downloads use short-lived signed URLs only after authorization.
+- Baseline file-access convention: short-lived signed URLs only after authorization.
+  **Runtime prototype:** verification documents and listing media use authorized binary
+  proxy endpoints instead; no signed-URL issuer or original-contract download endpoint exists.
+  This transport difference still needs Backend/Frontend/Lead agreement; it is not a new approved policy.
 
 ### Error envelope
 
@@ -29,10 +39,31 @@
 
 Do not reveal another user's resource existence through error details where doing so could leak private information.
 
+Runtime `request_id` is a backend-generated UUID on each error response; `details` is currently
+`{}`. It is not a client-supplied ID or a promise of request-to-worker tracing. Validation errors
+do not echo input. `401` includes `WWW-Authenticate: Bearer`; quota `429` includes a positive
+integer `Retry-After`. A disabled prototype returns `503 / FEATURE_NOT_ENABLED`, not fake success.
+Router feature gating can precede authentication; do not assume a disabled endpoint always returns `401`.
+
+### Runtime feature gates (prototype, defaults unchanged)
+
+| Scope | Default | Required when enabled |
+| --- | --- | --- |
+| Contract review, metadata/history reads and deletion | `MVP_REVIEW_API_ENABLED=false` | `REVIEW_CORPUS_VERSION`, positive `REVIEW_IP_REQUESTS`, `REVIEW_IP_WINDOW_SECONDS`, `REVIEW_USER_REQUESTS`, `REVIEW_USER_WINDOW_SECONDS` |
+| Identity/rental cases, document content and public badges | `MVP_VERIFICATION_API_ENABLED=false` | Separate `VERIFICATION_PRIVATE_BUCKET` and positive IP/user quota/window settings |
+| Owner media and public image endpoints | `MVP_LISTING_MEDIA_API_ENABLED=false` | Separate `LISTING_MEDIA_PRIVATE_BUCKET` and positive IP/user quota/window settings |
+
+`POST /contracts`, accounts, room list/detail, contact and listing management do not use those
+feature gates. They retain their own authentication/authorization/admission rules. Private buckets
+must be distinct. Enabling a flag does not apply migrations, create buckets or approve policies.
+Review worker defaults are lease `180s`, AI attempt timeout `60s`, max job attempts `3`;
+these are not an end-to-end SLA. Quotas are in-process, reset on restart and are not shared across instances.
+
 ## 2. Common endpoints
 
 ### `GET /health`
 Returns service health without secrets or sensitive infrastructure details.
+This route is at root `/health`, outside `/api/v1`; it is not a database/worker readiness probe.
 
 ### `GET /me`
 Returns the authenticated user's profile and server-authorized roles.
@@ -116,6 +147,7 @@ Verification documents are private and are never exposed through public listing 
 
 ### `POST /contracts`
 Multipart upload. Accepts PDF, JPEG, and PNG up to 20 MiB. Backend validates actual size, content signature, and parser safety.
+The form accepts exactly one `file`; do not send owner, model, corpus or storage path.
 
 Returns `201 Created` after the contract resource and private file have been persisted successfully.
 
@@ -136,28 +168,46 @@ remain pending team agreement; the endpoint, allowed formats and 20 MiB baseline
 
 ### `GET /contracts`
 Lists only the caller's contracts that remain accessible.
+Runtime prototype: review gate enabled; `ContractPage` with `items`, `limit`, `offset`, `has_more`.
 
 ### `GET /contracts/{contract_id}`
 Returns metadata owned by the caller. It must not return full extracted text unless a separate authorized feature explicitly requires it.
+Runtime prototype: review gate enabled; `ContractCreated` contains `contract_id`,
+`original_filename`, `detected_content_type`, `size_bytes`, `deletion_status`, `created_at`.
+No owner identifier, storage path, public/download URL or raw extraction is returned.
 
 ### `POST /contracts/{contract_id}/reviews`
-Week-1 interface handoff and pending implementation details are collected in
-[`REVIEW_API_PROPOSAL.md`](REVIEW_API_PROPOSAL.md). The proposal explicitly separates
-existing baseline decisions from items awaiting Backend/AI/Frontend agreement.
-Review endpoints and report Pydantic models are not yet implemented in this backend;
-implementation and worker integration belong to Week 2 in the team's checklist.
+Implemented as an opt-in v2 lifecycle at this snapshot, with Pydantic candidate/report/response
+models and a separate worker process. [`REVIEW_API_PROPOSAL.md`](REVIEW_API_PROPOSAL.md) is the
+historical Week-1 proposal; its then-unimplemented status does not describe current runtime.
+Approved D-15 output rules remain authoritative; exact HTTP prototype details still await team sign-off.
 
-Requires the `Idempotency-Key` header.
+Requires the `Idempotency-Key` header. Runtime prototype requires a UUID v4 and an explicit
+empty JSON body `{}` with `Content-Type: application/json`; authority/provider fields are rejected.
 
 Returns `202 Accepted` when a review is newly queued, with a response containing `review_id`, current review status, and a polling URL.
 
 For a repeated key and matching fingerprint, return the existing review/current state. For a repeated key with a different fingerprint, return `409 Conflict`.
+Runtime new/replay responses are `202` / `200`, both `ReviewAccepted` with `review_id`,
+`contract_id`, `status`, `status_url` and `Location: <status_url>`. Same intent uses the same key;
+a deliberate new analysis uses a new key. Fingerprints and hashed keys are backend-owned.
+
+### `GET /contracts/{contract_id}/reviews` — runtime prototype
+
+Owner-only, review-gated `ReviewPage`; `items` are `ContractReviewResponse`, bounded by
+`limit=20` (1–100), `offset=0` (0–10000), stable ordering and `has_more`; no `total` field.
+History does not implicitly rerun processing. Exact pagination/DTO extension still requires team agreement.
 
 ### `GET /reviews/{review_id}`
 Returns the authenticated owner's review status and validated result via the `ContractReviewResponse` envelope schema (defined in `docs/ai/AI_INTERFACE_CONTRACT.md`).
 - Returns HTTP 200 with current review status (`queued`, `processing`, `completed`, `needs_attention`, `failed`, `cancelled`).
 - Does not return reports for a deleted contract (returns HTTP 404 or `RESOURCE_NOT_ACCESSIBLE`).
 - Report payload (`report`) is present only on terminal valid analysis states as defined in the nullability matrix below.
+
+Polling this endpoint retrieves both status and report; there is no separate report URL or callback.
+HTTP `200` with `failed` is a business outcome, not a successful legal analysis. Default MOCK AI
+is explicitly labelled and does not run OCR/RAG/LLM; the worker/CLI still defaults to v2 and
+`_no_references`. Real provider adapters and corpus/policy activation require separate approval.
 
 ### `DELETE /contracts/{contract_id}`
 Canonical deletion endpoint. On acceptance:
@@ -225,6 +275,35 @@ The standardized error codes for `failed` are:
 
 When deletion is accepted, access to the deleted contract and its review report must be blocked immediately, regardless of the progress of physical deletion.
 
+### 8.4a. Report schema versions and the Coverage Ledger (`schema_version` 1.0 / 1.1)
+
+`GET /reviews/{review_id}` and `GET /contracts/{contract_id}/reviews` return `VersionedContractReviewResponse`: `report` is a
+`ContractReviewReport` (`schema_version: "1.0"`, unchanged) or a `ContractReviewReportV1_1` (`schema_version: "1.1"`), chosen by
+`schema_version`. Stored 1.0 reports are never rewritten. A 1.1 report is the 1.0 report plus a mandatory `coverage` object:
+
+- `coverage.scope = "extracted_clauses"`: it describes only the clauses the system extracted from the OCR text; it never claims that
+  OCR read the whole contract. `coverage.legal_verification = "not_performed"`: screening coverage is not legal verification.
+- One `items[]` entry per extracted clause: `outcome` (`risk_accepted` | `risk_rejected` | `no_risk_selected` | `not_screened`),
+  `completion` (`complete` | `incomplete`), `incomplete_reasons` (closed codes, e.g. `items_rejected`), `source` (`clear` |
+  `ocr_uncertain`), every source segment (page and block coordinates), `finding_id` of the linked finding (only for
+  `risk_accepted`) and, for clauses that need attention, a verbatim `quote` with `quote_scope` (`clause` | `first_segment`).
+- Field names (OpenAPI schemas `CoverageLedger`, `CoverageEntry`, `CoverageSpan`, `CoverageQuote`, `CoverageExtraction`,
+  `CoveragePreamble`, `CoverageSummary`): `coverage.ledger_version` (`"1"`); `coverage.items` has at most 20 entries (the
+  clause limit); each span has `page`, `page_start`, `page_end`, `block_index`, `block_start`, `block_end`;
+  `coverage.extraction` has `pages`, `clauses_extracted`, `structure`, `uncertain_spans`, `numbering_gap_count`,
+  `numbering_gaps` (at most 20 listed) and `preamble` (`classification`, `pages`, `end_page_offset`, `analysed`);
+  `coverage.summary` has `risk_accepted`, `risk_rejected`, `no_risk_selected`, `not_screened`, `incomplete_clauses`,
+  `ocr_uncertain_clauses`.
+- `source = "ocr_uncertain"` applies to every clause on a page that contains an illegible/uncertain OCR span (page level, the same
+  rule that marks a quote `uncertain`); a clause is never `clear` on such a page. `items_rejected` covers every reason the
+  automatic checks rejected an AI suggestion (quote binding or structure), not only a quote mismatch.
+- `no_risk_selected` means the AI selected no point from the current catalogue; it never means the clause is safe or lawful.
+- `extraction` carries counters, `numbering_gaps` (article numbers missing between the headings that were seen) and the preamble
+  class (`none`, `title_only`, `party_details`, `substantive`, `unclassified`); preamble text is never copied into the report.
+- The ledger is part of the validated, digest-bound report. Schemas: [contract_review-1.1.json](../ai/schemas/contract_review-1.1.json);
+  example: [review-v1.1.synthetic.json](examples/review-v1.1.synthetic.json). New reviews use 1.1 only after migration 0019 and
+  `REVIEW_SCHEMA_VERSION=1.1` (deployment order: compatible worker, then 0019, then the setting).
+
 ### 8.5. Report Payload Enums and Approved Contract Limits
 
 When `report` is non-null (`ContractReviewReport`), it adheres to the following confirmed enums and approved project contract limits:
@@ -259,6 +338,20 @@ When `report` is non-null (`ContractReviewReport`), it adheres to the following 
 
 Use `Retry-After` where retry timing is meaningful. Error responses must not expose stack traces, secrets, contract contents, or internal provider credentials.
 
+Runtime HTTP application codes used by the implemented flows:
+
+| HTTP | `error.code` examples |
+| --- | --- |
+| 400 | `INVALID_REQUEST`, `INVALID_MULTIPART` |
+| 401 / 403 / 404 | `AUTHENTICATION_REQUIRED` / `FORBIDDEN` / `RESOURCE_NOT_ACCESSIBLE` |
+| 409 | `IDEMPOTENCY_CONFLICT`, `CONTRACT_NOT_READY`, `INVALID_STATE` |
+| 413 / 415 / 422 | `FILE_TOO_LARGE` or `REQUEST_TOO_LARGE` / `UNSUPPORTED_MEDIA_TYPE` / `EMPTY_FILE` or `VALIDATION_ERROR` |
+| 429 | `RATE_LIMIT_EXCEEDED` |
+| 500 / 503 | `INTERNAL_ERROR` / `DEPENDENCY_UNAVAILABLE` or `FEATURE_NOT_ENABLED` |
+
+These are runtime observations, not new error identifiers. Review business codes in §8.4 are
+inside the polling response and must not be interpreted as HTTP status codes.
+
 ## 10. API acceptance requirements
 
 - Every resource-specific endpoint enforces ownership.
@@ -268,3 +361,15 @@ Use `Retry-After` where retry timing is meaningful. Error responses must not exp
 - Deletion blocks access before physical cleanup completes.
 - Worker and review statuses remain consistent with `DATABASE.md` and `AI_INTERFACE_CONTRACT.md`.
 - OpenAPI schemas and automated contract tests must be generated from the implemented API models and kept synchronized with this document.
+
+## Bổ sung prototype sau pre-PR audit: owner media reload
+
+GET `/api/v1/landlord/listings/{listing_id}/media?limit=20&offset=0` (verified landlord):
+`listing_id, items: UploadedFile[], limit, offset, has_more`; limit 1–100, offset 0–10000.
+Chỉ trả ready assets cùng owner/listing, thứ tự created_at rồi UUID; chủ khác/archived 404,
+UUID/query sai 422, dùng error envelope hiện có. POST cùng path giữ response `file_id`.
+Owner version `images[]` giữ snapshot `id`, thêm `media_id` nullable cho asset quản lý;
+legacy metadata có thể null. Dùng media_id để attach, không dùng snapshot ID. Không trả
+storage_path/owner_id, không thêm media_id vào public image DTO. Đây là DTO prototype cần
+Frontend/nhóm trưởng duyệt, chưa tự coi là quyết định nhóm. Chi tiết workflow, migration
+0011 và giới hạn: [MVP_AUDIT_FIXES](../backend/MVP_AUDIT_FIXES.md).

@@ -1,8 +1,10 @@
 """Local, bounded file validation. No OCR, extraction, remote calls or document logs."""
 
 import logging
+import os
 import subprocess
 import sys
+import tempfile
 import warnings
 from pathlib import Path
 
@@ -55,8 +57,15 @@ def inspect_file(path: Path) -> str:
 
 
 def validate_file(path: Path) -> tuple[str, str]:
+    managed = path.parent.parent.name == "safenest-upload-workspaces"
     result = subprocess.run(
-        [sys.executable, "-m", "app.integrations.contract_files", str(path)],
+        [
+            sys.executable,
+            "-m",
+            "app.integrations.contract_files",
+            str(path),
+            *(["--managed"] if managed else []),
+        ],
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
         timeout=VALIDATION_TIMEOUT,
@@ -71,6 +80,16 @@ def validate_file(path: Path) -> tuple[str, str]:
 
 if __name__ == "__main__":
     try:
-        print(inspect_file(Path(sys.argv[1])))
+        path = Path(sys.argv[1])
+        if sys.argv[2:] == ["--managed"]:
+            from app.workers.workspaces import child_workspace
+
+            with child_workspace(str(path.parent)):
+                tempfile.tempdir = str(path.parent)
+                for variable in ("TEMP", "TMP", "TMPDIR"):
+                    os.environ[variable] = str(path.parent)
+                print(inspect_file(path))
+        else:
+            print(inspect_file(path))
     except Exception:
         raise SystemExit(1) from None

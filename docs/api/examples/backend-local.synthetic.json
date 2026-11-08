@@ -1,0 +1,139 @@
+{
+  "evidence": "observed_on_owned_disposable_local_stack",
+  "notice": "Synthetic local HTTP only. UUIDs/timestamps replaced. MOCK AI is not legal analysis. No tokens or request headers retained.",
+  "cases": [
+    {
+      "name": "missing_authentication",
+      "method": "GET",
+      "path": "/api/v1/me",
+      "response_schema": "ErrorEnvelope",
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": {
+            "code": "AUTHENTICATION_REQUIRED",
+            "message": "A valid user access token is required.",
+            "request_id": "00000000-0000-4000-8000-000000000001",
+            "details": {}
+          }
+        }
+      }
+    },
+    {
+      "name": "contract_uploaded",
+      "method": "POST",
+      "path": "/api/v1/contracts",
+      "response_schema": "ContractCreated",
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "contract_id": "00000000-0000-4000-8000-000000000002",
+          "original_filename": "[DEMO].png",
+          "detected_content_type": "image/png",
+          "size_bytes": 76,
+          "deletion_status": "active",
+          "created_at": "2026-10-29T00:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "mock_review_result",
+      "method": "GET",
+      "path": "/api/v1/reviews/00000000-0000-4000-8000-000000000003",
+      "response_schema": "ContractReviewResponse",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "review_id": "00000000-0000-4000-8000-000000000003",
+          "contract_id": "00000000-0000-4000-8000-000000000002",
+          "status": "needs_attention",
+          "error_code": null,
+          "created_at": "2026-10-29T00:00:00Z",
+          "started_at": "2026-10-29T00:00:00Z",
+          "completed_at": "2026-10-29T00:00:00Z",
+          "report": {
+            "schema_version": "1.0",
+            "corpus_version": "demo-local-http",
+            "input_quality": "degraded",
+            "document_summary": "[DEMO] Báo cáo giả lập để thử tích hợp; chưa đọc hay phân tích nội dung hợp đồng.",
+            "findings": [],
+            "overall_assessment": {
+              "summary": "[DEMO] Không có phân tích pháp lý thật; không đủ bằng chứng để đánh giá rủi ro hợp đồng.",
+              "overall_risk_level": "undetermined",
+              "limitations": [
+                "MOCK AI: không OCR, không RAG, không LLM; chỉ kiểm thử giao diện."
+              ]
+            },
+            "disclaimer": "Thông tin chỉ mang tính chất tham khảo, không phải tư vấn pháp lý chính thức."
+          }
+        }
+      }
+    },
+    {
+      "name": "rooms_page",
+      "method": "GET",
+      "path": "/api/v1/rooms?province=[DEMO]%20Multi%20record&sort=rent_asc&limit=1",
+      "response_schema": "RoomPage",
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "items": [
+            {
+              "listing_id": "00000000-0000-4000-8000-000000000004",
+              "title": "[DEMO] Discovery 0",
+              "description": "",
+              "province": "[DEMO] Multi record",
+              "district": "D1",
+              "rent_vnd": 1000000,
+              "deposit_vnd": null,
+              "area_m2": "12.0",
+              "availability": "available",
+              "available_from": null,
+              "amenities": [
+                "wifi"
+              ],
+              "published_at": "2026-10-29T00:00:00Z",
+              "images": [],
+              "costs": []
+            }
+          ],
+          "limit": 1,
+          "offset": 0,
+          "has_more": true
+        }
+      }
+    },
+    {
+      "name": "invalid_room_range",
+      "method": "GET",
+      "path": "/api/v1/rooms?min_rent_vnd=2&max_rent_vnd=1",
+      "response_schema": "ErrorEnvelope",
+      "response": {
+        "status": 422,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": {
+            "code": "VALIDATION_ERROR",
+            "message": "Invalid request parameters.",
+            "request_id": "00000000-0000-4000-8000-000000000005",
+            "details": {}
+          }
+        }
+      }
+    }
+  ]
+}

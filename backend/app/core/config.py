@@ -6,6 +6,7 @@ import math
 import os
 from dataclasses import dataclass, fields
 from functools import lru_cache
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
@@ -52,6 +53,29 @@ class AppSettings:
     def __init__(self) -> None:
         self.app_env = os.getenv("APP_ENV", "development")
         self.cors_origins = os.getenv("CORS_ORIGINS", "")
+
+    @property
+    def allowed_origins(self) -> list[str]:
+        origins = []
+        for origin in self.cors_origins.split(","):
+            origin = origin.strip()
+            if not origin:
+                continue
+            parsed = urlsplit(origin)
+            if (
+                origin == "*"
+                or parsed.scheme not in {"http", "https"}
+                or not parsed.hostname
+                or parsed.username
+                or parsed.password
+                or parsed.query
+                or parsed.fragment
+                or parsed.path not in {"", "/"}
+            ):
+                raise ValueError("CORS_ORIGINS requires explicit HTTP(S) origins")
+            _ = parsed.port
+            origins.append(origin.rstrip("/"))
+        return list(dict.fromkeys(origins))
 
 
 @dataclass(frozen=True)

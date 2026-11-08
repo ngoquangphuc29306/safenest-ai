@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import time
+from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Protocol
@@ -15,6 +17,7 @@ from uuid import UUID, uuid4
 
 from app.core.config import GeminiOcrSettings
 from app.integrations.ai.gemini_ocr import OcrPageResponse, VisionOcrProvider
+from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.integrations.contract_files import MAX_FILE_BYTES, validate_file
 from app.integrations.supabase.contract_storage import ContractStorage
 from app.repositories.contracts import ContractRepository
@@ -64,6 +67,11 @@ class DigitalPdfExtractor:
         self.min_characters_per_page = min_characters_per_page
 
     def extract(self, contract_id: UUID, source_path: Path) -> ContractExtractionResult | None:
+        with operation(ComponentMetadata(stage="pdf_extraction", provider="pymupdf",
+            pipeline_version="pdf-text-v1", software_version=version("pymupdf")), shared=True):
+            return self._extract(contract_id, source_path)
+
+    def _extract(self, contract_id: UUID, source_path: Path) -> ContractExtractionResult | None:
         started = time.monotonic()
         try:
             import fitz
@@ -279,6 +287,10 @@ class ContractExtractionService:
         self.extractor = extractor
 
     def extract_and_persist(self, owner_id: UUID, contract_id: UUID) -> ContractExtractionResult:
+        # Preserve the legacy entry point while preventing unfenced writes alongside new jobs.
+        # OCR algorithms/orchestrator remain unchanged; review workers use the pure adapter.
+        if os.getenv("MVP_REVIEW_API_ENABLED", "false").lower() != "false":
+            raise RuntimeError("Legacy persistence is disabled in review-job mode; use the pure OCR adapter")
         contract = self.repository.require_ready_active(str(contract_id), str(owner_id))
         with TemporaryDirectory(prefix="safenest-contract-extraction-") as directory:
             workdir = Path(directory)

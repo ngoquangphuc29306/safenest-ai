@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.schemas.contract_legal_queries import ClauseSourceSegment, LegalIssueSourceSpan
 from app.schemas.legal_chunker import SourceSpan
@@ -105,6 +105,49 @@ class MvpLegalObservation(BaseModel):
     ] = LEGAL_STATUS_UNVERIFIED
 
 
+ScreeningIncompleteReason = Literal[
+    "no_reasoner",
+    "source_blocked",
+    "budget_exhausted",
+    "provider_error",
+    "unit_too_long",
+    "items_rejected",
+    "no_selectable_text",  # no body unit to screen (e.g. title only): never "complete"
+    "not_recorded",  # data created before screening status existed
+]
+ScreeningStatus = Literal["complete", "incomplete"]
+
+
+class MvpScreeningCoverage(BaseModel):
+    """Technical coverage numbers only; says nothing about whether a contract is safe."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    total_clauses: int = Field(ge=0)
+    eligible_clauses: int = Field(ge=0)
+    complete_clauses: int = Field(ge=0)
+    incomplete_clauses: int = Field(ge=0)
+    incomplete_by_reason: dict[ScreeningIncompleteReason, int] = Field(default_factory=dict)
+    requests_used: int = Field(ge=0)
+    input_tokens_used: int = Field(ge=0)
+    output_tokens_used: int = Field(ge=0)
+    requests_limit: int = Field(ge=0)
+    input_tokens_limit: int = Field(ge=0)
+    output_tokens_limit: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def validate_counts(self) -> MvpScreeningCoverage:
+        if self.complete_clauses + self.incomplete_clauses != self.total_clauses:
+            raise ValueError("complete and incomplete clauses must add up to total_clauses")
+        if not self.complete_clauses <= self.eligible_clauses <= self.total_clauses:
+            raise ValueError("expected complete_clauses <= eligible_clauses <= total_clauses")
+        if (self.requests_used > self.requests_limit
+                or self.input_tokens_used > self.input_tokens_limit
+                or self.output_tokens_used > self.output_tokens_limit):
+            raise ValueError("screening usage exceeds its budget limit")
+        return self
+
+
 class MvpContractRiskItem(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -125,7 +168,13 @@ class MvpContractRiskItem(BaseModel):
     reasoning_error_code: str | None = None
     reasoning_input_tokens: int | None = Field(default=None, ge=0)
     reasoning_output_tokens: int | None = Field(default=None, ge=0)
-    reasoning_request_count: int = Field(default=0, ge=0, le=2)
+    reasoning_request_count: int = Field(default=0, ge=0)  # cap is ScreeningBudget's, configurable
+    screening_status: ScreeningStatus = "incomplete"
+    screening_incomplete_reasons: list[ScreeningIncompleteReason] = Field(
+        default_factory=lambda: ["not_recorded"]
+    )
+    screening_windows_total: int = Field(default=0, ge=0)
+    screening_windows_completed: int = Field(default=0, ge=0)
     legal_context_explanation: str
     legal_context_status: Literal[
         "validated_reference_available", "source_checked_reference_available",
@@ -142,6 +191,21 @@ class MvpContractRiskItem(BaseModel):
         "references_found", "candidates_not_validated", "insufficient_information", "blocked",
     ]
     review_flags: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_screening(self) -> MvpContractRiskItem:
+        if self.screening_windows_completed > self.screening_windows_total:
+            raise ValueError("screening_windows_completed exceeds screening_windows_total")
+        if self.screening_status == "complete":
+            if self.screening_incomplete_reasons:
+                raise ValueError("a complete screening cannot carry incomplete reasons")
+            if self.screening_windows_total < 1 or (
+                self.screening_windows_completed != self.screening_windows_total
+            ):
+                raise ValueError("a complete screening needs every window completed (at least one)")
+        elif not self.screening_incomplete_reasons:
+            raise ValueError("an incomplete screening needs at least one reason")
+        return self
 
 
 class MvpContractRiskReport(BaseModel):
@@ -162,3 +226,33 @@ class MvpContractRiskReport(BaseModel):
     ] = AI_REVIEW_DISCLAIMER
     items: list[MvpContractRiskItem] = Field(default_factory=list, max_length=20)
     review_flags: list[str] = Field(default_factory=list)
+    screening_status: ScreeningStatus = "incomplete"  # complete <=> items exist and all complete
+    screening_coverage: MvpScreeningCoverage | None = None
+
+    @model_validator(mode="after")
+    def validate_screening(self) -> MvpContractRiskReport:
+        if self.screening_status == "complete" and not (
+            self.items and all(item.screening_status == "complete" for item in self.items)
+        ):
+            raise ValueError("a complete report needs at least one item and every item complete")
+        if self.screening_status == "complete" and self.screening_coverage is None:
+            raise ValueError("a complete report must carry screening_coverage")
+        if self.screening_coverage is not None:
+            self._check_coverage(self.screening_coverage)
+        return self
+
+    def _check_coverage(self, cov: MvpScreeningCoverage) -> None:
+        # Report without coverage stays valid (old data), but is never read as screened.
+        items = self.items
+        complete = sum(item.screening_status == "complete" for item in items)
+        reasons: dict[str, int] = {}
+        for item in items:
+            for reason in set(item.screening_incomplete_reasons):
+                reasons[reason] = reasons.get(reason, 0) + 1
+        eligible = sum("source_blocked" not in item.screening_incomplete_reasons for item in items)
+        if (cov.total_clauses, cov.complete_clauses, cov.incomplete_clauses, cov.eligible_clauses) != (
+            len(items), complete, len(items) - complete, eligible
+        ) or dict(cov.incomplete_by_reason) != reasons:
+            raise ValueError("screening_coverage disagrees with the items")
+        if self.screening_status != ("complete" if items and complete == len(items) else "incomplete"):
+            raise ValueError("report screening_status disagrees with screening_coverage")

@@ -801,7 +801,7 @@ def test_cli_rejects_stale_saved_manifest_before_external_clients(plan, tmp_path
 def test_schema_declares_closed_browser_access_and_referential_constraints():
     from pathlib import Path
 
-    sql = (Path(__file__).resolve().parents[4] / "migrations/0004_legal_rag_storage.sql").read_text()
+    sql = (Path(__file__).resolve().parents[4] / "migrations/0015_legal_rag_storage.sql").read_text()
     assert "ENABLE ROW LEVEL SECURITY" in sql
     assert "FROM PUBLIC,anon,authenticated" in sql
     assert "SECURITY DEFINER" not in sql
@@ -809,7 +809,7 @@ def test_schema_declares_closed_browser_access_and_referential_constraints():
     assert "FOREIGN KEY (namespace_id, parent_context_id, document_id, source_sha256, scope_id)" in sql
     assert "AND c.retrieval_candidate_eligible" in sql
     assert "AS MATERIALIZED" in sql
-    # Static contract assertion only; live role probes are in 0004_legal_rag_smoke.sql.
+    # Static contract assertion only; live role probes are in 0015_legal_rag_smoke.sql.
 
 
 def test_approval_and_sampling_are_deterministic(tmp_path):

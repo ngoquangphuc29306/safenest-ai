@@ -9,10 +9,12 @@ import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Protocol
+from uuid import uuid4
 
 import httpx
 
 from app.core.config import GeminiOcrSettings
+from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.integrations.ai.runtime import GeminiRuntime, RequestFailure, get_gemini_runtime
 from app.schemas.extractions import GeminiPageCandidate, ProviderUsage
 
@@ -169,6 +171,7 @@ class GeminiVisionOcrProvider:
         return self._client
 
     def extract_page(self, path: Path, mime_type: str) -> OcrPageResponse:
+        operation_id = uuid4()
         attempts = 0
 
         def record_attempt(attempt: int) -> None:
@@ -176,7 +179,14 @@ class GeminiVisionOcrProvider:
             attempts = attempt
 
         def generate_candidate() -> tuple[object, GeminiPageCandidate]:
-            response = self._generate(path, mime_type)
+            # Backend provenance: one start/finish event per provider attempt, ACKed before any provider I/O.
+            # Retry, backoff, budget and error classification stay in GeminiRuntime (no second retry loop).
+            with operation(ComponentMetadata(
+                stage="ocr", provider="gemini", requested_model=self.settings.model,
+                prompt_version=PROMPT_VERSION, pipeline_version="gemini-ocr-transport-v1",
+            ), operation_id=operation_id, provider_attempt=attempts or 1, shared=True) as receipt:
+                response = self._generate(path, mime_type)
+                receipt.reported_model = getattr(response, "model_version", None)
             text = getattr(response, "text", None)
             if not isinstance(text, str) or not text.strip():
                 raise OcrProviderError("provider_invalid_response", retryable=False)

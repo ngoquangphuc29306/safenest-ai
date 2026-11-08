@@ -319,8 +319,8 @@ async def test_ip_normalization_and_unrelated_routes(admission):
     assert_error(await request(ip="::ffff:127.0.0.1"), 429, "RATE_LIMIT_EXCEEDED", 60)
     assert (await request(method="GET", path="/health")).status == 200
     assert (await request(method="GET", path="/openapi.json")).status == 200
-    # The unknown review endpoint is not implemented or rate-limited yet.
-    assert (await request(path="/api/v1/contracts/not-an-id/reviews")).status == 404
+    # An unrelated unknown route is untouched by upload admission. Review now has its own policy.
+    assert (await request(path="/api/v1/future-operation")).status == 404
 
 
 @pytest.mark.parametrize("ip", [None, "not-an-ip"])
@@ -413,7 +413,10 @@ async def test_http_slot_limits_hold_work_until_completion(admission):
         assert not denied.reads
     finally:
         finish.set()
-        results = await asyncio.wait_for(asyncio.gather(*tasks), 5)
+        # Real, uncached Windows ACL checks make two serialized workspace cleanups
+        # exceed 5s. This bounds a test deadlock, not a product/SLA timeout; keep all
+        # admission/active-slot assertions above and require actual completion below.
+        results = await asyncio.wait_for(asyncio.gather(*tasks), 30)
     assert all(result.status == 201 for result in results)
     assert not admission.limiter._leases
 
