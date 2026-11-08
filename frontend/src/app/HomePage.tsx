@@ -29,11 +29,17 @@ function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
 }
 
-function HomeHeader({ onNotice }: { onNotice: (message: string) => void }) {
+// Destinations outside the search flow. Wired by the parent only when those screens exist (development preview).
+export type HomeNavigationTarget = 'safe-room' | 'ai-review' | 'contracts' | 'account'
+const navigationTargets: Partial<Record<string, HomeNavigationTarget>> = {
+  SafeRoom: 'safe-room', 'Rà soát AI': 'ai-review', 'Hợp đồng': 'contracts', 'Tài khoản': 'account',
+}
+
+function HomeHeader({ onNotice, onOpenNotifications }: { onNotice: (message: string) => void; onOpenNotifications?: () => void }) {
   return <>
     <header className="home-header">
       <SmallBrandLogo className="home-header__brand" />
-      <button className="home-icon-button" type="button" aria-label="Thông báo" onClick={() => onNotice('Màn hình thông báo đang được phát triển.')}><Icon name="bell" /></button>
+      <button className="home-icon-button" type="button" aria-label="Thông báo" onClick={() => onOpenNotifications ? onOpenNotifications() : onNotice('Màn hình thông báo đang được phát triển.')}><Icon name="bell" /></button>
     </header>
     <div className="home-greeting"><p>Xin chào,</p><h1>Tìm phòng trọ an toàn cùng SafeNest</h1></div>
   </>
@@ -67,9 +73,9 @@ function QuickCategories() {
   </div>
 }
 
-function AIBanner({ onNotice }: { onNotice: (message: string) => void }) {
+function AIBanner({ onNotice, onTry }: { onNotice: (message: string) => void; onTry?: () => void }) {
   return <section className="home-ai-banner" aria-label="AI rà soát hợp đồng">
-    <div className="home-ai-banner__copy"><div className="home-ai-banner__title"><Icon name="spark" size={29} /><span>AI RÀ SOÁT<br />HỢP ĐỒNG</span></div><button type="button" onClick={() => onNotice('Tính năng rà soát hợp đồng AI đang được phát triển.')}>Thử ngay</button></div>
+    <div className="home-ai-banner__copy"><div className="home-ai-banner__title"><Icon name="spark" size={29} /><span>AI RÀ SOÁT<br />HỢP ĐỒNG</span></div><button type="button" onClick={() => onTry ? onTry() : onNotice('Tính năng rà soát hợp đồng AI đang được phát triển.')}>Thử ngay</button></div>
     <img src={contractImage} alt="Minh họa tài liệu hợp đồng" />
   </section>
 }
@@ -85,16 +91,16 @@ function RentalGuideCard({ onNotice }: { onNotice: (message: string) => void }) 
   return <section className="home-guide"><h2>Cẩm nang thuê trọ cho sinh viên</h2><p>Mô tả</p><button type="button" onClick={() => onNotice('Cẩm nang thuê trọ đang được phát triển.')}>xem thêm &gt;</button></section>
 }
 
-export function BottomNavigation({ onNotice, activePage = 'home', onHome }: { onNotice: (message: string) => void; activePage?: 'home' | 'search'; onHome?: () => void }) {
+export function BottomNavigation({ onNotice, activePage = 'home', onHome, onNavigate }: { onNotice: (message: string) => void; activePage?: 'home' | 'search'; onHome?: () => void; onNavigate?: (target: HomeNavigationTarget) => void }) {
   const items: { label: string; icon: IconName; active?: boolean; ai?: boolean }[] = [
     { label: 'Trang chủ', icon: 'home', active: activePage === 'home' }, { label: 'SafeRoom', icon: 'bed', active: activePage === 'search' },
     { label: 'Rà soát AI', icon: 'bolt', ai: true }, { label: 'Hợp đồng', icon: 'file' },
     { label: 'Tài khoản', icon: 'user' },
   ]
-  return <nav className="home-bottom-nav" aria-label="Điều hướng chính">{items.map(({ label, icon, active, ai }) => <button key={label} type="button" className={`home-bottom-nav__item${active ? ' is-active' : ''}${ai ? ' is-ai' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => { if (label === 'Trang chủ' && onHome) onHome(); else if (!active) onNotice(`Màn hình ${label} đang được phát triển.`) }}><span className="home-bottom-nav__icon"><Icon name={icon} size={ai ? 30 : 24} /></span><span>{label}</span></button>)}</nav>
+  return <nav className="home-bottom-nav" aria-label="Điều hướng chính">{items.map(({ label, icon, active, ai }) => <button key={label} type="button" className={`home-bottom-nav__item${active ? ' is-active' : ''}${ai ? ' is-ai' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => { const target = navigationTargets[label]; if (label === 'Trang chủ' && onHome) onHome(); else if (!active && target && onNavigate) onNavigate(target); else if (!active) onNotice(`Màn hình ${label} đang được phát triển.`) }}><span className="home-bottom-nav__icon"><Icon name={icon} size={ai ? 30 : 24} /></span><span>{label}</span></button>)}</nav>
 }
 
-function HomePage({ onOpenSearch, onShowResults, onOpenRoom }: { onOpenSearch: () => void; onShowResults: () => void; onOpenRoom: (roomId: string) => void }) {
+function HomePage({ onOpenSearch, onShowResults, onOpenRoom, onNavigate, onOpenNotifications }: { onOpenSearch: () => void; onShowResults: () => void; onOpenRoom: (roomId: string) => void; onNavigate?: (target: HomeNavigationTarget) => void; onOpenNotifications?: () => void }) {
   const [notice, setNotice] = useState('')
   const [initialSearchState] = useState(readSearchState)
   const [keyword, setKeyword] = useState(initialSearchState.keyword)
@@ -115,19 +121,21 @@ function HomePage({ onOpenSearch, onShowResults, onOpenRoom }: { onOpenSearch: (
     onShowResults()
   }
 
+  const navigate = onNavigate && ((target: HomeNavigationTarget) => { writeSearchState(keyword, appliedFilters); onNavigate(target) })
+
   const searchBar = (open: boolean) => <SearchBar query={keyword} onQueryChange={setKeyword} onFocus={open ? undefined : openSearch} onSearch={open ? () => {} : openSearch} onFilterClick={open ? closeFilter : () => setFilterOpen(true)} filterOpen={open} />
 
   return <main className="home-page">
     <div inert={filterOpen}>
       <div className="home-page__content">
-        <HomeHeader onNotice={setNotice} />
+        <HomeHeader onNotice={setNotice} onOpenNotifications={onOpenNotifications} />
         {searchBar(false)}
         <QuickCategories />
-        <AIBanner onNotice={setNotice} />
+        <AIBanner onNotice={setNotice} onTry={navigate && (() => navigate('ai-review'))} />
         <FeaturedRooms onOpenRoom={onOpenRoom} />
         <RentalGuideCard onNotice={setNotice} />
       </div>
-      <BottomNavigation onNotice={setNotice} />
+      <BottomNavigation onNotice={setNotice} onNavigate={navigate} />
     </div>
     {notice && <div className="home-notice" role="status">{notice}<button type="button" aria-label="Đóng thông báo" onClick={() => setNotice('')}>×</button></div>}
     {filterOpen && <SearchFilterSheet searchBar={searchBar(true)} filters={draftFilters} onFiltersChange={setDraftFilters} onClose={closeFilter} onApply={applyFilters} />}

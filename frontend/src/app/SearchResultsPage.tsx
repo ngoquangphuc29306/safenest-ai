@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { BottomNavigation, SearchBar } from './HomePage'
+import { BottomNavigation, SearchBar, type HomeNavigationTarget } from './HomePage'
 import RoomCard from './RoomCard'
 import SearchFilterSheet from './SearchFilterSheet'
 import { SearchHeader } from './SearchPage'
@@ -10,7 +10,7 @@ import '../HomePage.css'
 import '../SearchPage.css'
 import '../SearchResultsPage.css'
 
-function SearchResultsPage({ onBack, onHome, onOpenRoom }: { onBack: () => void; onHome: () => void; onOpenRoom: (roomId: string) => void }) {
+function SearchResultsPage({ onBack, onHome, onOpenRoom, onNavigate }: { onBack: () => void; onHome: () => void; onOpenRoom: (roomId: string) => void; onNavigate?: (target: HomeNavigationTarget) => void }) {
   const [initialSearchState] = useState(readSearchState)
   const [keyword, setKeyword] = useState(initialSearchState.keyword)
   const [appliedFilters, setAppliedFilters] = useState(initialSearchState.filters)
@@ -59,7 +59,7 @@ function SearchResultsPage({ onBack, onHome, onOpenRoom }: { onBack: () => void;
           {results.map((room) => <RoomCard key={room.id} room={room} variant="vertical" onOpen={() => onOpenRoom(room.id)} />)}
         </section> : <section className="search-results__empty" aria-live="polite"><h1>Không tìm thấy phòng phù hợp</h1><p>Hãy thử từ khóa hoặc bộ lọc khác.</p><button type="button" onClick={() => setFilterOpen(true)}>Điều chỉnh bộ lọc</button></section>}
       </div>
-      <BottomNavigation activePage="search" onHome={() => leave(onHome)} onNotice={setNotice} />
+      <BottomNavigation activePage="search" onHome={() => leave(onHome)} onNotice={setNotice} onNavigate={onNavigate && ((target) => leave(() => onNavigate(target)))} />
     </div>
     {notice && <div className="home-notice" role="status">{notice}<button type="button" aria-label="Đóng thông báo" onClick={() => setNotice('')}>×</button></div>}
     {filterOpen && <SearchFilterSheet searchBar={searchBar(true)} filters={draftFilters} onFiltersChange={setDraftFilters} onClose={closeFilter} onApply={applyFilters} />}

@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 import SmallBrandLogo from './SmallBrandLogo'
 import SearchFilterSheet from './SearchFilterSheet'
 import { BackArrowIcon } from './Login'
-import { BottomNavigation, SearchBar } from './HomePage'
+import { BottomNavigation, SearchBar, type HomeNavigationTarget } from './HomePage'
 import { readSearchState, writeSearchState } from './searchFilters'
 import '../HomePage.css'
 import '../SearchPage.css'
@@ -20,7 +20,7 @@ export function SearchHeader({ onBack }: { onBack: () => void }) {
   </header>
 }
 
-function SearchPage({ onBack, onResults }: { onBack: () => void; onResults: () => void }) {
+function SearchPage({ onBack, onResults, onNavigate }: { onBack: () => void; onResults: () => void; onNavigate?: (target: HomeNavigationTarget) => void }) {
   const [initialSearchState] = useState(readSearchState)
   const [keyword, setKeyword] = useState(initialSearchState.keyword)
   const [appliedFilters, setAppliedFilters] = useState(initialSearchState.filters)
@@ -66,7 +66,7 @@ function SearchPage({ onBack, onResults }: { onBack: () => void; onResults: () =
         {searchBar(false)}
         <SearchSuggestions />
       </div>
-      <BottomNavigation activePage="search" onHome={goHome} onNotice={setNotice} />
+      <BottomNavigation activePage="search" onHome={goHome} onNotice={setNotice} onNavigate={onNavigate && ((target) => { writeSearchState(keyword, appliedFilters); onNavigate(target) })} />
     </div>
     {notice && <div className="home-notice" role="status">{notice}<button type="button" aria-label="Đóng thông báo" onClick={() => setNotice('')}>×</button></div>}
     {filterOpen && <SearchFilterSheet searchBar={searchBar(true)} filters={draftFilters} onFiltersChange={setDraftFilters} onClose={closeFilter} onApply={applyFilters} />}
