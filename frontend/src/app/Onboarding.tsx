@@ -15,14 +15,14 @@ const slides = [
   {
     image: safeRoom,
     imageClass: 'onboarding__art--safe-room',
-    title: <>Tìm trọ an toàn, không<br />lo lừa đảo</>,
-    description: <>100% phòng trọ được xác minh thực tế và<br />kiểm tra pháp lý trước khi đăng tải</>,
+    title: <>Khám phá phòng trọ<br />trên SafeNest</>,
+    description: <>Khám phá thông tin phòng trọ và các trạng thái xác minh được cung cấp trên SafeNest.</>,
   },
   {
     image: contract,
     imageClass: 'onboarding__art--contract',
-    title: <>Không sợ mất cọc<br />Hợp đồng rõ ràng</>,
-    description: <>SafeNest bảo vệ tiền cọc của bạn, chỉ giải<br />ngân khi phòng nhận đúng cam kết</>,
+    title: <>Hiểu rõ điều khoản<br />trước khi ký</>,
+    description: <>Tìm hiểu các điều khoản đặt cọc, thanh toán và những điểm cần lưu ý trước khi ký hợp đồng.</>,
   },
   {
     image: null,

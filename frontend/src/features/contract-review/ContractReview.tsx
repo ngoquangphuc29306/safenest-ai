@@ -103,9 +103,10 @@ export default function ContractReview({
       {devPreviewControls}
 
       <section className="contract-review__intro" aria-labelledby="contract-review-title">
-        <span className="contract-review__badge"><span aria-hidden="true">●</span> Trợ lý Pháp lý 4.0</span>
+        <span className="contract-review__badge"><span aria-hidden="true">●</span> Hỗ trợ bởi AI</span>
         <h1 id="contract-review-title">Rà soát hợp đồng bằng AI</h1>
-        <p>Quản lý và phân tích rủi ro hợp đồng thuê trọ minh bạch, nhanh chóng và bảo vệ tối đa quyền lợi của bạn.</p>
+        <p>AI hỗ trợ đọc hợp đồng, phát hiện điểm cần chú ý và gợi ý những câu hỏi cần làm rõ.</p>
+        <p role="note" style={{ marginTop: 6 }}>Kết quả do AI hỗ trợ tạo ra, có thể chưa đầy đủ hoặc chính xác và không thay thế tư vấn pháp lý chuyên nghiệp.</p>
         <div className="contract-review__formats">
           <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4v4l3 2" /></svg>
           Hỗ trợ định dạng PDF, JPG, PNG · Tối đa 20 MiB
@@ -122,7 +123,7 @@ export default function ContractReview({
           <svg viewBox="0 0 32 32"><path d="M7 8V5h6M25 8V5h-6M7 24v3h6m12-3v3h-6M11 9h10v14H11zM14 12h4m-4 3h4m-4 3h4" /></svg>
         </div>
         <h2>Kéo thả tệp hoặc chọn tải lên</h2>
-        <p>Hệ thống tự động phát hiện điều khoản mơ hồ, tiền cọc và phụ phí ẩn</p>
+        <p>Chọn tệp hợp đồng thuê trọ cần đọc</p>
         <div className="contract-review__upload-actions">
           <label className="contract-review__pick-file">
             <input type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" onChange={selectFile} />

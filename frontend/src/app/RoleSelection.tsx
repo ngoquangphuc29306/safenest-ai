@@ -17,9 +17,9 @@ const roleOptions: { role: Role; title: string; features: string[] }[] = [
     role: 'tenant',
     title: 'Người thuê trọ',
     features: [
-      'Tìm phòng SafeRoom an toàn, minh bạch 100%',
-      'AI tự động rà soát bẫy cọc & điều khoản hợp đồng',
-      'Liên hệ trực tiếp chủ nhà đã được xác minh pháp lý',
+      'Khám phá thông tin phòng trọ và trạng thái xác minh',
+      'AI hỗ trợ đọc hợp đồng và gợi ý câu hỏi cần làm rõ',
+      'Tìm hiểu điều khoản đặt cọc, thanh toán trước khi ký',
     ],
   },
   {
@@ -27,8 +27,8 @@ const roleOptions: { role: Role; title: string; features: string[] }[] = [
     title: 'Chủ cho thuê',
     features: [
       'Đăng tin cho thuê theo quy trình 5 bước chuẩn hoá',
-      'Xác thực CCCD & giấy tờ nhà (Sổ đỏ chính chủ)',
-      'Tiếp cận mạng lưới người thuê văn minh',
+      'Gửi CCCD và giấy tờ nhà để được xem xét xác minh',
+      'Quản lý các tin đăng của bạn trên SafeNest',
     ],
   },
 ]
@@ -84,7 +84,7 @@ function RoleSelection({ selectedRole, onRoleChange, onBack, onComplete }: RoleS
 
       <div className="role-selection__heading">
         <h1 id="role-selection-title">Chọn vai trò của bạn</h1>
-        <p>Bạn tham gia SafeNest với mục đích gì?</p>
+        <p>Lựa chọn vai trò để sử dụng các tính năng phù hợp với nhu cầu thuê hoặc cho thuê phòng.</p>
       </div>
 
       <fieldset className="role-selection__choices" aria-labelledby="role-selection-title">

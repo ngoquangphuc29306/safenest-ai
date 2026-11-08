@@ -43,7 +43,7 @@ export function GoogleIcon() {
 
 function Login({ onBack, onRegister, onForgotPassword }: LoginProps) {
   const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('abcd123@')
+  const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [feedback, setFeedback] = useState('')
 
