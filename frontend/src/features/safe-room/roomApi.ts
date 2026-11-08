@@ -1,16 +1,8 @@
+import { api, isApiError } from '../../lib/api/client.ts'
 import type { PublicRoom, RoomFilters, RoomPage, RoomSort } from './types'
 
 const PAGE_SIZE = 100
 const PAGE_LIMIT = 101
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ?? ''
-
-function createRoomsUrl(sort: RoomSort, filters: RoomFilters, offset: number): string {
-  const query = new URLSearchParams({ limit: String(PAGE_SIZE), offset: String(offset), sort })
-  for (const [key, value] of Object.entries(filters)) {
-    if (value !== undefined && value !== '') query.set(key, String(value))
-  }
-  return `${API_BASE_URL}/api/v1/rooms?${query.toString()}`
-}
 
 function isPublicRoom(value: unknown): value is PublicRoom {
   if (!value || typeof value !== 'object') return false
@@ -36,19 +28,20 @@ function parseRoomPage(value: unknown): RoomPage {
 }
 
 async function getRoomPage(sort: RoomSort, filters: RoomFilters, offset: number, signal: AbortSignal): Promise<RoomPage> {
-  let response: Response
+  // Public, anonymous endpoint: no token is passed, so no Authorization header is sent. Same messages as before the migration.
+  let data: unknown
   try {
-    response = await fetch(createRoomsUrl(sort, filters, offset), {
-      signal,
-      headers: { Accept: 'application/json' },
-    })
+    data = (await api.get('/api/v1/rooms', { query: { limit: PAGE_SIZE, offset, sort, ...filters }, signal })).data
   } catch (error) {
     if (signal.aborted) throw error
-    throw new Error('Không thể kết nối tới máy chủ SafeNest.', { cause: error })
+    if (isApiError(error)) {
+      if (error.kind === 'network') throw new Error('Không thể kết nối tới máy chủ SafeNest.', { cause: error })
+      if (error.kind === 'invalid_response') throw new Error('Dữ liệu danh sách phòng không đúng định dạng API.', { cause: error })
+      throw new Error(`Không thể tải danh sách phòng (HTTP ${error.status}).`, { cause: error })
+    }
+    throw error
   }
-
-  if (!response.ok) throw new Error(`Không thể tải danh sách phòng (HTTP ${response.status}).`)
-  return parseRoomPage(await response.json())
+  return parseRoomPage(data)
 }
 
 /** Loads the documented offset pages to calculate a count from all fetched public listings. */
