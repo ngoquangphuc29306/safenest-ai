@@ -21,6 +21,12 @@ export const AI_NOTICE = 'Kết quả do AI hỗ trợ tạo ra, có thể chưa
 export const COVERAGE_SCOPE = 'Phạm vi sàng lọc: báo cáo chỉ xét các điều khoản hệ thống tách được từ văn bản OCR và không bảo đảm OCR đã đọc đủ toàn bộ hợp đồng. Sàng lọc không phải là xác minh pháp lý.'
 export const LEGAL_VERIFICATION_NOT_PERFORMED = 'Chưa thực hiện xác minh pháp lý: báo cáo này không đối chiếu hợp đồng với văn bản pháp luật.'
 export const NO_LEGAL_REFERENCES = 'Không có văn bản pháp luật nào được dẫn kèm cho điểm này.'
+export const REFERENCE_HEADING = 'Tài liệu tham khảo — chưa xác minh tính áp dụng'
+export const REFERENCE_NOTE = 'Đây là đoạn văn bản pháp luật hệ thống tìm thấy có thể liên quan đến điều khoản này. Chưa phải căn cứ pháp lý đã xác minh, chưa phải kết luận về hợp đồng của bạn và chưa được kiểm tra có áp dụng cho trường hợp của bạn hay không.'
+export const REFERENCE_BADGE = 'Chưa xác minh tính áp dụng'
+export const REFERENCE_SOURCE_CHECKED = 'Nội dung khớp bản lưu của hệ thống'
+export const REFERENCE_STRUCTURE_PENDING = 'Cấu trúc đoạn này đang chờ rà soát'
+export const REFERENCE_TRUNCATED = 'Đã rút gọn đoạn trích'
 export const LEGACY_REPORT_NOTE = 'Đây là báo cáo phiên bản 1.0 nên không có phần chi tiết sàng lọc theo từng điều khoản (Coverage Ledger) của phiên bản mới. Điều này không cho biết điều khoản nào đã hoặc chưa được sàng lọc.'
 export const NO_FINDINGS_NOTE = 'AI không chọn điểm nào để nhắc trong báo cáo này. Điều đó không có nghĩa là hợp đồng an toàn hoặc hợp pháp; hãy đọc kỹ nguyên văn.'
 
@@ -141,6 +147,12 @@ export function safeHttpUrl(value: string): string | null {
   } catch {
     return null
   }
+}
+
+/** "2024-08-01" -> "01/08/2024"; anything that is not a plain ISO date -> null. */
+export function formatDate(value: string | null | undefined): string | null {
+  const match = typeof value === 'string' ? /^([0-9]{4})-([0-9]{2})-([0-9]{2})$/.exec(value) : null
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : null
 }
 
 export function formatDateTime(value: string | null | undefined): string | null {

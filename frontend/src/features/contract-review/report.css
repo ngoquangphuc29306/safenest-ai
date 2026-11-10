@@ -91,3 +91,20 @@
 /* Development-only scenario selector inside the existing DEV navigation. */
 .review-dev-nav__scenario { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 6px; font-size: 11px; }
 .review-dev-nav__scenario select { max-width: 230px; min-height: 28px; border: 1px solid #ead893; border-radius: 8px; background: #fffdf2; color: #5c4a00; font: inherit; font-size: 11px; }
+
+/* Reference-only legal passages (schema 1.1 `reference_passages`): visually distinct from a verified legal basis. */
+.report-references { padding: 9px 11px; border: 1px dashed #b9cfc6; border-radius: 15px; background: #f6faf8; }
+.report-references h4 { margin: 0 0 4px; color: #2e3d37; font-size: 12px; font-weight: 700; }
+.report-references__note { margin: 0 0 8px; color: #475650; font-size: 11px; line-height: 1.5; }
+.report-references ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.report-reference { padding: 9px 10px; border: 1px solid #dce9e3; border-radius: 12px; background: #fff; }
+.report-reference__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.report-reference__head strong { color: #1f2d27; font-size: 13px; }
+.report-reference__number, .report-reference__where { margin: 0; color: #475650; font-size: 12px; line-height: 1.5; }
+.report-reference__excerpt { margin: 6px 0; padding: 6px 9px; border-left: 3px solid #b9cfc6; color: #34433d; font-size: 12px; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.report-reference__meta { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.report-chip--reference { background: #eef2fb; color: #2b3f78; }
+.report-reference__source { margin: 4px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.report-reference__source a { color: #006357; }
+.report-reference__source small { color: #5a6862; font-size: 11px; }
+.report-loose-references { margin-top: 10px; }

@@ -27,6 +27,7 @@ const messageByCode: Record<string, string> = {
   FEATURE_NOT_ENABLED: 'Tính năng này hiện chưa được bật.',
   DEPENDENCY_UNAVAILABLE: 'Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.',
   NETWORK_ERROR: 'Không thể kết nối tới máy chủ SafeNest.',
+  REQUEST_TIMEOUT: 'Máy chủ phản hồi quá chậm. Vui lòng thử lại.',
   INVALID_RESPONSE: 'Máy chủ trả về dữ liệu không đúng định dạng.',
 }
 
@@ -94,7 +95,12 @@ export interface ApiRequestOptions {
   /** Bearer access token. Attached only when given: public endpoints never receive one by default. */
   token?: string | null
   signal?: AbortSignal
+  /** Per-request time limit in ms (headers AND body). Default 120 s; a timeout is a `network` ApiError with code REQUEST_TIMEOUT. */
+  timeoutMs?: number
 }
+
+// 120 s, not 30: an idle free Render instance (0.1 CPU) needs about 80 s to wake and import the app (measured 76 s); the first request waits.
+export const DEFAULT_TIMEOUT_MS = 120_000
 
 export interface ApiResponse {
   status: number
@@ -177,18 +183,31 @@ export function createApiClient(options: ApiClientOptions = {}) {
       headers.set('Content-Type', 'application/json')
     }
 
+    // One controller carries both the caller's cancellation and the time limit; a limit that fires is not a cancellation.
+    const limit = new AbortController()
+    let timedOut = false
+    const cancel = () => limit.abort()
+    if (init.signal?.aborted) limit.abort()
+    else init.signal?.addEventListener('abort', cancel, { once: true })
+    const timer = setTimeout(() => { timedOut = true; limit.abort() }, init.timeoutMs ?? DEFAULT_TIMEOUT_MS)
+    const cleanup = () => { clearTimeout(timer); init.signal?.removeEventListener('abort', cancel) }
+    const failure = (error: unknown, status: number, extra: { location?: string | null; retryAfterSeconds?: number | null } = {}) => {
+      if (init.signal?.aborted) return error // cancellation is not a failure: callers check `signal.aborted`
+      return new ApiError({ kind: 'network', status, code: timedOut ? 'REQUEST_TIMEOUT' : 'NETWORK_ERROR', ...extra }, { cause: error })
+    }
+
     let response: Response
     try {
       response = await send(`${baseUrl}${path}${buildQuery(init.query)}`, {
         method,
         headers,
         body,
-        signal: init.signal,
+        signal: limit.signal,
         credentials: 'omit',
       })
     } catch (error) {
-      if (init.signal?.aborted) throw error // cancellation is not a failure: callers check `signal.aborted`
-      throw new ApiError({ kind: 'network', status: 0, code: 'NETWORK_ERROR' }, { cause: error })
+      cleanup()
+      throw failure(error, 0)
     }
 
     const location = response.headers.get('Location')
@@ -197,9 +216,10 @@ export function createApiClient(options: ApiClientOptions = {}) {
     try {
       text = await response.text()
     } catch (error) {
-      if (init.signal?.aborted) throw error
-      throw new ApiError({ kind: 'network', status: response.status, code: 'NETWORK_ERROR', location, retryAfterSeconds }, { cause: error })
+      cleanup()
+      throw failure(error, response.status, { location, retryAfterSeconds })
     }
+    cleanup()
     let data: unknown = null
     let malformed = false
     if (text.trim().length > 0) {

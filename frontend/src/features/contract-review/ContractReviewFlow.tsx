@@ -1,5 +1,8 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import ContractReview from './ContractReview'
+import LiveProcessingScreen from './ProcessingScreen'
+import LiveReportScreen from './ReportScreen'
+import { useLiveReview } from './useLiveReview'
 import type { DevPreviewNavProps, PreviewScreenName } from './DevPreviewNav'
 import type { DevReviewScenario } from './devPreviewData'
 import type { ReviewResponse } from './types'
@@ -9,9 +12,17 @@ type ProcessingScreenComponent = (typeof import('./ProcessingScreen'))['default'
 type ReportScreenComponent = (typeof import('./ReportScreen'))['default']
 type DevData = { scenarios: DevReviewScenario[]; notice: string }
 
+/** Puts the review id in (or takes it out of) the address bar without adding a history entry. */
+function setReviewParam(reviewId: string | null) {
+  const url = new URL(window.location.href)
+  if (reviewId) url.searchParams.set('review', reviewId)
+  else url.searchParams.delete('review')
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+}
+
 /**
- * The upload screen plus, in the development preview only, the status and report screens fed by synthetic backend DTOs.
- * Nothing here fetches or polls: P0-4/P1 will pass real review data into the same screens.
+ * Real flow (signed in, `preview` false): upload -> create review -> poll -> real status/report screens (see useLiveReview).
+ * Development preview only: the status and report screens fed by synthetic backend DTOs (nothing fetched).
  */
 export default function ContractReviewFlow({ onBack, onSavePreviewReport, preview = false }: {
   /** Development preview only: enables the synthetic status/report screens. False for a real signed-in session. */
@@ -27,6 +38,27 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
   const [DevPreviewNav, setDevPreviewNav] = useState<ComponentType<DevPreviewNavProps> | null>(null)
   const [ProcessingScreen, setProcessingScreen] = useState<ProcessingScreenComponent | null>(null)
   const [ReportScreen, setReportScreen] = useState<ReportScreenComponent | null>(null)
+  const live = useLiveReview() // real flow; used only when `preview` is false
+  const [showLiveReport, setShowLiveReport] = useState(false)
+  const { resume } = live
+  const reviewIdInUrl = live.state.phase === 'review' ? live.state.review.review_id : null
+
+  // The address bar follows the review: `?review=<id>` while one is open, nothing otherwise. Refresh or "back" reopen it from the
+  // server; only the id is in the URL (never contract text, a token or the file name).
+  const phase = live.state.phase
+  const step = live.state.phase === 'working' ? live.state.step : null
+  useEffect(() => {
+    if (preview) return
+    if (reviewIdInUrl) setReviewParam(reviewIdInUrl)
+    else if (phase === 'error' || (phase === 'working' && step !== 'open')) setReviewParam(null) // a failed open or a new upload
+  }, [preview, reviewIdInUrl, phase, step])
+
+  // `/ai-review?review=<uuid>` reopens an existing review of the signed-in user (the backend refuses anyone else's).
+  useEffect(() => {
+    if (preview) return
+    const wanted = new URLSearchParams(window.location.search).get('review')
+    if (wanted && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(wanted)) void resume(wanted, 'Hợp đồng đã tải lên')
+  }, [preview, resume])
 
   useEffect(() => {
     if (!import.meta.env.DEV || !preview) return
@@ -63,6 +95,26 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
     )
     : undefined
 
+  if (!preview && live.state.phase === 'review') {
+    const { review, fileName } = live.state
+    if (showLiveReport && review.report) return <LiveReportScreen review={review} fileName={fileName} onBack={() => setShowLiveReport(false)} />
+    return (
+      <LiveProcessingScreen
+        review={review}
+        fileName={fileName}
+        onViewReport={review.report ? () => setShowLiveReport(true) : undefined}
+        onBack={() => { setShowLiveReport(false); setReviewParam(null); live.reset() }}
+      />
+    )
+  }
+  const working = live.state.phase === 'working' ? live.state : null
+  const liveStart = preview ? undefined : {
+    busy: working !== null,
+    message: working ? (working.step === 'upload' ? 'Đang tải hợp đồng lên bảo mật…' : working.step === 'open' ? 'Đang mở báo cáo…' : 'Đang tạo yêu cầu rà soát…') : live.state.phase === 'error' ? live.state.message : '',
+    isError: live.state.phase === 'error',
+    onStart: () => { if (selectedFile && !working) void live.start(selectedFile) },
+  }
+
   if (import.meta.env.DEV && preview && screen === 'processing' && dev && scenario && ProcessingScreen) {
     return (
       <ProcessingScreen
@@ -95,6 +147,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
       onSelectedFileChange={setSelectedFile}
       validationMessage={validationMessage}
       onValidationMessageChange={setValidationMessage}
+      liveStart={liveStart}
       devPreviewControls={import.meta.env.DEV && preview && DevPreviewNav
         ? <DevPreviewNav activeScreen="upload" onSelect={openPreview} />
         : undefined}

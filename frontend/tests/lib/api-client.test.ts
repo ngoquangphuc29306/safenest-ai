@@ -156,7 +156,7 @@ test('POST (and GET) are never retried automatically, whatever the status', asyn
   }
 })
 
-test('AbortSignal is passed to fetch and a cancelled request rethrows the original abort error', async () => {
+test('a cancelled request rethrows the original abort error and the caller signal reaches fetch', async () => {
   const controller = new AbortController()
   const abortError = new DOMException('The operation was aborted.', 'AbortError')
   const { calls, fetchImpl } = mockFetch(() => { controller.abort(); throw abortError })
@@ -165,7 +165,9 @@ test('AbortSignal is passed to fetch and a cancelled request rethrows the origin
     assert.equal(isApiError(error), false)
     return true
   })
-  assert.equal(calls[0].init.signal, controller.signal)
+  // The client forwards the caller's cancellation through its own signal (it also carries the time limit).
+  const forwarded = calls[0].init.signal as AbortSignal
+  assert.equal(forwarded.aborted, true)
 })
 
 test('Idempotency-Key is passed through unchanged and never generated', async () => {

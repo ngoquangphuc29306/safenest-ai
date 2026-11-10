@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { passagesForFinding, unlinkedPassages } from '../../lib/api/referencePassages.ts'
 import CoverageLedgerSection from './CoverageLedger'
-import type { ContractReviewReport, Finding, FindingSeverity, ReviewResponse } from './types'
+import ReferencePassages from './ReferencePassages'
+import type { ContractReviewReport, Finding, FindingSeverity, ReferencePassage, ReviewResponse } from './types'
 import {
   AI_NOTICE,
   LEGACY_REPORT_NOTE,
@@ -57,7 +59,7 @@ function TextList({ title, items, className = '' }: { title: string; items: stri
   )
 }
 
-function ReportFinding({ finding }: { finding: Finding }) {
+function ReportFinding({ finding, passages }: { finding: Finding; passages: readonly ReferencePassage[] }) {
   const quote = finding.contract_quote
   return (
     <article className={`report-finding report-finding--${finding.severity}`} id={findingDomId(finding.finding_id)}>
@@ -105,12 +107,16 @@ function ReportFinding({ finding }: { finding: Finding }) {
           </ul>
         )}
       </section>
+
+      <ReferencePassages passages={passages} />
     </article>
   )
 }
 
 function ReportBody({ report }: { report: ContractReviewReport }) {
   const { overall_assessment: overall } = report
+  const passages = report.schema_version === '1.1' ? report.reference_passages ?? [] : []
+  const loose = unlinkedPassages(passages, report.findings.map((finding) => finding.finding_id))
   return (
     <>
       <section className="report-summary" aria-labelledby="report-summary-title">
@@ -133,9 +139,15 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
           <span>{report.findings.length}</span>
         </div>
         {report.findings.length > 0
-          ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} />)}</div>
+          ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} passages={passagesForFinding(passages, finding.finding_id)} />)}</div>
           : <p className="report-note">{NO_FINDINGS_NOTE}</p>}
       </section>
+
+      {loose.length > 0 && (
+        <section className="report-loose-references" aria-label="Tài liệu tham khảo cho các điều khoản khác">
+          <ReferencePassages passages={loose} showClause />
+        </section>
+      )}
 
       {report.schema_version === '1.1'
         ? <CoverageLedgerSection coverage={report.coverage} findings={report.findings} />

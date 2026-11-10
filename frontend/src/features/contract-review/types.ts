@@ -162,9 +162,37 @@ export interface ContractReviewReportV1_0 extends ReportCommon {
   schema_version: '1.0'
 }
 
+/**
+ * A legal passage the system found for a contract clause, shown as REFERENCE ONLY. Every field comes from stored legal-corpus
+ * metadata; `applicability` is always `not_verified` (never a verified legal basis, never a conclusion about the contract).
+ */
+export interface ReferencePassage {
+  passage_id: string
+  /** The finding of the contract clause it was found for; null when that clause has no finding. */
+  finding_id: string | null
+  contract_article_number: number | null
+  document_number: string
+  document_title: string
+  document_type: string | null
+  article_number: string | null
+  clause_number: string | null
+  point_label: string | null
+  article_heading: string | null
+  excerpt: string
+  excerpt_truncated: boolean
+  source_url: string
+  effective_from: string | null
+  corpus_version: string
+  source_check: 'source_snapshot_checked'
+  applicability: 'not_verified'
+  structure_review_pending: boolean
+}
+
 export interface ContractReviewReportV1_1 extends ReportCommon {
   schema_version: '1.1'
   coverage: CoverageLedger
+  /** Additive and optional: reports stored before it existed do not have it. Never the same thing as `legal_references`. */
+  reference_passages?: ReferencePassage[]
 }
 
 /** Discriminated by `schema_version`, exactly like the OpenAPI `oneOf` + discriminator. */

@@ -14,6 +14,10 @@ export interface SavedContractRecord {
   reviewStatus?: ReviewStatus
   /** The stored review (same DTO as the API); its report may be null. */
   review?: ReviewResponse
+  /** Real history only: id of the backend's newest review of this contract (what "open" navigates to). */
+  reviewId?: string
+  /** Real history only: the contract is listed but its review could not be read just now. */
+  reviewUnavailable?: boolean
   /** True for development placeholders; they are labelled as examples in the UI. */
   isSample?: boolean
 }

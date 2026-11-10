@@ -40,6 +40,8 @@ interface ContractReviewProps {
   validationMessage: string
   onValidationMessageChange: (message: string) => void
   devPreviewControls?: ReactNode
+  /** Present only in the real (signed-in, non-preview) flow: enables the start button and reports progress/errors. */
+  liveStart?: { busy: boolean; message: string; isError: boolean; onStart: () => void }
 }
 
 export default function ContractReview({
@@ -49,6 +51,7 @@ export default function ContractReview({
   validationMessage,
   onValidationMessageChange,
   devPreviewControls,
+  liveStart,
 }: ContractReviewProps) {
   // The object URL exists only while the preview tab opens: nothing to keep in state or to reset in an effect.
   function previewFile(event: MouseEvent<HTMLAnchorElement>) {
@@ -147,20 +150,22 @@ export default function ContractReview({
           </div>
           <button className="contract-review__remove" type="button" onClick={removeFile} aria-label="Xóa tệp đã chọn">×</button>
           <div className="contract-review__file-actions">
-            <span className="contract-review__local-status"><span aria-hidden="true" /> Chỉ lưu trên thiết bị</span>
+            <span className="contract-review__local-status"><span aria-hidden="true" /> {liveStart ? 'Tải lên bảo mật khi bắt đầu' : 'Chỉ lưu trên thiết bị'}</span>
             <a href="#preview" onClick={previewFile} aria-label="Xem trước tệp đã chọn">◉ Xem trước</a>
           </div>
         </section>
       )}
 
       <div className="contract-review__bottom">
-        <p className="contract-review__notice" role="status">
-          {selectedFile
-            ? 'Tệp hiện chỉ được chọn trên thiết bị. Upload và rà soát thật chưa khả dụng trong bản xem trước này.'
-            : 'Cần tích hợp đăng nhập và dịch vụ upload/rà soát trước khi có thể bắt đầu.'}
+        <p className="contract-review__notice" role={liveStart?.isError ? 'alert' : 'status'}>
+          {liveStart
+            ? liveStart.message || (selectedFile ? 'Tệp sẽ được tải lên bảo mật khi bạn bắt đầu rà soát.' : 'Chọn một tệp hợp đồng để bắt đầu.')
+            : selectedFile
+              ? 'Tệp hiện chỉ được chọn trên thiết bị. Upload và rà soát thật chưa khả dụng trong bản xem trước này.'
+              : 'Cần tích hợp đăng nhập và dịch vụ upload/rà soát trước khi có thể bắt đầu.'}
         </p>
-        <button className="contract-review__start" type="button" disabled>
-          Bắt đầu rà soát
+        <button className="contract-review__start" type="button" disabled={liveStart ? !selectedFile || liveStart.busy : true} aria-busy={liveStart?.busy} onClick={liveStart?.onStart}>
+          {liveStart?.busy ? 'Đang xử lý…' : 'Bắt đầu rà soát'}
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
         </button>
       </div>

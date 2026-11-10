@@ -19,6 +19,7 @@ import SafeRoom, { type SafeRoomNavigationDestination } from '../features/safe-r
 import ContractReviewFlow from '../features/contract-review/ContractReviewFlow'
 import type { ReportPreviewData } from '../features/contract-review/types'
 import SavedContractsScreen from '../features/contracts/SavedContractsScreen'
+import LiveContractsScreen from '../features/contracts/LiveContractsScreen'
 import type { SavedContractRecord } from '../features/contracts/types'
 import AccountScreen, { type RealAccountActions } from '../features/account/AccountScreen'
 import type { AccountProfile, AccountRole } from '../features/account/types'
@@ -179,6 +180,12 @@ function App() {
     setShowNotifications(false)
     setRequested(next)
     window.scrollTo(0, 0)
+  }
+
+  // Opens a stored review by id: the id goes in the address bar, so refresh and the back button keep working.
+  function openStoredReview(reviewId: string) {
+    window.history.pushState(null, '', `/ai-review?review=${encodeURIComponent(reviewId)}`)
+    goTo('ai-review')
   }
 
   // Pre-login screens have no URL of their own.
@@ -387,10 +394,14 @@ function App() {
     return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} />
   }
   if (screen === 'ai-review') return <ContractReviewFlow preview={previewActive} onBack={() => goTo('safe-room')} onSavePreviewReport={saveDevPreviewReport} />
+  if (screen === 'contracts' && !previewActive) {
+    // A real session shows the user's real history from the API; the fixture list only ever exists in the signed-out preview.
+    return <LiveContractsScreen onNavigate={navigateFromBottom} onOpenReview={openStoredReview} />
+  }
   if (screen === 'contracts') {
     return (
       <SavedContractsScreen
-        records={previewActive ? savedContracts : []}
+        records={savedContracts}
         preview={previewActive}
         onRemove={(recordId) => setSavedContracts((current) => current.filter((record) => record.id !== recordId))}
         onNavigate={navigateFromBottom}
