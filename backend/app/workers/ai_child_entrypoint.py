@@ -15,9 +15,21 @@ from multiprocessing import spawn, util
 from multiprocessing.context import reduction, set_spawning_popen
 from pathlib import Path
 
+# Non-secret tuning the AI child must run with exactly as the parent was configured. Credentials are NOT listed:
+# they travel inside the pickled provider settings. A name added here becomes readable by the child.
+FORWARDED_CONFIG_VARIABLES = (
+    "SAFENEST_SCREENING_MAX_REQUESTS", "SAFENEST_SCREENING_MAX_INPUT_TOKENS", "SAFENEST_SCREENING_MAX_OUTPUT_TOKENS",
+    "GEMINI_RUNTIME_DEFAULT_RPM", "GEMINI_RUNTIME_DEFAULT_TPM", "GEMINI_RUNTIME_MODEL_LIMITS_JSON",
+    "GEMINI_RUNTIME_MODEL_PRICING_JSON", "GEMINI_RUNTIME_INPUT_USD_PER_MILLION_TOKENS",
+    "GEMINI_RUNTIME_OUTPUT_USD_PER_MILLION_TOKENS", "GEMINI_RUNTIME_MAX_CONCURRENCY", "GEMINI_RUNTIME_COUNT_TOKENS_RPM",
+    "LEGAL_RAG_SOURCE_GROUNDED_LEXICAL_ENABLED",
+    "SAFENEST_AI_TELEMETRY_DIR", "SAFENEST_AI_TELEMETRY_RETENTION_DAYS",
+)
+
 
 def child_environment(directory):
     env = {name: os.environ[name] for name in ("SystemRoot", "WINDIR") if name in os.environ}
+    env.update({name: os.environ[name] for name in FORWARDED_CONFIG_VARIABLES if name in os.environ})
     env.update(
         PATH=os.defpath,
         TEMP=str(directory),

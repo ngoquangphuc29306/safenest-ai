@@ -50,8 +50,8 @@ Tiền đặt cọc của nhà ở xã hội được thu theo chế độ riên
 class World:
     """Rows for every synthetic chunk plus a fake repository/provider in front of them."""
 
-    def __init__(self, tmp_path, body: str = SYNTHETIC_LAW) -> None:
-        self.document, self.result, self.approval = approved_corpus(tmp_path, body)
+    def __init__(self, tmp_path, body: str = SYNTHETIC_LAW, *, metadata: dict | None = None) -> None:
+        self.document, self.result, self.approval = approved_corpus(tmp_path, body, metadata=metadata)
         activation = evaluate_corpus_activation(self.document, self.result, approval=self.approval, corpus_root=tmp_path)
         self.items, self.requests = {}, {}
         for chunk in self.result.retrieval_chunks:
@@ -90,6 +90,7 @@ class World:
             "namespace_id": self.namespace.namespace_id, "document_id": chunk0.document_id, "source_sha256": chunk0.source_sha256,
             "payload": {"document_id": chunk0.document_id, "source_sha256": chunk0.source_sha256,
                         "canonical_sha256": doc.canonical_text_sha256, "canonical_text": doc.canonical_text,
+                        "metadata": dict(doc.document_metadata),
                         "node_index": {n.node_id: {"scope_id": n.scope_id} for n in doc.nodes}}}]
         parents = {p.parent_context_id: p for p in self.result.parent_contexts}
         contexts = [{"namespace_id": self.namespace.namespace_id, "context_id": pid, "document_id": chunk0.document_id,

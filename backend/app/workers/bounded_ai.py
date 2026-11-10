@@ -21,10 +21,12 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
+from app.integrations.ai import telemetry
 from app.integrations.ai.adapter import AIAdapter, AnalysisContext, AnalysisEvidence, PipelineOutput
 from app.integrations.ai.provenance import MetadataEvent, ProvenanceError, event_sink, tracing
 from app.integrations.ai.retrieval_channel import install_transport
 from app.schemas.coverage import CoverageDraft
+from app.schemas.reference_passages import ReferenceDraft
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 from app.workers.ai_child_entrypoint import isolate_process
 from app.workers.failure_diagnostics import clean as clean_diagnostic
@@ -54,6 +56,8 @@ def classify_child_message(message) -> str:
             return "retrieval_request"
         # "diagnostic" is only ever re-sanitized by the parent (failure_diagnostics.clean); no other key is accepted.
         if keys in (frozenset({"candidate", "evidence"}), frozenset({"candidate", "evidence", "coverage"}),
+                    frozenset({"candidate", "evidence", "references"}),
+                    frozenset({"candidate", "evidence", "coverage", "references"}),
                     frozenset({"error"}), frozenset({"error", "diagnostic"})):
             return "final"
     raise ProvenanceError("Invalid child message")
@@ -67,6 +71,37 @@ def parse_coverage_draft(raw) -> CoverageDraft:
         return CoverageDraft.model_validate(raw)
     except ValidationError:
         raise ValueError("Invalid coverage") from None
+
+def parse_reference_draft(raw) -> ReferenceDraft | None:
+    """Parent side: the child's reference ids must be exactly a ``ReferenceDraft``. Anything else is dropped (the passages are an
+    optional extra, so a malformed draft never fails the review); nothing here is shown without the parent re-checking it."""
+    try:
+        return ReferenceDraft.model_validate(raw) if isinstance(raw, dict) else None
+    except ValidationError:
+        return None
+
+
+def resolve_references(draft: ReferenceDraft | None, retrieval, context: AnalysisContext):
+    """Resolve the child's chunk ids against evidence rows the parent broker itself served. Never raises."""
+    broker = getattr(retrieval, "broker", None)
+    namespace = getattr(getattr(broker, "policy", None), "namespace", None)
+    served = getattr(broker, "served_evidence", None)
+    if draft is None or namespace is None or not callable(served):
+        return ()
+    try:
+        from collections import Counter
+
+        from app.services.reference_passages import resolve_reference_passages
+
+        reasons: Counter = Counter()
+        passages = resolve_reference_passages(draft, served(), namespace, context.corpus_version, reasons=reasons)
+        with telemetry.review_scope(str(context.review_id)):
+            telemetry.record("reference_passages", candidates=len(draft.entries), expanded=len(passages),
+                             reasons=[f"{code}:{count}" for code, count in sorted(reasons.items())])
+        return passages
+    except Exception:  # noqa: BLE001 - reference passages are optional; the review must not fail because of them
+        return ()
+
 
 def validate_retrieval_reply(reply, request_id: int) -> dict:
     """Child side: accept exactly one correlated retrieval_response; anything else fails the attempt closed."""
@@ -119,6 +154,11 @@ class _RetrievalSession:
         self.expected_id = 1
         self.closed = False
 
+    def _handle(self, request):
+        # Runs on the bounded worker thread: tag the broker's telemetry with this review (context variables do not cross threads).
+        with telemetry.review_tag(str(self.context.review_id)):
+            return self.broker.handle(request)
+
     def begin_child(self) -> None:
         """Request ids are per pipe (per spawned child); the broker and its budget stay shared by the review."""
         self.expected_id = 1
@@ -154,7 +194,7 @@ class _RetrievalSession:
         if _hung_count() >= MAX_HUNG_RETRIEVALS:
             self.close()
             return request_id, {"error": "RETRIEVAL_UNAVAILABLE"}
-        thread, box = _run_bounded(lambda: self.broker.handle(body["request"]), window)
+        thread, box = _run_bounded(lambda: self._handle(body["request"]), window)
         if thread.is_alive():
             with _hung_lock:
                 _hung_calls.append(thread)
@@ -242,6 +282,8 @@ def _child(connection, adapter: AIAdapter, context: AnalysisContext, regeneratio
                 result = {"candidate": output.candidate, "evidence": asdict(output.evidence)}
                 if getattr(output, "coverage_draft", None) is not None:
                     result["coverage"] = output.coverage_draft.model_dump(mode="json")
+                if getattr(output, "reference_draft", None) is not None:
+                    result["references"] = output.reference_draft.model_dump(mode="json")
             except TimeoutError as exc:
                 result = {"error": "LLM_TIMEOUT", "diagnostic": _safe_diagnostic(exc)}
             except TransientAIError as exc:
@@ -394,6 +436,8 @@ class BoundedAdapter:
                     tuple(uncertain),
                 ),
                 coverage_draft=parse_coverage_draft(result["coverage"]) if "coverage" in result else None,
+                reference_passages=resolve_references(
+                    parse_reference_draft(result["references"]) if "references" in result else None, retrieval, context),
             )
         finally:
             child.close()

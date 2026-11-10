@@ -304,6 +304,24 @@ When deletion is accepted, access to the deleted contract and its review report 
   example: [review-v1.1.synthetic.json](examples/review-v1.1.synthetic.json). New reviews use 1.1 only after migration 0019 and
   `REVIEW_SCHEMA_VERSION=1.1` (deployment order: compatible worker, then 0019, then the setting).
 
+#### 8.4b. `reference_passages` (Cloud-4G; additive, optional; approved by the project owner on 2026-11-09 — team review not recorded)
+
+A 1.1 report may carry `reference_passages` (default `[]`, at most 15): legal passages the retrieval step found for a contract clause,
+shown as **reference only**. It is an additive optional field inside `schema_version: "1.1"`: a report stored before it existed is
+unchanged and valid, no database migration or `schema_version` change is needed, and a reader that ignores it loses nothing. It is **not**
+`legal_references` and never becomes one.
+
+- Each `ReferencePassage` is built by the backend from stored Legal RAG rows that the backend itself served and re-checked (identity, hashes,
+  parent context); the AI child supplies only chunk ids. It carries `document_number`, `document_title`, `article_number` / `clause_number` /
+  `point_label`, a bounded `excerpt`, `source_url` (https, taken from the document metadata), `effective_from`, `corpus_version`, and the link
+  to the contract clause (`finding_id` and/or `contract_article_number`, validated against the ledger).
+- `applicability` is always `"not_verified"` and `source_check` is always `"source_snapshot_checked"` (the text matches the stored source
+  snapshot, nothing more). `independent_citation_eligible` is neither read as a permission nor changed.
+- A passage is omitted when its stored row cannot be re-checked, the document lacks `document_number`, `title` or an https `source_url`, the document
+  is not `effective`, or the unit is an appendix, an amendment, a quoted amendment or a heading.
+- Example (offline fixture, verbatim public law text): [review-v1.1.reference-passages.synthetic.json](examples/review-v1.1.reference-passages.synthetic.json).
+  A true schema `1.2` would require changing the `contract_reviews.schema_version` CHECK (a new migration) and is not proposed here.
+
 ### 8.5. Report Payload Enums and Approved Contract Limits
 
 When `report` is non-null (`ContractReviewReport`), it adheres to the following confirmed enums and approved project contract limits:

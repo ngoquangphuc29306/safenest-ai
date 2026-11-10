@@ -223,7 +223,7 @@ class GeminiSemanticQueryPlannerProvider:
             with ai_request_context(item_id=clause.clause_id, correlation_id=correlation_id):
                 counted = self.runtime.request(
                     lambda: self._client().models.count_tokens(model=self.model, contents=prompt),
-                    model=self.model, operation="semantic_query_plan_count_tokens",
+                    model=self.model, operation="semantic_query_plan_count_tokens", endpoint="count_tokens",
                     max_attempts=self.max_attempts,
                     initial_backoff_seconds=_RETRY_INITIAL_BACKOFF_SECONDS,
                     max_backoff_seconds=_RETRY_MAX_BACKOFF_SECONDS, classify_error=_classify,

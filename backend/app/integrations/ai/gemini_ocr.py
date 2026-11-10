@@ -30,13 +30,18 @@ that is readable but ambiguous, transcribe the best faithful reading and add its
 Return JSON matching the supplied schema only."""
 
 
+MAX_RETRY_AFTER_SECONDS = 60.0  # one limiter window: a larger provider Retry-After would only burn the job deadline
+
+
 class OcrProviderError(RuntimeError):
     def __init__(
-        self, category: str, *, retryable: bool, retry_after_seconds: float | None = None
+        self, category: str, *, retryable: bool, retry_after_seconds: float | None = None,
+        http_status: int | None = None,
     ) -> None:
         self.category = category
         self.retryable = retryable
         self.retry_after_seconds = retry_after_seconds
+        self.http_status = http_status      # telemetry only: tells 500/502/503/504 apart; never part of the message
         super().__init__(category)
 
 
@@ -77,31 +82,36 @@ def _classify_provider_error(exc: Exception) -> OcrProviderError:
         or getattr(exc, "code", None)
         or getattr(response, "status_code", None)
     )
+    if isinstance(status_code, bool) or not isinstance(status_code, int):
+        status_code = None
     retry_after: float | None = None
     headers = getattr(response, "headers", None)
     if headers is not None:
         try:
             candidate = float(headers.get("Retry-After", ""))
             if candidate > 0:
-                retry_after = candidate
+                retry_after = min(candidate, MAX_RETRY_AFTER_SECONDS)
         except (TypeError, ValueError):
             pass
-    if status_code in {408, 429} or isinstance(status_code, int) and status_code >= 500:
+    if status_code is not None and (status_code in {408, 429} or status_code >= 500):
         return OcrProviderError(
             "provider_rate_limited" if status_code == 429 else "provider_unavailable",
             retryable=True,
             retry_after_seconds=retry_after,
+            http_status=status_code,
         )
     if status_code == 400:
         if getattr(exc, "message", None) == "API key not valid. Please pass a valid API key.":
-            return OcrProviderError("provider_api_key_invalid", retryable=False)
-        return OcrProviderError("provider_request_invalid", retryable=False)
-    return OcrProviderError("provider_invalid_response", retryable=False)
+            return OcrProviderError("provider_api_key_invalid", retryable=False, http_status=400)
+        return OcrProviderError("provider_request_invalid", retryable=False, http_status=400)
+    if status_code in {401, 403}:
+        return OcrProviderError("provider_auth_failed", retryable=False, http_status=status_code)
+    return OcrProviderError("provider_invalid_response", retryable=False, http_status=status_code)
 
 
 def _runtime_failure(exc: Exception) -> RequestFailure:
-    error = _classify_provider_error(exc)
-    return RequestFailure(error.category, error.retryable, error.retry_after_seconds)
+    error = exc if isinstance(exc, OcrProviderError) else _classify_provider_error(exc)
+    return RequestFailure(error.category, error.retryable, error.retry_after_seconds, error.http_status)
 
 
 def _response_input_tokens(response: object) -> int | None:

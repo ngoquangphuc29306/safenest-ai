@@ -20,6 +20,7 @@ from app.integrations.ai.gemini_ocr import GeminiVisionOcrProvider, OcrProviderE
 from app.integrations.ai.provenance import extraction_calls, reuse_extraction
 from app.schemas.coverage import CoverageDraft
 from app.schemas.extractions import ContractExtractionResult
+from app.schemas.reference_passages import ReferenceDraft
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 from app.services.extractions import DocumentExtractionError, build_extraction_orchestrator
 from app.workers.bounded_ai import TransientAIError
@@ -34,6 +35,7 @@ class CandidateAssessment:
     # extraction's quality, never raise it: an omission must never be reported as a cleaner input.
     input_quality: InputQualityEnum | None = None
     coverage_draft: CoverageDraft | None = None  # report schema 1.1 only
+    reference_draft: ReferenceDraft | None = None  # report schema 1.1 only: chunk ids, resolved by the parent
 
 
 _QUALITY_RANK = {InputQualityEnum.UNREADABLE: 0, InputQualityEnum.DEGRADED: 1, InputQualityEnum.ACCEPTABLE: 2}
@@ -121,7 +123,8 @@ class ExtractionReviewAdapter:
                 raise ValueError("Assessment cannot raise input quality")
             evidence = dataclasses.replace(evidence, input_quality=InputQualityEnum(assessment.input_quality))
         require_coverage_for_version(context.schema_version, assessment.coverage_draft, evidence.input_quality)
-        return PipelineOutput(assessment.candidate, evidence, coverage_draft=assessment.coverage_draft)
+        return PipelineOutput(assessment.candidate, evidence, coverage_draft=assessment.coverage_draft,
+                              reference_draft=assessment.reference_draft)
 
     def _extract(self, context: AnalysisContext, directory: Path) -> ContractExtractionResult:
         fingerprint = {
