@@ -17,6 +17,8 @@ from dataclasses import asdict, dataclass
 from typing import Any, Protocol
 from uuid import uuid4
 
+from app.integrations.ai import telemetry
+
 logger = logging.getLogger(__name__)
 _request_correlation: ContextVar[tuple[str | None, str | None, str | None]] = ContextVar(
     "gemini_request_correlation", default=(None, None, None)
@@ -42,6 +44,17 @@ class ModelRateLimit:
     def __post_init__(self) -> None:
         if self.requests_per_minute <= 0 or self.tokens_per_minute <= 0:
             raise ValueError("Gemini runtime RPM and TPM limits must be positive")
+
+
+# Which Gemini endpoint a call uses. models.countTokens has its own (much higher) Google limit and does not consume the
+# model's inference RPM/TPM/RPD, so it gets its own bucket. Everything else (generateContent, embedContent, OCR) shares the
+# model's inference bucket. An unlabelled call defaults to the conservative inference bucket.
+ENDPOINT_GENERATE = "generate_content"
+ENDPOINT_EMBED = "embed_content"
+ENDPOINT_COUNT_TOKENS = "count_tokens"
+_ENDPOINTS = (ENDPOINT_GENERATE, ENDPOINT_EMBED, ENDPOINT_COUNT_TOKENS)
+DEFAULT_COUNT_TOKENS_RPM = 60  # conservative internal cap per model (Google's own countTokens limit is far higher)
+_UNMETERED_TPM = 10**9  # the count bucket never reserves tokens; this only satisfies ModelRateLimit validation
 
 
 @dataclass(frozen=True)
@@ -91,6 +104,15 @@ class RequestEvent:
     http_status: int | None = None
     retryable: bool | None = None
     correlation_id: str | None = None
+    # Where the time went: queued behind the RPM/TPM limiter, queued behind the concurrency cap, the provider call.
+    limiter_wait_ms: int = 0
+    semaphore_wait_ms: int = 0
+    provider_ms: int = 0
+    # Quota accounting: which endpoint, which bucket it was admitted through, and that bucket's configured limits.
+    endpoint: str = ENDPOINT_GENERATE
+    quota_bucket: str = "model"
+    rpm_limit: int | None = None
+    tpm_limit: int | None = None
 
 
 class SlidingWindowRateLimiter:
@@ -157,7 +179,11 @@ class GeminiRuntime:
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.monotonic,
         random_value: Callable[[], float] = random.random,
+        count_tokens_rpm: int = DEFAULT_COUNT_TOKENS_RPM,
     ) -> None:
+        if count_tokens_rpm <= 0:
+            raise ValueError("Gemini runtime countTokens RPM must be positive")
+        self.count_tokens_limit = ModelRateLimit(count_tokens_rpm, _UNMETERED_TPM)
         self.default_limit = default_limit or ModelRateLimit()
         self.model_limits = dict(model_limits or {})
         self.model_pricing = dict(model_pricing or {})
@@ -219,6 +245,9 @@ class GeminiRuntime:
             output_price_raw = os.getenv("GEMINI_RUNTIME_OUTPUT_USD_PER_MILLION_TOKENS")
             output_price = float(output_price_raw) if output_price_raw else None
             max_concurrency = int(os.getenv("GEMINI_RUNTIME_MAX_CONCURRENCY", "2"))
+            count_rpm = int(os.getenv("GEMINI_RUNTIME_COUNT_TOKENS_RPM", str(DEFAULT_COUNT_TOKENS_RPM)))
+            if count_rpm <= 0:
+                raise ValueError
             if max_concurrency <= 0:
                 raise ValueError
             if price is not None and (not math.isfinite(price) or price < 0):
@@ -232,6 +261,7 @@ class GeminiRuntime:
                 input_price_per_million=price,
                 output_price_per_million=output_price,
                 max_concurrency=max_concurrency,
+                count_tokens_rpm=count_rpm,
             )
         except (ValueError, TypeError, KeyError, json.JSONDecodeError):
             raise ValueError("Gemini runtime environment limits or pricing are invalid") from None
@@ -253,10 +283,18 @@ class GeminiRuntime:
         response_tokens: Callable[[Any], int | None] | None = None,
         response_output_tokens: Callable[[Any], int | None] | None = None,
         input_item_count: int = 1,
+        endpoint: str = ENDPOINT_GENERATE,
     ) -> Any:
         if max_attempts <= 0 or input_item_count <= 0:
             raise ValueError("max_attempts and input_item_count must be positive")
-        limiter = self._limiter(model)
+        if endpoint not in _ENDPOINTS:
+            raise ValueError("unknown Gemini endpoint")
+        counting = endpoint == ENDPOINT_COUNT_TOKENS
+        quota_bucket = ENDPOINT_COUNT_TOKENS if counting else "model"
+        limit = self.count_tokens_limit if counting else self.limits_for(model)
+        # countTokens consumes no inference TPM: its byte estimate stays in telemetry but is not reserved.
+        reserved_tokens = 0 if counting else token_reservation
+        limiter = self._limiter(model, counting)
         semaphore = self._semaphore(model)
         run_id, item_id, correlation_id = _request_correlation.get()
         correlation_id = correlation_id or uuid4().hex
@@ -268,10 +306,14 @@ class GeminiRuntime:
                     before_attempt(operation)
                 except Exception as exc:
                     raise RequestReservationError(exc) from None
-            limiter.acquire(token_reservation)
+            limiter_started = self._clock()
+            limiter.acquire(reserved_tokens)
             started = self._clock()
+            limiter_wait_ms = max(0, round((started - limiter_started) * 1000))
+            call_started = started
             try:
                 with semaphore:
+                    call_started = self._clock()
                     response = call()
             except Exception as exc:
                 failure = classify_error(exc)
@@ -296,6 +338,11 @@ class GeminiRuntime:
                     http_status=failure.http_status,
                     retryable=failure.retryable,
                     correlation_id=correlation_id,
+                    limiter_wait_ms=limiter_wait_ms,
+                    semaphore_wait_ms=max(0, round((call_started - started) * 1000)),
+                    provider_ms=max(0, round((self._clock() - call_started) * 1000)),
+                    endpoint=endpoint, quota_bucket=quota_bucket,
+                    rpm_limit=limit.requests_per_minute, tpm_limit=None if counting else limit.tokens_per_minute,
                 ))
                 if not failure.retryable or attempt == max_attempts:
                     raise
@@ -340,20 +387,26 @@ class GeminiRuntime:
                 item_id=item_id,
                 input_item_count=input_item_count,
                 correlation_id=correlation_id,
+                limiter_wait_ms=limiter_wait_ms,
+                semaphore_wait_ms=max(0, round((call_started - started) * 1000)),
+                provider_ms=max(0, round((self._clock() - call_started) * 1000)),
+                endpoint=endpoint, quota_bucket=quota_bucket,
+                rpm_limit=limit.requests_per_minute, tpm_limit=None if counting else limit.tokens_per_minute,
             ))
             return response
         raise AssertionError("unreachable")
 
-    def _limiter(self, model: str) -> SlidingWindowRateLimiter:
+    def _limiter(self, model: str, counting: bool = False) -> RateLimiter:
+        key = f"{model}:{ENDPOINT_COUNT_TOKENS}" if counting else model
         with self._limiters_lock:
-            if model not in self._limiters:
-                limit = self.model_limits.get(model, self.default_limit)
-                self._limiters[model] = (
-                    self._limiter_factory(model, limit)
+            if key not in self._limiters:
+                limit = self.count_tokens_limit if counting else self.limits_for(model)
+                self._limiters[key] = (
+                    self._limiter_factory(key, limit)
                     if self._limiter_factory
                     else SlidingWindowRateLimiter(limit, clock=self._clock, sleep=self._sleep)
                 )
-            return self._limiters[model]
+            return self._limiters[key]
 
     def limits_for(self, model: str) -> ModelRateLimit:
         """Return configured per-model limits for safe request planning."""
@@ -398,6 +451,7 @@ class GeminiRuntime:
 def _log_event(event: RequestEvent) -> None:
     payload = json.dumps(asdict(event), separators=(",", ":"), sort_keys=True)
     logger.info("gemini_request %s", payload, extra={"gemini_usage": asdict(event)})
+    telemetry.record_request(asdict(event))
 
 
 _default_runtime: GeminiRuntime | None = None

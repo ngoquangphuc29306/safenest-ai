@@ -1,0 +1,222 @@
+import type { ReactNode } from 'react'
+import { passagesForFinding, unlinkedPassages } from '../../lib/api/referencePassages.ts'
+import CoverageLedgerSection from './CoverageLedger'
+import ReferencePassages from './ReferencePassages'
+import type { ContractReviewReport, Finding, FindingSeverity, ReferencePassage, ReviewResponse } from './types'
+import {
+  AI_NOTICE,
+  LEGACY_REPORT_NOTE,
+  NO_FINDINGS_NOTE,
+  NO_LEGAL_REFERENCES,
+  categoryLabel,
+  findingDomId,
+  formatDateTime,
+  inputQualityText,
+  overallRiskText,
+  quoteStatusLabel,
+  reviewErrorText,
+  reviewStatusDescription,
+  reviewStatusLabel,
+  safeHttpUrl,
+  severityLabel,
+} from './reportText'
+import './report.css'
+
+interface ReportScreenProps {
+  review: ReviewResponse
+  /** Shown only when the caller knows the file name; the review DTO does not carry it. */
+  fileName?: string
+  /** Development-only banner; never set for real data. */
+  devNotice?: string
+  /** Development-only scenario controls. */
+  devControls?: ReactNode
+  onBack: () => void
+  onSavePreview?: () => void
+  isSaved?: boolean
+}
+
+function severityClass(severity: FindingSeverity): string {
+  return `report-finding__severity report-finding__severity--${severity}`
+}
+
+function SeverityIcon({ severity }: { severity: FindingSeverity }) {
+  if (severity === 'high') {
+    return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2z" /><path d="M10 7v4m0 2.5v.1" /></svg>
+  }
+  if (severity === 'medium') {
+    return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.5 8 10l3 2.5 6-7" /><path d="M13 5.5h4v4" /></svg>
+  }
+  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4" /></svg>
+}
+
+function TextList({ title, items, className = '' }: { title: string; items: string[]; className?: string }) {
+  if (items.length === 0) return null
+  return (
+    <section className={`report-list ${className}`}>
+      <h4>{title}</h4>
+      <ul>{items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul>
+    </section>
+  )
+}
+
+function ReportFinding({ finding, passages }: { finding: Finding; passages: readonly ReferencePassage[] }) {
+  const quote = finding.contract_quote
+  return (
+    <article className={`report-finding report-finding--${finding.severity}`} id={findingDomId(finding.finding_id)}>
+      <div className="report-finding__top">
+        <span className={severityClass(finding.severity)}><SeverityIcon severity={finding.severity} />{severityLabel[finding.severity]}</span>
+        <strong className="report-finding__clause">{categoryLabel[finding.category]}</strong>
+      </div>
+      <h3 className="report-finding__title">{finding.title}</h3>
+
+      <section className="report-quote">
+        <h4>
+          Trích đoạn hợp đồng{quote.page ? ` (trang ${quote.page})` : ''}
+          <span className={`report-chip report-chip--quote-${quote.quote_status}`}>{quoteStatusLabel[quote.quote_status]}</span>
+        </h4>
+        {quote.text ? <blockquote>{quote.text}</blockquote> : <p className="report-quote__none">Không có trích đoạn nguyên văn cho điểm này.</p>}
+      </section>
+
+      <section className="report-explanation">
+        <span className={`report-explanation__icon report-explanation__icon--${finding.severity}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.7 2.9 8.3 7 10 4.1-1.7 7-5.3 7-10V6z" /><path d="M12 8v5m0 3h.01" /></svg>
+        </span>
+        <div><h4>Giải thích của AI</h4><p>{finding.explanation}</p></div>
+      </section>
+
+      <TextList title="Câu hỏi nên làm rõ" items={finding.recommended_questions} />
+      <TextList title="Gợi ý hành động" items={finding.recommended_actions} />
+      <TextList title="Giới hạn của điểm này" items={finding.limitations} className="report-list--limits" />
+
+      <section className="report-legal-basis">
+        <h4>Văn bản pháp luật được dẫn kèm</h4>
+        {finding.legal_references.length === 0 ? (
+          <p>{NO_LEGAL_REFERENCES}</p>
+        ) : (
+          <ul>
+            {finding.legal_references.map((reference) => {
+              const href = safeHttpUrl(reference.source_url)
+              const label = `${reference.document_number}, Điều ${reference.article_number}${reference.clause_number ? `, khoản ${reference.clause_number}` : ''}`
+              return (
+                <li key={`${reference.legal_document_id}-${reference.article_number}-${reference.clause_number ?? ''}`}>
+                  {href ? <a href={href} target="_blank" rel="noopener noreferrer">{label}</a> : label}
+                  <small> · nguồn do hệ thống cung cấp, chưa được xác minh trong ứng dụng này</small>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </section>
+
+      <ReferencePassages passages={passages} />
+    </article>
+  )
+}
+
+function ReportBody({ report }: { report: ContractReviewReport }) {
+  const { overall_assessment: overall } = report
+  const passages = report.schema_version === '1.1' ? report.reference_passages ?? [] : []
+  const loose = unlinkedPassages(passages, report.findings.map((finding) => finding.finding_id))
+  return (
+    <>
+      <section className="report-summary" aria-labelledby="report-summary-title">
+        <div className="review-report-section-title"><h2 id="report-summary-title">Tóm tắt</h2></div>
+        <p>{report.document_summary}</p>
+        <p>{overall.summary}</p>
+        <p className="report-summary__risk">{overallRiskText[overall.overall_risk_level]}</p>
+        <p className="report-summary__quality">{inputQualityText[report.input_quality]}</p>
+        {overall.limitations.length > 0 && (
+          <section className="report-list report-list--limits">
+            <h4>Giới hạn của báo cáo</h4>
+            <ul>{overall.limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
+          </section>
+        )}
+      </section>
+
+      <section aria-labelledby="report-findings-title">
+        <div className="review-report-section-title">
+          <h2 id="report-findings-title">Điểm cần chú ý</h2>
+          <span>{report.findings.length}</span>
+        </div>
+        {report.findings.length > 0
+          ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} passages={passagesForFinding(passages, finding.finding_id)} />)}</div>
+          : <p className="report-note">{NO_FINDINGS_NOTE}</p>}
+      </section>
+
+      {loose.length > 0 && (
+        <section className="report-loose-references" aria-label="Tài liệu tham khảo cho các điều khoản khác">
+          <ReferencePassages passages={loose} showClause />
+        </section>
+      )}
+
+      {report.schema_version === '1.1'
+        ? <CoverageLedgerSection coverage={report.coverage} findings={report.findings} />
+        : <p className="report-note" role="note">{LEGACY_REPORT_NOTE}</p>}
+
+      <section className="report-disclaimer" aria-label="Lưu ý về kết quả">
+        <p>{report.disclaimer}</p>
+      </section>
+    </>
+  )
+}
+
+export default function ReportScreen({ review, fileName, devNotice, devControls, onBack, onSavePreview, isSaved = false }: ReportScreenProps) {
+  const completedAt = formatDateTime(review.completed_at)
+  const { report } = review
+
+  return (
+    <main className="review-flow-screen review-report-screen">
+      <header className="review-flow-header">
+        <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+        </button>
+        <h1>Báo cáo chi tiết</h1>
+        <span aria-hidden="true" />
+      </header>
+
+      {devControls}
+
+      <section className="review-flow-scroll review-report-scroll" aria-label="Báo cáo rà soát">
+        <article className="review-document-card review-report-document">
+          <span className="review-report-document__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M8.5 12h8M8.5 15h8" /></svg>
+            <b>PDF</b>
+          </span>
+          <span className="review-document-card__details">
+            <strong title={fileName}>{fileName ?? 'Hợp đồng đã rà soát'}</strong>
+            <span>{completedAt ? `Kết thúc lúc ${completedAt}` : reviewStatusLabel[review.status]}</span>
+          </span>
+        </article>
+
+        {devNotice && <div className="review-dev-disclaimer" role="note">DEV PREVIEW · {devNotice}</div>}
+
+        <section className={`report-outcome report-outcome--${review.status}`} aria-labelledby="report-outcome-title">
+          <h2 id="report-outcome-title">{reviewStatusLabel[review.status]}</h2>
+          <p>{reviewStatusDescription[review.status]}</p>
+          {review.error_code && <p>{reviewErrorText[review.error_code]}</p>}
+        </section>
+
+        <section className="report-notice" role="note" aria-label="Lưu ý về AI">
+          <p>{AI_NOTICE}</p>
+        </section>
+
+        {report ? <ReportBody report={report} /> : (
+          <p className="report-note" role="status">
+            {review.status === 'queued' || review.status === 'processing'
+              ? 'Chưa có báo cáo vì rà soát chưa kết thúc.'
+              : 'Không có báo cáo cho lần rà soát này.'}
+          </p>
+        )}
+      </section>
+
+      <footer className="review-flow-footer review-report-footer">
+        <button type="button" className="review-report-footer__export" disabled>
+          <span aria-hidden="true">▣</span> Xuất PDF
+        </button>
+        <button type="button" className="review-report-footer__save" disabled={isSaved || !onSavePreview} onClick={onSavePreview}>
+          <span aria-hidden="true">▮</span> {isSaved ? 'Đã lưu vào Hợp đồng' : 'Lưu vào Hợp đồng'}
+        </button>
+      </footer>
+    </main>
+  )
+}

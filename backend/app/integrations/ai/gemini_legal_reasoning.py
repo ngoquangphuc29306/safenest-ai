@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.integrations.ai import telemetry
 from app.integrations.ai.gemini_semantic_query_planner import _classify
 from app.integrations.ai.runtime import GeminiRuntime, ai_request_context, get_gemini_runtime
 from app.schemas.contract_legal_queries import ContractClause
@@ -98,6 +99,38 @@ class GeminiReasoningSettings:
         if not self.api_key or not self.model or not 1 <= self.max_input_tokens <= 4096 \
                 or not 1 <= self.max_output_tokens <= 2048 or not 1 <= self.timeout_ms <= 60_000:
             raise ValueError("Gemini legal reasoning configuration invalid")
+
+
+def invalid_response_codes(text: object, model: type[BaseModel]) -> list[str]:
+    """Why a completed response failed validation, as payload-free codes: field NAMES and Pydantic error types only.
+
+    Examples: ``empty_response``, ``json_invalid``, ``items.too_long``, ``legal_notes.exact_quote.string_too_long``.
+    List indexes are dropped and no value, quote or message text is included, so the codes are safe for telemetry.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return ["empty_response"]
+    try:
+        model.model_validate_json(text)
+    except ValidationError as exc:
+        codes = []
+        for error in exc.errors(include_url=False, include_context=False, include_input=False):
+            path = ".".join(part for part in error["loc"] if isinstance(part, str) and part in _FIELD_NAMES)
+            codes.append(f"{path}.{error['type']}" if path else str(error["type"]))
+        return sorted(set(codes))[:16]
+    except (ValueError, TypeError):
+        return ["json_invalid"]
+    return []
+
+
+# Only these names may appear in a diagnostic path: with extra="forbid" an unknown key is model-written text.
+_FIELD_NAMES = frozenset({"items", "legal_notes", "issue_code", "risk_type", "focus_quote", "related_quotes", "reference_index",
+                          "exact_quote", "status", "explanation", "risks", "unclear_points", "questions", "description",
+                          "reason", "observation"})
+
+
+def _record_invalid(clause_id: str, raw: _RawResponse, model: type[BaseModel]) -> None:
+    telemetry.record("screening_invalid_response", clause_id=clause_id, operation=raw.operation,
+                     reasons=invalid_response_codes(raw.text, model), output_tokens=raw.output_tokens)
 
 
 class GeminiReasoningError(RuntimeError):
@@ -204,6 +237,7 @@ class GeminiLegalReasoner:
         try:
             candidate = GeminiReasoningCandidate.model_validate_json(raw.text)
         except (ValidationError, ValueError, TypeError, AttributeError):
+            _record_invalid(clause.clause_id, raw, GeminiReasoningCandidate)
             raise GeminiReasoningError("provider_invalid_response", operation=raw.operation,
                                        correlation_id=raw.correlation_id,
                                        request_count=raw.requests,
@@ -237,6 +271,7 @@ class GeminiLegalReasoner:
         try:
             candidate = RiskSelectionCandidate.model_validate_json(raw.text)
         except (ValidationError, ValueError, TypeError, AttributeError):
+            _record_invalid(clause.clause_id, raw, RiskSelectionCandidate)
             raise GeminiReasoningError("provider_invalid_response", operation=raw.operation,
                                        correlation_id=raw.correlation_id,
                                        request_count=raw.requests,
@@ -271,7 +306,7 @@ class GeminiLegalReasoner:
         def count_tokens(text: str) -> int:
             counted = self.runtime.request(
                 lambda: self._client().models.count_tokens(model=self.settings.model, contents=text),
-                model=self.settings.model, operation=operation, max_attempts=1,
+                model=self.settings.model, operation=operation, max_attempts=1, endpoint="count_tokens",
                 initial_backoff_seconds=0, max_backoff_seconds=0,
                 classify_error=_classify, before_attempt=record,
                 token_reservation=max(1, (len(text.encode("utf-8")) + 3) // 4),

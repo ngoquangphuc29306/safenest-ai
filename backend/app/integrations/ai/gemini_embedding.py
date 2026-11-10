@@ -207,7 +207,7 @@ class GeminiEmbeddingProvider:
             lambda: self._get_client().models.count_tokens(
                 model=selected_model,
                 contents=text,
-            ), operation="count_tokens",
+            ), operation="count_tokens", endpoint="count_tokens",
             token_reservation=max(1, (len(text.encode("utf-8")) + 3) // 4),
             token_status="BYTE_DIV_4_ESTIMATE",
             response_tokens=_read_total_tokens,
@@ -391,6 +391,7 @@ class GeminiEmbeddingProvider:
         token_status: str = "UNAVAILABLE",
         response_tokens: Callable[[object], int | None] | None = None,
         input_item_count: int = 1,
+        endpoint: str = "embed_content",
     ) -> object:
         def rate_limited_call() -> object:
             interval = self.settings.min_request_interval_seconds
@@ -416,6 +417,7 @@ class GeminiEmbeddingProvider:
                 before_attempt=self.on_request,
                 response_tokens=response_tokens,
                 input_item_count=input_item_count,
+                endpoint=endpoint,
             )
         except RequestReservationError as exc:
             raise exc.original_error from None

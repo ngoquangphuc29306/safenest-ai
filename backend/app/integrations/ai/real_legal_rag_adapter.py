@@ -20,7 +20,13 @@ from collections.abc import Callable
 from contextlib import nullcontext
 from dataclasses import dataclass
 
+from app.integrations.ai import telemetry
 from app.integrations.ai.adapter import AnalysisContext, PipelineOutput
+from app.integrations.ai.child_config import (
+    ChildConfigMismatch,
+    effective_settings,
+    verify_child_settings,
+)
 from app.integrations.ai.extraction_adapter import (
     CandidateAssessment,
     ExtractionReviewAdapter,
@@ -35,6 +41,9 @@ from app.schemas.legal_ingestion import VectorNamespace
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 from app.services.contract_legal_retrieval import extract_contract_clauses
 from app.services.coverage_ledger import build_coverage_draft, quality_floor
+from app.services.coverage_preamble import find_preamble, preamble_line_shapes
+from app.services.legal_relevance import contract_profile
+from app.services.reference_draft import draft_from_report
 from app.services.report_bridge import bridge_risk_report
 
 ENABLE_VARIABLE = "REAL_LEGAL_RAG_AI_ENABLED"
@@ -120,8 +129,14 @@ class ServiceCandidateGenerator:
             report, contract_id=context.contract_id, pages=evidence.pages, input_quality=quality,
             uncertain_pages=evidence.uncertain_pages,
         )
-        final_quality, draft = bridged.evidence.input_quality, None
+        final_quality, draft, references = bridged.evidence.input_quality, None, None
         if coverage:
+            # chunk ids only, plus the contract's own title profile; the parent re-checks and resolves them
+            preamble = find_preamble(evidence.pages)
+            if preamble is not None:       # payload-free: recogniser counts only (Cloud-4I)
+                telemetry.record("preamble_shape", reasons=preamble_line_shapes(preamble.text))
+            references = draft_from_report(report, contract_profile(
+                preamble.text if preamble is not None else evidence.pages.get(min(evidence.pages, default=1), "")[:1500]))
             draft = build_coverage_draft(
                 report=report, clauses=clauses, extraction=extraction, pages=evidence.pages,
                 uncertain_pages=evidence.uncertain_pages, finding_clause_ids=bridged.finding_clause_ids,
@@ -135,6 +150,7 @@ class ServiceCandidateGenerator:
             assessed_risk=OverallRiskLevelEnum.UNDETERMINED,
             input_quality=final_quality,
             coverage_draft=draft,
+            reference_draft=references,
         )
 
 
@@ -142,17 +158,30 @@ class RealLegalRagAIAdapter:
     """AIAdapter: ``analyze(context, *, regeneration=False) -> PipelineOutput``."""
 
     def __init__(self, *, extractor_factory, service_factory: Callable[[], object], candidate_attempts: int = 1,
-                 provenance: ComponentMetadata | None = None):
+                 provenance: ComponentMetadata | None = None, expected_settings: dict | None = None):
         """``candidate_attempts`` is read by the worker: 1 = no whole-pipeline regeneration (default here, because the
         bridge ignores the ``regeneration`` flag and a rerun repeats query generation, embedding, retrieval and risk
         selection against the same shared budget). 2 restores the worker default of one regeneration."""
         if type(candidate_attempts) is not int or candidate_attempts not in (1, 2):
             raise ValueError("candidate_attempts must be 1 or 2")
         self.candidate_attempts = candidate_attempts
+        # Parent snapshot of the tuning the child must run with; None (offline tests, plain adapters) skips the check.
+        self.expected_settings = expected_settings
         self._review = ExtractionReviewAdapter(extractor_factory, ServiceCandidateGenerator(service_factory, provenance))
 
     def analyze(self, context: AnalysisContext, *, regeneration: bool = False) -> PipelineOutput:
-        return self._review.analyze(context, regeneration=regeneration)
+        with telemetry.review_scope(str(context.review_id)):
+            if self.expected_settings is not None:
+                try:
+                    verify_child_settings(self.expected_settings)   # fail closed BEFORE any paid call
+                except ChildConfigMismatch as exc:
+                    telemetry.record("effective_settings", match=False, differs=str(exc).split(": ", 1)[1].split(","))
+                    raise
+                telemetry.record("effective_settings", match=True,
+                                 screening_max_requests=self.expected_settings["screening.max_requests"],
+                                 rpm=self.expected_settings["runtime.rpm"], tpm=self.expected_settings["runtime.tpm"],
+                                 max_concurrency=self.expected_settings["runtime.max_concurrency"])
+            return self._review.analyze(context, regeneration=regeneration)
 
 
 @dataclass(frozen=True)
@@ -200,6 +229,7 @@ def create_real_legal_rag_adapter() -> RealLegalRagAIAdapter:
     reasoning = GeminiReasoningSettings.from_env()
     return RealLegalRagAIAdapter(
         provenance=candidate_provenance(reasoning.model),
+        expected_settings=effective_settings(),   # invalid screening/runtime values fail here, at startup
         extractor_factory=GeminiExtractorFactory(ocr),
         service_factory=LiveServiceFactory(
             namespace=namespace,

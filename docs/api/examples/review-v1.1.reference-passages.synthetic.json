@@ -1,0 +1,284 @@
+{
+  "termination_example": {
+    "schema_version": "1.1",
+    "corpus_version": "dev-legal-rag-local",
+    "input_quality": "acceptable",
+    "document_summary": "AI đã sàng lọc 2 điều khoản của hợp đồng; 1 điều khoản có điểm nên kiểm tra trước khi ký.",
+    "findings": [
+      {
+        "finding_id": "finding-1",
+        "category": "termination",
+        "severity": "informational",
+        "title": "Điều khoản cần làm rõ: Chấm dứt hợp đồng",
+        "contract_quote": {
+          "text": "Điều 2. Chấm dứt hợp đồng\nBên A được đơn phương chấm dứt hợp đồng và lấy lại phòng bất cứ lúc nào, không cần báo trước và không bồi thường.",
+          "page": 1,
+          "quote_status": "verified"
+        },
+        "explanation": "Điều khoản có 1 điểm nên kiểm tra trước khi ký: Chấm dứt hợp đồng. Chấm dứt hợp đồng: Cần làm rõ trường hợp chấm dứt liên quan đến «Bên A được đơn phương chấm dứt hợp đồng và lấy lại phòng bất cứ lúc nào, không cần báo trước và không bồi thường.». Nếu điều kiện chấm dứt không rõ, việc trả phòng sớm hoặc bị yêu cầu trả phòng dễ gây thiệt hại. Điểm này do AI chọn từ nguyên văn; chưa được người kiểm tra.",
+        "legal_references": [],
+        "recommended_questions": [
+          "Theo câu này, bên nào được chấm dứt hợp đồng, và có cần báo trước không?",
+          "Nếu có tiền cọc hoặc tiền thuê trả trước, khi chấm dứt theo câu này chúng được xử lý thế nào?"
+        ],
+        "recommended_actions": [
+          "Cần làm rõ trường hợp chấm dứt liên quan đến «Bên A được đơn phương chấm dứt hợp đồng và lấy lại phòng bất cứ lúc nào, không cần báo trước và không bồi thường.»."
+        ],
+        "limitations": [
+          "Mức lưu ý của AI: nên hỏi rõ nội dung này trước khi ký.",
+          "AI đã tìm thấy 24 đoạn tài liệu pháp luật tham khảo chưa xác minh; 2 đoạn đã qua kiểm tra nguồn được đính kèm ở mục tài liệu tham khảo (chưa xác minh tính áp dụng), các đoạn còn lại không được đưa vào báo cáo.",
+          "Cờ kiểm tra của AI: AI_RISK_SELECTION_UNVERIFIED, MVP_REFERENCE_CONTEXT_TRUNCATED, REFERENCE_CONTEXT_UNUSED.",
+          "Chưa xác minh được căn cứ pháp luật tương ứng trong corpus đã chọn."
+        ]
+      }
+    ],
+    "overall_assessment": {
+      "summary": "Kết quả sàng lọc của AI sẵn sàng để người xem xét. 1 trong 2 điều khoản có điểm nên kiểm tra trước khi ký. Đây chỉ là gợi ý để hỏi lại trước khi ký và không thay thế ý kiến của người có chuyên môn.",
+      "overall_risk_level": "undetermined",
+      "limitations": [
+        "Mức lưu ý chỉ cho biết nội dung nên được hỏi lại trước khi ký.",
+        "Báo cáo này không trích dẫn văn bản pháp luật; mọi tài liệu pháp luật do AI tìm được đều chưa xác minh.",
+        "Báo cáo này không đánh giá mức rủi ro tổng thể của hợp đồng.",
+        "1 điều khoản không nêu được điểm cần chú ý theo danh mục hiện có; bạn vẫn nên đọc kỹ nguyên văn.",
+        "Cờ kiểm tra của AI: AI_RISK_SELECTION_UNVERIFIED, MVP_REFERENCE_CONTEXT_TRUNCATED, REFERENCE_CONTEXT_UNUSED.",
+        "Chưa xác minh được căn cứ pháp luật tương ứng trong corpus đã chọn.",
+        "Phạm vi sàng lọc: báo cáo chỉ xét các điều khoản hệ thống tách được từ văn bản OCR và không bảo đảm OCR đã đọc đủ toàn bộ hợp đồng. Sàng lọc không phải là xác minh pháp lý.",
+        "Đã tách 2 điều khoản: 1 có điểm nên hỏi lại, 0 có gợi ý của AI bị loại vì không đạt kiểm tra tự động, 1 chưa ghi nhận điểm cần chú ý, 0 chưa được sàng lọc."
+      ]
+    },
+    "disclaimer": "Thông tin chỉ mang tính chất tham khảo, không phải tư vấn pháp lý chính thức.",
+    "coverage": {
+      "ledger_version": "1",
+      "scope": "extracted_clauses",
+      "legal_verification": "not_performed",
+      "extraction": {
+        "pages": 1,
+        "clauses_extracted": 2,
+        "structure": "article_headings",
+        "uncertain_spans": 0,
+        "numbering_gap_count": 0,
+        "numbering_gaps": [],
+        "preamble": {
+          "classification": "title_only",
+          "pages": 1,
+          "end_page_offset": 33,
+          "analysed": false
+        }
+      },
+      "summary": {
+        "risk_accepted": 1,
+        "risk_rejected": 0,
+        "no_risk_selected": 1,
+        "not_screened": 0,
+        "incomplete_clauses": 0,
+        "ocr_uncertain_clauses": 0
+      },
+      "items": [
+        {
+          "clause_id": "cbf890c4faf85f8a2e823a27e15450f55137c6fb70cc6a48a5b176c9e52f7d1a",
+          "article_number": 1,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 33,
+              "page_end": 87,
+              "block_index": 1,
+              "block_start": 0,
+              "block_end": 54
+            }
+          ],
+          "outcome": "no_risk_selected",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": null
+        },
+        {
+          "clause_id": "8b34e35695673c0a2cc3eeb8b2876264deb10e1c989af15d405eb4e86c18a648",
+          "article_number": 2,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 88,
+              "page_end": 227,
+              "block_index": 2,
+              "block_start": 0,
+              "block_end": 139
+            }
+          ],
+          "outcome": "risk_accepted",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": "finding-1"
+        }
+      ]
+    },
+    "reference_passages": [
+      {
+        "passage_id": "ref-1",
+        "finding_id": "finding-1",
+        "contract_article_number": 2,
+        "document_number": "27/2023/QH15",
+        "document_title": "Luật Nhà ở",
+        "document_type": "Luật",
+        "article_number": "172",
+        "clause_number": "1",
+        "point_label": null,
+        "article_heading": "Điều 172. Đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở",
+        "excerpt": "1. Trong thời hạn thuê nhà ở theo thỏa thuận trong hợp đồng, bên cho thuê không được đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở và thu hồi nhà ở đang cho thuê, trừ trường hợp quy định tại khoản 2 Điều này.",
+        "excerpt_truncated": false,
+        "source_url": "https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Nha-o-27-2023-QH15-528669.aspx",
+        "effective_from": "2024-08-01",
+        "corpus_version": "dev-legal-rag-local",
+        "source_check": "source_snapshot_checked",
+        "applicability": "not_verified",
+        "structure_review_pending": false
+      },
+      {
+        "passage_id": "ref-2",
+        "finding_id": "finding-1",
+        "contract_article_number": 2,
+        "document_number": "27/2023/QH15",
+        "document_title": "Luật Nhà ở",
+        "document_type": "Luật",
+        "article_number": "172",
+        "clause_number": "2",
+        "point_label": null,
+        "article_heading": "Điều 172. Đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở",
+        "excerpt": "2. Bên cho thuê nhà ở có quyền đơn phương chấm dứt thực hiện hợp đồng thuê nhà ở và thu hồi nhà ở đang cho thuê khi thuộc một trong các trường hợp sau đây:\na) Bên cho thuê nhà ở thuộc tài sản công, nhà ở xã hội, nhà ở cho lực lượng vũ trang nhân dân, nhà lưu trú công nhân trong khu công nghiệp cho thuê không đúng thẩm quyền hoặc không đúng đối tượng hoặc không đủ điều kiện theo quy định của pháp luật về nhà ở;\nb) Bên thuê không trả đủ tiền thuê nhà ở theo thỏa thuận trong hợp đồng từ 03 tháng trở lên mà không có lý do đã được thỏa thuận trong hợp đồng;\nc) Bên thuê sử dụng nhà ở không đúng mục đích đã thỏa thuận trong hợp đồng;\nd) Bên thuê tự ý đục phá, cơi nới, cải tạo, phá dỡ nhà ở đang thuê;\nđ) Bên thuê chuyển đổi, cho mượn, cho thuê lại nhà ở đang thuê mà không có sự đồng ý của bên cho thuê;\ne) Bên thuê làm mất trật tự, vệ sinh môi trường, ảnh hưởng nghiêm trọng đến sinh hoạt của những người xung quanh đã được bên cho thuê nhà ở hoặc tổ trưởng tổ dân phố, trưởng thôn, làng, ấp, bản, buôn, phum, sóc lập biên bản đến lần thứ ba mà vẫn không khắc phục;\ng) Trường hợp quy định tại khoản 2 Điều 170 của Luật này.",
+        "excerpt_truncated": false,
+        "source_url": "https://thuvienphapluat.vn/van-ban/Bat-dong-san/Luat-Nha-o-27-2023-QH15-528669.aspx",
+        "effective_from": "2024-08-01",
+        "corpus_version": "dev-legal-rag-local",
+        "source_check": "source_snapshot_checked",
+        "applicability": "not_verified",
+        "structure_review_pending": false
+      }
+    ]
+  },
+  "deposit_example": {
+    "schema_version": "1.1",
+    "corpus_version": "dev-legal-rag-local",
+    "input_quality": "acceptable",
+    "document_summary": "AI đã sàng lọc 1 điều khoản của hợp đồng; 1 điều khoản có điểm nên kiểm tra trước khi ký.",
+    "findings": [
+      {
+        "finding_id": "finding-1",
+        "category": "deposit",
+        "severity": "informational",
+        "title": "Điều khoản cần làm rõ: Tiền cọc",
+        "contract_quote": {
+          "text": "Điều 1. Tiền cọc\nBên B giao tiền đặt cọc 3.000.000 đồng cho Bên A. Bên A không hoàn lại tiền cọc trong bất kỳ trường hợp nào.",
+          "page": 1,
+          "quote_status": "uncertain"
+        },
+        "explanation": "Điều khoản có 1 điểm nên kiểm tra trước khi ký: Tiền cọc. Tiền cọc: Cần làm rõ «Bên A không hoàn lại tiền cọc trong bất kỳ trường hợp nào.» ảnh hưởng thế nào đến tiền cọc. Nếu điều kiện giữ, trừ hoặc hoàn cọc không rõ, việc nhận lại tiền cọc dễ phát sinh tranh chấp. Điểm này do AI chọn từ nguyên văn; chưa được người kiểm tra.",
+        "legal_references": [],
+        "recommended_questions": [
+          "Tiền cọc có được hoàn lại không; nếu có, trong bao lâu và bằng cách nào?",
+          "Khoản nào có thể bị trừ vào tiền cọc (nếu có), và cần chứng từ gì?"
+        ],
+        "recommended_actions": [
+          "Cần làm rõ «Bên A không hoàn lại tiền cọc trong bất kỳ trường hợp nào.» ảnh hưởng thế nào đến tiền cọc."
+        ],
+        "limitations": [
+          "Mức lưu ý của AI: nên hỏi rõ nội dung này trước khi ký.",
+          "AI đã tìm thấy 3 đoạn tài liệu pháp luật tham khảo chưa xác minh; 1 đoạn đã qua kiểm tra nguồn được đính kèm ở mục tài liệu tham khảo (chưa xác minh tính áp dụng), các đoạn còn lại không được đưa vào báo cáo.",
+          "Cờ kiểm tra của AI: AI_RISK_SELECTION_UNVERIFIED, REFERENCE_CONTEXT_UNUSED.",
+          "Chưa xác minh được căn cứ pháp luật tương ứng trong corpus đã chọn."
+        ]
+      }
+    ],
+    "overall_assessment": {
+      "summary": "Kết quả sàng lọc của AI sẵn sàng để người xem xét. 1 trong 1 điều khoản có điểm nên kiểm tra trước khi ký. Đây chỉ là gợi ý để hỏi lại trước khi ký và không thay thế ý kiến của người có chuyên môn.",
+      "overall_risk_level": "undetermined",
+      "limitations": [
+        "Mức lưu ý chỉ cho biết nội dung nên được hỏi lại trước khi ký.",
+        "Báo cáo này không trích dẫn văn bản pháp luật; mọi tài liệu pháp luật do AI tìm được đều chưa xác minh.",
+        "Báo cáo này không đánh giá mức rủi ro tổng thể của hợp đồng.",
+        "Cờ kiểm tra của AI: AI_RISK_SELECTION_UNVERIFIED, REFERENCE_CONTEXT_UNUSED.",
+        "Chưa xác minh được căn cứ pháp luật tương ứng trong corpus đã chọn.",
+        "Phạm vi sàng lọc: báo cáo chỉ xét các điều khoản hệ thống tách được từ văn bản OCR và không bảo đảm OCR đã đọc đủ toàn bộ hợp đồng. Sàng lọc không phải là xác minh pháp lý.",
+        "Đã tách 1 điều khoản: 1 có điểm nên hỏi lại, 0 có gợi ý của AI bị loại vì không đạt kiểm tra tự động, 0 chưa ghi nhận điểm cần chú ý, 0 chưa được sàng lọc."
+      ]
+    },
+    "disclaimer": "Thông tin chỉ mang tính chất tham khảo, không phải tư vấn pháp lý chính thức.",
+    "coverage": {
+      "ledger_version": "1",
+      "scope": "extracted_clauses",
+      "legal_verification": "not_performed",
+      "extraction": {
+        "pages": 1,
+        "clauses_extracted": 1,
+        "structure": "article_headings",
+        "uncertain_spans": 0,
+        "numbering_gap_count": 0,
+        "numbering_gaps": [],
+        "preamble": {
+          "classification": "title_only",
+          "pages": 1,
+          "end_page_offset": 35,
+          "analysed": false
+        }
+      },
+      "summary": {
+        "risk_accepted": 1,
+        "risk_rejected": 0,
+        "no_risk_selected": 0,
+        "not_screened": 0,
+        "incomplete_clauses": 0,
+        "ocr_uncertain_clauses": 0
+      },
+      "items": [
+        {
+          "clause_id": "8c1717c1d5912ae10f6c296e49a6c3e5c2ff26fc5bc69ef98075b9b80c6ce0cc",
+          "article_number": 1,
+          "segments": [
+            {
+              "page": 1,
+              "page_start": 35,
+              "page_end": 160,
+              "block_index": 1,
+              "block_start": 0,
+              "block_end": 125
+            }
+          ],
+          "outcome": "risk_accepted",
+          "completion": "complete",
+          "incomplete_reasons": [],
+          "source": "clear",
+          "quote": null,
+          "quote_scope": "none",
+          "finding_id": "finding-1"
+        }
+      ]
+    },
+    "reference_passages": [
+      {
+        "passage_id": "ref-1",
+        "finding_id": "finding-1",
+        "contract_article_number": 1,
+        "document_number": "91/2015/QH13",
+        "document_title": "Bộ luật Dân sự",
+        "document_type": "Bộ luật",
+        "article_number": "328",
+        "clause_number": null,
+        "point_label": null,
+        "article_heading": "Điều 328. Đặt cọc",
+        "excerpt": "1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.\n2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác.",
+        "excerpt_truncated": false,
+        "source_url": "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Bo-luat-dan-su-2015-296215.aspx",
+        "effective_from": "2017-01-01",
+        "corpus_version": "dev-legal-rag-local",
+        "source_check": "source_snapshot_checked",
+        "applicability": "not_verified",
+        "structure_review_pending": false
+      }
+    ]
+  }
+}

@@ -164,11 +164,12 @@ def settings_for(world, manifest):
 
 
 def run_review(world, manifest, private_root, monkeypatch, *, ocr, retrieval_repo, queries=("tiền đặt cọc không hoàn lại",),
-                tags=("deposit",), service_factory=None):
+                tags=("deposit",), service_factory=None, schema_version="1.0", expected_settings=None):
     repository = WorkerRepository()
     repository.task["corpus_version"] = CORPUS
+    repository.task["schema_version"] = schema_version
     factory = service_factory or SyntheticServiceFactory(world.namespace, queries, tags)
-    adapter = RealLegalRagAIAdapter(extractor_factory=ocr, service_factory=factory)
+    adapter = RealLegalRagAIAdapter(extractor_factory=ocr, service_factory=factory, expected_settings=expected_settings)
     retrieval = build_retrieval_factory(settings_for(world, manifest), client_factory=lambda: "client",
                                         repository_factory=lambda client, db: retrieval_repo)
     monkeypatch.setenv("AI_WORKSPACE_ROOT", str(private_root))
@@ -334,3 +335,87 @@ def test_the_adapter_that_crosses_the_boundary_is_picklable_without_secrets(worl
                                     service_factory=SyntheticServiceFactory(world.namespace))
     payload = pickle.dumps(adapter)
     assert SECRET.encode() not in payload and b"service_role" not in payload.lower()
+
+
+# --- Cloud-4G: reference passages through the REAL spawn, IPC and parent re-verification ----------------------------
+def real_law_world(tmp_path):
+    """Verbatim BLDS 2015 Điều 328 (checked against the Công báo) with the source link stored in the Legal RAG metadata."""
+    from pathlib import Path
+
+    from app.tests.test_reference_passages import BLDS, FIXTURES
+
+    return World(tmp_path / "real-law", (Path(FIXTURES) / "dieu_328_blds_2015.md").read_text(encoding="utf-8"), metadata=BLDS)
+
+
+def v11_manifest(world, tmp_path):
+    path = tmp_path / "approved-namespace-real.json"
+    path.write_text(json.dumps({"namespace": world.namespace.model_dump(mode="json")}), encoding="utf-8")
+    return path
+
+
+def test_reference_passages_survive_the_real_spawn_and_ipc_and_are_reverified_by_the_parent(private_root, monkeypatch, tmp_path):
+    from app.schemas.reviews import ContractReviewReportV1_1
+
+    world = real_law_world(tmp_path)
+    ocr = SyntheticOcr(pages=[DEPOSIT + "\n" + TERMINATION])
+    repo = run_review(world, v11_manifest(world, tmp_path), private_root, monkeypatch, ocr=ocr, schema_version="1.1",
+                      retrieval_repo=FakeRepository(world, dense=list(world.items)))
+    finish = finish_of(repo)
+    assert finish is not None and finish["p_status"] in {"completed", "needs_attention"}, finish and finish["p_error_code"]
+    report = ContractReviewReportV1_1.model_validate(finish["p_report"])
+    assert report.reference_passages, "the deposit clause retrieved Điều 328 in the isolated child and the parent must show it"
+    assert {p.document_number for p in report.reference_passages} == {"91/2015/QH13"}
+    assert {p.article_number for p in report.reference_passages} == {"328"}
+    assert all(p.applicability == "not_verified" and p.finding_id for p in report.reference_passages)
+    assert_no_legal_citation(report)                                  # a reference is never a verified legal basis
+    deposit = next(f for f in report.findings if f.category == "deposit")
+    assert deposit.finding_id in {p.finding_id for p in report.reference_passages}
+
+
+def test_a_v1_0_review_through_the_real_spawn_never_carries_passages(private_root, monkeypatch, tmp_path):
+    world = real_law_world(tmp_path)
+    repo = run_review(world, v11_manifest(world, tmp_path), private_root, monkeypatch, ocr=SyntheticOcr(),
+                      retrieval_repo=FakeRepository(world, dense=list(world.items)))
+    assert "reference_passages" not in finish_of(repo)["p_report"]
+
+
+# --- Cloud-4F/4G.1: the spawned child runs with the parent's tuning, fails closed on a mismatch, and writes telemetry ---------
+def test_the_spawned_child_honours_the_screening_budget_and_writes_payload_free_telemetry(private_root, monkeypatch, tmp_path):
+    from pathlib import Path
+
+    from app.integrations.ai.child_config import effective_settings
+    from app.schemas.reviews import ContractReviewReportV1_1
+
+    telemetry_dir = tmp_path / "telemetry"
+    monkeypatch.setenv("SAFENEST_SCREENING_MAX_REQUESTS", "2")           # one clause: count_tokens + generate
+    monkeypatch.setenv("SAFENEST_AI_TELEMETRY_DIR", str(telemetry_dir))
+    world = real_law_world(tmp_path)
+    repo = run_review(world, v11_manifest(world, tmp_path), private_root, monkeypatch, schema_version="1.1",
+                      ocr=SyntheticOcr(pages=[DEPOSIT + "\n" + TERMINATION]), expected_settings=effective_settings(),
+                      retrieval_repo=FakeRepository(world, dense=list(world.items)))
+    report = ContractReviewReportV1_1.model_validate(finish_of(repo)["p_report"])
+    reasons = [item.incomplete_reasons for item in report.coverage.items]
+    assert ["budget_exhausted"] in reasons, "the child must run with the budget of 2, not the default 60"
+    rows = [json.loads(line) for file in Path(telemetry_dir).glob("ai-telemetry-*.jsonl") for line in file.read_text(encoding="utf-8").splitlines()]
+    settings_event = next(r for r in rows if r["event"] == "effective_settings")
+    assert settings_event["match"] is True and settings_event["screening_max_requests"] == 2
+    assert {r["event"] for r in rows} >= {"effective_settings", "retrieval", "clause_outcome", "clause_screen"}
+    assert any(r["event"] == "reference_passages" for r in rows)            # the parent also records what it dropped and why
+    assert all(r.get("review_id") for r in rows)                           # every event is tied to its review
+    blob = json.dumps(rows, ensure_ascii=False)
+    assert "Bên B" not in blob and DEPOSIT_FOCUS not in blob and "đặt cọc" not in blob      # no contract or law text in telemetry
+
+
+def test_the_child_stops_before_any_ocr_when_its_settings_differ_from_the_parents(private_root, monkeypatch, tmp_path):
+    from app.integrations.ai.child_config import effective_settings
+
+    monkeypatch.setenv("SAFENEST_SCREENING_MAX_REQUESTS", "12")
+    expected = {**effective_settings(), "screening.max_requests": 60}      # what a child with a lost environment would read
+    marker = tmp_path / "ocr-ran.json"
+    world = real_law_world(tmp_path)
+    repo = run_review(world, v11_manifest(world, tmp_path), private_root, monkeypatch, schema_version="1.1",
+                      ocr=SyntheticOcr(marker=str(marker)), expected_settings=expected,
+                      retrieval_repo=FakeRepository(world, dense=list(world.items)))
+    finish = finish_of(repo)
+    assert finish is not None and finish["p_status"] == "failed" and finish["p_report"] is None
+    assert not marker.exists(), "OCR (a paid call in production) must not start when the configuration is wrong"

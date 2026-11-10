@@ -37,6 +37,9 @@ class SupabaseLegalVectorRepository:
         self.client = client
         self.max_attempts = max_attempts
         self.sleep = sleep
+        # Document rows (canonical text, up to ~1 MB each) by (namespace, document_id). One repository serves ONE review, and a
+        # stored (document_id, source_sha256) row never changes, so a document already read is not downloaded again for the next query.
+        self._documents: dict[tuple[str, str], list[dict]] = {}
 
     def _rpc(self, name: str, params: dict):
         for attempt in range(self.max_attempts):
@@ -218,10 +221,18 @@ class SupabaseLegalVectorRepository:
             document_ids = sorted({c.document_id for c in candidates} | target_ids)
             if len(document_ids) > 120:
                 raise ValueError("evidence target batch exceeds limit")
-            documents = (self.client.table("legal_rag_documents")
-                         .select("namespace_id,document_id,source_sha256,payload")
-                         .eq("namespace_id", namespace.namespace_id).in_("document_id", document_ids)
-                         .execute().data)
+            missing = [d for d in document_ids if (namespace.namespace_id, d) not in self._documents]
+            if missing:
+                fetched = (self.client.table("legal_rag_documents")
+                           .select("namespace_id,document_id,source_sha256,payload")
+                           .eq("namespace_id", namespace.namespace_id).in_("document_id", missing)
+                           .execute().data)
+                if not isinstance(fetched, list):
+                    raise LegalVectorStoreError("DATABASE_EVIDENCE_RESPONSE_INVALID")
+                for document_id in missing:
+                    self._documents[(namespace.namespace_id, document_id)] = [
+                        row for row in fetched if isinstance(row, dict) and row.get("document_id") == document_id]
+            documents = [row for d in document_ids for row in self._documents[(namespace.namespace_id, d)]]
             parent_ids = sorted({r["parent_context_id"] for r in chunks if r.get("parent_context_id")})
             contexts = ((self.client.table("legal_rag_contexts")
                          .select("namespace_id,context_id,document_id,source_sha256,scope_id,payload")

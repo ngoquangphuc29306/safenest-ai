@@ -149,18 +149,62 @@ class ContractReviewReport(StrictModel):
         return self
 
 
+class ReferencePassage(StrictModel):
+    """A legal passage the retrieval pipeline found for a contract clause, shown as REFERENCE ONLY.
+
+    Built by the parent from database rows it served itself and re-checked (identity, hashes, parent context); the AI
+    child only names a chunk. It is never a verified legal basis: ``applicability`` is always ``not_verified`` and
+    ``independent_citation_eligible`` is not consulted or changed. Every field comes from stored metadata; none is invented."""
+
+    passage_id: str = Field(pattern=r"^ref-[0-9]{1,3}$")
+    finding_id: str | None
+    contract_article_number: int | None = Field(default=None, ge=1, strict=True)
+    document_number: str = Field(min_length=1, max_length=100)
+    document_title: str = Field(min_length=1, max_length=300)
+    document_type: str | None = Field(default=None, max_length=60)
+    article_number: str | None = Field(default=None, max_length=20)
+    clause_number: str | None = Field(default=None, max_length=20)
+    point_label: str | None = Field(default=None, max_length=20)
+    article_heading: str | None = Field(default=None, max_length=300)
+    excerpt: str = Field(min_length=1, max_length=1500)
+    excerpt_truncated: bool
+    source_url: HttpUrl
+    effective_from: str | None = Field(default=None, pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+    corpus_version: str = Field(min_length=1)
+    source_check: Literal["source_snapshot_checked"]
+    applicability: Literal["not_verified"]
+    structure_review_pending: bool
+
+    @model_validator(mode="after")
+    def https_source(self) -> Self:
+        if self.source_url.scheme != "https":
+            raise ValueError("A reference source link must be https")
+        return self
+
+
 class ContractReviewReportV1_1(ContractReviewReport):
     """Schema 1.1 = the unchanged 1.0 report plus a mandatory Coverage Ledger (spec 2026-11-06). A subclass, so every consumer
     typed against ``ContractReviewReport`` keeps working; a 1.1 payload never validates as 1.0 and vice versa."""
 
     schema_version: Literal["1.1"]
     coverage: CoverageLedger
+    # Additive and optional (default empty): reports stored before this field existed still validate unchanged, and a reader
+    # that does not know it can ignore it. Reference passages are not legal references and never become ``legal_references``.
+    reference_passages: list[ReferencePassage] = Field(default_factory=list, max_length=15)
 
     @model_validator(mode="after")
     def ledger_links_findings(self) -> Self:
         linked = sorted(item.finding_id for item in self.coverage.items if item.finding_id is not None)
         if linked != sorted(finding.finding_id for finding in self.findings):
             raise ValueError("every finding is linked by exactly one risk_accepted clause, and only findings are linked")
+        finding_ids = {finding.finding_id for finding in self.findings}
+        if len({p.passage_id for p in self.reference_passages}) != len(self.reference_passages):
+            raise ValueError("Reference passage identifiers must be unique")
+        for passage in self.reference_passages:
+            if passage.corpus_version != self.corpus_version:
+                raise ValueError("Reference corpus differs from report")
+            if passage.finding_id is not None and passage.finding_id not in finding_ids:
+                raise ValueError("A reference passage names an unknown finding")
         return self
 
 

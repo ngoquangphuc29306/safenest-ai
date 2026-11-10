@@ -6,6 +6,7 @@ from uuid import UUID
 
 from app.integrations.ai.provenance import ComponentMetadata, operation
 from app.schemas.coverage import CoverageDraft
+from app.schemas.reference_passages import ClausePassage, ReferenceDraft
 from app.schemas.reviews import InputQualityEnum, OverallRiskLevelEnum
 
 
@@ -39,6 +40,10 @@ class PipelineOutput:
     evidence: AnalysisEvidence
     # Report schema 1.1 only: built deterministically in the child, untrusted until the parent validates it.
     coverage_draft: CoverageDraft | None = None
+    # Report schema 1.1 only. ``reference_draft`` is the child's list of chunk ids (untrusted); ``reference_passages`` is what the
+    # parent resolved from rows it served itself. A child can never fill ``reference_passages``: the parent overwrites it.
+    reference_draft: ReferenceDraft | None = None
+    reference_passages: tuple[ClausePassage, ...] = ()
 
 
 class AIAdapter(Protocol):

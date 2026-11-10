@@ -614,6 +614,8 @@ _CORPUS = ("legal corpus, retrieval and extraction models/services; the harness 
 _FINGERPRINT_EXCLUDED = {
     "app.core.config": _INFRASTRUCTURE,
     "app.integrations.ai.runtime": _INFRASTRUCTURE,
+    "app.integrations.ai.telemetry": "payload-free local telemetry; off unless enabled and never changes a prediction",
+    "app.integrations.ai": "package marker",
     "app.integrations.supabase.client": _INFRASTRUCTURE,
     "app.repositories.legal_vectors": _INFRASTRUCTURE,
     "app.integrations.ai.gemini_embedding": "embedding provider; retrieval is empty in the harness",

@@ -139,3 +139,56 @@ def test_review_legal_basis_recitals_are_unclassified(text):
 ])
 def test_review_genuine_party_details_stay_harmless(text):
     assert classify_preamble(text) == "party_details"
+
+
+# ---- Cloud-4H.1: the administrative preamble of the Cloud-4G.2 contract, and what must stay substantive ----------------------------
+ADMIN_PREAMBLE = """CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập – Tự do – Hạnh phúc
+Đà Nẵng, ngày 1 tháng 5 năm 2026
+HỢP ĐỒNG THUÊ NHÀ TRỌ
+Số: /HĐTNT
+Hôm nay, ngày 1 tháng 5 năm 2026, tại địa chỉ:
+BÊN CHO THUÊ (Bên A):
+Họ và tên:
+BÊN THUÊ (Bên B):
+Bà:
+Sau khi cùng bàn bạc trên tinh thần tự nguyện, hai bên đồng ý ký kết hợp đồng thuê nhà trọ với các điều khoản như sau:"""
+
+
+def test_the_administrative_preamble_is_harmless_not_substantive():
+    """Before: the single word "đồng ý" in the formal acceptance sentence made the whole preamble substantive."""
+    assert classify_preamble(ADMIN_PREAMBLE) == "party_details"
+
+
+@pytest.mark.parametrize("line", [
+    "Đà Nẵng, ngày 1 tháng 5 năm 2026", "Hà Nội, ngày 05 tháng 11 năm 2026", "Số: 12/2026/HĐTNT", "Số: /HĐTNT", "Số hợp đồng: …",
+    "Họ và tên:", "BÊN THUÊ (Bên B):", "Bà:", "Ông: ......", "Địa chỉ thường trú: ________",
+    "Hôm nay, ngày 1 tháng 5 năm 2026, tại địa chỉ:", "Hôm nay, ngày 1 tháng 5 năm 2026, tại: …",
+    "Hai bên đồng ý ký kết hợp đồng thuê phòng trọ với các điều khoản sau:",
+    "Sau khi cùng bàn bạc trên tinh thần tự nguyện, hai bên thống nhất ký kết hợp đồng thuê căn hộ với các điều khoản sau đây:",
+])
+def test_each_administrative_shape_is_recognised_inside_a_preamble(line):
+    assert classify_preamble("HỢP ĐỒNG THUÊ NHÀ TRỌ\n" + line) in {"party_details", "title_only"}
+
+
+@pytest.mark.parametrize("text", [
+    ADMIN_PREAMBLE + "\nBên B đặt cọc 1 tháng tiền nhà",                                   # a deposit condition
+    ADMIN_PREAMBLE + "\nTiền thuê 1.500.000 đồng một tháng",                               # an amount
+    ADMIN_PREAMBLE + "\nBên B không được chuyển nhượng quyền thuê",                        # a right
+    ADMIN_PREAMBLE + "\nHợp đồng chấm dứt khi hết hạn",                                    # a termination condition
+    "Hai bên đồng ý ký kết hợp đồng thuê nhà trọ, Bên B trả 3 triệu với các điều khoản như sau:",   # an amount INSIDE the acceptance line
+    "Hai bên đồng ý Bên B không phải trả tiền cọc",                                          # "đồng ý" followed by a commitment
+    "Hai bên đồng ý ký kết hợp đồng bảo lãnh vay với các điều khoản như sau:",              # an object that is not a plain lease
+    "Hai bên đồng ý ký kết hợp đồng thuê nhà trọ với các điều khoản như sau: Bên B được miễn phí điện",   # trailing content
+])
+def test_substance_next_to_administrative_lines_keeps_the_preamble_substantive(text):
+    assert classify_preamble(text) == "substantive"
+
+
+@pytest.mark.parametrize("text", [
+    ADMIN_PREAMBLE + "\nGhi chú: xem phụ lục kèm theo",       # an unknown line: not harmless, not provably substantive
+    "Hai bên đồng ý ký kết hợp đồng thuê nhà với các điều khoản như sau:",   # nothing but the acceptance sentence: no positive evidence
+    "Căn cứ Bộ luật Dân sự năm 2015\n" + ADMIN_PREAMBLE,                    # legal-basis recital (decision U4)
+])
+def test_when_unsure_the_preamble_stays_unclassified_and_the_report_stays_degraded(text):
+    assert classify_preamble(text) == "unclassified"

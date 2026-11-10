@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Literal
@@ -21,6 +22,7 @@ from app.integrations.ai.runtime import (
 from app.schemas.contract_legal_queries import ContractClause, LegalQuery, LegalQueryGeneration
 
 PROMPT_VERSION = "contract-legal-query-v1"
+_CLIENT_LOCK = threading.Lock()
 # A generated query must not cite a legal identifier the clause does not prove. Matching is scoped
 # per alternative: an inline (?i:) group for the numbered or fixed forms, and case-sensitive matching
 # where capitalisation is the evidence (a capitalised "Luật Nhà ở" is a statute name, a lowercase
@@ -116,6 +118,10 @@ class GeminiLegalQueryGenerator:
         self.on_request = on_request
 
     def _client(self) -> object:
+        with _CLIENT_LOCK:            # two query generations may start together (Cloud-4H.1): create the client once
+            return self._client_locked()
+
+    def _client_locked(self) -> object:
         if self.client is None:
             from google import genai
             from google.genai import types
@@ -157,7 +163,7 @@ class GeminiLegalQueryGenerator:
             with ai_request_context(item_id=clause.clause_id):
                 counted = self.runtime.request(
                     lambda: self._client().models.count_tokens(model=self.settings.model, contents=prompt),
-                    model=self.settings.model, operation="legal_query_count_tokens",
+                    model=self.settings.model, operation="legal_query_count_tokens", endpoint="count_tokens",
                     max_attempts=self.settings.max_attempts, initial_backoff_seconds=0.5,
                     max_backoff_seconds=2.0, classify_error=_failure,
                     token_reservation=max(1, (len(prompt.encode("utf-8")) + 3) // 4),

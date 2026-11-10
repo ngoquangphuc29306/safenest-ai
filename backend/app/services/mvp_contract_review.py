@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import contextvars
 import hashlib
 import json
 import logging
 import re
+import time
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from uuid import UUID
 
 import httpx
 
+from app.integrations.ai import telemetry
 from app.integrations.ai.gemini_embedding import GeminiEmbeddingError, GeminiEmbeddingProvider
 from app.integrations.ai.gemini_legal_queries import (
     GeminiLegalQueryGenerator,
@@ -22,6 +26,7 @@ from app.integrations.ai.gemini_legal_reasoning import (
     GeminiLegalReasoner,
     GeminiReasoningSettings,
 )
+from app.integrations.ai.runtime import ai_request_context
 from app.integrations.supabase.client import get_supabase_client
 from app.repositories.legal_vectors import LegalVectorStoreError, SupabaseLegalVectorRepository
 from app.schemas.contract_legal_queries import (
@@ -83,6 +88,10 @@ from app.services.semantic_legal_query_planning import _PRESUPPOSITION, _normali
 logger = logging.getLogger(__name__)
 
 MAX_RETRIEVAL_REWRITES_PER_QUERY = 1
+MAX_QUERY_GENERATION_CONCURRENCY = 2
+MAX_QUERIES_PER_GENERATION = 3          # LegalQueryGeneration.queries has max_length=3
+# Clause k is always generated (its query budget cannot be spent yet) while k * 3 < MAX_QUERIES_TOTAL: the first 10 clauses.
+GUARANTEED_GENERATION_CLAUSES = -(-MAX_QUERIES_TOTAL // MAX_QUERIES_PER_GENERATION)
 MAX_CONSECUTIVE_SERVICE_FAILURES = 2
 # Expected retrieval failures only. A programming error (AttributeError, ...) must still surface.
 _SERVICE_ERRORS = (GeminiEmbeddingError, LegalVectorStoreError, httpx.HTTPError)
@@ -558,7 +567,8 @@ class MvpContractReviewService:
                  max_retrieval_queries_per_clause: int = 3,
                  reasoning_input_token_limit: int = 2048,
                  screening_limits: ScreeningLimits | None = None,
-                 lexical_query_builder: LegalLexicalQueryBuilder | None = None):
+                 lexical_query_builder: LegalLexicalQueryBuilder | None = None,
+                 query_generation_concurrency: int = 2):
         if max_rewrites_per_query != MAX_RETRIEVAL_REWRITES_PER_QUERY:
             raise ValueError("MVP retrieval allows at most one rewrite per query")
         if max_reasoning_clauses < 0:
@@ -567,6 +577,8 @@ class MvpContractReviewService:
             raise ValueError("MVP retrieval query budget invalid")
         if not 1 <= reasoning_input_token_limit <= 4096:
             raise ValueError("MVP reasoning input token budget invalid")
+        if type(query_generation_concurrency) is not int or not 1 <= query_generation_concurrency <= MAX_QUERY_GENERATION_CONCURRENCY:
+            raise ValueError("query generation concurrency must be 1 or 2")
         if reasoner is not None and not callable(getattr(reasoner, "generate_selection", None)):
             # A reasoner with another API would be swallowed as a silent fallback at review time.
             raise ValueError("reasoner must provide generate_selection")
@@ -578,6 +590,7 @@ class MvpContractReviewService:
         self.reasoning_input_token_limit = reasoning_input_token_limit
         self.screening_limits = screening_limits or ScreeningLimits.from_environ()
         self.lexical_query_builder = lexical_query_builder     # None (default) = one query for both branches
+        self.query_generation_concurrency = query_generation_concurrency
 
     def review_saved_contract(self, owner_id: UUID, contract_id: UUID, extraction_service) -> MvpContractRiskReport:
         """Load an owned private contract, persist OCR using the existing service, then review it."""
@@ -619,9 +632,13 @@ class MvpContractReviewService:
         prepared: list[PreparedClause] = []
         remaining_queries = MAX_QUERIES_TOTAL
         health = RetrievalHealth()
+        pregenerated = self._pregenerate_queries(clauses)
         for order, clause in enumerate(clauses):
+            started = time.monotonic()
             item = self._prepare_clause(clause, ocr_run_id, max_queries=remaining_queries, order=order,
-                                        health=health)
+                                        health=health, pregenerated=pregenerated.get(clause.clause_id))
+            telemetry.record("clause_prepare", clause_id=clause.clause_id, queries=item.query_count,
+                             retrieved=item.retrieved_count, elapsed_ms=round((time.monotonic() - started) * 1000))
             prepared.append(item)
             remaining_queries = max(0, remaining_queries - item.query_count)
         budget = ScreeningBudget(self.screening_limits,
@@ -664,10 +681,14 @@ class MvpContractReviewService:
         if self.reasoner is None or self.max_reasoning_clauses == 0:
             return screenings
         for item in screening_queue(prepared):
+            started = time.monotonic()
             screenings[item.clause.clause_id] = screen_clause(
                 item.clause, item.candidate_topics, item.reasoning_references,
                 reasoner=self.reasoner, budget=budget, input_limit=self.reasoning_input_token_limit,
             )
+            telemetry.record("clause_screen", clause_id=item.clause.clause_id,
+                             requests=screenings[item.clause.clause_id].item_requests,
+                             elapsed_ms=round((time.monotonic() - started) * 1000))
         return screenings
 
     @staticmethod
@@ -694,8 +715,43 @@ class MvpContractReviewService:
             output_tokens_limit=limits.max_output_tokens,
         )
 
+    def _pregenerate_queries(self, clauses: Sequence[ContractClause]) -> dict[str, tuple[str, object]]:
+        """Run the independent query generations of the first clauses with at most ``query_generation_concurrency`` threads.
+
+        Only clauses whose generation the sequential flow would run ANYWAY are generated here: a generation yields at most
+        MAX_QUERIES_PER_GENERATION queries, so clause k always still has query budget while k * 3 < MAX_QUERIES_TOTAL (the first 10).
+        Retrieval, binding, the query budget and the report stay in clause order, so the request count equals the sequential one.
+        A failure is kept per clause and raised at that clause's turn, exactly where the sequential flow would have raised it."""
+        if self.query_generation_concurrency <= 1:
+            return {}
+        todo = [clause for clause in clauses[:GUARANTEED_GENERATION_CLAUSES] if not clause.query_generation_blockers]
+        if len(todo) < 2:
+            return {}
+        started = time.monotonic()
+
+        def generate(clause: ContractClause) -> tuple[str, tuple[str, object]]:
+            begun = time.monotonic()
+            try:
+                outcome: tuple[str, object] = ("ok", self.generator.generate(clause))
+            except Exception as exc:  # noqa: BLE001 - re-raised, unchanged, when this clause's turn comes
+                outcome = ("error", exc)
+            telemetry.record("clause_generate", clause_id=clause.clause_id, outcome=outcome[0],
+                             elapsed_ms=round((time.monotonic() - begun) * 1000))
+            return clause.clause_id, outcome
+
+        results: dict[str, tuple[str, object]] = {}
+        with ThreadPoolExecutor(max_workers=self.query_generation_concurrency, thread_name_prefix="query-gen") as pool:
+            futures = [pool.submit(contextvars.copy_context().run, generate, clause) for clause in todo]
+            for future in futures:                       # collected in clause order, whatever order they finish in
+                clause_id, outcome = future.result()
+                results[clause_id] = outcome
+        telemetry.record("query_generation_parallel", clauses=len(todo), max_concurrency=self.query_generation_concurrency,
+                         elapsed_ms=round((time.monotonic() - started) * 1000))
+        return results
+
     def _prepare_clause(self, clause: ContractClause, ocr_run_id: UUID, *, max_queries: int,
-                        order: int, health: RetrievalHealth) -> PreparedClause:
+                        order: int, health: RetrievalHealth,
+                        pregenerated: tuple[str, object] | None = None) -> PreparedClause:
         if clause.query_generation_blockers:
             generation = LegalQueryGeneration(
                 clause_id=clause.clause_id, status="uncertain",
@@ -708,7 +764,12 @@ class MvpContractReviewService:
             )
         else:
             try:
-                generation = self.generator.generate(clause)
+                if pregenerated is None:
+                    generation = self.generator.generate(clause)
+                elif pregenerated[0] == "ok":
+                    generation = pregenerated[1]
+                else:
+                    raise pregenerated[1]
             except QueryGenerationError as exc:
                 category = exc.category if exc.category in {
                     "provider_response_invalid", "issue_type_invalid",
@@ -951,6 +1012,12 @@ class MvpContractReviewService:
         if not has_selectable_text(clause.source_text):
             reasons.append("no_selectable_text")
         screening_complete = not reasons
+        telemetry.record(
+            "clause_outcome", clause_id=clause.clause_id, screening_status="complete" if screening_complete else "incomplete",
+            reasoning_status=reasoning_status, reasons=sorted(set(reasons)), error_code=reasoning_error_code,
+            windows_total=windows_total, windows_completed=windows_completed, requests=reasoning_request_count,
+            rejected_items=sum(leaf.rejected_items for leaf in screening.leaves if leaf.status == "ok")
+            if screening is not None else 0)
         rendered = render_clause(
             clause, [*ai_picks, *(pick for pick in keyword if pick.issue_code not in covered)],
             report_clauses, screening_complete=screening_complete,
@@ -1022,14 +1089,24 @@ class MvpContractReviewService:
                 parent_query_id=parent, rewrite_depth=depth, bound_issue_codes=issue_tags,
             )
             try:
-                candidates = self.retrieval.retrieve(current.text, **self._lexical_arguments(clause, current.text))
+                started = time.monotonic()
+                with ai_request_context(item_id=clause.clause_id):   # the embedding call is tagged with its clause
+                    candidates = self.retrieval.retrieve(
+                        current.text, **self._lexical_arguments(clause, current.text))
+                retrieved_at = time.monotonic()
                 selected = candidates[:MAX_EXPANDED_PER_QUERY]
                 contexts = self.retrieval.expand(selected)
+                telemetry.record(
+                    "retrieval", clause_id=clause.clause_id, depth=depth, candidates=len(candidates),
+                    expanded=len(contexts), retrieve_ms=round((retrieved_at - started) * 1000),
+                    expand_ms=round((time.monotonic() - retrieved_at) * 1000))
             except (*_SERVICE_ERRORS, *_DATA_ERRORS) as exc:
                 failure = "service" if isinstance(exc, _SERVICE_ERRORS) else "data"
                 # Category and exception type only: the message may carry row or query content.
                 logger.warning("retrieval_error %s", json.dumps(
                     {"category": failure, "exception_type": type(exc).__name__}, separators=(",", ":")))
+                telemetry.record("retrieval_error", clause_id=clause.clause_id, depth=depth, error_category=failure,
+                                 error_code=type(exc).__name__, elapsed_ms=round((time.monotonic() - started) * 1000))
                 records.append(MvpRetrievalAttempt(
                     query_text=current.text, lineage=lineage, relevance_grade="insufficient",
                     retrieved_candidate_count=0, expanded_candidate_count=0,

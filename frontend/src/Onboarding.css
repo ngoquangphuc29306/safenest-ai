@@ -1,0 +1,186 @@
+.onboarding {
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 390px);
+  height: min(100svh, 844px);
+  overflow: hidden;
+  border-radius: 24px;
+  background: #fafafa;
+  color: #1b4332;
+  container-type: size;
+}
+
+.onboarding button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.onboarding button:focus-visible {
+  outline: 3px solid #1b4332;
+  outline-offset: 3px;
+}
+
+.onboarding__logo,
+.onboarding__skip,
+.onboarding__art,
+.onboarding__title,
+.onboarding__description,
+.onboarding__pagination,
+.onboarding__next,
+.onboarding__login {
+  position: absolute;
+}
+
+.onboarding__logo {
+  left: 4.615cqw;
+  top: 5.213cqh;
+}
+
+.onboarding__skip {
+  top: 8.531cqh;
+  right: 5.385cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 3.59cqw !important;
+  line-height: 4.359cqw;
+}
+
+.onboarding__slide { display: contents; }
+
+.onboarding__art {
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+.onboarding__art--safe-room {
+  left: -16.41cqw;
+  top: 16.469cqh;
+  width: 133.077cqw;
+}
+
+.onboarding__art--contract {
+  left: -16.154cqw;
+  top: 16.469cqh;
+  width: 133.077cqw;
+}
+
+.onboarding__art--roommates {
+  left: -16.667cqw;
+  top: 15.521cqh;
+  width: 133.077cqw;
+  aspect-ratio: 519 / 407;
+  overflow: hidden;
+}
+
+.onboarding__art--roommates img,
+.roommates__emoji {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.roommates__circle { left: 17.19%; top: 9.62%; width: 65.62%; }
+.roommates__accent { left: 17.19%; top: 19.23%; width: 28.12%; }
+.roommates__roof { left: 26.13%; top: 10.99%; width: 47.74%; }
+.roommates__chimney { left: 63.72%; top: 14.95%; width: 4.42%; }
+.roommates__person-one { left: 25.38%; top: 33.15%; width: 17.98%; }
+.roommates__person-two { left: 56.59%; top: 33.1%; width: 18.08%; }
+.roommates__handshake { left: 40.44%; top: 59.37%; width: 19.14%; }
+
+.roommates__emoji {
+  left: 47.81%;
+  top: 61.54%;
+  color: #fff;
+  font-size: 3.59cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.onboarding__title {
+  top: 60.9cqh;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 6.667cqw;
+  font-weight: 800;
+  line-height: 8.205cqw;
+  letter-spacing: -0.015em;
+}
+
+.onboarding__description {
+  top: 70.616cqh;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 4.103cqw;
+  font-weight: 400;
+  line-height: 6.41cqw;
+}
+
+.onboarding__pagination {
+  top: 79.028cqh;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4.103cqw;
+}
+
+.onboarding__page {
+  width: 2.564cqw;
+  height: 2.564cqw;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #d9d9d9;
+}
+
+.onboarding__page--active {
+  width: 6.154cqw;
+  background: #40916c;
+}
+
+.onboarding__next {
+  left: 5.641cqw;
+  top: 84.716cqh;
+  width: 88.718cqw;
+  height: 5.924cqh;
+  padding: 0;
+  border: 0;
+  border-radius: 15px;
+  background: #0eecb1;
+  font-size: 6.154cqw !important;
+  font-weight: 800 !important;
+  line-height: 1;
+}
+
+.onboarding__login {
+  top: 92.891cqh;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 3.59cqw;
+  font-weight: 300;
+  line-height: 4.359cqw;
+}
+
+.onboarding__login button {
+  margin-left: 3.077cqw;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+}
+
+@media (max-height: 620px) {
+  .onboarding__art--safe-room { width: 120cqw; left: -10cqw; }
+  .onboarding__art--contract,
+  .onboarding__art--roommates { width: 120cqw; left: -10cqw; }
+}

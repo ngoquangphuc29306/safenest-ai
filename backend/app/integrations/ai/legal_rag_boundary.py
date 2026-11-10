@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from pydantic import ValidationError
 
+from app.integrations.ai import telemetry
 from app.integrations.ai.provenance import ComponentMetadata, ProvenanceError, event_sink, operation
 from app.integrations.ai.retrieval_channel import current_transport
 from app.repositories.legal_vectors import LegalVectorStoreError
@@ -23,6 +25,7 @@ from app.schemas.legal_ingestion import VectorNamespace, VectorSearchRequest
 from app.schemas.legal_retrieval import RetrievedCandidate
 from app.services.legal_retrieval import POOL_SIZE
 
+MAX_SERVED_ROWS = 600  # evidence rows kept per kind so the parent can re-check what the child later names
 MAX_EVIDENCE_CANDIDATES = 120  # same cap as SupabaseLegalVectorRepository.load_evidence
 MVP_READS_PER_KIND = 100  # per dense / lexical / evidence kind in one review (owner trial, H3)
 MVP_REWRITES_PER_QUERY = 1  # equals mvp_contract_review.MAX_RETRIEVAL_REWRITES_PER_QUERY (asserted by a test)
@@ -108,6 +111,7 @@ class RetrievalBroker:
     _used: dict = field(default_factory=dict, init=False, repr=False)
     _total: int = field(default=0, init=False, repr=False)
     _closed: bool = field(default=False, init=False, repr=False)
+    _served: dict = field(default_factory=lambda: {"chunks": {}, "documents": {}, "contexts": {}}, init=False, repr=False)
 
     def __post_init__(self):
         if self.repository is None:
@@ -121,6 +125,26 @@ class RetrievalBroker:
     def close(self) -> None:
         """Stop serving for good (deadline, lease loss or an abandoned database call)."""
         self._closed = True
+
+    def served_evidence(self) -> dict:
+        """The evidence rows this parent-owned broker itself returned (never anything the child sent), keyed by identity."""
+        return {kind: dict(rows) for kind, rows in self._served.items()}
+
+    def _remember(self, data: dict) -> None:
+        identity = {
+            "chunks": lambda row: (row["namespace_id"], row["chunk_id"]),
+            "documents": lambda row: (row["namespace_id"], row["document_id"], row["source_sha256"]),
+            "contexts": lambda row: (row["namespace_id"], row["context_id"]),
+        }
+        for kind, rows in data.items():
+            store = self._served[kind]
+            for row in rows:
+                try:
+                    key = identity[kind](row)
+                except KeyError:
+                    continue
+                if key not in store and len(store) < MAX_SERVED_ROWS:
+                    store[key] = row
 
     def handle(self, request: object) -> dict:
         try:
@@ -225,12 +249,14 @@ class RetrievalBroker:
         self._used[op] = self._used.get(op, 0) + 1  # failed reads also consume budget
         self._total += 1
         method = getattr(self.repository, op)
+        started, outcome = time.monotonic(), "error"
         try:
             if self.metadata is not None:
                 with operation(self.metadata):  # ACK happens before the read
                     data = method(*args)
             else:
                 data = method(*args)
+            outcome = "success"
         except RetrievalRefused:
             raise
         except ProvenanceError:
@@ -239,8 +265,15 @@ class RetrievalBroker:
             raise RetrievalRefused(error.code if _SAFE_CODE.fullmatch(str(error.code)) else "RETRIEVAL_FAILED") from None
         except Exception:  # noqa: BLE001
             raise RetrievalRefused("RETRIEVAL_FAILED") from None
+        finally:
+            # Where retrieval time goes, per database read (no query text, no rows). Recorded even for a read the session abandoned.
+            telemetry.record("broker_read", operation=op, outcome=outcome,
+                             elapsed_ms=round((time.monotonic() - started) * 1000))
         self._check()  # a result that arrives after the deadline or lease loss is discarded
-        return self._validated(op, data, limit)
+        validated = self._validated(op, data, limit)
+        if op == "load_evidence":
+            self._remember(validated)
+        return validated
 
     def _validated(self, op: str, data: object, limit: int):
         namespace_id = self.policy.namespace.namespace_id

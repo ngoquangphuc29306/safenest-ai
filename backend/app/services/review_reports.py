@@ -18,6 +18,7 @@ from app.schemas.reviews import (
 from app.services import coverage_text
 from app.services.coverage_validation import CoverageInvalid, finalize_coverage
 from app.services.legal_resolver import UNVERIFIED_BASIS
+from app.services.reference_passages import attach_reference_passages
 from app.services.review_policy import CandidatePolicyViolation, validate_candidate_policy
 from app.services.review_quotes import verify_quote
 
@@ -66,8 +67,10 @@ def _with_coverage(report: ContractReviewReport, output: PipelineOutput, schema_
         explanation.append(coverage_text.TEXT_PREAMBLE[ledger.extraction.preamble.classification])
     limitations = data["overall_assessment"]["limitations"]
     data["overall_assessment"]["limitations"] = list(dict.fromkeys([*limitations, *explanation]))
+    # Reference passages: re-verified by the parent already; here they are tied to the validated ledger. They are never legal references.
+    references = attach_reference_passages(data, ledger.items, output.reference_passages)
     return ContractReviewReportV1_1.model_validate(
-        {**data, "schema_version": "1.1", "coverage": ledger.model_dump(mode="json")})
+        {**data, "schema_version": "1.1", "coverage": ledger.model_dump(mode="json"), "reference_passages": references})
 
 def build_report(
     output: PipelineOutput,
