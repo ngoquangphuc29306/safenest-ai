@@ -14,13 +14,14 @@ COPY scripts ./scripts
 COPY deploy/start.sh ./deploy/start.sh
 
 # Private, ephemeral workspaces (the worker re-downloads from private Storage; nothing here has to survive a restart).
+# The directory NAMES are enforced by the backend (it refuses e.g. AI_WORKSPACE_ROOT unless it ends in safenest-ai-workspaces).
 RUN useradd --system --uid 10001 --home-dir /srv/data safenest \
- && mkdir -p /srv/data/upload /srv/data/execution /srv/data/ai /srv/data/tmp \
+ && mkdir -p /srv/data/safenest-upload-workspaces /srv/data/safenest-execution-workspaces /srv/data/safenest-ai-workspaces /srv/data/tmp \
  && chown -R safenest:safenest /srv/data /srv/app \
  && chmod -R 700 /srv/data \
  && sed -i 's/\r$//' deploy/start.sh && chmod 755 deploy/start.sh
-ENV UPLOAD_WORKSPACE_ROOT=/srv/data/upload EXECUTION_WORKSPACE_ROOT=/srv/data/execution AI_WORKSPACE_ROOT=/srv/data/ai \
-    TMPDIR=/srv/data/tmp
+ENV UPLOAD_WORKSPACE_ROOT=/srv/data/safenest-upload-workspaces EXECUTION_WORKSPACE_ROOT=/srv/data/safenest-execution-workspaces \
+    AI_WORKSPACE_ROOT=/srv/data/safenest-ai-workspaces TMPDIR=/srv/data/tmp
 
 USER safenest
 EXPOSE 8000
