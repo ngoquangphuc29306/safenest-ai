@@ -81,7 +81,9 @@ class ExtractionReviewAdapter:
         try:
             extracted = self._extract(context, directory)
         except DocumentExtractionError as exc:
-            if exc.category != "document_unreadable":
+            # A document the review cannot afford to OCR (page count / page size budget) is reported through the existing "unreadable" outcome:
+            # a terminal needs_attention with no report, no paid work and no new external error code.
+            if exc.category not in {"document_unreadable", "document_exceeds_review_limits"}:
                 raise ValueError("Unsupported extraction input") from None
             return PipelineOutput(
                 {},

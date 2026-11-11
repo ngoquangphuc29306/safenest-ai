@@ -35,6 +35,14 @@ from app.schemas.extractions import (
 
 logger = logging.getLogger(__name__)
 MAX_IMAGE_BATCH_BYTES = 100 * 1024 * 1024
+# Review-specific OCR budget, applied to the PDF structure BEFORE any page is rasterized or sent to Gemini (W1-T1). Upload validation accepts
+# 500 pages of any size because it never renders; a review OCRs every page at 2x, one paid call per page, on a 512 MiB / 0.1 CPU instance.
+# PROPOSED defaults awaiting owner confirmation. Plain constants, not environment variables, so the parent/child configuration is unchanged.
+REVIEW_MAX_OCR_PAGES = 5
+# Per page, as rendered (2x): an A4 page is 2.0 Mpx, A3 is 4.0 Mpx. Measured in a 512 MiB / 0.1 CPU container: rendering one 12 Mpx page adds about
+# 115 MiB to the AI child (2 x A4: +17 MiB, A3: +46 MiB), which is too much next to the ~410 MiB a whole review already peaks at, so 6 Mpx.
+REVIEW_MAX_PAGE_PIXELS = 6_000_000
+RENDER_SCALE = 2
 
 
 class DocumentExtractionError(RuntimeError):
@@ -105,6 +113,20 @@ class DigitalPdfExtractor:
             ),
         )
 
+    @staticmethod
+    def _require_within_review_budget(document) -> None:
+        """Reject from the PDF structure alone (page count, page rectangles): nothing is rendered and nothing is sent to Gemini."""
+        if document.page_count > REVIEW_MAX_OCR_PAGES:
+            logger.warning("review_document_rejected reason=page_count pages=%d limit=%d", document.page_count, REVIEW_MAX_OCR_PAGES)
+            raise DocumentExtractionError("document_exceeds_review_limits")
+        for index in range(document.page_count):
+            rect = document[index].rect                      # as displayed: rotation applied
+            pixels = (rect.width * RENDER_SCALE) * (rect.height * RENDER_SCALE)
+            if not 0 < pixels <= REVIEW_MAX_PAGE_PIXELS:
+                logger.warning("review_document_rejected reason=page_pixels page=%d pixels=%d limit=%d",
+                               index + 1, min(int(pixels), 10**12), REVIEW_MAX_PAGE_PIXELS)
+                raise DocumentExtractionError("document_exceeds_review_limits")
+
     def render_pages(self, source_path: Path, target_directory: Path) -> list[Path]:
         try:
             import fitz
@@ -113,9 +135,10 @@ class DigitalPdfExtractor:
             with fitz.open(source_path) as document:
                 if document.page_count < 1:
                     raise DocumentExtractionError("document_unreadable")
+                self._require_within_review_budget(document)
                 for index, page in enumerate(document, start=1):
                     destination = target_directory / f"page-{index}.png"
-                    page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False).save(destination)
+                    page.get_pixmap(matrix=fitz.Matrix(RENDER_SCALE, RENDER_SCALE), alpha=False).save(destination)
                     paths.append(destination)
             return paths
         except DocumentExtractionError:
