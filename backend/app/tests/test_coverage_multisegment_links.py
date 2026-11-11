@@ -18,12 +18,17 @@ from types import SimpleNamespace
 
 import pytest
 
+from app.integrations.ai.gemini_legal_reasoning import RiskSelectionResult
 from app.schemas.contract_risk_selection import RiskSelectionCandidate, RiskSelectionItem
 from app.schemas.coverage import MAX_SEGMENTS
+from app.services import clause_screening
+from app.services import mvp_contract_review as review_module
 from app.services.contract_legal_retrieval import extract_contract_clauses
+from app.services.contract_risk_presentation import MAX_RISKS
 from app.services.coverage_validation import CoverageInvalid
 from app.services.legal_reasoning_mvp import MAX_PICK_SEGMENT_INDEX, validate_risk_selection
-from app.tests.coverage_fixtures import RISKS, make_extraction
+from app.tests import coverage_fixtures as fixtures
+from app.tests.coverage_fixtures import RISKS, PerfectModel, make_extraction
 from app.tests.test_coverage_validation import CONTINUATION, check, prepared
 
 RISKY = RISKS["deposit"][1]            # "Bên A không hoàn lại tiền cọc trong bất kỳ trường hợp nào."
@@ -128,3 +133,66 @@ def test_a_risk_whose_source_needs_too_many_spans_makes_the_clause_incomplete(tm
     assert entry.completion == "incomplete" and "items_rejected" in entry.incomplete_reasons       # was: complete / no_risk_selected
     assert entry.outcome != "no_risk_selected"
     check(run, draft, quotes)
+
+# ---- the risk cap (MAX_RISKS = 8) is not a way to lose a risk silently (PR #16 review) ---------------------------------------------------
+def distinct_deposit_clause(count):
+    """Article 1 with `count` distinct deposit sentences, one OCR block each; a fake model that screens two sentences per window, so the
+    AI core really sends more than MAX_RISKS distinct, valid picks to the renderer."""
+    return [f"Bên A không hoàn lại tiền cọc trong trường hợp thứ {number}." for number in range(count)]
+
+
+class TwoPerWindow(PerfectModel):
+    def generate_selection(self, clause, suggested_topics, references, *, window=None, admit=None, input_limit=None):
+        text = clause.source_text
+        low, high = (window.start, window.end) if window else (0, len(text))
+        found = [s for s in distinct_deposit_clause(20) if low <= text.find(s) and 0 <= text.find(s) and text.find(s) + len(s) <= high]
+        items = [RiskSelectionItem(issue_code="deposit", risk_type="deposit_terms", focus_quote=s) for s in found[:4]]
+        return RiskSelectionResult(candidate=RiskSelectionCandidate(items=items, legal_notes=[]), input_tokens=100, output_tokens=40,
+                                   request_count=2)
+
+
+def run_with_distinct_risks(tmp_path, monkeypatch, count):
+    seen = []
+    real = review_module.render_clause
+
+    def spy(clause, picks, clauses, **kw):
+        rendered = real(clause, picks, clauses, **kw)
+        seen.append((rendered, kw["screening_complete"]))
+        return rendered
+
+    monkeypatch.setattr(review_module, "render_clause", spy)
+    monkeypatch.setattr(fixtures, "PerfectModel", TwoPerWindow)
+    monkeypatch.setattr(clause_screening, "proposal_capacity", lambda *a, **k: 60)      # a small window budget: several windows per clause
+    pages = [["HỢP ĐỒNG THUÊ PHÒNG TRỌ", "Điều 1. Đặt cọc", *distinct_deposit_clause(count)]]
+    run, draft, quotes = prepared(tmp_path, pages, reasoner=True)
+    return run, draft, quotes, seen
+
+
+@pytest.mark.parametrize("count", [8, 9])
+def test_the_renderer_receives_every_distinct_pick_and_only_the_ninth_is_dropped_by_the_cap(tmp_path, monkeypatch, count):
+    _, _, _, seen = run_with_distinct_risks(tmp_path, monkeypatch, count)
+    rendered = seen[0][0]                                                               # article 1 (the only clause)
+    assert len(rendered.traces) + len(rendered.dropped) == count                        # all picks reached the renderer, none lost earlier
+    assert len(rendered.traces) == min(count, MAX_RISKS)
+    assert [d.reason for d in rendered.dropped] == (["risk_cap"] if count > MAX_RISKS else [])
+
+
+def test_eight_accepted_risks_stay_a_complete_screening_in_the_ai_core(tmp_path, monkeypatch):
+    run, draft, quotes, seen = run_with_distinct_risks(tmp_path, monkeypatch, MAX_RISKS)
+    assert seen[0][1] is True and not seen[0][0].dropped
+    assert run.report.items[0].screening_status == "complete" and run.report.items[0].screening_incomplete_reasons == []
+    assert "items_rejected" not in draft.entries[0].incomplete_reasons      # (the bridge may add presentation_excluded: a different, existing rule)
+    check(run, draft, quotes)
+
+
+def test_nine_accepted_risks_are_never_reported_as_completely_screened(tmp_path, monkeypatch):
+    """The ninth genuine risk is dropped by the cap. The clause must say so instead of staying "complete" (was: complete, no reason)."""
+    run, draft, quotes, seen = run_with_distinct_risks(tmp_path, monkeypatch, MAX_RISKS + 1)
+    assert [d.reason for d in seen[0][0].dropped] == ["risk_cap"] and seen[-1][1] is False      # re-rendered as incomplete
+    item = run.report.items[0]
+    assert item.screening_status == "incomplete" and "items_rejected" in item.screening_incomplete_reasons
+    assert len(item.potential_risks) == MAX_RISKS                                       # the eight shown risks are unchanged
+    entry = draft.entries[0]
+    assert entry.completion == "incomplete" and "items_rejected" in entry.incomplete_reasons
+    assert entry.outcome == "risk_accepted"                                             # a shown risk is still a finding, not "not screened"
+    check(run, draft, quotes)                                                           # the parent ledger accepts the incomplete state

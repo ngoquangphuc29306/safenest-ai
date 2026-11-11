@@ -1014,9 +1014,9 @@ class MvpContractReviewService:
         screening_complete = not reasons
         picks = [*ai_picks, *(pick for pick in keyword if pick.issue_code not in covered)]
         rendered = render_clause(clause, picks, report_clauses, screening_complete=screening_complete)
-        if screening_complete and any(drop.reason == "spans_exceeded" for drop in rendered.dropped):
-            # A risk that was found but cannot be shown (its source needs more spans than a risk can list) must not leave the clause
-            # "complete" with "no risk selected": it is reported like any rejected item (existing reason, no new vocabulary) (W1-T3).
+        if screening_complete and rendered.dropped:      # reasons today: "spans_exceeded", "risk_cap" (MAX_RISKS); any drop is a lost risk
+            # A risk that was found but cannot be shown (its source needs more spans than a risk can list, or more than MAX_RISKS were
+            # found) must not leave the clause "complete": it is reported like any rejected item (existing reason, no new vocabulary) (W1-T3).
             reasons.append("items_rejected")
             screening_complete = False
             rendered = render_clause(clause, picks, report_clauses, screening_complete=False)
