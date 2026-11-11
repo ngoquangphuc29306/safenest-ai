@@ -32,6 +32,9 @@ from app.services.semantic_legal_query_planning import _PRESUPPOSITION, _normali
 from app.services.semantic_legal_query_planning_lite import LITE_PLANNER_VERSION
 
 MAX_CLAUSES = 20
+# Guards the cost of splitting only. The 20-clause product limit is applied to the ASSEMBLED clauses (see extract_contract_clauses): OCR may
+# return one block per printed line or bullet, so 20 fragments are not 20 clauses.
+MAX_FRAGMENTS = 1000
 
 
 class ContractClauseLimitExceeded(ValueError):
@@ -184,21 +187,62 @@ def _join_clauses(left: ContractClause, right: ContractClause) -> ContractClause
     )
 
 
+def _can_join_within_page(left: ContractClause, right: ContractClause) -> bool:
+    """A fragment with no article heading, after the first article, continues the article before it.
+
+    The splitter already keeps everything between two headings inside ONE block together (blank lines included); this applies the same rule when
+    OCR returned the lines or bullets of an article as separate blocks. Refused (so the fragments stay separate, as before) when the right
+    fragment itself starts like an article heading or with a connective/exception word, when either edge is OCR-uncertain, or when the result would exceed the clause size limit.
+    """
+    left_segment, right_segment = left.source_segments[-1], right.source_segments[0]
+    if left_segment.page_number != right_segment.page_number:
+        return False
+    if _begins_structural_heading(right.source_text) or _ARTICLE_HEADING.match(right.source_text):
+        return False
+    if _CONTINUATION.match(right.source_text.lstrip()):
+        return False        # an exception or connective ("Trừ…", "và…") in its own block stays flagged as an unresolved continuation
+    if _is_boundary_uncertain(left, trailing=True) or _is_boundary_uncertain(right, trailing=False):
+        return False
+    return len(left.source_text.rstrip()) + len(right.source_text.lstrip()) + 1 <= 20_000
+
+
+def _after_same_page_join(clause: ContractClause) -> ContractClause:
+    """Give a clause assembled from several blocks the type and issue flag it would have had as a single block."""
+    flags = set(clause.review_flags)
+    if clause.legal_issues:
+        flags.discard("ISSUE_UNCLASSIFIED")
+        flags.add("HEURISTIC_ISSUE_TAG")
+    priority = [name for name, _ in _ISSUES]          # the order a single block's tags would have had
+    issues = sorted(clause.legal_issues, key=lambda name: priority.index(name) if name in priority else len(priority))
+    return clause.model_copy(update={
+        "clause_type": issues[0] if len(issues) == 1 else "unclassified",
+        "legal_issues": issues,
+        "review_flags": sorted(flags),
+    })
+
+
 def _assemble_page_continuations(
-    clauses: list[ContractClause], extraction: ContractExtractionResult,
+    clauses: list[ContractClause], extraction: ContractExtractionResult, *, join_within_page: bool = False,
 ) -> list[ContractClause]:
     assembled = []
     index = 0
     while index < len(clauses):
         current = clauses[index]
         index += 1
+        joined_in_page = False
         # A single legal clause can span more than two pages. Keep consuming only
         # adjacent fragments whose page boundary independently passes the same
         # conservative continuation check.
-        while index < len(clauses) and _can_join_across_page(current, clauses[index], extraction):
-            current = _join_clauses(current, clauses[index])
+        while index < len(clauses):
+            if _can_join_across_page(current, clauses[index], extraction):
+                current = _join_clauses(current, clauses[index])
+            elif join_within_page and _can_join_within_page(current, clauses[index]):
+                current = _join_clauses(current, clauses[index])
+                joined_in_page = True
+            else:
+                break
             index += 1
-        assembled.append(current)
+        assembled.append(_after_same_page_join(current) if joined_in_page else current)
     return assembled
 
 
@@ -276,7 +320,7 @@ def extract_contract_clauses(extraction: ContractExtractionResult) -> list[Contr
                     uncertainty_spans=spans,
                     source_segments=[segment],
                 ))
-                if len(clauses) + len(block_clauses) > MAX_CLAUSES:
+                if len(clauses) + len(block_clauses) > MAX_FRAGMENTS:
                     raise ContractClauseLimitExceeded
             for index, item in enumerate(block_clauses):
                 heading = _ARTICLE_HEADING.match(item.source_text)
@@ -296,7 +340,11 @@ def extract_contract_clauses(extraction: ContractExtractionResult) -> list[Contr
             if block_clauses and _overlaps(block, block_clauses[-1].end_offset, len(block.text)):
                 block_clauses[-1] = _flag(block_clauses[-1], "CLAUSE_BOUNDARY_UNCERTAIN")
             clauses.extend(block_clauses)
-    clauses = _assemble_page_continuations(clauses, extraction)
+    # Heading-less blocks are attached to their article only when the contract has articles; a contract without any heading keeps one
+    # clause per paragraph.
+    clauses = _assemble_page_continuations(clauses, extraction, join_within_page=first_article is not None)
+    if len(clauses) > MAX_CLAUSES:          # the product limit counts clauses after assembly, and is never a truncation
+        raise ContractClauseLimitExceeded
     for index in range(1, len(clauses)):
         previous, current = clauses[index - 1], clauses[index]
         left_heading = _ARTICLE_HEADING.match(previous.source_text)
