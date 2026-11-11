@@ -15,7 +15,7 @@ import aiButtonGlow from '../../assets/ai-review-glow-soft.svg'
 import aiLabelActive from '../../assets/ai-review-label-sharp.svg'
 
 type RequestState = 'loading' | 'success' | 'empty' | 'error'
-type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron'
+type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin' | 'image'
 export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' | 'contracts' | 'account'
 
 const DEFAULT_FILTERS: RoomFilters = {}
@@ -43,6 +43,8 @@ function Icon({ name }: { name: IconName }) {
     case 'heart': return <svg {...svgProps}><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.4 4.4 0 0 1 8.8-1.1 4.4 4.4 0 0 1 8.8 1.1Z" /></svg>
     case 'area': return <svg {...svgProps}><path d="M3 4h12l6 6v10H3zM15 4v6h6M7 17l3-5 3 5" /></svg>
     case 'chevron': return <svg {...svgProps}><path d="m7 10 5 5 5-5" /></svg>
+    case 'pin': return <svg {...svgProps}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+    case 'image': return <svg {...svgProps}><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m20.5 16-5-5-8.5 8" /></svg>
   }
 }
 
@@ -75,24 +77,31 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
 }) {
   const location = [room.district, room.province].filter(Boolean).join(', ')
 
+  const titleId = `room-${room.listing_id}-title`
+
   return (
-    <article className="room-card">
-      <div className="room-card__image">
-        <span className="room-card__image-note">{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
-        <span className="room-card__title" title={room.title}>{room.title}</span>
+    <article className="room-card" aria-labelledby={titleId}>
+      {/* No public image URL exists yet: an honest placeholder, never a stock photo. */}
+      <div className="room-card__media">
+        <span className="room-card__media-note"><Icon name="image" />{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
         <button
           className={`room-card__favorite${isFavorite ? ' is-favorite' : ''}`}
           type="button"
-          aria-label={isFavorite ? 'Bỏ khỏi danh sách yêu thích' : 'Thêm vào danh sách yêu thích'}
+          aria-label={`${isFavorite ? 'Bỏ khỏi' : 'Thêm vào'} danh sách yêu thích (chỉ trong phiên này): ${room.title}`}
           aria-pressed={isFavorite}
           onClick={onToggleFavorite}
         >
           <Icon name="heart" />
         </button>
-        <span className="room-card__price">{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ/tháng</span>
-        <span className="room-card__area"><Icon name="area" /> {room.area_m2} m²</span>
       </div>
-      {location && <p className="room-card__location">{location}</p>}
+      <div className="room-card__body">
+        <h3 className="room-card__title" id={titleId} title={room.title}>{room.title}</h3>
+        <p className="room-card__price"><strong>{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ</strong><span>/tháng</span></p>
+        <p className="room-card__facts">
+          <span className="room-card__area"><Icon name="area" />{room.area_m2} m²</span>
+          {location && <span className="room-card__location"><Icon name="pin" />{location}</span>}
+        </p>
+      </div>
     </article>
   )
 }
@@ -205,6 +214,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   const [requestState, setRequestState] = useState<RequestState>('loading')
   const [errorMessage, setErrorMessage] = useState('')
   const [requestVersion, setRequestVersion] = useState(0)
+  const hasActiveFilters = Object.values(filters).some((value) => value !== undefined)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -254,9 +264,9 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             <Icon name="sort" />
             <span className="safe-room__visually-hidden">Sắp xếp</span>
             <select aria-label="Sắp xếp phòng" value={sort} onChange={(event) => { setRequestState('loading'); setErrorMessage(''); setSort(event.target.value as RoomSort) }}>
-              <option value="newest">Sắp xếp</option>
-              <option value="rent_asc">Giá thấp đến cao</option>
-              <option value="rent_desc">Giá cao đến thấp</option>
+              <option value="newest">Mới nhất</option>
+              <option value="rent_asc">Giá tăng dần</option>
+              <option value="rent_desc">Giá giảm dần</option>
             </select>
             <Icon name="chevron" />
           </label>
@@ -292,11 +302,27 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
       </header>
 
       <section className="safe-room__listing" aria-label="Danh sách phòng" aria-live="polite">
-        {requestState === 'loading' && <StatusState kind="loading" message="Đang tải danh sách phòng…" />}
-        {requestState === 'empty' && <StatusState kind="empty" message="Chưa có phòng phù hợp với tiêu chí hiện tại." />}
+        {requestState === 'loading' && (
+          <>
+            <StatusState kind="loading" message="Đang tải danh sách phòng…" />
+            {/* Card-shaped placeholders so the page does not jump; decorative only. */}
+            <div className="safe-room__skeletons" aria-hidden="true">
+              {[0, 1].map((key) => <div key={key} className="room-card room-card--skeleton"><span /><span /><span /></div>)}
+            </div>
+          </>
+        )}
+        {requestState === 'empty' && (
+          <StatusState
+            kind="empty"
+            title="Chưa có phòng phù hợp"
+            message={hasActiveFilters ? 'Thử nới rộng hoặc xóa bộ lọc để xem thêm phòng.' : 'Hiện chưa có phòng nào được đăng. Hãy quay lại sau.'}
+            action={hasActiveFilters ? { label: 'Xóa bộ lọc', onClick: clearFilters } : undefined}
+          />
+        )}
         {requestState === 'error' && (
           <StatusState
             kind="error"
+            title="Không tải được danh sách phòng"
             message={errorMessage}
             onRetry={() => { setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
           />

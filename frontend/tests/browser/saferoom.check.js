@@ -29,6 +29,7 @@ async page => {
     expect(await page.getByRole('status').filter({ hasText: 'Đang tải' }).count() === 1, `${width}px: loading state not announced`)
     await page.waitForSelector('.room-card')
     await open('empty')
+    await page.getByRole('status').filter({ hasText: 'Chưa có phòng' }).waitFor({ timeout: 3000 }).catch(() => {})
     expect(await page.getByRole('status').filter({ hasText: 'Chưa có phòng' }).count() === 1, `${width}px: empty state`)
     await open('error')
     await page.getByRole('alert').waitFor()
@@ -52,9 +53,46 @@ async page => {
         .map((el) => [el, el.getBoundingClientRect()]).filter(([, r]) => r.width > 0 && (r.width < 44 || r.height < 44))
         .map(([el, r]) => `${el.className || el.tagName} ${Math.round(r.width)}x${Math.round(r.height)}`)
       const title = document.querySelector('.room-card__title')
+      const titleStyle = getComputedStyle(title)
       return { width: Math.round(screen.width), doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, small,
-        titleClipped: title.scrollWidth > title.clientWidth, titleEllipsis: getComputedStyle(title).textOverflow }
+        titleClipped: title.scrollWidth > title.clientWidth || title.scrollHeight > title.clientHeight + 1,
+        titleEllipsis: titleStyle.textOverflow === 'ellipsis' || titleStyle.webkitLineClamp !== 'none' }
     })
+
+    // Approved visual direction (Task 5): the title sits below the image, rent is the strongest text, body text is >= 16 px,
+    // secondary text >= 14 px, no tall blank card, primary colour #147D64, a quiet AI button.
+    const design = await page.evaluate(() => {
+      const card = document.querySelector('.room-card')
+      const box = (sel) => card.querySelector(sel).getBoundingClientRect()
+      const size = (el) => parseFloat(getComputedStyle(el).fontSize)
+      const media = box('.room-card__media')
+      const title = card.querySelector('h3.room-card__title')
+      const price = card.querySelector('.room-card__price')
+      const secondary = [...card.querySelectorAll('.room-card__area, .room-card__location')]
+      const last = [...card.querySelectorAll('.room-card__body > *')].pop().getBoundingClientRect()
+      const glow = document.querySelector('.safe-room__ai-glow')
+      const active = document.querySelector('.safe-room__navigation-item.is-active:not(.safe-room__navigation-item--ai)')
+      return {
+        titleBelowImage: !!title && title.getBoundingClientRect().top >= media.bottom,
+        titleSize: title ? size(title) : 0,
+        priceSize: size(price), priceWeight: Number(getComputedStyle(price.querySelector('strong') ?? price).fontWeight),
+        secondaryMin: Math.min(...secondary.map(size)), secondaryCount: secondary.length,
+        blankBelow: Math.round(card.getBoundingClientRect().bottom - last.bottom),
+        statusSize: 0,
+        primary: getComputedStyle(document.documentElement).getPropertyValue('--sn-color-primary').trim().toLowerCase(),
+        glowOpacity: glow ? Number(getComputedStyle(glow).opacity) : 0,
+        activeNavColor: active ? getComputedStyle(active).color : '',
+        bodySize: size(document.querySelector('.safe-room--discovery')),
+      }
+    })
+    expect(design.titleBelowImage, `${width}px: room title is not a heading below the image`)
+    expect(design.titleSize >= 16 && design.bodySize >= 16, `${width}px: body text under 16px (title ${design.titleSize}, body ${design.bodySize})`)
+    expect(design.priceSize >= 18 && design.priceWeight >= 700 && design.priceSize > design.titleSize, `${width}px: rent is not the strongest text`)
+    expect(design.secondaryCount === 2 && design.secondaryMin >= 14, `${width}px: area/location under 14px or missing`)
+    expect(design.blankBelow <= 24, `${width}px: ${design.blankBelow}px of blank space at the bottom of the card`)
+    expect(design.primary === '#147d64', `${width}px: primary colour is ${design.primary}`)
+    expect(design.glowOpacity <= 0.3, `${width}px: AI button glow opacity ${design.glowOpacity}`)
+    expect(design.activeNavColor === 'rgb(20, 125, 100)', `${width}px: active nav colour ${design.activeNavColor}`)
     expect(layout.width === width, `${width}px: screen is ${layout.width}px wide, not fluid`)
     // Other screens share the `.safe-room` base class (account, contracts, landlord, notifications): they keep their own frame.
     const sharedBase = await page.evaluate(() => {
@@ -67,7 +105,7 @@ async page => {
     expect(sharedBase === Math.min(width, 390), `${width}px: plain .safe-room screens changed width (${sharedBase}px)`)
     expect(layout.doc <= 0, `${width}px: horizontal overflow ${layout.doc}`)
     expect(layout.small.length === 0, `${width}px: targets under 44px: ${layout.small.join(', ')}`)
-    expect(!layout.titleClipped || layout.titleEllipsis === 'ellipsis', `${width}px: room title cut without an ellipsis`)
+    expect(!layout.titleClipped || layout.titleEllipsis, `${width}px: room title cut without an ellipsis`)
 
     // Favourite is session-local and states its pressed state.
     const favorite = page.locator('.room-card__favorite').first()
@@ -129,6 +167,32 @@ async page => {
     expect(box && box.y >= 0 && box.y + box.height <= 400, `keyboard viewport: "${name}" off screen ${JSON.stringify(box)}`)
   }
   await page.keyboard.press('Escape')
-  results.push({ sortLabelsFit: true, keyboardViewport: '320x400' })
+
+  // Helpful states: a titled empty state that offers to clear active filters (and does), a titled error, loading placeholders
+  // that are hidden from screen readers, and state text at body size.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open('slow')
+  const loading = await page.evaluate(() => ({ skeletons: document.querySelectorAll('.room-card--skeleton').length,
+    hidden: [...document.querySelectorAll('.room-card--skeleton')].every((el) => el.closest('[aria-hidden="true"]')) }))
+  expect(loading.skeletons > 0 && loading.hidden, `loading placeholders ${JSON.stringify(loading)}`)
+  await page.waitForSelector('.room-card:not(.room-card--skeleton)')
+  await page.getByRole('button', { name: 'Lọc', exact: true }).click()
+  await page.getByLabel('Giá tối thiểu (đ/tháng)').fill('90000000')
+  mode = 'empty'
+  await page.getByRole('dialog').getByRole('button', { name: 'Áp dụng' }).click()
+  const empty = page.getByRole('status').filter({ hasText: 'Chưa có phòng phù hợp' })
+  await empty.waitFor()
+  expect(await empty.getByRole('heading', { name: 'Chưa có phòng phù hợp' }).count() === 1, 'empty state has no heading')
+  expect(parseFloat(await empty.locator('p').first().evaluate((el) => getComputedStyle(el).fontSize)) >= 16, 'empty state text under 16px')
+  const sentClear = requests.length
+  mode = 'rooms'
+  await empty.getByRole('button', { name: 'Xóa bộ lọc' }).click()
+  await page.waitForSelector('.room-card:not(.room-card--skeleton)')
+  expect(!new URL(requests[sentClear]).searchParams.has('min_rent_vnd'), 'clearing from the empty state kept the filter')
+  await open('empty')
+  expect(await page.getByRole('button', { name: 'Xóa bộ lọc' }).count() === 0, 'clear-filters offered with no filter active')
+  await open('error')
+  expect(await page.getByRole('alert').getByRole('heading', { name: 'Không tải được danh sách phòng' }).count() === 1, 'error state has no heading')
+  results.push({ sortLabelsFit: true, keyboardViewport: '320x400', states: 'ok' })
   return results
 }
