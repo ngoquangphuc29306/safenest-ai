@@ -1,0 +1,59 @@
+/* SafeNest design tokens. Visual direction approved by the owner on 2026-11-11: "Modern Minimal, trustworthy student housing",
+   primary #147D64. Screens adopt these names one task at a time (production SafeRoom first); screens not yet migrated keep their
+   own colours. */
+:root {
+  /* Colour: semantic roles. */
+  --sn-color-primary: #147d64;
+  --sn-color-primary-strong: #0f6450;
+  --sn-color-primary-light: #e8f5ef;
+  --sn-color-on-primary: #ffffff;
+  --sn-color-accent: #e5a33d;
+  --sn-color-accent-border: #9fcfbf;
+  --sn-color-canvas: #f8fafc;
+  --sn-color-surface: #ffffff;
+  --sn-color-surface-muted: #f1f5f4;
+  --sn-color-text: #172b35;
+  --sn-color-text-muted: #4b5b63;
+  --sn-color-border: #d5dee2;
+  --sn-color-danger: #a32637;
+  --sn-color-warning-surface: #fff1d6;
+  --sn-color-on-warning: #6c4300;
+  --sn-color-focus: #147d64;
+
+  /* Spacing: 4 px scale. */
+  --sn-space-1: 4px;
+  --sn-space-2: 8px;
+  --sn-space-3: 12px;
+  --sn-space-4: 16px;
+  --sn-space-6: 24px;
+  --sn-space-8: 32px;
+
+  /* Radius. */
+  --sn-radius-sm: 8px;
+  --sn-radius-md: 12px;
+  --sn-radius-lg: 16px;
+  --sn-radius-xl: 24px;
+  --sn-radius-pill: 999px;
+
+  /* Type. */
+  --sn-font-family: var(--safenest-font-family, 'Inter', sans-serif);
+  --sn-font-size-body: 16px;
+  --sn-font-size-small: 14px;
+  --sn-font-size-caption: 12px;
+  --sn-font-size-title: 18px;
+  --sn-font-size-price: 20px;
+  --sn-line-height-body: 1.5;
+
+  /* Focus, elevation, touch, safe area, motion. */
+  --sn-focus-ring: 3px solid var(--sn-color-focus);
+  --sn-focus-offset: 2px;
+  --sn-elevation-1: 0 1px 2px #172b3514, 0 2px 8px #172b350f;
+  --sn-elevation-2: 0 -4px 24px #172b351f;
+  --sn-touch-target: 44px;
+  --sn-safe-top: env(safe-area-inset-top, 0px);
+  --sn-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sn-safe-left: env(safe-area-inset-left, 0px);
+  --sn-safe-right: env(safe-area-inset-right, 0px);
+  --sn-motion-duration: 180ms;
+  --sn-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}

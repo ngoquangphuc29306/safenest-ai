@@ -14,59 +14,85 @@
   text-rendering: optimizeLegibility;
 }
 
+/* Production SafeRoom only: fluid on phones (320-599 px fill the screen). The other screens that share `.safe-room` keep their
+   390 px frame until their own task; the framed tablet layout (>= 600 px) below still applies to all. */
+.safe-room--discovery { width: min(100vw, 600px); background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); }
+.safe-room--discovery .safe-room__header { background: var(--sn-color-canvas); padding-bottom: var(--sn-space-3); border-bottom: 1px solid var(--sn-color-border); }
+
 .safe-room button,
 .safe-room select,
 .safe-room input { font: inherit; }
 .safe-room button { color: inherit; cursor: pointer; }
 .safe-room button:focus-visible,
 .safe-room select:focus-visible,
-.safe-room input:focus-visible { outline: 3px solid #00c985; outline-offset: 2px; }
+.safe-room input:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 .safe-room__visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* Header geometry follows the 390 × 844 reference frame. */
 .safe-room__header { position: relative; z-index: 2; flex: none; padding-inline: 12px; padding-bottom: 16px; background: #faf9f7; }
 .safe-room .safenest-brand { margin-bottom: 8px; }
 
-.safe-room__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.safe-room__control { display: flex; min-width: 0; height: 30px; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid #4ce29d; border-radius: 9px; background: #fff; font-size: 12px; }
-.safe-room__control svg { width: 15px; height: 15px; flex: none; }
-.safe-room__control select { min-width: 0; flex: 1; appearance: none; border: 0; background: transparent; color: #173f30; font-size: 12px; }
+/* Two side by side when the sort labels fit (>= 156 px each), stacked on narrower phones and at 200% zoom. */
+.safe-room__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr)); gap: var(--sn-space-2); }
+.safe-room__control { display: flex; min-width: 0; height: var(--sn-touch-target); align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-text); font-size: 15px; font-weight: 500; }
+.safe-room__control:hover { border-color: var(--sn-color-accent-border); }
+.safe-room__control svg { width: 18px; height: 18px; flex: none; color: var(--sn-color-primary); }
+.safe-room__control select { min-width: 0; flex: 1; align-self: stretch; appearance: none; border: 0; background: transparent; color: var(--sn-color-text); font-size: 15px; font-weight: 500; }
 .safe-room__control select:focus-visible { outline-offset: -2px; }
-.safe-room__filter-trigger span { font-size: 12px; }
+/* The whole sort control is the select's hit area: the select covers the box (border included), icons are drawn on top of it. */
+.safe-room__control:has(select) { position: relative; }
+.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 32px 0 38px; border-radius: inherit; cursor: pointer; }
+.safe-room__control:has(select) svg { position: relative; z-index: 1; pointer-events: none; }
+.safe-room__control:has(select) svg:last-of-type { margin-left: auto; }
+.safe-room__filter-trigger span { font-size: 15px; }
 
-.safe-room__categories { display: flex; gap: 18px; overflow-x: auto; margin: 32px -12px 0; padding: 0 12px; scrollbar-width: none; }
+.safe-room__categories { display: flex; gap: var(--sn-space-2); overflow-x: auto; margin: var(--sn-space-4) -12px 0; padding: 0 12px; scrollbar-width: none; }
 .safe-room__categories::-webkit-scrollbar { display: none; }
-.safe-room__categories button { flex: none; height: 32px; padding: 0 18px; border: 1px solid #57e29d; border-radius: 999px; background: #fff; font-size: 12px; white-space: nowrap; }
-.safe-room__categories button.is-active { border-color: #006b36; background: #006b36; color: #fff; font-weight: 700; }
+.safe-room__categories button { flex: none; height: var(--sn-touch-target); padding: 0 var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-pill); background: var(--sn-color-surface); font-size: 15px; white-space: nowrap; }
+.safe-room__categories button.is-active { border-color: var(--sn-color-primary-light); background: var(--sn-color-primary-light); color: var(--sn-color-primary-strong); font-weight: 600; }
 
-.safe-room__filter-popover { position: absolute; z-index: 5; top: 142px; right: 12px; left: 12px; }
-.safe-room__filters { padding: 13px; border: 1px solid #dcebe1; border-radius: 15px; background: #fff; box-shadow: 0 8px 28px #173f3025; }
-.safe-room__filter-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.safe-room__filter-fields label { display: grid; gap: 5px; font-size: 11px; }
-.safe-room__filter-fields input { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid #d6e6dc; border-radius: 8px; }
-.safe-room__validation { margin: 10px 0 0; color: #a32637; font-size: 12px; }
-.safe-room__filter-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-.safe-room__filter-actions button { min-height: 34px; padding: 0 12px; border: 1px solid #4ce29d; border-radius: 9px; background: #fff; font-size: 12px; }
-.safe-room__filter-actions button[type="submit"] { background: #006b36; color: #fff; }
+.safe-room__filters { font-size: 14px; }
+.safe-room__filter-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--sn-space-3); }
+.safe-room__filter-fields label { display: grid; gap: var(--sn-space-1); font-size: 13px; }
+.safe-room__filter-fields input { width: 100%; min-width: 0; height: var(--sn-touch-target); padding: 0 10px; border: 1px solid #d6e6dc; border-radius: var(--sn-radius-sm); font: inherit; font-size: 16px; }
+.safe-room__filter-fields input:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.safe-room__validation { margin: var(--sn-space-3) 0 0; color: var(--sn-color-danger); font-size: 13px; }
+.safe-room__filter-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sn-space-2); }
+.safe-room__filter-actions button { min-height: var(--sn-touch-target); padding: 0 var(--sn-space-3); border: 1px solid var(--sn-color-accent-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.safe-room__filter-actions button[type="submit"] { border-color: var(--sn-color-primary); background: var(--sn-color-primary); color: var(--sn-color-on-primary); }
+.safe-room__filter-actions button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
-.safe-room__listing { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); scrollbar-width: thin; }
-.room-card { min-height: 282px; overflow: hidden; margin: 0 0 12px; padding: 12px 14px; border-radius: 20px; background: #fff; box-shadow: 0 2px 3px #00000030; }
-.room-card__image { position: relative; display: flex; height: auto; aspect-ratio: 2.12; align-items: center; justify-content: center; overflow: hidden; border-radius: 13px; background: linear-gradient(145deg, #e6f5ef, #d5e9df 58%, #f3e8d9); }
-.room-card__image-note { color: #48745c; font-size: 11px; }
-.room-card__title { position: absolute; top: 8px; left: 5px; display: flex; height: 19px; max-width: 62%; align-items: center; overflow: hidden; padding: 0 11px; border-radius: 999px; background: #006b36; color: #fff; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.room-card__favorite { position: absolute; top: 8px; right: 8px; display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #ffffffa8; color: #fff !important; }
+.safe-room__listing { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sn-space-4) var(--sn-space-4) calc(96px + var(--sn-safe-bottom)); scrollbar-width: thin; }
+.safe-room__listing:focus { outline: none; }
+.safe-room__listing:focus-visible { outline: var(--sn-focus-ring); outline-offset: -3px; }
+.room-card { overflow: hidden; margin: 0 0 var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); box-shadow: var(--sn-elevation-1); }
+/* Placeholder only: there is no public image URL yet, so no photo is shown or implied. */
+.room-card__media { position: relative; display: grid; aspect-ratio: 3.2; place-items: center; background: var(--sn-color-surface-muted); }
+.room-card__media-note { display: inline-flex; align-items: center; gap: var(--sn-space-2); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.room-card__media-note svg { width: 20px; height: 20px; }
+/* 44 px hit area around a 32 px visual disc. */
+.room-card__favorite { position: absolute; top: 2px; right: 2px; display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #ffffffe6 15.5px, transparent 16px); color: var(--sn-color-text-muted) !important; }
 .room-card__favorite svg { width: 20px; height: 20px; }
-.room-card__favorite.is-favorite { color: #e64e6e !important; }
+.room-card__favorite.is-favorite { color: #d43a5c !important; }
 .room-card__favorite.is-favorite svg { fill: currentColor; }
-.room-card__price { position: absolute; bottom: 7px; left: 5px; max-width: calc(100% - 82px); overflow: hidden; padding: 5px 11px; border-radius: 999px; background: #006b36; color: #fff; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.room-card__area { position: absolute; right: 7px; bottom: 7px; display: flex; align-items: center; gap: 3px; padding: 4px 8px; border-radius: 999px; background: #263932bd; color: #fff; font-size: 10px; }
-.room-card__area svg { width: 12px; height: 12px; }
-.room-card__location { overflow: hidden; margin: 13px 8px 0; color: #3e574b; font-size: 10px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
-.safe-room__message { display: grid; min-height: 150px; place-content: center; gap: 12px; margin: 0; padding: 22px; text-align: center; font-size: 14px; }
-.safe-room__message button { justify-self: center; padding: 9px 18px; border: 0; border-radius: 999px; background: #006b36; color: #fff; }
+.room-card__body { display: grid; gap: var(--sn-space-1); padding: var(--sn-space-3) var(--sn-space-4) var(--sn-space-4); }
+.room-card__title { display: -webkit-box; overflow: hidden; margin: 0; color: var(--sn-color-text); font-size: var(--sn-font-size-body); font-weight: 600; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.room-card__price { margin: var(--sn-space-1) 0 0; color: var(--sn-color-primary); font-size: var(--sn-font-size-price); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.room-card__price strong { font-weight: 700; }
+.room-card__price span { color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); font-weight: 500; }
+.room-card__facts { display: flex; flex-wrap: wrap; gap: var(--sn-space-1) var(--sn-space-3); margin: var(--sn-space-1) 0 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); line-height: 1.45; }
+.room-card__area, .room-card__location { display: inline-flex; min-width: 0; align-items: flex-start; gap: var(--sn-space-1); font-size: var(--sn-font-size-small); }
+.room-card__area { flex: none; white-space: nowrap; }
+.room-card__location { overflow-wrap: anywhere; }
+.room-card__facts svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--sn-color-primary); }
+.room-card--skeleton { display: grid; gap: var(--sn-space-2); padding-bottom: var(--sn-space-4); }
+.room-card--skeleton span { display: block; height: 14px; margin: 0 var(--sn-space-4); border-radius: var(--sn-radius-sm); background: var(--sn-color-surface-muted); animation: sn-pulse 1.4s ease-in-out infinite; }
+.room-card--skeleton span:first-child { height: auto; aspect-ratio: 3.2; margin: 0 0 var(--sn-space-2); border-radius: 0; }
+.room-card--skeleton span:last-child { width: 45%; }
+@keyframes sn-pulse { 50% { opacity: 0.55; } }
 
-.safe-room__navigation { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: grid; height: calc(83px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px env(safe-area-inset-bottom); border-radius: 24px 24px 0 0; background: #fff; box-shadow: 0 -3px 12px #0000000d; }
-.safe-room .safe-room__navigation-item { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; overflow: visible; padding: 0 1px 25px; border: 0; background: transparent; color: #456154; font-family: inherit; font-size: 10px; font-weight: 400; line-height: 13px; text-align: center; white-space: nowrap; }
+.safe-room__navigation { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: grid; height: calc(83px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px env(safe-area-inset-bottom); border-radius: 0; background: var(--sn-color-surface); border-top: 1px solid var(--sn-color-border); box-shadow: none; }
+.safe-room .safe-room__navigation-item { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; overflow: visible; padding: 0 1px 25px; border: 0; background: transparent; color: var(--sn-color-text-muted); font-family: inherit; font-size: 12px; font-weight: 500; line-height: 15px; text-align: center; white-space: nowrap; }
 .safe-room__navigation-item:disabled { cursor: default; }
 .safe-room .safe-room__navigation-item > span:last-child { flex-shrink: 0; max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; }
 .safe-room__navigation-item .safe-room__nav-icon { display: block; width: 27px; height: 27px; flex: none; }
@@ -74,23 +100,34 @@
 .safe-room__navigation-item .safe-room__nav-icon--account { width: 24px; height: 24px; object-fit: contain; }
 .safe-room__navigation-item .safe-room__nav-icon--account-active { width: 26px; height: 26px; }
 .safe-room__navigation-item:not(.is-active) .safe-room__nav-icon[src*="logo_saferoom_0"] { opacity: .82; }
-.safe-room__navigation-item.is-active:not(.safe-room__navigation-item--ai) { color: #00cc8b; font-weight: 700; }
-.safe-room .safe-room__navigation-item--account.is-active { color: #00cfa0; font-weight: 600; }
-.safe-room__navigation-item--ai { position: relative; justify-content: flex-end; color: #1b4332; font-weight: 400; }
-.safe-room__navigation-item--ai.is-active { color: #1b4332; font-weight: 400; }
+.safe-room__navigation-item.is-active:not(.safe-room__navigation-item--ai) { color: var(--sn-color-primary); font-weight: 700; }
+.safe-room .safe-room__navigation-item--account.is-active { color: var(--sn-color-primary); font-weight: 700; }
+.safe-room__navigation-item--ai { position: relative; justify-content: flex-end; color: var(--sn-color-text); font-weight: 500; }
+.safe-room__navigation-item--ai.is-active { color: var(--sn-color-text); font-weight: 500; }
 .safe-room__ai-button { position: absolute; top: calc(var(--ai-button-size) * -0.64); left: 50%; display: grid; width: calc(var(--ai-button-size) + 6px); height: calc(var(--ai-button-size) + 6px); place-items: center; box-sizing: border-box; transform: translateX(-50%); border-radius: 50%; background: #fff; pointer-events: none; }
-.safe-room__ai-glow { position: absolute; z-index: 0; width: calc((var(--ai-button-size) + 6px) * 1.5); height: auto; max-width: none; opacity: 0.65; }
+.safe-room__ai-glow { position: absolute; z-index: 0; width: calc((var(--ai-button-size) + 6px) * 1.5); height: auto; max-width: none; opacity: 0.22; }
 .safe-room__ai-disc { position: relative; z-index: 1; display: block; width: var(--ai-button-size); height: var(--ai-button-size); max-width: none; object-fit: contain; }
 .safe-room__ai-label-image { position: absolute; top: calc(var(--ai-button-size) * -0.11); left: 50%; display: block; width: 132px; height: auto; max-width: none; transform: translateX(-50%); pointer-events: none; }
 .safe-room__navigation-item--ai > span:last-child { position: relative; z-index: 1; flex-shrink: 0; }
 
 .safe-room__navigation { --ai-button-size: clamp(48px, 13.33vw, 52px); }
 
+/* 200% zoom (a 320-430 px phone shows 160-215 CSS px): navigation labels wrap inside their own column instead of overlapping. */
+@media (max-width: 300px) {
+  .safe-room .safe-room__navigation-item { padding-bottom: 18px; }
+  .safe-room .safe-room__navigation-item > span:last-child { max-width: 100%; font-size: 11px; line-height: 12px; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* 200% zoom on a small phone: the decorative leading icon gives its room to the label. */
+@media (max-width: 200px) {
+  .safe-room__control:has(select) svg:first-of-type { display: none; }
+  .safe-room__control:has(select) select { padding-right: 30px; padding-left: 12px; }
+}
+
 @media (max-width: 350px) {
   .safe-room__categories { gap: 10px; }
   .safe-room__categories button { padding: 0 13px; }
   .safe-room__listing { padding-right: 12px; padding-left: 12px; }
-  .room-card { padding-right: 11px; padding-left: 11px; }
   .safe-room__navigation-item .safe-room__nav-icon { width: 26px; height: 26px; }
   .safe-room__navigation-item .safe-room__nav-icon--account { width: 24px; height: 24px; }
 }

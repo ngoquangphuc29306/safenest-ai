@@ -1,8 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import './safe-room.css'
 import { fetchPublicRooms } from './roomApi'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
 import SafeNestBrand from '../../components/SafeNestBrand'
+import BottomSheet from '../../components/ui/BottomSheet'
+import StatusState from '../../components/ui/StatusState'
 import AccountOutlineIcon from '../../components/AccountOutlineIcon'
 import AccountFilledIcon from '../../components/AccountFilledIcon'
 import safeRoomBedActive from '../../assets/Safenest-logo saferoom.svg'
@@ -13,7 +15,7 @@ import aiButtonGlow from '../../assets/ai-review-glow-soft.svg'
 import aiLabelActive from '../../assets/ai-review-label-sharp.svg'
 
 type RequestState = 'loading' | 'success' | 'empty' | 'error'
-type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron'
+type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin' | 'image'
 export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' | 'contracts' | 'account'
 
 const DEFAULT_FILTERS: RoomFilters = {}
@@ -41,6 +43,8 @@ function Icon({ name }: { name: IconName }) {
     case 'heart': return <svg {...svgProps}><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.4 4.4 0 0 1 8.8-1.1 4.4 4.4 0 0 1 8.8 1.1Z" /></svg>
     case 'area': return <svg {...svgProps}><path d="M3 4h12l6 6v10H3zM15 4v6h6M7 17l3-5 3 5" /></svg>
     case 'chevron': return <svg {...svgProps}><path d="m7 10 5 5 5-5" /></svg>
+    case 'pin': return <svg {...svgProps}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+    case 'image': return <svg {...svgProps}><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m20.5 16-5-5-8.5 8" /></svg>
   }
 }
 
@@ -73,32 +77,40 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
 }) {
   const location = [room.district, room.province].filter(Boolean).join(', ')
 
+  const titleId = `room-${room.listing_id}-title`
+
   return (
-    <article className="room-card">
-      <div className="room-card__image">
-        <span className="room-card__image-note">{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
-        <span className="room-card__title">{room.title}</span>
+    <article className="room-card" aria-labelledby={titleId}>
+      {/* No public image URL exists yet: an honest placeholder, never a stock photo. */}
+      <div className="room-card__media">
+        <span className="room-card__media-note"><Icon name="image" />{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
         <button
           className={`room-card__favorite${isFavorite ? ' is-favorite' : ''}`}
           type="button"
-          aria-label={isFavorite ? 'Bỏ khỏi danh sách yêu thích' : 'Thêm vào danh sách yêu thích'}
+          aria-label={`${isFavorite ? 'Bỏ khỏi' : 'Thêm vào'} danh sách yêu thích (chỉ trong phiên này): ${room.title}`}
           aria-pressed={isFavorite}
           onClick={onToggleFavorite}
         >
           <Icon name="heart" />
         </button>
-        <span className="room-card__price">{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ/tháng</span>
-        <span className="room-card__area"><Icon name="area" /> {room.area_m2} m²</span>
       </div>
-      {location && <p className="room-card__location">{location}</p>}
+      <div className="room-card__body">
+        <h3 className="room-card__title" id={titleId} title={room.title}>{room.title}</h3>
+        <p className="room-card__price"><strong>{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ</strong><span>/tháng</span></p>
+        <p className="room-card__facts">
+          <span className="room-card__area"><Icon name="area" />{room.area_m2} m²</span>
+          {location && <span className="room-card__location"><Icon name="pin" />{location}</span>}
+        </p>
+      </div>
     </article>
   )
 }
 
-function FilterPanel({ initialFilters, onApply, onClear }: {
+const FILTER_FORM_ID = 'safe-room-filter-form'
+
+function FilterPanel({ initialFilters, onApply }: {
   initialFilters: RoomFilters
   onApply: (filters: RoomFilters) => void
-  onClear: () => void
 }) {
   const [province, setProvince] = useState(initialFilters.province ?? '')
   const [minimumRent, setMinimumRent] = useState(initialFilters.min_rent_vnd?.toString() ?? '')
@@ -131,7 +143,7 @@ function FilterPanel({ initialFilters, onApply, onClear }: {
   }
 
   return (
-    <form className="safe-room__filters" onSubmit={submit}>
+    <form id={FILTER_FORM_ID} className="safe-room__filters" onSubmit={submit}>
       <div className="safe-room__filter-fields">
         <label>Tỉnh / thành<input value={province} onChange={(event) => setProvince(event.target.value)} /></label>
         <label>Giá tối thiểu (đ/tháng)<input type="number" min="0" value={minimumRent} onChange={(event) => setMinimumRent(event.target.value)} /></label>
@@ -140,10 +152,6 @@ function FilterPanel({ initialFilters, onApply, onClear }: {
         <label>Diện tích tối đa (m²)<input type="number" min="0" step="0.01" value={maximumArea} onChange={(event) => setMaximumArea(event.target.value)} /></label>
       </div>
       {validationMessage && <p className="safe-room__validation" role="alert">{validationMessage}</p>}
-      <div className="safe-room__filter-actions">
-        <button type="button" onClick={onClear}>Xóa lọc</button>
-        <button type="submit">Áp dụng</button>
-      </div>
     </form>
   )
 }
@@ -206,6 +214,10 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   const [requestState, setRequestState] = useState<RequestState>('loading')
   const [errorMessage, setErrorMessage] = useState('')
   const [requestVersion, setRequestVersion] = useState(0)
+  const listingRef = useRef<HTMLElement>(null)
+  // Set when the pressed control disappears with the state it belongs to ("Xóa bộ lọc", "Thử lại"): focus then goes to the results.
+  const focusResultsWhenSettled = useRef(false)
+  const hasActiveFilters = Object.values(filters).some((value) => value !== undefined)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -222,6 +234,12 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
 
     return () => controller.abort()
   }, [sort, filters, requestVersion])
+
+  useEffect(() => {
+    if (requestState === 'loading' || !focusResultsWhenSettled.current) return
+    focusResultsWhenSettled.current = false
+    listingRef.current?.focus()
+  }, [requestState])
 
   function applyFilters(nextFilters: RoomFilters) {
     setRequestState('loading')
@@ -247,7 +265,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   }
 
   return (
-    <main className="safe-room" aria-label="SafeRoom">
+    <main className="safe-room safe-room--discovery" aria-label="SafeRoom">
       <header className="safe-room__header safenest-centered-header">
         <SafeNestBrand />
         <div className="safe-room__controls">
@@ -255,27 +273,36 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             <Icon name="sort" />
             <span className="safe-room__visually-hidden">Sắp xếp</span>
             <select aria-label="Sắp xếp phòng" value={sort} onChange={(event) => { setRequestState('loading'); setErrorMessage(''); setSort(event.target.value as RoomSort) }}>
-              <option value="newest">Sắp xếp</option>
-              <option value="rent_asc">Giá thấp đến cao</option>
-              <option value="rent_desc">Giá cao đến thấp</option>
+              <option value="newest">Mới nhất</option>
+              <option value="rent_asc">Giá tăng dần</option>
+              <option value="rent_desc">Giá giảm dần</option>
             </select>
             <Icon name="chevron" />
           </label>
           <button
             className="safe-room__control safe-room__filter-trigger"
             type="button"
+            aria-haspopup="dialog"
             aria-expanded={filterOpen}
-            aria-controls="safe-room-filters"
-            onClick={() => setFilterOpen((open) => !open)}
+            onClick={() => setFilterOpen(true)}
           >
             <Icon name="filter" /><span>Lọc</span>
           </button>
         </div>
-        {filterOpen && (
-          <div id="safe-room-filters" className="safe-room__filter-popover">
-            <FilterPanel initialFilters={filters} onApply={applyFilters} onClear={clearFilters} />
-          </div>
-        )}
+        <BottomSheet
+          open={filterOpen}
+          onClose={() => setFilterOpen(false)}
+          title="Lọc phòng"
+          footer={(
+            <div className="safe-room__filter-actions">
+              <button type="button" onClick={clearFilters}>Xóa lọc</button>
+              <button type="submit" form={FILTER_FORM_ID}>Áp dụng</button>
+            </div>
+          )}
+        >
+          {/* Mounted only while open, so it always starts from the filters in use (as before). */}
+          {filterOpen && <FilterPanel initialFilters={filters} onApply={applyFilters} />}
+        </BottomSheet>
         <div className="safe-room__categories" role="tablist" aria-label="Danh mục phòng">
           <button className="is-active" type="button" role="tab" aria-selected="true">
             Tất cả phòng{requestState === 'success' ? ` (${rooms.length})` : ''}
@@ -283,14 +310,33 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         </div>
       </header>
 
-      <section className="safe-room__listing" aria-label="Danh sách phòng" aria-live="polite">
-        {requestState === 'loading' && <p className="safe-room__message">Đang tải danh sách phòng…</p>}
-        {requestState === 'empty' && <p className="safe-room__message">Chưa có phòng phù hợp với tiêu chí hiện tại.</p>}
+      {/* Not a live region: the cards are not read out. State changes are announced by StatusState and the result count below. */}
+      <section ref={listingRef} className="safe-room__listing" aria-label="Danh sách phòng" tabIndex={-1}>
+        <p className="sn-visually-hidden" role="status">{requestState === 'success' ? `Đã tải ${rooms.length} phòng.` : ''}</p>
+        {requestState === 'loading' && (
+          <>
+            <StatusState kind="loading" message="Đang tải danh sách phòng…" />
+            {/* Card-shaped placeholders so the page does not jump; decorative only. */}
+            <div className="safe-room__skeletons" aria-hidden="true">
+              {[0, 1].map((key) => <div key={key} className="room-card room-card--skeleton"><span /><span /><span /></div>)}
+            </div>
+          </>
+        )}
+        {requestState === 'empty' && (
+          <StatusState
+            kind="empty"
+            title="Chưa có phòng phù hợp"
+            message={hasActiveFilters ? 'Thử nới rộng hoặc xóa bộ lọc để xem thêm phòng.' : 'Hiện chưa có phòng nào được đăng. Hãy quay lại sau.'}
+            action={hasActiveFilters ? { label: 'Xóa bộ lọc', onClick: () => { focusResultsWhenSettled.current = true; clearFilters() } } : undefined}
+          />
+        )}
         {requestState === 'error' && (
-          <div className="safe-room__message" role="alert">
-            <p>{errorMessage}</p>
-            <button type="button" onClick={() => { setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}>Thử lại</button>
-          </div>
+          <StatusState
+            kind="error"
+            title="Không tải được danh sách phòng"
+            message={errorMessage}
+            onRetry={() => { focusResultsWhenSettled.current = true; setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
+          />
         )}
         {requestState === 'success' && rooms.map((room) => (
           <RoomCard
