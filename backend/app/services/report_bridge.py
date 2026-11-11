@@ -235,11 +235,15 @@ def _title(item: MvpContractRiskItem) -> str:
 
 
 def _quote(item: MvpContractRiskItem, pages: Mapping[int, str]) -> tuple[str | None, int | None, str | None]:
-    """The clause itself when it is one short single-page text; otherwise the first source span the AI core already
-    bound to the contract. The text is never edited, joined or cut."""
-    segment_pages = {segment.page_number for segment in item.source_segments}
-    if len(segment_pages) == 1 and len(item.source_text) <= MAX_QUOTE:
-        page = next(iter(segment_pages))
+    """The clause itself when it is ONE short source segment; otherwise the first source span the AI core already
+    bound to the contract. The text is never edited, joined or cut.
+
+    A clause made of several OCR blocks (one per bullet, or an article continued on the next page) is joined text that
+    the parent's Coverage Ledger check cannot accept as one quote: a finding quote must lie inside ONE source segment
+    (coverage_validation._check_links). Using the whole joined clause here made every such clause with a finding fail
+    as ``finding_link`` (W1-T3); the bound span is a verbatim quote of one segment and is labelled as a partial quote."""
+    if len(item.source_segments) == 1 and len(item.source_text) <= MAX_QUOTE:
+        page = item.source_segments[0].page_number
         if _in_page(item.source_text, page, pages):
             return item.source_text, page, None
     for risk in item.potential_risks:

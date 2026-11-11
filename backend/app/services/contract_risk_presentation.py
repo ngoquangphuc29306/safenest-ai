@@ -172,8 +172,10 @@ LONG_UNIT_CHARS = 1000
 _SENTENCE_END = re.compile(r"[.?!]")
 _BLANK_LINE = re.compile(r"\n[ \t]*\r?\n\s*")
 _LIST_NUMBER_PREFIX = re.compile(r"[ \t]*(?:Khoản\s+)?\d{1,3}", re.IGNORECASE)
+# A dash/bullet line ("- Bên B ...", "* Trách nhiệm ...") is a list item like a numbered one. Without it a bulleted article was ONE display unit
+# of up to 50 segments, more spans than a risk can show, so the risk was dropped (W1-T3).
 _ITEM_LINE = re.compile(
-    r"^[ \t]*(?=(?:(?:Điều|Khoản)\s+\d+[.:)]?|\d{1,3}[.)]|[a-zđ]\))\s)",
+    r"^[ \t]*(?=(?:(?:Điều|Khoản)\s+\d+[.:)]?|\d{1,3}[.)]|[a-zđ]\)|[-–—•*])\s)",
     re.IGNORECASE | re.MULTILINE,
 )
 
