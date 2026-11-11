@@ -64,6 +64,15 @@ test('text colour pairs meet WCAG AA 4.5:1 (measured from the token values)', ()
     ['--sn-color-text', '--sn-color-canvas'], ['--sn-color-text', '--sn-color-surface'], ['--sn-color-text-muted', '--sn-color-surface'],
     ['--sn-color-on-primary', '--sn-color-primary'], ['--sn-color-danger', '--sn-color-surface'], ['--sn-color-on-warning', '--sn-color-warning-surface'],
   ]) assert.ok(ratio(fg, bg) >= 4.5, `${fg} on ${bg}: ${ratio(fg, bg).toFixed(2)}`)
+  // Non-text contrast (WCAG 1.4.11): the focus ring and the primary colour as an indicator must reach 3:1 on the backgrounds.
+  for (const [fg, bg] of [['--sn-color-focus', '--sn-color-surface'], ['--sn-color-focus', '--sn-color-canvas'], ['--sn-color-primary', '--sn-color-primary-light']])
+    assert.ok(ratio(fg, bg) >= 3, `${fg} on ${bg}: ${ratio(fg, bg).toFixed(2)}`)
+})
+
+test('the approved palette is in use: Modern Minimal, primary #147D64 (owner approval 2026-11-11)', () => {
+  const tokens = read('styles/tokens.css')
+  assert.match(tokens, /--sn-color-primary:\s*#147d64;/i)
+  assert.match(tokens, /--sn-color-primary-light:\s*#e8f5ef;/i)
 })
 
 test('the on-screen keyboard resizes the layout, so bottom sheets and their actions move above it', () => {

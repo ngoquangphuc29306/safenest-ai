@@ -1,18 +1,24 @@
 /* Shared presentation primitives (Task 4). Built on the tokens in styles/tokens.css. */
 
 /* StatusState */
-.sn-status { display: grid; min-height: 150px; place-content: center; justify-items: center; gap: var(--sn-space-3); padding: var(--sn-space-6) var(--sn-space-4); color: var(--sn-color-text); text-align: center; }
-.sn-status__message { max-width: 32ch; margin: 0; font-size: var(--sn-font-size-small); line-height: var(--sn-line-height-body); }
-.sn-status--error .sn-status__message { color: var(--sn-color-danger); }
+.sn-status { display: grid; min-height: 220px; place-content: center; justify-items: center; gap: var(--sn-space-2); padding: var(--sn-space-8) var(--sn-space-4); color: var(--sn-color-text); text-align: center; }
+.sn-status__icon { display: grid; width: 48px; height: 48px; margin-bottom: var(--sn-space-1); place-items: center; border-radius: 50%; background: var(--sn-color-primary-light); color: var(--sn-color-primary); }
+.sn-status--error .sn-status__icon { background: #fbe9eb; color: var(--sn-color-danger); }
+.sn-status__icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sn-status__title { margin: 0; font-size: var(--sn-font-size-title); font-weight: 700; line-height: 1.3; }
+.sn-status__message { max-width: 34ch; margin: 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); overflow-wrap: anywhere; }
 /* Two classes: screen stylesheets reset `button { color: inherit }` and must not win over the primitive. */
-.sn-status .sn-status__retry { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-6); border: 0; border-radius: var(--sn-radius-pill); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: inherit; font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
-.sn-status .sn-status__retry:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
-.sn-status__spinner { width: 24px; height: 24px; border: 3px solid var(--sn-color-border); border-top-color: var(--sn-color-primary); border-radius: 50%; animation: sn-spin 0.9s linear infinite; }
+.sn-status .sn-status__retry,
+.sn-status .sn-status__action { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); margin-top: var(--sn-space-2); padding: 0 var(--sn-space-6); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: inherit; font-size: var(--sn-font-size-body); font-weight: 600; cursor: pointer; }
+.sn-status .sn-status__action { background: var(--sn-color-surface); color: var(--sn-color-primary); }
+.sn-status .sn-status__retry:focus-visible,
+.sn-status .sn-status__action:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.sn-status__spinner { width: 28px; height: 28px; border: 3px solid var(--sn-color-border); border-top-color: var(--sn-color-primary); border-radius: 50%; animation: sn-spin 0.9s linear infinite; }
 @keyframes sn-spin { to { transform: rotate(360deg); } }
 
 /* BottomSheet: a modal <dialog> anchored to the bottom edge, never wider than the phone, never taller than what is visible. */
 .sn-sheet { width: min(100%, 600px); max-width: 100%; max-height: calc(100dvh - var(--sn-safe-top) - var(--sn-space-6)); margin: auto auto 0; padding: 0; border: 0; border-radius: var(--sn-radius-xl) var(--sn-radius-xl) 0 0; background: var(--sn-color-surface); color: var(--sn-color-text); box-shadow: var(--sn-elevation-2); overflow: hidden; }
-.sn-sheet::backdrop { background: #173f3066; }
+.sn-sheet::backdrop { background: #172b3566; }
 .sn-sheet[open] { animation: sn-sheet-in var(--sn-motion-duration) var(--sn-motion-ease); }
 @keyframes sn-sheet-in { from { transform: translateY(24px); opacity: 0; } }
 .sn-sheet__panel { display: flex; max-height: inherit; flex-direction: column; }
