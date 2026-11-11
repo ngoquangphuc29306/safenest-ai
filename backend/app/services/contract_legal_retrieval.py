@@ -44,8 +44,10 @@ class ContractClauseLimitExceeded(ValueError):
     code = "contract_clause_limit_exceeded"
     category = code
 
-    def __init__(self) -> None:
+    def __init__(self, **counts: int) -> None:
         super().__init__("contract clause limit exceeded")
+        # Counts only (for example clauses / fragments and the limit that fired), shown by workers/failure_diagnostics. Never text.
+        self.facts = {name: value for name, value in counts.items() if type(value) is int}
 MAX_QUERIES_TOTAL = 30
 MAX_EXPANDED_PER_QUERY = 5
 _ISSUES = (
@@ -321,7 +323,7 @@ def extract_contract_clauses(extraction: ContractExtractionResult) -> list[Contr
                     source_segments=[segment],
                 ))
                 if len(clauses) + len(block_clauses) > MAX_FRAGMENTS:
-                    raise ContractClauseLimitExceeded
+                    raise ContractClauseLimitExceeded(fragments=len(clauses) + len(block_clauses), limit=MAX_FRAGMENTS)
             for index, item in enumerate(block_clauses):
                 heading = _ARTICLE_HEADING.match(item.source_text)
                 boundary_end = item.start_offset + heading.end() if heading else item.start_offset
@@ -342,9 +344,10 @@ def extract_contract_clauses(extraction: ContractExtractionResult) -> list[Contr
             clauses.extend(block_clauses)
     # Heading-less blocks are attached to their article only when the contract has articles; a contract without any heading keeps one
     # clause per paragraph.
+    fragments = len(clauses)
     clauses = _assemble_page_continuations(clauses, extraction, join_within_page=first_article is not None)
     if len(clauses) > MAX_CLAUSES:          # the product limit counts clauses after assembly, and is never a truncation
-        raise ContractClauseLimitExceeded
+        raise ContractClauseLimitExceeded(clauses=len(clauses), fragments=fragments, limit=MAX_CLAUSES)
     for index in range(1, len(clauses)):
         previous, current = clauses[index - 1], clauses[index]
         left_heading = _ARTICLE_HEADING.match(previous.source_text)

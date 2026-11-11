@@ -49,7 +49,8 @@ export const reviewStatusDescription: Record<ReviewStatus, string> = {
 }
 
 export const reviewErrorText: Record<ReviewErrorCode, string> = {
-  DOCUMENT_UNREADABLE: 'Không đọc được nội dung tài liệu. Hãy thử một tệp rõ nét hơn.',
+  // One backend code covers an unreadable scan AND a document the review does not process (too many pages, or a page that is too large).
+  DOCUMENT_UNREADABLE: 'Không đọc được nội dung tài liệu, hoặc tài liệu có quá nhiều trang hay trang quá lớn để xử lý. Hãy thử một tệp rõ nét hơn hoặc ngắn hơn.',
   SCHEMA_VALIDATION_FAILED: 'Kết quả của hệ thống không đạt kiểm tra định dạng nên không được hiển thị.',
   LLM_TIMEOUT: 'Hệ thống AI không phản hồi kịp thời gian cho phép.',
   PIPELINE_ERROR: 'Đã xảy ra lỗi trong quá trình xử lý.',

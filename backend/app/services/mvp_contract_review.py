@@ -624,7 +624,7 @@ class MvpContractReviewService:
         queue order within the report budget. ``max_reasoning_clauses=0`` switches screening off
         (it is not a cap). The trace is for evaluation only."""
         if len(clauses) > MAX_CLAUSES:      # before anything runs: no partial or "complete" report
-            raise ContractClauseLimitExceeded
+            raise ContractClauseLimitExceeded(clauses=len(clauses), limit=MAX_CLAUSES)
         if any(clause.contract_id != contract_id for clause in clauses):
             raise ValueError("MVP review clause identity or budget mismatch")
         if len({clause.clause_id for clause in clauses}) != len(clauses):
