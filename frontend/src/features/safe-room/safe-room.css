@@ -63,6 +63,8 @@
 .safe-room__filter-actions button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
 .safe-room__listing { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sn-space-4) var(--sn-space-4) calc(96px + var(--sn-safe-bottom)); scrollbar-width: thin; }
+.safe-room__listing:focus { outline: none; }
+.safe-room__listing:focus-visible { outline: var(--sn-focus-ring); outline-offset: -3px; }
 .room-card { overflow: hidden; margin: 0 0 var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); box-shadow: var(--sn-elevation-1); }
 /* Placeholder only: there is no public image URL yet, so no photo is shown or implied. */
 .room-card__media { position: relative; display: grid; aspect-ratio: 3.2; place-items: center; background: var(--sn-color-surface-muted); }
@@ -109,6 +111,12 @@
 .safe-room__navigation-item--ai > span:last-child { position: relative; z-index: 1; flex-shrink: 0; }
 
 .safe-room__navigation { --ai-button-size: clamp(48px, 13.33vw, 52px); }
+
+/* 200% zoom (a 320-430 px phone shows 160-215 CSS px): navigation labels wrap inside their own column instead of overlapping. */
+@media (max-width: 300px) {
+  .safe-room .safe-room__navigation-item { padding-bottom: 18px; }
+  .safe-room .safe-room__navigation-item > span:last-child { max-width: 100%; font-size: 11px; line-height: 12px; white-space: normal; overflow-wrap: anywhere; }
+}
 
 /* 200% zoom on a small phone: the decorative leading icon gives its room to the label. */
 @media (max-width: 200px) {

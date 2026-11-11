@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import './safe-room.css'
 import { fetchPublicRooms } from './roomApi'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
@@ -214,6 +214,9 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   const [requestState, setRequestState] = useState<RequestState>('loading')
   const [errorMessage, setErrorMessage] = useState('')
   const [requestVersion, setRequestVersion] = useState(0)
+  const listingRef = useRef<HTMLElement>(null)
+  // Set when the pressed control disappears with the state it belongs to ("Xóa bộ lọc", "Thử lại"): focus then goes to the results.
+  const focusResultsWhenSettled = useRef(false)
   const hasActiveFilters = Object.values(filters).some((value) => value !== undefined)
 
   useEffect(() => {
@@ -231,6 +234,12 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
 
     return () => controller.abort()
   }, [sort, filters, requestVersion])
+
+  useEffect(() => {
+    if (requestState === 'loading' || !focusResultsWhenSettled.current) return
+    focusResultsWhenSettled.current = false
+    listingRef.current?.focus()
+  }, [requestState])
 
   function applyFilters(nextFilters: RoomFilters) {
     setRequestState('loading')
@@ -301,7 +310,9 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         </div>
       </header>
 
-      <section className="safe-room__listing" aria-label="Danh sách phòng" aria-live="polite">
+      {/* Not a live region: the cards are not read out. State changes are announced by StatusState and the result count below. */}
+      <section ref={listingRef} className="safe-room__listing" aria-label="Danh sách phòng" tabIndex={-1}>
+        <p className="sn-visually-hidden" role="status">{requestState === 'success' ? `Đã tải ${rooms.length} phòng.` : ''}</p>
         {requestState === 'loading' && (
           <>
             <StatusState kind="loading" message="Đang tải danh sách phòng…" />
@@ -316,7 +327,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             kind="empty"
             title="Chưa có phòng phù hợp"
             message={hasActiveFilters ? 'Thử nới rộng hoặc xóa bộ lọc để xem thêm phòng.' : 'Hiện chưa có phòng nào được đăng. Hãy quay lại sau.'}
-            action={hasActiveFilters ? { label: 'Xóa bộ lọc', onClick: clearFilters } : undefined}
+            action={hasActiveFilters ? { label: 'Xóa bộ lọc', onClick: () => { focusResultsWhenSettled.current = true; clearFilters() } } : undefined}
           />
         )}
         {requestState === 'error' && (
@@ -324,7 +335,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             kind="error"
             title="Không tải được danh sách phòng"
             message={errorMessage}
-            onRetry={() => { setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
+            onRetry={() => { focusResultsWhenSettled.current = true; setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
           />
         )}
         {requestState === 'success' && rooms.map((room) => (

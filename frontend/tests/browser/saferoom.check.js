@@ -155,6 +155,17 @@ async page => {
     }
   }
 
+  // Shared bottom navigation reflows at 200% zoom: labels neither overlap nor leave the screen.
+  for (const width of [160, 195, 215, 320]) {
+    await page.setViewportSize({ width, height: 600 })
+    await open('empty')
+    const nav = await page.evaluate((w) => {
+      const boxes = [...document.querySelectorAll('.safe-room__navigation-item:not(.safe-room__navigation-item--ai) > span:last-child')].map((s) => s.getBoundingClientRect())
+      return { overlaps: boxes.filter((b, i) => i > 0 && b.left < boxes[i - 1].right - 0.5).length, offscreen: boxes.filter((b) => b.left < -0.5 || b.right > w + 0.5).length }
+    }, width)
+    expect(nav.overlaps === 0 && nav.offscreen === 0, `${width}px: bottom navigation labels ${JSON.stringify(nav)}`)
+  }
+
   // On-screen keyboard: with `interactive-widget=resizes-content` the keyboard shrinks the layout viewport (e.g. 320 x 400).
   // The sheet must still show its title, Close and Apply.
   await page.setViewportSize({ width: 320, height: 400 })
@@ -189,10 +200,23 @@ async page => {
   await empty.getByRole('button', { name: 'Xóa bộ lọc' }).click()
   await page.waitForSelector('.room-card:not(.room-card--skeleton)')
   expect(!new URL(requests[sentClear]).searchParams.has('min_rent_vnd'), 'clearing from the empty state kept the filter')
+  // The button that was pressed disappears: focus moves to the results, not back to the top of the page.
+  expect(await page.evaluate(() => document.activeElement?.classList.contains('safe-room__listing')), 'focus lost after "Xóa bộ lọc"')
+  // Screen readers: no live region around the whole list (cards are not read out), one short result count instead.
+  const live = await page.evaluate(() => ({
+    listLive: document.querySelector('.safe-room__listing').getAttribute('aria-live'),
+    count: [...document.querySelectorAll('.safe-room [role="status"]')].map((el) => el.textContent.trim()),
+  }))
+  expect(live.listLive === null, `the room list is a live region (${live.listLive})`)
+  expect(live.count.length === 1 && live.count[0] === 'Đã tải 3 phòng.', `result announcement ${JSON.stringify(live.count)}`)
   await open('empty')
   expect(await page.getByRole('button', { name: 'Xóa bộ lọc' }).count() === 0, 'clear-filters offered with no filter active')
   await open('error')
   expect(await page.getByRole('alert').getByRole('heading', { name: 'Không tải được danh sách phòng' }).count() === 1, 'error state has no heading')
+  mode = 'rooms'
+  await page.getByRole('button', { name: 'Thử lại' }).click()
+  await page.waitForSelector('.room-card:not(.room-card--skeleton)')
+  expect(await page.evaluate(() => document.activeElement?.classList.contains('safe-room__listing')), 'focus lost after "Thử lại"')
   results.push({ sortLabelsFit: true, keyboardViewport: '320x400', states: 'ok' })
   return results
 }
