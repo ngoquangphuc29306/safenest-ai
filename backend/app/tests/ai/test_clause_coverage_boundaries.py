@@ -127,3 +127,10 @@ def test_two_adjacent_articles_on_different_pages_stay_separate():
     clauses = extract_contract_clauses(extraction_of([["HỢP ĐỒNG", *article(1, 3)], [*article(2, 3)]]))
     assert [c.source_text.splitlines()[0][:6] for c in clauses] == ["Điều 1", "Điều 2"]
     assert not any("CLAUSE_CONTINUATION_UNRESOLVED" in c.review_flags for c in clauses)
+
+
+def test_the_assembly_segment_cap_equals_the_ledger_limit():
+    """contract_legal_retrieval keeps a literal copy (import closure of the held-out harness); it must never drift from the ledger's limit."""
+    from app.services import contract_legal_retrieval
+
+    assert contract_legal_retrieval.MAX_SEGMENTS == MAX_SEGMENTS

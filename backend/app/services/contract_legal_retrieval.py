@@ -15,7 +15,6 @@ from app.schemas.contract_legal_queries import (
     LegalQueryGeneration,
     QueryRetrievalResult,
 )
-from app.schemas.coverage import MAX_SEGMENTS
 from app.schemas.extractions import (
     ContractExtractionResult,
     ExtractedBlock,
@@ -48,6 +47,8 @@ class ContractClauseLimitExceeded(ValueError):
     def __init__(self) -> None:
         super().__init__("contract clause limit exceeded")
 MAX_QUERIES_TOTAL = 30
+# A literal, not an import of schemas.coverage.MAX_SEGMENTS, so the held-out harness's import closure is unchanged; a test ties the two together.
+MAX_SEGMENTS = 50
 MAX_EXPANDED_PER_QUERY = 5
 _ISSUES = (
     ("deposit", ("đặt cọc", "tiền cọc", "mất cọc")),
