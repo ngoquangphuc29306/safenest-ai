@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react'
 import { passagesForFinding, unlinkedPassages } from '../../lib/api/referencePassages.ts'
 import CoverageLedgerSection from './CoverageLedger'
+import { focusCoverageEntry } from './reportNavigation.ts'
 import ReferencePassages from './ReferencePassages'
-import type { ContractReviewReport, Finding, FindingSeverity, ReferencePassage, ReviewResponse } from './types'
+import type { ContractReviewReport, CoverageEntry, Finding, FindingSeverity, ReferencePassage, ReviewResponse } from './types'
+import { clauseLabel, userFacingLimitations } from './reportPresentation.ts'
 import {
   AI_NOTICE,
   LEGACY_REPORT_NOTE,
@@ -59,15 +61,17 @@ function TextList({ title, items, className = '' }: { title: string; items: stri
   )
 }
 
-function ReportFinding({ finding, passages }: { finding: Finding; passages: readonly ReferencePassage[] }) {
+function ReportFinding({ finding, passages, coverage }: { finding: Finding; passages: readonly ReferencePassage[]; coverage?: CoverageEntry }) {
   const quote = finding.contract_quote
+  const titleId = `${findingDomId(finding.finding_id)}-title`
   return (
-    <article className={`report-finding report-finding--${finding.severity}`} id={findingDomId(finding.finding_id)}>
+    // tabIndex -1: the coverage list moves keyboard focus here, so screen readers announce the finding it jumped to.
+    <article className={`report-finding report-finding--${finding.severity}`} id={findingDomId(finding.finding_id)} tabIndex={-1} aria-labelledby={titleId}>
       <div className="report-finding__top">
         <span className={severityClass(finding.severity)}><SeverityIcon severity={finding.severity} />{severityLabel[finding.severity]}</span>
         <strong className="report-finding__clause">{categoryLabel[finding.category]}</strong>
       </div>
-      <h3 className="report-finding__title">{finding.title}</h3>
+      <h3 className="report-finding__title" id={titleId}>{finding.title}</h3>
 
       <section className="report-quote">
         <h4>
@@ -86,7 +90,7 @@ function ReportFinding({ finding, passages }: { finding: Finding; passages: read
 
       <TextList title="Câu hỏi nên làm rõ" items={finding.recommended_questions} />
       <TextList title="Gợi ý hành động" items={finding.recommended_actions} />
-      <TextList title="Giới hạn của điểm này" items={finding.limitations} className="report-list--limits" />
+      <TextList title="Giới hạn của điểm này" items={userFacingLimitations(finding.limitations)} className="report-list--limits" />
 
       <section className="report-legal-basis">
         <h4>Văn bản pháp luật được dẫn kèm</h4>
@@ -109,6 +113,12 @@ function ReportFinding({ finding, passages }: { finding: Finding; passages: read
       </section>
 
       <ReferencePassages passages={passages} />
+
+      {coverage && (
+        <button className="report-finding__coverage-link" type="button" onClick={() => focusCoverageEntry(coverage.clause_id)}>
+          Xem tình trạng kiểm tra {clauseLabel(coverage.article_number)}
+        </button>
+      )}
     </article>
   )
 }
@@ -117,6 +127,10 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
   const { overall_assessment: overall } = report
   const passages = report.schema_version === '1.1' ? report.reference_passages ?? [] : []
   const loose = unlinkedPassages(passages, report.findings.map((finding) => finding.finding_id))
+  const limitations = userFacingLimitations(overall.limitations)
+  const coverageByFinding = new Map(report.schema_version === '1.1'
+    ? report.coverage.items.filter((entry) => entry.finding_id).map((entry) => [entry.finding_id as string, entry] as const)
+    : [])
   return (
     <>
       <section className="report-summary" aria-labelledby="report-summary-title">
@@ -125,10 +139,10 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
         <p>{overall.summary}</p>
         <p className="report-summary__risk">{overallRiskText[overall.overall_risk_level]}</p>
         <p className="report-summary__quality">{inputQualityText[report.input_quality]}</p>
-        {overall.limitations.length > 0 && (
+        {limitations.length > 0 && (
           <section className="report-list report-list--limits">
             <h4>Giới hạn của báo cáo</h4>
-            <ul>{overall.limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
+            <ul>{limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
           </section>
         )}
       </section>
@@ -139,7 +153,7 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
           <span>{report.findings.length}</span>
         </div>
         {report.findings.length > 0
-          ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} passages={passagesForFinding(passages, finding.finding_id)} />)}</div>
+          ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} passages={passagesForFinding(passages, finding.finding_id)} coverage={coverageByFinding.get(finding.finding_id)} />)}</div>
           : <p className="report-note">{NO_FINDINGS_NOTE}</p>}
       </section>
 
