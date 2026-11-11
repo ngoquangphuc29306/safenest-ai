@@ -1,0 +1,26 @@
+/* Shared presentation primitives (Task 4). Built on the tokens in styles/tokens.css. */
+
+/* StatusState */
+.sn-status { display: grid; min-height: 150px; place-content: center; justify-items: center; gap: var(--sn-space-3); padding: var(--sn-space-6) var(--sn-space-4); color: var(--sn-color-text); text-align: center; }
+.sn-status__message { max-width: 32ch; margin: 0; font-size: var(--sn-font-size-small); line-height: var(--sn-line-height-body); }
+.sn-status--error .sn-status__message { color: var(--sn-color-danger); }
+.sn-status__retry { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-6); border: 0; border-radius: var(--sn-radius-pill); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: inherit; font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
+.sn-status__retry:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.sn-status__spinner { width: 24px; height: 24px; border: 3px solid var(--sn-color-border); border-top-color: var(--sn-color-primary); border-radius: 50%; animation: sn-spin 0.9s linear infinite; }
+@keyframes sn-spin { to { transform: rotate(360deg); } }
+
+/* BottomSheet: a modal <dialog> anchored to the bottom edge, never wider than the phone, never taller than what is visible. */
+.sn-sheet { width: min(100%, 600px); max-width: 100%; max-height: calc(100dvh - var(--sn-safe-top) - var(--sn-space-6)); margin: auto auto 0; padding: 0; border: 0; border-radius: var(--sn-radius-xl) var(--sn-radius-xl) 0 0; background: var(--sn-color-surface); color: var(--sn-color-text); box-shadow: var(--sn-elevation-2); overflow: hidden; }
+.sn-sheet::backdrop { background: #173f3066; }
+.sn-sheet[open] { animation: sn-sheet-in var(--sn-motion-duration) var(--sn-motion-ease); }
+@keyframes sn-sheet-in { from { transform: translateY(24px); opacity: 0; } }
+.sn-sheet__panel { display: flex; max-height: inherit; flex-direction: column; }
+.sn-sheet__header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--sn-space-2); padding: var(--sn-space-2) var(--sn-space-2) 0 var(--sn-space-4); }
+.sn-sheet__header h2 { margin: 0; font-size: var(--sn-font-size-body); font-weight: 700; }
+.sn-sheet__close { display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); flex: none; place-items: center; padding: 0; border: 0; border-radius: var(--sn-radius-pill); background: transparent; color: inherit; cursor: pointer; }
+.sn-sheet__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.sn-sheet__close:focus-visible { outline: var(--sn-focus-ring); outline-offset: calc(var(--sn-focus-offset) * -1); }
+.sn-sheet__body { min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--sn-space-3) var(--sn-space-4); }
+.sn-sheet__footer { flex: none; padding: var(--sn-space-3) var(--sn-space-4) calc(var(--sn-space-3) + var(--sn-safe-bottom)); border-top: 1px solid var(--sn-color-border); background: var(--sn-color-surface); }
+/* The page behind a modal sheet does not scroll. */
+html:has(.sn-sheet[open]) { overflow: hidden; }
