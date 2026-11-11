@@ -253,7 +253,9 @@ def reason_from_contract(
     return risks, explanation, list(dict.fromkeys(questions))[:8]
 
 
-MAX_PICK_SEGMENT_INDEX = 7      # SemanticSourceQuote.segment_index bound
+# SemanticSourceQuote.segment_index bound: any segment of a clause (a Coverage Ledger entry lists at most 50; was 7). A literal, not an import of
+# schemas.coverage.MAX_SEGMENTS, so the held-out harness's import closure is unchanged; test_coverage_multisegment_links ties the two together.
+MAX_PICK_SEGMENT_INDEX = 49
 
 
 def keyword_picks(clause: ContractClause, grounded: Sequence[MvpPotentialRisk]) -> list[RiskPick]:

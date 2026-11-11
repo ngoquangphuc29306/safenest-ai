@@ -1012,16 +1012,20 @@ class MvpContractReviewService:
         if not has_selectable_text(clause.source_text):
             reasons.append("no_selectable_text")
         screening_complete = not reasons
+        picks = [*ai_picks, *(pick for pick in keyword if pick.issue_code not in covered)]
+        rendered = render_clause(clause, picks, report_clauses, screening_complete=screening_complete)
+        if screening_complete and rendered.dropped:      # reasons today: "spans_exceeded", "risk_cap" (MAX_RISKS); any drop is a lost risk
+            # A risk that was found but cannot be shown (its source needs more spans than a risk can list, or more than MAX_RISKS were
+            # found) must not leave the clause "complete": it is reported like any rejected item (existing reason, no new vocabulary) (W1-T3).
+            reasons.append("items_rejected")
+            screening_complete = False
+            rendered = render_clause(clause, picks, report_clauses, screening_complete=False)
         telemetry.record(
             "clause_outcome", clause_id=clause.clause_id, screening_status="complete" if screening_complete else "incomplete",
             reasoning_status=reasoning_status, reasons=sorted(set(reasons)), error_code=reasoning_error_code,
             windows_total=windows_total, windows_completed=windows_completed, requests=reasoning_request_count,
             rejected_items=sum(leaf.rejected_items for leaf in screening.leaves if leaf.status == "ok")
             if screening is not None else 0)
-        rendered = render_clause(
-            clause, [*ai_picks, *(pick for pick in keyword if pick.issue_code not in covered)],
-            report_clauses, screening_complete=screening_complete,
-        )
         if any(trace.origin == "ai" for trace in rendered.traces):
             flags.append("AI_RISK_SELECTION_UNVERIFIED")
         flags.extend(sorted(rendered.flags))
