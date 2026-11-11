@@ -3,6 +3,8 @@ import './safe-room.css'
 import { fetchPublicRooms } from './roomApi'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
 import SafeNestBrand from '../../components/SafeNestBrand'
+import BottomSheet from '../../components/ui/BottomSheet'
+import StatusState from '../../components/ui/StatusState'
 import AccountOutlineIcon from '../../components/AccountOutlineIcon'
 import AccountFilledIcon from '../../components/AccountFilledIcon'
 import safeRoomBedActive from '../../assets/Safenest-logo saferoom.svg'
@@ -77,7 +79,7 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
     <article className="room-card">
       <div className="room-card__image">
         <span className="room-card__image-note">{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
-        <span className="room-card__title">{room.title}</span>
+        <span className="room-card__title" title={room.title}>{room.title}</span>
         <button
           className={`room-card__favorite${isFavorite ? ' is-favorite' : ''}`}
           type="button"
@@ -95,10 +97,11 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
   )
 }
 
-function FilterPanel({ initialFilters, onApply, onClear }: {
+const FILTER_FORM_ID = 'safe-room-filter-form'
+
+function FilterPanel({ initialFilters, onApply }: {
   initialFilters: RoomFilters
   onApply: (filters: RoomFilters) => void
-  onClear: () => void
 }) {
   const [province, setProvince] = useState(initialFilters.province ?? '')
   const [minimumRent, setMinimumRent] = useState(initialFilters.min_rent_vnd?.toString() ?? '')
@@ -131,7 +134,7 @@ function FilterPanel({ initialFilters, onApply, onClear }: {
   }
 
   return (
-    <form className="safe-room__filters" onSubmit={submit}>
+    <form id={FILTER_FORM_ID} className="safe-room__filters" onSubmit={submit}>
       <div className="safe-room__filter-fields">
         <label>Tỉnh / thành<input value={province} onChange={(event) => setProvince(event.target.value)} /></label>
         <label>Giá tối thiểu (đ/tháng)<input type="number" min="0" value={minimumRent} onChange={(event) => setMinimumRent(event.target.value)} /></label>
@@ -140,10 +143,6 @@ function FilterPanel({ initialFilters, onApply, onClear }: {
         <label>Diện tích tối đa (m²)<input type="number" min="0" step="0.01" value={maximumArea} onChange={(event) => setMaximumArea(event.target.value)} /></label>
       </div>
       {validationMessage && <p className="safe-room__validation" role="alert">{validationMessage}</p>}
-      <div className="safe-room__filter-actions">
-        <button type="button" onClick={onClear}>Xóa lọc</button>
-        <button type="submit">Áp dụng</button>
-      </div>
     </form>
   )
 }
@@ -264,18 +263,27 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
           <button
             className="safe-room__control safe-room__filter-trigger"
             type="button"
+            aria-haspopup="dialog"
             aria-expanded={filterOpen}
-            aria-controls="safe-room-filters"
-            onClick={() => setFilterOpen((open) => !open)}
+            onClick={() => setFilterOpen(true)}
           >
             <Icon name="filter" /><span>Lọc</span>
           </button>
         </div>
-        {filterOpen && (
-          <div id="safe-room-filters" className="safe-room__filter-popover">
-            <FilterPanel initialFilters={filters} onApply={applyFilters} onClear={clearFilters} />
-          </div>
-        )}
+        <BottomSheet
+          open={filterOpen}
+          onClose={() => setFilterOpen(false)}
+          title="Lọc phòng"
+          footer={(
+            <div className="safe-room__filter-actions">
+              <button type="button" onClick={clearFilters}>Xóa lọc</button>
+              <button type="submit" form={FILTER_FORM_ID}>Áp dụng</button>
+            </div>
+          )}
+        >
+          {/* Mounted only while open, so it always starts from the filters in use (as before). */}
+          {filterOpen && <FilterPanel initialFilters={filters} onApply={applyFilters} />}
+        </BottomSheet>
         <div className="safe-room__categories" role="tablist" aria-label="Danh mục phòng">
           <button className="is-active" type="button" role="tab" aria-selected="true">
             Tất cả phòng{requestState === 'success' ? ` (${rooms.length})` : ''}
@@ -284,13 +292,14 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
       </header>
 
       <section className="safe-room__listing" aria-label="Danh sách phòng" aria-live="polite">
-        {requestState === 'loading' && <p className="safe-room__message">Đang tải danh sách phòng…</p>}
-        {requestState === 'empty' && <p className="safe-room__message">Chưa có phòng phù hợp với tiêu chí hiện tại.</p>}
+        {requestState === 'loading' && <StatusState kind="loading" message="Đang tải danh sách phòng…" />}
+        {requestState === 'empty' && <StatusState kind="empty" message="Chưa có phòng phù hợp với tiêu chí hiện tại." />}
         {requestState === 'error' && (
-          <div className="safe-room__message" role="alert">
-            <p>{errorMessage}</p>
-            <button type="button" onClick={() => { setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}>Thử lại</button>
-          </div>
+          <StatusState
+            kind="error"
+            message={errorMessage}
+            onRetry={() => { setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
+          />
         )}
         {requestState === 'success' && rooms.map((room) => (
           <RoomCard

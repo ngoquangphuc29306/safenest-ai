@@ -3,7 +3,8 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  width: min(100vw, 390px);
+  /* Fluid on phones (320–599 px fill the screen); the framed tablet layout below stays. */
+  width: min(100vw, 600px);
   height: min(100svh, 844px);
   overflow: hidden;
   border-radius: 24px;
@@ -28,33 +29,40 @@
 .safe-room .safenest-brand { margin-bottom: 8px; }
 
 .safe-room__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.safe-room__control { display: flex; min-width: 0; height: 30px; align-items: center; gap: 6px; padding: 0 9px; border: 1px solid #4ce29d; border-radius: 9px; background: #fff; font-size: 12px; }
+.safe-room__control { display: flex; min-width: 0; height: var(--sn-touch-target); align-items: center; gap: 6px; padding: 0 9px; border: 1px solid #4ce29d; border-radius: 9px; background: #fff; font-size: 12px; }
 .safe-room__control svg { width: 15px; height: 15px; flex: none; }
-.safe-room__control select { min-width: 0; flex: 1; appearance: none; border: 0; background: transparent; color: #173f30; font-size: 12px; }
+.safe-room__control select { min-width: 0; flex: 1; align-self: stretch; appearance: none; border: 0; background: transparent; color: #173f30; font-size: 12px; }
 .safe-room__control select:focus-visible { outline-offset: -2px; }
+/* The whole sort control is the select's hit area: the select covers the box (border included), icons are drawn on top of it. */
+.safe-room__control:has(select) { position: relative; }
+.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 32px 0 33px; border-radius: inherit; cursor: pointer; }
+.safe-room__control:has(select) svg { position: relative; z-index: 1; pointer-events: none; }
+.safe-room__control:has(select) svg:last-of-type { margin-left: auto; }
 .safe-room__filter-trigger span { font-size: 12px; }
 
 .safe-room__categories { display: flex; gap: 18px; overflow-x: auto; margin: 32px -12px 0; padding: 0 12px; scrollbar-width: none; }
 .safe-room__categories::-webkit-scrollbar { display: none; }
-.safe-room__categories button { flex: none; height: 32px; padding: 0 18px; border: 1px solid #57e29d; border-radius: 999px; background: #fff; font-size: 12px; white-space: nowrap; }
+.safe-room__categories button { flex: none; height: var(--sn-touch-target); padding: 0 18px; border: 1px solid #57e29d; border-radius: 999px; background: #fff; font-size: 12px; white-space: nowrap; }
 .safe-room__categories button.is-active { border-color: #006b36; background: #006b36; color: #fff; font-weight: 700; }
 
-.safe-room__filter-popover { position: absolute; z-index: 5; top: 142px; right: 12px; left: 12px; }
-.safe-room__filters { padding: 13px; border: 1px solid #dcebe1; border-radius: 15px; background: #fff; box-shadow: 0 8px 28px #173f3025; }
-.safe-room__filter-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.safe-room__filter-fields label { display: grid; gap: 5px; font-size: 11px; }
-.safe-room__filter-fields input { width: 100%; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid #d6e6dc; border-radius: 8px; }
-.safe-room__validation { margin: 10px 0 0; color: #a32637; font-size: 12px; }
-.safe-room__filter-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-.safe-room__filter-actions button { min-height: 34px; padding: 0 12px; border: 1px solid #4ce29d; border-radius: 9px; background: #fff; font-size: 12px; }
-.safe-room__filter-actions button[type="submit"] { background: #006b36; color: #fff; }
+.safe-room__filters { font-size: 14px; }
+.safe-room__filter-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--sn-space-3); }
+.safe-room__filter-fields label { display: grid; gap: var(--sn-space-1); font-size: 13px; }
+.safe-room__filter-fields input { width: 100%; min-width: 0; height: var(--sn-touch-target); padding: 0 10px; border: 1px solid #d6e6dc; border-radius: var(--sn-radius-sm); font: inherit; font-size: 16px; }
+.safe-room__filter-fields input:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.safe-room__validation { margin: var(--sn-space-3) 0 0; color: var(--sn-color-danger); font-size: 13px; }
+.safe-room__filter-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sn-space-2); }
+.safe-room__filter-actions button { min-height: var(--sn-touch-target); padding: 0 var(--sn-space-3); border: 1px solid var(--sn-color-accent-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.safe-room__filter-actions button[type="submit"] { border-color: var(--sn-color-primary); background: var(--sn-color-primary); color: var(--sn-color-on-primary); }
+.safe-room__filter-actions button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
 .safe-room__listing { flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px calc(92px + env(safe-area-inset-bottom)); scrollbar-width: thin; }
 .room-card { min-height: 282px; overflow: hidden; margin: 0 0 12px; padding: 12px 14px; border-radius: 20px; background: #fff; box-shadow: 0 2px 3px #00000030; }
 .room-card__image { position: relative; display: flex; height: auto; aspect-ratio: 2.12; align-items: center; justify-content: center; overflow: hidden; border-radius: 13px; background: linear-gradient(145deg, #e6f5ef, #d5e9df 58%, #f3e8d9); }
 .room-card__image-note { color: #48745c; font-size: 11px; }
-.room-card__title { position: absolute; top: 8px; left: 5px; display: flex; height: 19px; max-width: 62%; align-items: center; overflow: hidden; padding: 0 11px; border-radius: 999px; background: #006b36; color: #fff; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.room-card__favorite { position: absolute; top: 8px; right: 8px; display: grid; width: 28px; height: 28px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #ffffffa8; color: #fff !important; }
+.room-card__title { position: absolute; top: 8px; left: 5px; display: block; height: 19px; max-width: 62%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 19px; padding: 0 11px; border-radius: 999px; background: #006b36; color: #fff; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+/* 44 px hit area around the same 28 px visual disc. */
+.room-card__favorite { position: absolute; top: 0; right: 0; display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #ffffffa8 13.5px, transparent 14px); color: #fff !important; }
 .room-card__favorite svg { width: 20px; height: 20px; }
 .room-card__favorite.is-favorite { color: #e64e6e !important; }
 .room-card__favorite.is-favorite svg { fill: currentColor; }
@@ -62,8 +70,6 @@
 .room-card__area { position: absolute; right: 7px; bottom: 7px; display: flex; align-items: center; gap: 3px; padding: 4px 8px; border-radius: 999px; background: #263932bd; color: #fff; font-size: 10px; }
 .room-card__area svg { width: 12px; height: 12px; }
 .room-card__location { overflow: hidden; margin: 13px 8px 0; color: #3e574b; font-size: 10px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
-.safe-room__message { display: grid; min-height: 150px; place-content: center; gap: 12px; margin: 0; padding: 22px; text-align: center; font-size: 14px; }
-.safe-room__message button { justify-self: center; padding: 9px 18px; border: 0; border-radius: 999px; background: #006b36; color: #fff; }
 
 .safe-room__navigation { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: grid; height: calc(83px + env(safe-area-inset-bottom)); grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px env(safe-area-inset-bottom); border-radius: 24px 24px 0 0; background: #fff; box-shadow: 0 -3px 12px #0000000d; }
 .safe-room .safe-room__navigation-item { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; overflow: visible; padding: 0 1px 25px; border: 0; background: transparent; color: #456154; font-family: inherit; font-size: 10px; font-weight: 400; line-height: 13px; text-align: center; white-space: nowrap; }

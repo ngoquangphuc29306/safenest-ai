@@ -4,8 +4,9 @@
 .sn-status { display: grid; min-height: 150px; place-content: center; justify-items: center; gap: var(--sn-space-3); padding: var(--sn-space-6) var(--sn-space-4); color: var(--sn-color-text); text-align: center; }
 .sn-status__message { max-width: 32ch; margin: 0; font-size: var(--sn-font-size-small); line-height: var(--sn-line-height-body); }
 .sn-status--error .sn-status__message { color: var(--sn-color-danger); }
-.sn-status__retry { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-6); border: 0; border-radius: var(--sn-radius-pill); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: inherit; font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
-.sn-status__retry:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+/* Two classes: screen stylesheets reset `button { color: inherit }` and must not win over the primitive. */
+.sn-status .sn-status__retry { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-6); border: 0; border-radius: var(--sn-radius-pill); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: inherit; font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
+.sn-status .sn-status__retry:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 .sn-status__spinner { width: 24px; height: 24px; border: 3px solid var(--sn-color-border); border-top-color: var(--sn-color-primary); border-radius: 50%; animation: sn-spin 0.9s linear infinite; }
 @keyframes sn-spin { to { transform: rotate(360deg); } }
 
