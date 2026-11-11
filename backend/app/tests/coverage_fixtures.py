@@ -74,17 +74,17 @@ def case_b_blocks(*, title: bool | str = True, drop=()) -> list[list[str]]:
     return [blocks]
 
 
-def make_extraction(pages: list[list[str]], *, uncertain: tuple[int, int, int, int] | None = None) -> ContractExtractionResult:
-    """``uncertain`` = (page_index, block_index, start, end) of one illegible span."""
+def make_extraction(pages: list[list[str]], *, uncertain: tuple | None = None) -> ContractExtractionResult:
+    """``uncertain`` = (page_index, block_index, start, end) of one illegible span, or a list of such tuples."""
+    marks = [uncertain] if uncertain and isinstance(uncertain[0], int) else list(uncertain or [])
     provenance = PageSourceProvenance(source_sha256="a" * 64, content_type="image/png", provider="gemini", model="m",
                                       prompt_version="p", attempts=1, latency_ms=0)
     built = []
     for page_index, texts in enumerate(pages):
         blocks = []
         for block_index, text in enumerate(texts):
-            spans = []
-            if uncertain and uncertain[:2] == (page_index, block_index):
-                spans = [UncertaintySpan(start_offset=uncertain[2], end_offset=uncertain[3], kind="illegible")]
+            spans = [UncertaintySpan(start_offset=mark[2], end_offset=mark[3], kind="illegible")
+                     for mark in marks if tuple(mark[:2]) == (page_index, block_index)]
             blocks.append(ExtractedBlock(text=text, uncertainty_spans=spans))
         built.append(ExtractedPage(page_number=page_index + 1, blocks=blocks, provenance=provenance))
     return ContractExtractionResult(contract_id=uuid4(), ocr_run_id=uuid4(), method="ocr", input_quality="acceptable", pages=built,

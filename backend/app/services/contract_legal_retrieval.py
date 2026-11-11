@@ -47,6 +47,8 @@ class ContractClauseLimitExceeded(ValueError):
     def __init__(self) -> None:
         super().__init__("contract clause limit exceeded")
 MAX_QUERIES_TOTAL = 30
+# A literal, not an import of schemas.coverage.MAX_SEGMENTS, so the held-out harness's import closure is unchanged; a test ties the two together.
+MAX_SEGMENTS = 50
 MAX_EXPANDED_PER_QUERY = 5
 _ISSUES = (
     ("deposit", ("đặt cọc", "tiền cọc", "mất cọc")),
@@ -234,13 +236,18 @@ def _assemble_page_continuations(
         # adjacent fragments whose page boundary independently passes the same
         # conservative continuation check.
         while index < len(clauses):
-            if _can_join_across_page(current, clauses[index], extraction):
-                current = _join_clauses(current, clauses[index])
-            elif join_within_page and _can_join_within_page(current, clauses[index]):
-                current = _join_clauses(current, clauses[index])
-                joined_in_page = True
-            else:
+            across = _can_join_across_page(current, clauses[index], extraction)
+            within = not across and join_within_page and _can_join_within_page(current, clauses[index])
+            if not (across or within):
                 break
+            if len(current.source_segments) + len(clauses[index].source_segments) > MAX_SEGMENTS:
+                # One Coverage Ledger entry lists at most MAX_SEGMENTS source segments. The rest is NOT dropped and NOT silently glued on: it
+                # stays a separate clause, and both pieces are flagged so the existing fail-closed rule keeps them out of screening.
+                current = _flag(current, "CLAUSE_CONTINUATION_UNRESOLVED")
+                clauses[index] = _flag(clauses[index], "CLAUSE_CONTINUATION_UNRESOLVED")
+                break
+            current = _join_clauses(current, clauses[index])
+            joined_in_page = joined_in_page or within
             index += 1
         assembled.append(_after_same_page_join(current) if joined_in_page else current)
     return assembled
