@@ -134,3 +134,56 @@ def test_the_assembly_segment_cap_equals_the_ledger_limit():
     from app.services import contract_legal_retrieval
 
     assert contract_legal_retrieval.MAX_SEGMENTS == MAX_SEGMENTS
+
+
+# ---- review follow-up (PR #15): the legal article count is not the Coverage entry count ----------------------------------------------
+# MAX_CLAUSES (20) counts ASSEMBLED clauses = Coverage Ledger entries (MAX_COVERAGE_ENTRIES == MAX_CLAUSES). A contract with exactly 20
+# numbered articles is within the limit only while every article fits one entry (<= MAX_SEGMENTS = 50 OCR blocks); an article of more blocks
+# becomes 2+ entries, so the contract has 21+ entries and is refused with the typed limit error (never truncated, never a partial report).
+def twenty_articles(last_blocks):
+    return ["HỢP ĐỒNG"] + [line for n in range(1, 20) for line in article(n, 1)] + article(20, last_blocks - 1)
+
+
+def test_twenty_articles_whose_last_needs_two_entries_is_a_typed_refusal_and_loses_no_source_text():
+    fits = twenty_articles(MAX_SEGMENTS)                                  # article 20 = exactly 50 blocks: one entry
+    clauses = extract_contract_clauses(extraction_of([fits]))
+    assert len(clauses) == MAX_CLAUSES == sum(line.startswith("Điều") for line in fits)
+    assert covered_blocks(clauses) == [(1, index) for index in range(1, len(fits))]
+
+    over = twenty_articles(MAX_SEGMENTS + 1)                              # still 20 numbered articles, but article 20 = 51 blocks: 2 entries
+    assert sum(line.startswith("Điều") for line in over) == MAX_CLAUSES
+    extraction = extraction_of([over])
+    before = extraction.model_dump_json()
+    with pytest.raises(ContractClauseLimitExceeded) as caught:
+        extract_contract_clauses(extraction)
+    assert caught.value.code == "contract_clause_limit_exceeded"
+    assert "Mục" not in str(caught.value) and "Điều" not in str(caught.value)           # never contract text
+    assert extraction.model_dump_json() == before                                       # the OCR evidence is untouched: nothing lost or edited
+
+
+# ---- review follow-up (PR #15): a 51-block article with OCR uncertainty on both sides of the split ---------------------------------
+def test_a_51_block_article_with_uncertainty_on_both_sides_of_the_split_keeps_offsets_and_uncertainty(tmp_path):
+    lines = ["HỢP ĐỒNG THUÊ PHÒNG TRỌ"] + article(1, 50) + article(2, 2)         # article 1 = blocks 1..51; block 50 | block 51 is the split
+    left, right = 50, 51
+    marks = [(0, left, 6, 10), (0, right, 6, 10)]
+    run, draft, quotes = prepared(tmp_path, [lines], uncertain=marks)
+    first, second = run.clauses[0], run.clauses[1]
+
+    assert [len(first.source_segments), len(second.source_segments)] == [MAX_SEGMENTS, 1]
+    assert [(s.block_index, s.start_offset, s.end_offset) for s in first.source_segments[-1:] + second.source_segments] == [
+        (left, 0, len(lines[left])), (right, 0, len(lines[right]))]                     # exact block-relative offsets, nothing cut
+    assert "".join(s.source_text for s in first.source_segments + second.source_segments) == "".join(lines[1:right + 1])
+    for segment in (first.source_segments[-1], second.source_segments[0]):
+        assert [(u.start_offset, u.end_offset) for u in segment.uncertainty_spans] == [(6, 10)]   # preserved on its own side, not moved or merged
+    assert sum(len(s.uncertainty_spans) for s in first.source_segments + second.source_segments) == 2
+
+    entries = draft.entries[:2]
+    assert [e.completion for e in entries] == ["incomplete", "incomplete"]              # the cut piece is never screened as complete
+    assert all(e.source == "ocr_uncertain" and e.incomplete_reasons for e in entries)
+    page = run.pages[1]
+    for entry in entries:
+        for span in entry.segments:                                                      # page offsets address exactly the block's own text
+            assert page[span.page_start:span.page_end] == lines[span.block_index]
+            assert page[span.page_start + 6:span.page_start + 10] == lines[span.block_index][6:10]
+    assert draft.extraction.uncertain_spans == 2
+    check(run, draft, quotes)                                                            # the parent Coverage Ledger validates it
