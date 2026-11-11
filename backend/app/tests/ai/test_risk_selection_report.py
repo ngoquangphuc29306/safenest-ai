@@ -213,7 +213,7 @@ def test_clause_without_a_title_has_no_title_flag():
 
 
 def test_anchor_beyond_the_supported_segment_index_is_flagged_not_crashed():
-    texts = [f"đoạn {i} của một câu rất dài," for i in range(8)] + ["cần sửa chữa kết cấu phòng."]
+    texts = [f"đoạn {i} của một câu rất dài," for i in range(50)] + ["cần sửa chữa kết cấu phòng."]   # the 51st segment (bound is 49, was 7)
     clauses = [clause(*texts, clause_id="c9")]
     (item,) = review(clauses, {"c9": ["repair"]}).items
     assert item.potential_risks == [] and item.issue_explanation == INCOMPLETE_NO_RISK_EXPLANATION

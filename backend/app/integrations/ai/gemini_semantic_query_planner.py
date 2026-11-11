@@ -30,7 +30,7 @@ _OPTIONAL_ISSUE_ATTRIBUTE_ARRAYS = (
 
 class SemanticSourceQuote(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    segment_index: int = Field(ge=0, le=7)
+    segment_index: int = Field(ge=0, le=49)   # any segment of a clause (a ledger entry lists at most 50); was 7. Tied to MAX_SEGMENTS by a test.
     start_offset: int = Field(ge=0, le=20_000)
     end_offset: int = Field(gt=0, le=20_000)
     exact_quote: str = Field(min_length=1, max_length=500)

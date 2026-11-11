@@ -114,7 +114,8 @@ def test_quote_with_edge_whitespace_is_rejected(focus):
 
 
 def test_quote_in_a_segment_beyond_the_supported_index_is_rejected_not_raised():
-    clause = make_clause(*[f"đoạn {i} của một câu rất dài," for i in range(8)], "giữ cọc khi trả phòng muộn.")
+    # The supported index is MAX_SEGMENTS - 1 = 49 (it was 7 before W1-T3): the 51st segment is still refused cleanly.
+    clause = make_clause(*[f"đoạn {i} của một câu rất dài," for i in range(50)], "giữ cọc khi trả phòng muộn.")
     result = run(clause, item("giữ cọc khi trả"))
     assert (result.picks, result.rejected_items) == ([], 1)
 
