@@ -20,6 +20,7 @@ from app.integrations.supabase.errors import error_metadata
 
 MAX_CHAIN = 4
 MAX_ERRORS = 10
+MAX_FACTS = 12
 _CLASS = re.compile(r"[A-Za-z_][\w.<>]{0,119}")  # '<locals>' appears in the qualname of function-local classes
 _WHERE = re.compile(r"[\w.\-]{1,100}:\d{1,6}:[\w<>.]{1,100}")
 _CODE = re.compile(r"[A-Z][A-Z0-9_]{2,63}|[0-9A-Z]{5}|PGRST\d{3}")
@@ -27,6 +28,17 @@ _FIELD = re.compile(r"[a-z_][a-z0-9_]{0,40}")
 _ERROR_TYPE = re.compile(r"[a-z_][a-z0-9_.]{0,60}")
 _MODEL = re.compile(r"[A-Za-z_][\w]{0,60}")
 _CATEGORY = re.compile(r"[a-z][a-z0-9_]{2,63}")  # e.g. the provider-failure category of an OCR error
+
+
+def _facts(raw: object) -> dict:
+    """Named counts and booleans an exception chooses to carry (for example page-level counts of a failed invariant); nothing else survives."""
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for name, value in list(raw.items())[:MAX_FACTS]:
+        if isinstance(name, str) and _FIELD.fullmatch(name) and (type(value) is bool or (type(value) is int and 0 <= value <= 1_000_000)):
+            out[name] = value
+    return out
 
 
 def _one(exc: BaseException) -> dict:
@@ -52,6 +64,9 @@ def _one(exc: BaseException) -> dict:
     category = getattr(exc, "category", None)
     if isinstance(category, str) and _CATEGORY.fullmatch(category):
         item["category"] = category
+    facts = _facts(getattr(exc, "facts", None))
+    if facts:
+        item["facts"] = facts
     if type(getattr(exc, "retryable", None)) is bool:
         item["retryable"] = exc.retryable
     return item
@@ -80,6 +95,9 @@ def clean(raw: object) -> list[dict]:
                 item[key] = value
         if type(entry.get("retryable")) is bool:
             item["retryable"] = entry["retryable"]
+        facts = _facts(entry.get("facts"))
+        if facts:
+            item["facts"] = facts
         errors = []
         for error in (entry.get("errors") if isinstance(entry.get("errors"), list) else [])[:MAX_ERRORS]:
             if isinstance(error, dict) and isinstance(error.get("type"), str) and _ERROR_TYPE.fullmatch(error["type"]):

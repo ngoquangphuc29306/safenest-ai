@@ -96,7 +96,11 @@ def build_coverage_draft(
         raise ValueError("findings must be the accepted clauses, in clause order")
     ordinal = {clause_id: index for index, clause_id in enumerate(finding_clause_ids)}
     offsets = block_page_offsets(extraction)
-    entries, numbers, uncertain_spans = [], [], 0
+    entries, numbers = [], []
+    # The whole document, not only the clauses: ``uncertain_pages`` (what the parent compares this with) is built from every block, so text the
+    # clauses never cover (the preamble, the part of a block before the first heading) can make a page uncertain too. Counting only the
+    # clauses made a preamble-only uncertainty look like "no uncertain span" and the parent rejected the ledger (uncertain_page_mismatch).
+    uncertain_spans = sum(len(block.uncertainty_spans) for page in extraction.pages for block in page.blocks)
     for clause in clauses:
         item = items[clause.clause_id]
         reasons = _reasons(item, clause.clause_id in presentation_excluded)
@@ -105,7 +109,6 @@ def build_coverage_draft(
         # Page-level, the same rule verify_quote applies: a clause on a page with an illegible span is never "clear".
         uncertain = (any(segment.uncertainty_spans for segment in clause.source_segments) or bool(clause.uncertainty_spans)
                      or any(segment.page_number in uncertain_pages for segment in clause.source_segments))
-        uncertain_spans += sum(len(segment.uncertainty_spans) for segment in clause.source_segments)
         quote, scope = None, "none"
         if completion == "incomplete" or uncertain or outcome in ("risk_rejected", "not_screened"):
             quote, scope = _quote(clause, pages, uncertain_pages)

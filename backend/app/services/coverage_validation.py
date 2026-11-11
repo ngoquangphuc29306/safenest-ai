@@ -43,10 +43,13 @@ class CoverageInvalid(Exception):
              "summary_mismatch", "gap_mismatch", "preamble_mismatch", "uncertain_page_mismatch", "quality_inconsistent",
              "structure_mismatch", "clause_missing")
 
-    def __init__(self, code: str):
+    def __init__(self, code: str, **facts: int | bool):
         if code not in self.CODES:
             raise ValueError("unknown coverage invariant code")
         self.code = code
+        self.category = code   # lets the safe failure description (workers/failure_diagnostics) name the invariant
+        # Counts and booleans only (page/clause level), never text: shown by the same description.
+        self.facts = {name: value for name, value in facts.items() if type(value) in (int, bool)}
         super().__init__(code)
 
 
@@ -112,6 +115,20 @@ def _check_links(entries: Sequence[CoverageDraftEntry], pages: Mapping[int, str]
             raise CoverageInvalid("finding_link")
 
 
+def _uncertainty_facts(draft: CoverageDraft, pages: Mapping[int, str], uncertain_pages: Sequence[int], *, check_entry: bool) -> dict:
+    """Page- and clause-level counts for a failed uncertainty check. No text, no offsets: safe to log."""
+    entries = draft.entries
+    return {
+        "entry_check": check_entry,
+        "pages": len(pages),
+        "uncertain_pages": len(uncertain_pages),
+        "ledger_uncertain_spans": draft.extraction.uncertain_spans,
+        "entries": len(entries),
+        "entries_ocr_uncertain": sum(entry.source == "ocr_uncertain" for entry in entries),
+        "entries_on_uncertain_pages": sum(any(span.page in uncertain_pages for span in entry.segments) for entry in entries),
+    }
+
+
 def validate_coverage(draft: CoverageDraft, *, pages: Mapping[int, str], uncertain_pages: Sequence[int],
                       finding_quotes: Sequence[QuoteLike | None], input_quality: InputQualityEnum) -> None:
     entries = draft.entries
@@ -124,10 +141,10 @@ def validate_coverage(draft: CoverageDraft, *, pages: Mapping[int, str], uncerta
     for entry in entries:
         # Exactly the clauses on an uncertain page are ocr_uncertain: a child cannot present them as confidently clear.
         if (entry.source == "ocr_uncertain") != any(span.page in uncertain_pages for span in entry.segments):
-            raise CoverageInvalid("uncertain_page_mismatch")
+            raise CoverageInvalid("uncertain_page_mismatch", **_uncertainty_facts(draft, pages, uncertain_pages, check_entry=True))
         _check_quote(entry, pages, uncertain_pages)
     if (extraction.uncertain_spans > 0) != bool(uncertain_pages):
-        raise CoverageInvalid("uncertain_page_mismatch")
+        raise CoverageInvalid("uncertain_page_mismatch", **_uncertainty_facts(draft, pages, uncertain_pages, check_entry=False))
     _check_links(entries, pages, finding_quotes)
     structured = first_article_heading(pages) is not None
     if (extraction.structure == "article_headings") != structured:
