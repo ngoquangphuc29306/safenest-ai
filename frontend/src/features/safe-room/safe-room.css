@@ -3,8 +3,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  /* Fluid on phones (320–599 px fill the screen); the framed tablet layout below stays. */
-  width: min(100vw, 600px);
+  width: min(100vw, 390px);
   height: min(100svh, 844px);
   overflow: hidden;
   border-radius: 24px;
@@ -14,6 +13,10 @@
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+/* Production SafeRoom only: fluid on phones (320-599 px fill the screen). The other screens that share `.safe-room` keep their
+   390 px frame until their own task; the framed tablet layout (>= 600 px) below still applies to all. */
+.safe-room--discovery { width: min(100vw, 600px); }
 
 .safe-room button,
 .safe-room select,
@@ -28,14 +31,15 @@
 .safe-room__header { position: relative; z-index: 2; flex: none; padding-inline: 12px; padding-bottom: 16px; background: #faf9f7; }
 .safe-room .safenest-brand { margin-bottom: 8px; }
 
-.safe-room__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+/* Two side by side when the sort labels fit (>= 156 px each), stacked on narrower phones and at 200% zoom. */
+.safe-room__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr)); gap: 7px; }
 .safe-room__control { display: flex; min-width: 0; height: var(--sn-touch-target); align-items: center; gap: 6px; padding: 0 9px; border: 1px solid #4ce29d; border-radius: 9px; background: #fff; font-size: 12px; }
 .safe-room__control svg { width: 15px; height: 15px; flex: none; }
 .safe-room__control select { min-width: 0; flex: 1; align-self: stretch; appearance: none; border: 0; background: transparent; color: #173f30; font-size: 12px; }
 .safe-room__control select:focus-visible { outline-offset: -2px; }
 /* The whole sort control is the select's hit area: the select covers the box (border included), icons are drawn on top of it. */
 .safe-room__control:has(select) { position: relative; }
-.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 32px 0 33px; border-radius: inherit; cursor: pointer; }
+.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 26px 0 31px; border-radius: inherit; cursor: pointer; }
 .safe-room__control:has(select) svg { position: relative; z-index: 1; pointer-events: none; }
 .safe-room__control:has(select) svg:last-of-type { margin-left: auto; }
 .safe-room__filter-trigger span { font-size: 12px; }
@@ -91,6 +95,12 @@
 .safe-room__navigation-item--ai > span:last-child { position: relative; z-index: 1; flex-shrink: 0; }
 
 .safe-room__navigation { --ai-button-size: clamp(48px, 13.33vw, 52px); }
+
+/* 200% zoom on a small phone: the decorative leading icon gives its room to the label. */
+@media (max-width: 200px) {
+  .safe-room__control:has(select) svg:first-of-type { display: none; }
+  .safe-room__control:has(select) select { padding-left: 10px; }
+}
 
 @media (max-width: 350px) {
   .safe-room__categories { gap: 10px; }

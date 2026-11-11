@@ -3,8 +3,10 @@ import './ui.css'
 
 /**
  * A modal sheet on the native <dialog>: the browser keeps focus inside, makes the page behind inert, closes on Escape and
- * returns focus to the control that opened it. The page behind does not scroll while it is open (ui.css).
- * `footer` stays pinned to the bottom of the sheet (above the safe area and the on-screen keyboard), so its actions stay reachable.
+ * returns focus to the control that opened it; the page behind is inert.
+ * `footer` stays pinned to the bottom of the sheet. The keyboard lifts it only where the browser resizes the layout for the
+ * keyboard (index.html: interactive-widget=resizes-content — Chrome/Firefox on Android); on iOS Safari the keyboard can still
+ * cover it until "Done" is pressed. The safe-area padding only takes effect if the page opts into viewport-fit=cover.
  */
 export default function BottomSheet({ open, onClose, title, children, footer }: {
   open: boolean

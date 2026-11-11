@@ -56,6 +56,15 @@ async page => {
         titleClipped: title.scrollWidth > title.clientWidth, titleEllipsis: getComputedStyle(title).textOverflow }
     })
     expect(layout.width === width, `${width}px: screen is ${layout.width}px wide, not fluid`)
+    // Other screens share the `.safe-room` base class (account, contracts, landlord, notifications): they keep their own frame.
+    const sharedBase = await page.evaluate(() => {
+      const probe = Object.assign(document.createElement('main'), { className: 'safe-room' })
+      document.body.append(probe)
+      const probeWidth = Math.round(probe.getBoundingClientRect().width)
+      probe.remove()
+      return probeWidth
+    })
+    expect(sharedBase === Math.min(width, 390), `${width}px: plain .safe-room screens changed width (${sharedBase}px)`)
     expect(layout.doc <= 0, `${width}px: horizontal overflow ${layout.doc}`)
     expect(layout.small.length === 0, `${width}px: targets under 44px: ${layout.small.join(', ')}`)
     expect(!layout.titleClipped || layout.titleEllipsis === 'ellipsis', `${width}px: room title cut without an ellipsis`)
@@ -89,5 +98,37 @@ async page => {
     expect(!(await sheet.isVisible()), `${width}px: sheet still open after Apply`)
     results.push({ width, screen: layout.width, smallTargets: layout.small.length })
   }
+
+  // Every sort label fits its control (320 px and 200% zoom on 320/390 px phones = 160/195 px CSS).
+  for (const width of [160, 195, 320, 360]) {
+    await page.setViewportSize({ width, height: 740 })
+    await open('rooms')
+    const select = page.getByLabel('Sắp xếp phòng')
+    for (const option of await select.evaluate((el) => [...el.options].map((o) => o.value))) {
+      await select.selectOption(option)
+      const fit = await select.evaluate((el) => {
+        const style = getComputedStyle(el)
+        const context = document.createElement('canvas').getContext('2d')
+        context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+        const text = context.measureText(el.options[el.selectedIndex].text).width
+        return { text: Math.ceil(text), room: el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) }
+      })
+      expect(fit.text <= fit.room, `${width}px: sort label "${option}" needs ${fit.text}px, has ${fit.room}px`)
+    }
+  }
+
+  // On-screen keyboard: with `interactive-widget=resizes-content` the keyboard shrinks the layout viewport (e.g. 320 x 400).
+  // The sheet must still show its title, Close and Apply.
+  await page.setViewportSize({ width: 320, height: 400 })
+  await open('rooms')
+  await page.getByRole('button', { name: 'Lọc', exact: true }).click()
+  await page.evaluate(() => Promise.all(document.querySelector('dialog[open]').getAnimations().map((a) => a.finished)))
+  await page.getByLabel('Diện tích tối đa (m²)').focus()
+  for (const name of ['Đóng', 'Áp dụng', 'Xóa lọc']) {
+    const box = await page.getByRole('dialog').getByRole('button', { name }).boundingBox()
+    expect(box && box.y >= 0 && box.y + box.height <= 400, `keyboard viewport: "${name}" off screen ${JSON.stringify(box)}`)
+  }
+  await page.keyboard.press('Escape')
+  results.push({ sortLabelsFit: true, keyboardViewport: '320x400' })
   return results
 }

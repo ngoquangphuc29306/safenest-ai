@@ -246,7 +246,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   }
 
   return (
-    <main className="safe-room" aria-label="SafeRoom">
+    <main className="safe-room safe-room--discovery" aria-label="SafeRoom">
       <header className="safe-room__header safenest-centered-header">
         <SafeNestBrand />
         <div className="safe-room__controls">

@@ -65,3 +65,10 @@ test('text colour pairs meet WCAG AA 4.5:1 (measured from the token values)', ()
     ['--sn-color-on-primary', '--sn-color-primary'], ['--sn-color-danger', '--sn-color-surface'], ['--sn-color-on-warning', '--sn-color-warning-surface'],
   ]) assert.ok(ratio(fg, bg) >= 4.5, `${fg} on ${bg}: ${ratio(fg, bg).toFixed(2)}`)
 })
+
+test('the on-screen keyboard resizes the layout, so bottom sheets and their actions move above it', () => {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  const viewport = html.match(/<meta name="viewport" content="([^"]+)"/)?.[1] ?? ''
+  assert.match(viewport, /interactive-widget=resizes-content/)
+  assert.doesNotMatch(viewport, /user-scalable=no|maximum-scale=1(?!\d)/, 'zoom must stay allowed')
+})
