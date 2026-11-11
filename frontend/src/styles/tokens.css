@@ -1,0 +1,55 @@
+/* SafeNest design tokens (Task 3). Values are the ones the production screens already use (SafeRoom, report): introducing the
+   tokens changes nothing visually. The palette proposed in the mobile design spec (#147D64 …) is NOT applied: it awaits the
+   owner's visual approval of the reference screens. Screens migrate to these names one task at a time. */
+:root {
+  /* Colour: semantic roles. */
+  --sn-color-primary: #006b36;
+  --sn-color-on-primary: #ffffff;
+  --sn-color-accent: #00c985;
+  --sn-color-accent-border: #4ce29d;
+  --sn-color-canvas: #faf9f7;
+  --sn-color-surface: #ffffff;
+  --sn-color-surface-muted: #f9fbfa;
+  --sn-color-text: #173f30;
+  --sn-color-text-muted: #3e574b;
+  --sn-color-border: #dce9e3;
+  --sn-color-danger: #a32637;
+  --sn-color-warning-surface: #fff1d6;
+  --sn-color-on-warning: #6c4300;
+  --sn-color-focus: #00c985;
+
+  /* Spacing: 4 px scale. */
+  --sn-space-1: 4px;
+  --sn-space-2: 8px;
+  --sn-space-3: 12px;
+  --sn-space-4: 16px;
+  --sn-space-6: 24px;
+  --sn-space-8: 32px;
+
+  /* Radius. */
+  --sn-radius-sm: 8px;
+  --sn-radius-md: 12px;
+  --sn-radius-lg: 16px;
+  --sn-radius-xl: 24px;
+  --sn-radius-pill: 999px;
+
+  /* Type. */
+  --sn-font-family: var(--safenest-font-family, 'Inter', sans-serif);
+  --sn-font-size-body: 16px;
+  --sn-font-size-small: 14px;
+  --sn-font-size-caption: 12px;
+  --sn-line-height-body: 1.5;
+
+  /* Focus, elevation, touch, safe area, motion. */
+  --sn-focus-ring: 3px solid var(--sn-color-focus);
+  --sn-focus-offset: 2px;
+  --sn-elevation-1: 0 2px 3px #00000030;
+  --sn-elevation-2: 0 8px 28px #173f3025;
+  --sn-touch-target: 44px;
+  --sn-safe-top: env(safe-area-inset-top, 0px);
+  --sn-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --sn-safe-left: env(safe-area-inset-left, 0px);
+  --sn-safe-right: env(safe-area-inset-right, 0px);
+  --sn-motion-duration: 180ms;
+  --sn-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
