@@ -87,3 +87,22 @@ test('deep links map only known paths', () => {
   assert.equal(screenForPath('/nope'), null)
   assert.equal(screenForPath('//evil.com'), null)
 })
+
+test('signed in: no fixture preview route renders for any role, preview flag on or off (Review Focus 1)', () => {
+  const previewOnly = ['home', 'search', 'search-results', 'room-detail'] as const
+  const accounts = [[ready('tenant'), 'safe-room'], [ready('landlord'), 'landlord-home'], [ready('tenant', 'landlord'), 'safe-room']] as const
+  for (const [account, landing] of accounts)
+    for (const previewEnabled of [false, true])
+      for (const requested of previewOnly)
+        assert.equal(screenOf({ status: 'signed_in', account, previewEnabled, requested }), landing, `${account.roles.join('+')} preview=${previewEnabled} ${requested}`)
+  for (const path of ['/home', '/search', '/search/results', '/rooms/abc']) {
+    const requested = screenForPath(path)
+    assert.ok(requested, path)
+    assert.equal(resolveScreen({ ...base, status: 'signed_in', account: ready('tenant'), previewEnabled: true, requested }).path, '/safe-room', path)
+  }
+})
+
+test('signed out in production: preview routes fall back to onboarding even by deep link', () => {
+  for (const path of ['/home', '/search', '/search/results', '/rooms/abc', '/safe-room', '/landlord'])
+    assert.equal(screenOf({ requested: screenForPath(path)! }), 'onboarding', path)
+})
