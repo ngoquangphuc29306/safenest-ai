@@ -12,7 +12,9 @@ It is documented for people in docs/backend/CLOUD_5_6_FAILURE_MAPPING.md.
   too many clauses / fragments               -> finish_review_job                  failed / PIPELINE_ERROR
   Coverage Ledger invariant violated         -> finish_review_job                  failed / PIPELINE_ERROR
   report candidate fails validation          -> finish_review_job                  failed / SCHEMA_VALIDATION_FAILED
-  worker lost its lease / contract deleted   -> nothing is written                 (the job is reclaimed or failed by the database)
+  worker lost its lease / contract deleted   -> path 1: nothing is written (StaleExecution); path 2 (the database refuses the provenance
+                                                event after the analysis): ONE late finish_review_job(failed) that the database refuses.
+                                                Either way no report is persisted (see test_review_worker_interruption.py)
   invalid provider JSON for ONE clause       -> not a worker outcome: that clause is incomplete in the report (provider_error)
 
 ``retry_review_job`` ends as a terminal failure in the database when the job has no attempt left (REVIEW_MAX_ATTEMPTS=1 in staging).
@@ -25,7 +27,6 @@ import logging
 
 import pytest
 
-from app.integrations.ai.adapter import PipelineOutput
 from app.integrations.ai.extraction_adapter import ExtractionReviewAdapter
 from app.integrations.ai.gemini_ocr import OcrProviderError
 from app.services.contract_legal_retrieval import ContractClauseLimitExceeded
@@ -187,8 +188,13 @@ def test_facts_from_an_exception_pass_the_same_filter():
     assert PRIVATE not in json.dumps(chain) and "text" not in chain[0]["facts"] and chain[0]["facts"]["pages"] == 2
 
 
-def test_the_diagnostic_description_of_a_successful_report_is_never_built():
-    """The happy path does not call the failure sanitizer at all: no counters and no PIPELINE_DIAGNOSTIC line are produced."""
+def test_a_successful_review_persists_its_report_and_emits_no_failure_diagnostic(caplog):
+    """The happy path does not describe any failure: no PIPELINE_DIAGNOSTIC line, no failed terminal state, no retry."""
+    caplog.set_level(logging.DEBUG)
     runner, repo, _ = worker()
-    runner.review_once()
-    assert [c for c in terminal(repo) if c[1].get("p_status") == "failed"] == [] and isinstance(PipelineOutput, type)
+    assert runner.review_once() is True
+    ((params,),) = [(p,) for name, p in repo.calls if name == "finish_review_job"]
+    assert params["p_status"] == "needs_attention" and params["p_error_code"] is None and params["p_report"] is not None
+    assert repo.report == params["p_report"]
+    assert "retry_review_job" not in [name for name, _ in repo.calls]
+    assert "PIPELINE_DIAGNOSTIC" not in caplog.text
