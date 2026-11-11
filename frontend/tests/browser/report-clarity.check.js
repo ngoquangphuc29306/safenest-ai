@@ -70,5 +70,29 @@ async page => {
     expect(overflow.doc <= 0 && overflow.scroller <= 0, `${width}px: horizontal overflow ${JSON.stringify(overflow)}`)
     results.push({ width, rows: rowCount, link: label, landedTop: Math.round(landed.top), overflow })
   }
+  // 7. 200% browser zoom on a 320/390/430 px phone = a 160/195/215 px CSS viewport: no control added by Task 7A sticks out of its own card,
+  //    and the page itself never scrolls sideways. (The finding card header is 4 px too wide at 160 px on dev already: reported, not asserted.)
+  for (const width of [160, 195, 215]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.goto(url)
+    await page.getByRole('button', { name: 'Báo cáo', exact: true }).click()
+    await page.locator('.review-report-scroll').waitFor()
+    const zoom = await page.evaluate(() => {
+      document.querySelectorAll('details').forEach((d) => { d.open = true })
+      const scroller = document.querySelector('.review-report-scroll')
+      const box = scroller.getBoundingClientRect()
+      const owned = 'summary.report-coverage__item-head, .report-coverage__chips .report-chip, .report-coverage__link, .report-finding__coverage-link'
+      const clipped = [...scroller.querySelectorAll(owned)].filter((el) => {
+        const card = el.closest('.report-coverage__item, .report-finding').getBoundingClientRect()
+        const b = el.getBoundingClientRect()
+        return b.width > 0 && (b.right > card.right + 0.5 || b.left < card.left - 0.5)
+      }).map((el) => el.className)
+      const ledger = document.querySelector('.report-coverage')
+      return { doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, ledger: ledger.scrollWidth - ledger.clientWidth,
+        reportScroller: scroller.scrollWidth - scroller.clientWidth, clipped, box: Math.round(box.width) }
+    })
+    expect(zoom.doc <= 0 && zoom.ledger <= 0 && zoom.clipped.length === 0, `${width}px (200% zoom): ${JSON.stringify(zoom)}`)
+    results.push({ width, zoom: '200%', ...zoom })
+  }
   return results
 }
