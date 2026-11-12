@@ -129,6 +129,8 @@ async page => {
     await retry.click()
     // 5b. The upload succeeds but creating the review fails: retry must not upload again and must resend the same key.
     await page.getByRole('alert').filter({ hasText: 'không khả dụng' }).waitFor()
+    // Retry -> upload (cancel appears, takes focus, then unmounts) -> create fails: focus ends on the retry button, not <body>.
+    expect(await page.evaluate(() => document.activeElement?.textContent?.trim()) === 'Thử lại', `${width}px: focus lost after retry (${await page.evaluate(() => document.activeElement?.tagName)})`)
     mock.create = 'ok'
     await page.getByRole('button', { name: 'Thử lại' }).click()
 
