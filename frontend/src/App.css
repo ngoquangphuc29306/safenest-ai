@@ -1,16 +1,20 @@
 .splash {
   position: relative;
   isolation: isolate;
-  width: min(100vw, 390px);
-  height: min(100svh, 844px);
+  width: 100%;
+  height: var(--sn-vh);
   overflow: hidden;
-  border-radius: 24px;
   color: #fff;
   background: linear-gradient(180deg, #0eecb1 0%, #1c4433 100%);
   container-type: size;
   font-family: var(--safenest-font-family);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Tablet / desktop: the splash is a framed card. */
+@media (min-width: 600px) {
+  .splash { width: min(100vw, 390px); height: min(var(--sn-vh), 844px); border-radius: 24px; }
 }
 
 .brand,

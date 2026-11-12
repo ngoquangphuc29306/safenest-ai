@@ -3,10 +3,9 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  width: min(100vw, 390px);
-  height: min(100svh, 844px);
+  width: 100%;
+  height: var(--sn-vh);
   overflow: hidden;
-  border-radius: 24px;
   background: #faf9f7;
   color: #173f30;
   font-family: var(--safenest-font-family);
@@ -16,7 +15,7 @@
 
 /* Production SafeRoom only: fluid on phones (320-599 px fill the screen). The other screens that share `.safe-room` keep their
    390 px frame until their own task; the framed tablet layout (>= 600 px) below still applies to all. */
-.safe-room--discovery { width: min(100vw, 600px); background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); }
+.safe-room--discovery { background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); }
 .safe-room--discovery .safe-room__header { background: var(--sn-color-canvas); padding-bottom: var(--sn-space-3); border-bottom: 1px solid var(--sn-color-border); }
 
 .safe-room button,
@@ -146,7 +145,7 @@
 }
 
 @media (min-width: 600px) {
-  .safe-room { width: min(100vw, 780px); border: 1px solid #edf0ec; }
+  .safe-room { width: min(100vw, 780px); height: min(var(--sn-vh), 844px); border: 1px solid #edf0ec; border-radius: 24px; }
   .safe-room__listing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
   .room-card { margin: 0; }
 }

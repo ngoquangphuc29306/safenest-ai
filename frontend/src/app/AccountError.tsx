@@ -17,7 +17,7 @@ function messageFor(httpStatus: number): string {
 function AccountError({ httpStatus, onRetry, onSignOut }: AccountErrorProps) {
   return (
     <main className="forgot-password" aria-label="Lỗi tải tài khoản SafeNest">
-      <header className="forgot-password__top"><SmallBrandLogo className="forgot-password__logo small-brand-logo--flow" /></header>
+      <header className="auth-header"><SmallBrandLogo className="small-brand-logo--flow" /></header>
       <div className="forgot-password__heading">
         <h1>Không tải được tài khoản</h1>
         <p role="alert">{messageFor(httpStatus)}</p>

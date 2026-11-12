@@ -4,8 +4,8 @@
   position: relative;
   isolation: isolate;
   display: flex;
-  width: min(100vw, 600px);
-  min-height: 100svh;
+  width: min(100%, 600px);
+  min-height: var(--sn-vh);
   flex-direction: column;
   align-items: stretch;
   gap: var(--sn-space-4);
@@ -25,7 +25,7 @@
 
 .onboarding__slide { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--sn-space-3); text-align: center; }
 /* aspect-ratio reserves the illustration's box before it loads (all slides are 519 x 407), so the text below never jumps. */
-.onboarding__art { display: block; width: min(100%, 420px); height: auto; aspect-ratio: 519 / 407; max-height: 38svh; object-fit: contain; pointer-events: none; }
+.onboarding__art { display: block; width: min(100%, 420px); height: auto; aspect-ratio: 519 / 407; max-height: calc(var(--sn-vh) * 0.38); object-fit: contain; pointer-events: none; }
 /* The roommates illustration is a stack of absolutely placed parts inside its own box; only the box joins the flow. */
 .onboarding__art--roommates { position: relative; aspect-ratio: 519 / 407; max-height: none; overflow: hidden; }
 .onboarding__art--roommates img, .roommates__emoji { position: absolute; display: block; height: auto; }

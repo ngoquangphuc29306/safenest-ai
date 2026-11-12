@@ -4,8 +4,8 @@
   box-sizing: border-box;
   position: relative;
   display: flex;
-  width: min(100vw, 600px);
-  height: min(100svh, 844px);
+  width: 100%;
+  height: var(--sn-vh);
   flex-direction: column;
   overflow: hidden;
   background: var(--sn-color-canvas);
@@ -15,6 +15,7 @@
   line-height: var(--sn-line-height-body);
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 600px) { .review-flow-screen { width: min(100vw, 600px); height: min(var(--sn-vh), 844px); } }
 .review-flow-screen *, .review-flow-screen *::before, .review-flow-screen *::after { box-sizing: border-box; }
 .review-flow-screen :where(button) { font: inherit; }
 .review-flow-screen button:focus-visible, .review-flow-screen a:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }

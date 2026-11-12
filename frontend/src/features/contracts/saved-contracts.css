@@ -2,7 +2,7 @@
    and is built on styles/tokens.css. */
 .safe-room.saved-contracts { background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); isolation: isolate; }
 /* Phones only: the shared >= 600 px tablet frame of .safe-room still applies above. */
-@media (max-width: 599px) { .safe-room.saved-contracts { width: 100vw; } }
+@media (max-width: 599px) { .safe-room.saved-contracts { width: 100%; } }
 .saved-contracts :where(button) { font: inherit; }
 .saved-contract-card svg, .saved-contracts__detail-header svg, .saved-contracts__unavailable > svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 

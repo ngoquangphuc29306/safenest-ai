@@ -90,11 +90,11 @@ function Register({ onSubmit, onBack, onLogin }: RegisterProps) {
 
   return (
     <main className="register" aria-label="Tạo tài khoản SafeNest">
-      <header className="register__top">
+      <header className="auth-header">
         <button className="register__back" type="button" aria-label="Quay lại" onClick={onBack}>
           <BackArrowIcon />
         </button>
-        <SmallBrandLogo className="register__logo small-brand-logo--flow" />
+        <SmallBrandLogo className="small-brand-logo--flow" />
       </header>
 
       <div className="register__heading">

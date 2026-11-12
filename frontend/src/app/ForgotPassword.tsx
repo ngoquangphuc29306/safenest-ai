@@ -50,11 +50,11 @@ function ForgotPassword({ onBack, onRequestReset, notice }: ForgotPasswordProps)
 
   return (
     <main className="forgot-password" aria-label="Khôi phục mật khẩu SafeNest">
-      <header className="forgot-password__top">
+      <header className="auth-header">
         <button className="forgot-password__back" type="button" aria-label="Quay lại đăng nhập" onClick={onBack}>
           <BackArrowIcon />
         </button>
-        <SmallBrandLogo className="forgot-password__logo small-brand-logo--flow" />
+        <SmallBrandLogo className="small-brand-logo--flow" />
       </header>
 
       <div className="forgot-password__heading">
