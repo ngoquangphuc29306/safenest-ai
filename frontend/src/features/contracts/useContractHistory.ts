@@ -20,6 +20,7 @@ export function toRecord(entry: HistoryEntry & { reviewError?: boolean }): Saved
     fileName: contract.original_filename,
     fileSizeLabel: sizeLabel(contract.size_bytes),
     savedAt: formatDateTime(review?.created_at ?? contract.created_at) ?? '',
+    savedAtIso: review?.created_at ?? contract.created_at,
     reviewStatus: review?.status,
     review: review ?? undefined,
     reviewId: review?.review_id,

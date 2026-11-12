@@ -9,6 +9,8 @@ export interface SavedContractRecord {
   fileName: string
   fileSizeLabel?: string
   savedAt: string
+  /** Real history only: the ISO timestamp `savedAt` was formatted from (for `<time dateTime>`). */
+  savedAtIso?: string
   pageCount?: number
   /** Lifecycle status of the latest review, when the record has one. */
   reviewStatus?: ReviewStatus
