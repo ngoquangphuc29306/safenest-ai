@@ -224,8 +224,8 @@ export default function CreateListingScreen({ activeDestination, onNavigate }: C
             <span>Tôi xác nhận thông tin đăng tải là chính xác và đồng ý gửi Admin kiểm duyệt.</span>
           </label>
           {errors.declaration && <p className="landlord-create__error" id="listing-declaration-error">{errors.declaration}</p>}
-          {/* Always mounted, so a new result of "Kiểm tra thông tin" is announced (an unchanged text is not repeated). */}
-          <p className={`landlord-create__message${Object.keys(errors).length ? ' is-error' : ''}`} role="status" hidden={!message}>{message}</p>
+          {/* The live region is always present and visible, so a new result of "Kiểm tra thông tin" is announced. */}
+          <div role="status">{message && <p className={`landlord-create__message${Object.keys(errors).length ? ' is-error' : ''}`}>{message}</p>}</div>
         </div>
 
         <footer className="landlord-create__actions">

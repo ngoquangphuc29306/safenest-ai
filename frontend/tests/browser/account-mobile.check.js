@@ -76,6 +76,13 @@ async page => {
       expect(await page.getByRole('button', { name: new RegExp(name) }).count() === 0, `${width}px: "${name}" is a button that does nothing`)
     expect((account.match(/Chưa khả dụng/g) || []).length >= 2, `${width}px: unavailable settings are not labelled`)
 
+    // 1b. The selected "Tài khoản" tab keeps its filled icon (screen-level svg rules must not reach the shared navigation).
+    const activeIconFill = () => page.evaluate(() => {
+      const shape = document.querySelector('nav [aria-current="page"] svg circle, nav .is-active svg circle')
+      return shape ? getComputedStyle(shape).fill : 'missing'
+    })
+    expect(!['none', 'missing'].includes(await activeIconFill()), `${width}px: tenant navigation's selected account icon is not filled (${await activeIconFill()})`)
+
     // 2. Edit profile: validation tied to the field, server failure kept on screen, success confirmed and focus returned.
     await page.getByRole('button', { name: 'Sửa hồ sơ' }).click()
     await page.getByRole('heading', { level: 1, name: 'Chỉnh sửa hồ sơ' }).waitFor()
@@ -101,6 +108,9 @@ async page => {
     // 3. Roles: an owned role switches screens; adding a role asks first and can be cancelled.
     await page.getByRole('button', { name: /Chủ cho thuê/ }).click()
     await page.waitForURL(/\/landlord$/)
+    await page.locator('nav').getByRole('button', { name: 'Tài khoản' }).click()
+    await page.getByRole('heading', { level: 1 }).first().waitFor()
+    expect(!['none', 'missing'].includes(await activeIconFill()), `${width}px: landlord navigation's selected account icon is not filled (${await activeIconFill()})`)
     mock.roles = ['tenant']
     await signIn(); await openAccount()
     await page.getByRole('button', { name: /Chủ cho thuê/ }).click()

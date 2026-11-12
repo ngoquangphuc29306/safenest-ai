@@ -3,7 +3,8 @@
 .safe-room:is(.landlord-dashboard, .landlord-rooms, .landlord-create) { background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); }
 @media (max-width: 599px) { .safe-room:is(.landlord-dashboard, .landlord-rooms, .landlord-create) { width: 100%; } }
 :is(.landlord-dashboard, .landlord-rooms, .landlord-create) :where(button, input, select, textarea) { font: inherit; }
-:is(.landlord-dashboard, .landlord-rooms, .landlord-create) svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Screen content only: the landlord navigation draws its own (filled) icons. */
+:is(.landlord-dashboard__header, .landlord-dashboard__scroll, .landlord-rooms__content, .landlord-create__form) svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :is(.landlord-dashboard, .landlord-rooms, .landlord-create) :is(button, a, input, select, textarea):focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
 /* Dashboard */

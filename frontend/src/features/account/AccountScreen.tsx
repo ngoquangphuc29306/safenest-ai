@@ -137,10 +137,14 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
         ) : (
           <StatusState kind="empty" title="Chưa có hồ sơ tài khoản" message="Không có hồ sơ để hiển thị trong bản xem trước này." />
         )}
-        {/* Always mounted so each confirmation or failure is announced. */}
-        <div className="account-message" role="status" hidden={!message}>
-          <span>{message}</span>
-          <button type="button" aria-label="Đóng thông báo" onClick={() => setMessage('')}><X aria-hidden="true" /></button>
+        {/* The live region is always present and visible (a region that appears together with its text is often not read). */}
+        <div role="status">
+          {message && (
+            <div className="account-message">
+              <span>{message}</span>
+              <button type="button" aria-label="Đóng thông báo" onClick={() => setMessage('')}><X aria-hidden="true" /></button>
+            </div>
+          )}
         </div>
       </section>
       {landlordMode && onLandlordNavigate

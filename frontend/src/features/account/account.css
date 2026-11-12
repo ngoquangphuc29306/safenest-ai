@@ -2,7 +2,8 @@
 .safe-room.account-screen { display: flex; flex-direction: column; background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); }
 @media (max-width: 599px) { .safe-room.account-screen { width: 100%; } }
 .account-screen :where(button, input) { font: inherit; }
-.account-screen svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Screen content only: the shared bottom navigations draw their own (filled) icons. */
+:is(.account-screen__content, .edit-profile) svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .account-screen :is(button, input):focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 .account-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
