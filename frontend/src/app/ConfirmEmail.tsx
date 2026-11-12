@@ -11,11 +11,11 @@ type ConfirmEmailProps = {
 function ConfirmEmail({ email, onLogin }: ConfirmEmailProps) {
   return (
     <main className="forgot-password" aria-label="Xác nhận email SafeNest">
-      <header className="forgot-password__top">
+      <header className="auth-header">
         <button className="forgot-password__back" type="button" aria-label="Quay lại đăng nhập" onClick={onLogin}>
           <BackArrowIcon />
         </button>
-        <SmallBrandLogo className="forgot-password__logo small-brand-logo--flow" />
+        <SmallBrandLogo className="small-brand-logo--flow" />
       </header>
       <div className="forgot-password__heading">
         <h1>Kiểm tra email của bạn</h1>

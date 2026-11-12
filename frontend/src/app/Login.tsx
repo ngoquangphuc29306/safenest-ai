@@ -62,10 +62,12 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
 
   return (
     <main className="login" aria-label="Đăng nhập SafeNest">
-      <button className="login__back" type="button" aria-label="Quay lại giới thiệu" onClick={onBack}>
-        <BackArrowIcon />
-      </button>
-      <SmallBrandLogo className="login__logo small-brand-logo--flow" />
+      <header className="auth-header">
+        <button className="login__back" type="button" aria-label="Quay lại giới thiệu" onClick={onBack}>
+          <BackArrowIcon />
+        </button>
+        <SmallBrandLogo className="small-brand-logo--flow" />
+      </header>
 
       <h1 className="login__title">Đăng nhập</h1>
       <p className="login__intro">Chào mừng bạn quay trở lại với SafeNest</p>
