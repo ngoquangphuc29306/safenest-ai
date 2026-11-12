@@ -40,6 +40,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
   const [ReportScreen, setReportScreen] = useState<ReportScreenComponent | null>(null)
   const live = useLiveReview() // real flow; used only when `preview` is false
   const [showLiveReport, setShowLiveReport] = useState(false)
+  const [uploadStopped, setUploadStopped] = useState(false)
   const { resume } = live
   const reviewIdInUrl = live.state.phase === 'review' ? live.state.review.review_id : null
 
@@ -110,9 +111,13 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
   const working = live.state.phase === 'working' ? live.state : null
   const liveStart = preview ? undefined : {
     busy: working !== null,
-    message: working ? (working.step === 'upload' ? 'Đang tải hợp đồng lên bảo mật…' : working.step === 'open' ? 'Đang mở báo cáo…' : 'Đang tạo yêu cầu rà soát…') : live.state.phase === 'error' ? live.state.message : '',
+    message: working
+      ? (working.step === 'upload' ? 'Đang tải hợp đồng lên bảo mật…' : working.step === 'open' ? 'Đang mở báo cáo…' : 'Đang tạo yêu cầu rà soát. Vui lòng chờ trong giây lát…')
+      : live.state.phase === 'error' ? live.state.message : uploadStopped ? 'Đã dừng tải lên. Tệp vẫn được chọn, bạn có thể bắt đầu lại.' : '',
     isError: live.state.phase === 'error',
-    onStart: () => { if (selectedFile && !working) void live.start(selectedFile) },
+    onStart: () => { if (selectedFile && !working) { setUploadStopped(false); void live.start(selectedFile) } },
+    // Only the network upload is stopped: once a review is requested the backend may already have accepted it (no cancel API).
+    onCancel: working?.step === 'upload' ? () => { live.reset(); setUploadStopped(true) } : undefined,
   }
 
   if (import.meta.env.DEV && preview && screen === 'processing' && dev && scenario && ProcessingScreen) {
@@ -144,7 +149,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
     <ContractReview
       onBack={onBack}
       selectedFile={selectedFile}
-      onSelectedFileChange={setSelectedFile}
+      onSelectedFileChange={(file) => { setSelectedFile(file); setUploadStopped(false) }}
       validationMessage={validationMessage}
       onValidationMessageChange={setValidationMessage}
       liveStart={liveStart}

@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, FileText, X } from 'lucide-react'
 import type { ReviewLifecycle } from './types'
 import { formatDateTime, hasReport, reviewErrorText, reviewStatusDescription, reviewStatusLabel } from './reportText'
+import '../../components/ui/ui.css'
 import './report.css'
 
 interface ProcessingScreenProps {
@@ -18,9 +20,11 @@ interface ProcessingScreenProps {
 }
 
 function StatusMark({ status }: { status: ReviewLifecycle['status'] }) {
-  if (status === 'completed' || status === 'needs_attention') return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true">{status === 'completed' ? '✓' : '!'}</span>
-  if (status === 'failed' || status === 'cancelled') return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true">{status === 'failed' ? '!' : '×'}</span>
-  return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true"><i /></span>
+  const icon = status === 'completed' ? <Check />
+    : status === 'needs_attention' || status === 'failed' ? <AlertTriangle />
+      : status === 'cancelled' ? <X />
+        : <i />
+  return <span className={`review-status__mark review-status__mark--${status}`} aria-hidden="true">{icon}</span>
 }
 
 export default function ProcessingScreen({ review, fileName, devNotice, devControls, onViewReport, onBack }: ProcessingScreenProps) {
@@ -36,7 +40,7 @@ export default function ProcessingScreen({ review, fileName, devNotice, devContr
     <main className="review-flow-screen">
       <header className="review-flow-header">
         <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+          <ArrowLeft aria-hidden="true" />
         </button>
         <h1>Trạng thái rà soát</h1>
         <span aria-hidden="true" />
@@ -46,11 +50,9 @@ export default function ProcessingScreen({ review, fileName, devNotice, devContr
 
       <section className="review-flow-scroll" aria-label="Trạng thái rà soát hợp đồng">
         <article className="review-document-card">
-          <span className="review-document-card__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M7 4H4v4m13-4h3v4M7 20H4v-4m13 4h3v-4M8 7h8v10H8zM10 10h4m-4 4h4" /></svg>
-          </span>
+          <span className="review-document-card__icon" aria-hidden="true"><FileText /></span>
           <span className="review-document-card__details">
-            <strong title={fileName}>{fileName ?? 'Hợp đồng đang rà soát'}</strong>
+            <strong>{fileName ?? 'Hợp đồng đang rà soát'}</strong>
           </span>
         </article>
 
@@ -72,12 +74,14 @@ export default function ProcessingScreen({ review, fileName, devNotice, devContr
       </section>
 
       <footer className="review-flow-footer review-processing-footer">
-        <button className="review-processing-footer__primary" type="button" disabled={!canViewReport} onClick={onViewReport}>
-          <span className="review-processing-footer__label">Xem báo cáo</span>
-          <span className="review-processing-footer__arrow" aria-hidden="true">→</span>
-        </button>
-        <button className="review-processing-footer__secondary" type="button" onClick={onBack}>
-          {inProgress ? 'Quay lại' : 'Chọn tệp khác'}
+        {inProgress && <p className="review-processing-footer__note">Rà soát vẫn tiếp tục trên máy chủ khi bạn rời màn hình này. Bạn có thể mở lại từ mục Hợp đồng.</p>}
+        {canViewReport && (
+          <button className="sn-button sn-button--primary" type="button" onClick={onViewReport}>
+            Xem báo cáo <ArrowRight aria-hidden="true" />
+          </button>
+        )}
+        <button className={`sn-button ${canViewReport || inProgress ? 'sn-button--secondary' : 'sn-button--primary'}`} type="button" onClick={onBack}>
+          {inProgress ? 'Rời màn hình này' : 'Chọn tệp khác'}
         </button>
       </footer>
     </main>

@@ -1,4 +1,5 @@
-import type { ChangeEvent, DragEvent, MouseEvent, ReactNode } from 'react'
+import type { ChangeEvent, DragEvent, ReactNode } from 'react'
+import { ArrowLeft, ArrowRight, Camera, Eye, FileText, Image as ImageIcon, Info, Upload, X } from 'lucide-react'
 import safeNestLogo from '../../assets/Container.svg'
 import './contract-review.css'
 
@@ -21,18 +22,6 @@ function validateFile(file: File): string | undefined {
   return undefined
 }
 
-function FileGlyph({ image }: { image: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      {image ? (
-        <><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="9" cy="9" r="1.5" /><path d="m5 17 5-5 3 3 2-2 4 4" /></>
-      ) : (
-        <><path d="M6 2.5h8l5 5V21H6a2 2 0 0 1-2-2V4.5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M8 13h8M8 17h6" /></>
-      )}
-    </svg>
-  )
-}
-
 interface ContractReviewProps {
   onBack: () => void
   selectedFile: File | null
@@ -40,8 +29,11 @@ interface ContractReviewProps {
   validationMessage: string
   onValidationMessageChange: (message: string) => void
   devPreviewControls?: ReactNode
-  /** Present only in the real (signed-in, non-preview) flow: enables the start button and reports progress/errors. */
-  liveStart?: { busy: boolean; message: string; isError: boolean; onStart: () => void }
+  /**
+   * Present only in the real (signed-in, non-preview) flow: enables the start button and reports progress/errors.
+   * `onCancel` is set only while the network upload can still be stopped (before a review is requested).
+   */
+  liveStart?: { busy: boolean; message: string; isError: boolean; onStart: () => void; onCancel?: () => void }
 }
 
 export default function ContractReview({
@@ -53,9 +45,10 @@ export default function ContractReview({
   devPreviewControls,
   liveStart,
 }: ContractReviewProps) {
+  const busy = liveStart?.busy ?? false
+
   // The object URL exists only while the preview tab opens: nothing to keep in state or to reset in an effect.
-  function previewFile(event: MouseEvent<HTMLAnchorElement>) {
-    event.preventDefault()
+  function previewFile() {
     if (!selectedFile) return
     const url = URL.createObjectURL(selectedFile)
     window.open(url, '_blank', 'noopener,noreferrer')
@@ -82,6 +75,7 @@ export default function ContractReview({
 
   function dropFile(event: DragEvent<HTMLElement>) {
     event.preventDefault()
+    if (busy) return
     const file = event.dataTransfer.files[0]
     if (file) acceptFile(file)
   }
@@ -91,11 +85,18 @@ export default function ContractReview({
     onValidationMessageChange('')
   }
 
+  const status = liveStart
+    ? (liveStart.isError ? '' : liveStart.message || (selectedFile ? 'Tệp sẽ được tải lên bảo mật khi bạn bắt đầu rà soát.' : 'Chọn một tệp hợp đồng để bắt đầu.'))
+    : selectedFile
+      ? 'Tệp hiện chỉ được chọn trên thiết bị. Upload và rà soát thật chưa khả dụng trong bản xem trước này.'
+      : 'Cần tích hợp đăng nhập và dịch vụ upload/rà soát trước khi có thể bắt đầu.'
+  const retry = liveStart?.isError === true && selectedFile !== null
+
   return (
     <main className="contract-review" aria-label="Rà soát hợp đồng bằng AI">
       <header className="contract-review__header">
         <button className="contract-review__back" type="button" onClick={onBack} aria-label="Quay lại SafeRoom">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+          <ArrowLeft aria-hidden="true" />
         </button>
         <div className="contract-review__brand" role="img" aria-label="SafeNest AI">
           <img className="contract-review__logo" src={safeNestLogo} alt="" />
@@ -106,36 +107,32 @@ export default function ContractReview({
       {devPreviewControls}
 
       <section className="contract-review__intro" aria-labelledby="contract-review-title">
-        <span className="contract-review__badge"><span aria-hidden="true">●</span> Hỗ trợ bởi AI</span>
         <h1 id="contract-review-title">Rà soát hợp đồng bằng AI</h1>
         <p>AI hỗ trợ đọc hợp đồng, phát hiện điểm cần chú ý và gợi ý những câu hỏi cần làm rõ.</p>
-        <p role="note" style={{ marginTop: 6 }}>Kết quả do AI hỗ trợ tạo ra, có thể chưa đầy đủ hoặc chính xác và không thay thế tư vấn pháp lý chuyên nghiệp.</p>
-        <div className="contract-review__formats">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4v4l3 2" /></svg>
-          Hỗ trợ định dạng PDF, JPG, PNG · Tối đa 20 MiB
-        </div>
+        <p className="contract-review__disclaimer" role="note">
+          <Info aria-hidden="true" />
+          <span>Kết quả do AI hỗ trợ tạo ra, có thể chưa đầy đủ hoặc chính xác và không thay thế tư vấn pháp lý chuyên nghiệp.</span>
+        </p>
       </section>
 
       <section
-        className="contract-review__upload"
-        aria-label="Chọn hợp đồng"
+        className={`contract-review__upload${selectedFile ? ' contract-review__upload--compact' : ''}`}
+        aria-labelledby="contract-review-upload-title"
+        aria-describedby="contract-review-formats"
         onDragOver={(event) => event.preventDefault()}
         onDrop={dropFile}
       >
-        <div className="contract-review__upload-icon" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M7 8V5h6M25 8V5h-6M7 24v3h6m12-3v3h-6M11 9h10v14H11zM14 12h4m-4 3h4m-4 3h4" /></svg>
-        </div>
-        <h2>Kéo thả tệp hoặc chọn tải lên</h2>
-        <p>Chọn tệp hợp đồng thuê trọ cần đọc</p>
+        <span className="contract-review__upload-icon" aria-hidden="true"><Upload /></span>
+        <h2 id="contract-review-upload-title">Chọn hợp đồng cần rà soát</h2>
+        <p id="contract-review-formats">PDF, JPG hoặc PNG · tối đa 20 MiB. Kéo thả tệp vào đây hoặc chọn từ thiết bị.</p>
         <div className="contract-review__upload-actions">
-          <label className="contract-review__pick-file">
-            <input type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" onChange={selectFile} />
-            <FileGlyph image={false} /> Chọn tệp
+          <label className="contract-review__pick-file" aria-disabled={busy || undefined}>
+            <input type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" onChange={selectFile} disabled={busy} />
+            <FileText aria-hidden="true" /> {selectedFile ? 'Chọn tệp khác' : 'Chọn tệp'}
           </label>
-          <label className="contract-review__scan-file">
-            <input type="file" accept="image/jpeg,image/png" capture="environment" onChange={selectFile} />
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-            Chụp scan
+          <label className="contract-review__scan-file" aria-disabled={busy || undefined}>
+            <input type="file" accept="image/jpeg,image/png" capture="environment" onChange={selectFile} disabled={busy} />
+            <Camera aria-hidden="true" /> Chụp ảnh
           </label>
         </div>
         {validationMessage && <p className="contract-review__validation" role="alert">{validationMessage}</p>}
@@ -143,31 +140,32 @@ export default function ContractReview({
 
       {selectedFile && (
         <section className="contract-review__selected" aria-label="Tệp đã chọn">
-          <span className="contract-review__file-icon"><FileGlyph image={selectedFile.type.startsWith('image/')} /></span>
+          <span className="contract-review__file-icon" aria-hidden="true">
+            {selectedFile.type.startsWith('image/') ? <ImageIcon /> : <FileText />}
+          </span>
           <div className="contract-review__file-details">
-            <strong title={selectedFile.name}>{selectedFile.name}</strong>
-            <span>{formatFileSize(selectedFile.size)} · Chưa tải lên</span>
+            <strong>{selectedFile.name}</strong>
+            <span>{formatFileSize(selectedFile.size)} · {liveStart ? 'Tải lên bảo mật khi bắt đầu' : 'Chỉ lưu trên thiết bị'}</span>
           </div>
-          <button className="contract-review__remove" type="button" onClick={removeFile} aria-label="Xóa tệp đã chọn">×</button>
-          <div className="contract-review__file-actions">
-            <span className="contract-review__local-status"><span aria-hidden="true" /> {liveStart ? 'Tải lên bảo mật khi bắt đầu' : 'Chỉ lưu trên thiết bị'}</span>
-            <a href="#preview" onClick={previewFile} aria-label="Xem trước tệp đã chọn">◉ Xem trước</a>
-          </div>
+          <button className="contract-review__remove" type="button" onClick={removeFile} disabled={busy} aria-label="Xóa tệp đã chọn">
+            <X aria-hidden="true" />
+          </button>
+          <button className="contract-review__preview" type="button" onClick={previewFile} aria-label="Xem trước tệp đã chọn">
+            <Eye aria-hidden="true" /> Xem trước
+          </button>
         </section>
       )}
 
       <div className="contract-review__bottom">
-        <p className="contract-review__notice" role={liveStart?.isError ? 'alert' : 'status'}>
-          {liveStart
-            ? liveStart.message || (selectedFile ? 'Tệp sẽ được tải lên bảo mật khi bạn bắt đầu rà soát.' : 'Chọn một tệp hợp đồng để bắt đầu.')
-            : selectedFile
-              ? 'Tệp hiện chỉ được chọn trên thiết bị. Upload và rà soát thật chưa khả dụng trong bản xem trước này.'
-              : 'Cần tích hợp đăng nhập và dịch vụ upload/rà soát trước khi có thể bắt đầu.'}
-        </p>
-        <button className="contract-review__start" type="button" disabled={liveStart ? !selectedFile || liveStart.busy : true} aria-busy={liveStart?.busy} onClick={liveStart?.onStart}>
-          {liveStart?.busy ? 'Đang xử lý…' : 'Bắt đầu rà soát'}
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+        {status && <p className="contract-review__notice" role="status">{status}</p>}
+        {liveStart?.isError && <p className="contract-review__notice contract-review__notice--error" role="alert">{liveStart.message}</p>}
+        <button className="contract-review__start" type="button" disabled={liveStart ? !selectedFile || busy : true} aria-busy={busy} onClick={liveStart?.onStart}>
+          {busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
+          {!busy && <ArrowRight aria-hidden="true" />}
         </button>
+        {liveStart?.onCancel && (
+          <button className="contract-review__cancel" type="button" onClick={liveStart.onCancel}>Hủy tải lên</button>
+        )}
       </div>
     </main>
   )
