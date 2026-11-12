@@ -66,12 +66,15 @@ export default function LandlordDashboard({ profile, data, activeDestination, on
           </div>
         )}
 
-        {notice && (
-          <div className="landlord-dashboard__toast" role="status">
-            <span>{notice}</span>
-            <button type="button" aria-label="Đóng thông báo" onClick={onDismissNotice}><X aria-hidden="true" /></button>
-          </div>
-        )}
+        {/* The live region is always present (empty until there is a notice) so the text is announced when it arrives. */}
+        <div role="status" className="landlord-dashboard__toast-region">
+          {notice && (
+            <div className="landlord-dashboard__toast">
+              <span>{notice}</span>
+              <button type="button" aria-label="Đóng thông báo" onClick={onDismissNotice}><X aria-hidden="true" /></button>
+            </div>
+          )}
+        </div>
       </div>
 
       <LandlordNavigation activeDestination={activeDestination} onNavigate={onNavigate} />

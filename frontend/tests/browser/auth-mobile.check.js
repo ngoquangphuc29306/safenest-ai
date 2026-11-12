@@ -69,6 +69,8 @@ async page => {
     await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
     await page.getByRole('heading', { level: 1, name: 'Đăng nhập' }).waitFor()
     await layoutOk(width, 'login')
+    // One status region exists in the form from the start (a session notice is written into it), separate from the error alert.
+    expect(await page.locator('main form [role=status]').count() === 1, `${width}px: login has no always-present status region`)
     expect(await page.getByRole('button', { name: /Google/ }).count() === 0, `${width}px: login offers Google sign-in that does not exist`)
     const toggle = page.getByRole('button', { name: /Hiện mật khẩu|Ẩn mật khẩu/ })
     await toggle.click()

@@ -115,9 +115,9 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
         <button className="login__forgot" type="button" onClick={onForgotPassword}>Quên mật khẩu?</button>
         <button className="login__submit" type="submit" disabled={busy} aria-busy={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
         {/* Errors sit next to the form they belong to and are tied to both fields; a session notice is only a status. */}
-        {feedback
-          ? <p className="login__feedback login__feedback--error" id="login-error" role="alert">{feedback}</p>
-          : notice && <p className="login__feedback" role="status">{notice}</p>}
+        {feedback && <p className="login__feedback login__feedback--error" id="login-error" role="alert">{feedback}</p>}
+        {/* Always present, so the session notice is written into an existing live region. */}
+        <div role="status">{!feedback && notice && <p className="login__feedback">{notice}</p>}</div>
       </form>
 
       <p className="login__register">Chưa có tài khoản? <button type="button" onClick={onRegister}>Đăng ký ngay</button></p>

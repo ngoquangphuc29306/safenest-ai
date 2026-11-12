@@ -66,6 +66,9 @@ async page => {
     expect(/chưa được kết nối/.test(dashboard), `${width}px: real dashboard does not say listing management is not connected`)
     expect(await page.getByRole('button', { name: /Tạo tin đăng|Đăng tin/ }).first().count() === 1, `${width}px: no way to the listing form`)
     expect(await page.locator('[aria-current="page"]').count() === 1, `${width}px: landlord navigation has no current item`)
+    // The toast's live region must already be in the page, empty, BEFORE the toast text arrives (a region that appears
+    // together with its text is often not announced).
+    expect(await page.locator('.landlord-dashboard__scroll [role=status]:empty').count() === 1, `${width}px: toast live region is not mounted before its text`)
     const bell = page.getByRole('button', { name: /thông báo/i }).first()
     await bell.click()
     const toast = page.getByRole('status').filter({ hasText: 'chưa được kết nối' }).last()

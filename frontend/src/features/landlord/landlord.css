@@ -49,7 +49,8 @@
 .landlord-dashboard__notice p { margin: var(--sn-space-1) 0 0; font-size: var(--sn-font-size-small); }
 .landlord-dashboard__empty { display: flex; align-items: center; gap: var(--sn-space-2); margin: 0; padding: var(--sn-space-3); border: 1px dashed var(--sn-color-border); border-radius: var(--sn-radius-md); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
 .landlord-dashboard__empty svg { width: 20px; height: 20px; }
-.landlord-dashboard__toast { position: sticky; z-index: 2; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sn-space-2); margin-top: auto; padding: var(--sn-space-1) var(--sn-space-1) var(--sn-space-1) var(--sn-space-3); border-radius: var(--sn-radius-md); background: var(--sn-color-text); color: var(--sn-color-surface); font-size: var(--sn-font-size-small); box-shadow: var(--sn-elevation-1); }
+.landlord-dashboard__toast-region { position: sticky; z-index: 2; bottom: 0; margin-top: auto; }
+.landlord-dashboard__toast { position: static; display: flex; align-items: center; justify-content: space-between; gap: var(--sn-space-2); margin-top: auto; padding: var(--sn-space-1) var(--sn-space-1) var(--sn-space-1) var(--sn-space-3); border-radius: var(--sn-radius-md); background: var(--sn-color-text); color: var(--sn-color-surface); font-size: var(--sn-font-size-small); box-shadow: var(--sn-elevation-1); }
 .landlord-dashboard__toast button { display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); flex: none; place-items: center; padding: 0; border: 0; border-radius: var(--sn-radius-pill); background: transparent; color: inherit; cursor: pointer; }
 .landlord-dashboard__toast button svg { width: 20px; height: 20px; }
 .landlord-dashboard__toast button:focus-visible { outline-color: var(--sn-color-surface); }
