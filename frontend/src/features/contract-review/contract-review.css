@@ -2,8 +2,8 @@
 .contract-review {
   position: relative;
   display: flex;
-  width: min(100vw, 600px);
-  height: min(100svh, 844px);
+  width: 100%;
+  height: var(--sn-vh);
   flex-direction: column;
   gap: var(--sn-space-4);
   overflow-x: hidden;
@@ -17,6 +17,7 @@
   overflow-wrap: anywhere;
   -webkit-font-smoothing: antialiased;
 }
+@media (min-width: 600px) { .contract-review { width: min(100vw, 600px); height: min(var(--sn-vh), 844px); } }
 .contract-review *, .contract-review *::before, .contract-review *::after { box-sizing: border-box; }
 .contract-review :where(button, input) { font: inherit; }
 .contract-review svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

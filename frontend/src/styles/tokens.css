@@ -44,6 +44,9 @@
   --sn-font-size-price: 20px;
   --sn-line-height-body: 1.5;
 
+  /* Screen height: the dynamic viewport (follows the iOS Safari toolbar as it collapses); 100vh only where dvh is unsupported. */
+  --sn-vh: 100vh;
+
   /* Focus, elevation, touch, safe area, motion. */
   --sn-focus-ring: 3px solid var(--sn-color-focus);
   --sn-focus-offset: 2px;
@@ -57,3 +60,4 @@
   --sn-motion-duration: 180ms;
   --sn-motion-ease: cubic-bezier(0.2, 0, 0, 1);
 }
+@supports (height: 100dvh) { :root { --sn-vh: 100dvh; } }

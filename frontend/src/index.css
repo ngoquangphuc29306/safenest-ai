@@ -26,21 +26,30 @@ textarea {
 
 html, body, #root {
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: var(--sn-vh);
   margin: 0;
 }
 
+/* The page behind the screens is the app canvas (never white): a rubber-band scroll, a collapsing toolbar or a safe-area gutter
+   shows the same colour as the screens. */
+html { background: var(--sn-color-canvas); }
+
 body {
-  min-height: 100svh;
+  background: var(--sn-color-canvas);
   font-family: var(--safenest-font-family);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+/* Phones: the screen IS the page (edge to edge). Landscape notches get their side insets here. */
 #root {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+/* Tablet / desktop: the framed, centred app card. */
+@media (min-width: 600px) {
+  #root {
+    display: grid;
+    place-items: center;
+  }
 }

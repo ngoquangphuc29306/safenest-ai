@@ -94,7 +94,8 @@ async page => {
     expect(design.glowOpacity <= 0.3, `${width}px: AI button glow opacity ${design.glowOpacity}`)
     expect(design.activeNavColor === 'rgb(20, 125, 100)', `${width}px: active nav colour ${design.activeNavColor}`)
     expect(layout.width === width, `${width}px: screen is ${layout.width}px wide, not fluid`)
-    // Other screens share the `.safe-room` base class (account, contracts, landlord, notifications): they keep their own frame.
+    // Other screens share the `.safe-room` base class (account, contracts, landlord, notifications). On phones the shared base is
+    // edge to edge too (iPhone hotfix): no 390 px frame, no white margins on a 430 px phone.
     const sharedBase = await page.evaluate(() => {
       const probe = Object.assign(document.createElement('main'), { className: 'safe-room' })
       document.body.append(probe)
@@ -102,7 +103,7 @@ async page => {
       probe.remove()
       return probeWidth
     })
-    expect(sharedBase === Math.min(width, 390), `${width}px: plain .safe-room screens changed width (${sharedBase}px)`)
+    expect(sharedBase === width, `${width}px: plain .safe-room screen is ${sharedBase}px wide, not edge to edge`)
     expect(layout.doc <= 0, `${width}px: horizontal overflow ${layout.doc}`)
     expect(layout.small.length === 0, `${width}px: targets under 44px: ${layout.small.join(', ')}`)
     expect(!layout.titleClipped || layout.titleEllipsis, `${width}px: room title cut without an ellipsis`)
