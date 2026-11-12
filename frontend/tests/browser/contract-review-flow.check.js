@@ -14,8 +14,8 @@ async page => {
   const session = { access_token: 'mock.token.value', token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, refresh_token: 'mock-refresh', user }
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' }
   const CID = '11111111-1111-4111-8111-111111111111', RID = '22222222-2222-4222-8222-222222222222'
-  const mock = { upload: 'ok', hold: false, review: null }
-  const calls = { upload: 0, create: 0 }
+  const mock = { upload: 'ok', create: 'ok', hold: false, review: null }
+  const calls = { upload: 0, create: 0, keys: [] }
   let release = () => {}
 
   const json = (route, status, body) => route.fulfill({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(body) }).catch(() => {})
@@ -31,7 +31,12 @@ async page => {
       if (mock.upload === 'error') return json(route, 503, { error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } })
       return json(route, 201, { contract_id: CID, original_filename: 'hop-dong.pdf', detected_content_type: 'application/pdf', size_bytes: 2048 })
     }
-    if (path === `/api/v1/contracts/${CID}/reviews`) { calls.create += 1; return json(route, 202, { review_id: RID, contract_id: CID, status: 'queued' }) }
+    if (path === `/api/v1/contracts/${CID}/reviews`) {
+      calls.create += 1
+      calls.keys.push(req.headers()['idempotency-key'])
+      if (mock.create === 'error') return json(route, 503, { error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } })
+      return json(route, 202, { review_id: RID, contract_id: CID, status: 'queued' })
+    }
     if (path.startsWith('/api/v1/reviews/')) return json(route, 200, mock.review)
     return json(route, 404, { error: { code: 'NOT_FOUND', message: 'x' } })
   })
@@ -101,8 +106,10 @@ async page => {
     await cancel.waitFor()
     expect(await cancel.evaluate((el) => el.getBoundingClientRect().height >= 44), `${width}px: cancel under 44px`)
     expect(await page.getByRole('status').filter({ hasText: 'Đang tải hợp đồng lên' }).count() === 1, `${width}px: upload step not announced`)
+    expect(await cancel.evaluate((el) => el === document.activeElement), `${width}px: focus did not move to cancel after start`)
     await cancel.click()
     await page.getByRole('status').filter({ hasText: 'Đã dừng tải lên' }).waitFor()
+    expect(await start().evaluate((el) => el === document.activeElement), `${width}px: focus did not return to start after cancel`)
     mock.hold = false; release()
     await page.waitForTimeout(300)
     expect(calls.create === created, `${width}px: a review was created after cancelling`)
@@ -116,12 +123,18 @@ async page => {
     const retry = page.getByRole('button', { name: 'Thử lại' })
     expect(await retry.count() === 1, `${width}px: no "Thử lại" after a failed upload`)
     const uploads = calls.upload
-    mock.upload = 'ok'; mock.review = dto('processing')
+    mock.upload = 'ok'; mock.create = 'error'; mock.review = dto('processing')
     await retry.click()
+    // 5b. The upload succeeds but creating the review fails: retry must not upload again and must resend the same key.
+    await page.getByRole('alert').filter({ hasText: 'không khả dụng' }).waitFor()
+    mock.create = 'ok'
+    await page.getByRole('button', { name: 'Thử lại' }).click()
 
     // 6. Status screen while processing: no report action, leaving says the review keeps running.
     await page.getByRole('heading', { name: 'Đang xử lý' }).waitFor()
-    expect(calls.upload === uploads + 1, `${width}px: retry did not upload again`)
+    expect(calls.upload === uploads + 1, `${width}px: ${calls.upload - uploads} uploads for one file (expected exactly 1)`)
+    const [keyA, keyB] = calls.keys.slice(-2)
+    expect(keyA && keyA === keyB, `${width}px: retrying the review request changed the Idempotency-Key`)
     m = await measure()
     expect(m.overflow <= 0 && m.small.length === 0 && m.tiny.length === 0, `${width}px: status screen ${m.overflow} ${m.small.join('; ')} ${m.tiny.join('; ')}`)
     expect(m.mainWidth >= width - 1, `${width}px: status screen is ${m.mainWidth}px wide`)

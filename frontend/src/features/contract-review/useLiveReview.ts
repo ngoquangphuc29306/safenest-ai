@@ -46,6 +46,8 @@ export function useLiveReview() {
   const controller = useRef<AbortController | null>(null)
   const attempt = useRef<Attempt | null>(null)
   const alive = useRef(true)
+  /** Set only while the network upload itself is pending (read at click time, not from the last render). */
+  const uploading = useRef<AbortController | null>(null)
 
   useEffect(() => {
     alive.current = true
@@ -73,7 +75,12 @@ export function useLiveReview() {
     try {
       if (!current.contractId) {
         publish({ phase: 'working', step: 'upload', fileName: file.name })
-        current.contractId = (await reviewApi.uploadContract(file, mine.signal)).contract_id
+        uploading.current = mine
+        try {
+          current.contractId = (await reviewApi.uploadContract(file, mine.signal)).contract_id
+        } finally {
+          if (uploading.current === mine) uploading.current = null
+        }
       }
       publish({ phase: 'working', step: 'create', fileName: file.name })
       const accepted = await reviewApi.createReview(current.contractId, current.key, mine.signal)
@@ -108,5 +115,15 @@ export function useLiveReview() {
     }
   }, [])
 
-  return { state, start, reset, resume }
+  /**
+   * Stops the network upload, and only that: once the upload has finished the review request may already be on the wire, and
+   * the API has no cancel, so a late tap is ignored (returns false) instead of hiding a review the server may have accepted.
+   */
+  const cancelUpload = useCallback((): boolean => {
+    if (!uploading.current) return false
+    reset()
+    return true
+  }, [reset])
+
+  return { state, start, reset, resume, cancelUpload }
 }

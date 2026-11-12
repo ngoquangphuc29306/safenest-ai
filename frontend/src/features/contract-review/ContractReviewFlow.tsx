@@ -117,7 +117,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
     isError: live.state.phase === 'error',
     onStart: () => { if (selectedFile && !working) { setUploadStopped(false); void live.start(selectedFile) } },
     // Only the network upload is stopped: once a review is requested the backend may already have accepted it (no cancel API).
-    onCancel: working?.step === 'upload' ? () => { live.reset(); setUploadStopped(true) } : undefined,
+    onCancel: working?.step === 'upload' ? () => { if (live.cancelUpload()) setUploadStopped(true) } : undefined,
   }
 
   if (import.meta.env.DEV && preview && screen === 'processing' && dev && scenario && ProcessingScreen) {
@@ -149,7 +149,11 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
     <ContractReview
       onBack={onBack}
       selectedFile={selectedFile}
-      onSelectedFileChange={(file) => { setSelectedFile(file); setUploadStopped(false) }}
+      onSelectedFileChange={(file) => {
+        setSelectedFile(file)
+        setUploadStopped(false)
+        if (live.state.phase === 'error') live.reset() // the old error belongs to the old file; a new file is a fresh attempt
+      }}
       validationMessage={validationMessage}
       onValidationMessageChange={setValidationMessage}
       liveStart={liveStart}

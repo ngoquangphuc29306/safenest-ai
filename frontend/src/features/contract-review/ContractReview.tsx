@@ -1,4 +1,4 @@
-import type { ChangeEvent, DragEvent, ReactNode } from 'react'
+import { useEffect, useRef, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Camera, Eye, FileText, Image as ImageIcon, Info, Upload, X } from 'lucide-react'
 import safeNestLogo from '../../assets/Container.svg'
 import './contract-review.css'
@@ -46,6 +46,16 @@ export default function ContractReview({
   liveStart,
 }: ContractReviewProps) {
   const busy = liveStart?.busy ?? false
+  const cancellable = liveStart?.onCancel !== undefined
+  // The control the user pressed disappears (start is disabled while busy, cancel unmounts): keep keyboard focus on the
+  // control that takes its place instead of letting it fall back to the page.
+  const startRef = useRef<HTMLButtonElement>(null)
+  const cancelRef = useRef<HTMLButtonElement>(null)
+  const focusNext = useRef<'start' | 'cancel' | null>(null)
+  useEffect(() => {
+    if (focusNext.current === 'cancel' && cancellable) { cancelRef.current?.focus(); focusNext.current = null }
+    else if (focusNext.current === 'start' && !busy) { startRef.current?.focus(); focusNext.current = null }
+  }, [busy, cancellable])
 
   // The object URL exists only while the preview tab opens: nothing to keep in state or to reset in an effect.
   function previewFile() {
@@ -157,14 +167,16 @@ export default function ContractReview({
       )}
 
       <div className="contract-review__bottom">
-        {status && <p className="contract-review__notice" role="status">{status}</p>}
+        {/* Always mounted, so a changed message is announced (a region inserted together with its text often is not). */}
+        <p className="contract-review__notice" role="status" hidden={!status}>{status}</p>
         {liveStart?.isError && <p className="contract-review__notice contract-review__notice--error" role="alert">{liveStart.message}</p>}
-        <button className="contract-review__start" type="button" disabled={liveStart ? !selectedFile || busy : true} aria-busy={busy} onClick={liveStart?.onStart}>
+        <button ref={startRef} className="contract-review__start" type="button" disabled={liveStart ? !selectedFile || busy : true} aria-busy={busy}
+          onClick={() => { focusNext.current = 'cancel'; liveStart?.onStart() }}>
           {busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
           {!busy && <ArrowRight aria-hidden="true" />}
         </button>
         {liveStart?.onCancel && (
-          <button className="contract-review__cancel" type="button" onClick={liveStart.onCancel}>Hủy tải lên</button>
+          <button ref={cancelRef} className="contract-review__cancel" type="button" onClick={() => { focusNext.current = 'start'; liveStart.onCancel?.() }}>Hủy tải lên</button>
         )}
       </div>
     </main>

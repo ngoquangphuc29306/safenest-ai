@@ -40,4 +40,4 @@ html:has(.sn-sheet[open]) { overflow: hidden; }
 .sn-button.sn-button--secondary { background: var(--sn-color-surface); color: var(--sn-color-primary-strong); border-color: var(--sn-color-border); }
 .sn-button.sn-button--secondary:hover:not(:disabled) { background: var(--sn-color-surface-muted); }
 .sn-button.sn-button:disabled { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
-.sn-button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.sn-button.sn-button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
