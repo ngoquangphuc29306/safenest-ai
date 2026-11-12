@@ -58,10 +58,19 @@ async page => {
     const active = await page.evaluate(() => ({ tag: document.activeElement?.tagName, inList: Boolean(document.activeElement?.closest('.notification-center__list')) }))
     expect(active.tag !== 'BODY' && active.inList, `${width}px: focus lost after marking read ${JSON.stringify(active)}`)
 
-    // 3. Filters: results are announced; an emptied filter shows a titled empty state.
+    // 3. Mark all read: the button disables itself, so focus must not fall to <body>.
     await page.getByRole('button', { name: /Đánh dấu tất cả đã đọc/ }).click()
+    const afterAll = await page.waitForFunction(() => document.activeElement && document.activeElement !== document.body, null, { timeout: 2000 }).then(() => true, () => false)
+    expect(afterAll, `${width}px: focus lost after "Đánh dấu tất cả đã đọc" (${await page.evaluate(() => document.activeElement?.tagName)})`)
+
+    // 3b. Filters: an emptied filter shows a titled empty state that is ANNOUNCED once, by one live region: the always-present
+    //     status carries the text, the empty-state box itself is not a second live region.
     await page.getByRole('button', { name: /^Chưa đọc/ }).click()
-    await page.getByRole('status').filter({ hasText: 'Bạn đã đọc hết thông báo' }).waitFor()
+    await page.getByRole('status').filter({ hasText: 'Bạn đã đọc hết thông báo' }).first().waitFor()
+    const liveRegions = await page.locator('.notification-center__list [role=status]').evaluateAll((els) => els.filter((el) => el.textContent.includes('Bạn đã đọc hết thông báo')).length)
+    expect(liveRegions === 1, `${width}px: empty state announced by ${liveRegions} live regions (expected exactly 1)`)
+    const statusAlwaysMounted = await page.locator('.notification-center__list > p[role=status]').count()
+    expect(statusAlwaysMounted === 1, `${width}px: the list status region is not the single always-present one`)
     await layoutOk(width, 'empty filter')
     await page.getByRole('button', { name: /^Đã đọc/ }).click()
     expect(await items.count() === count, `${width}px: read filter does not list every read item`)

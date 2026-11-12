@@ -41,3 +41,10 @@
 .notification-card__actions { display: flex; flex-wrap: wrap; gap: var(--sn-space-2); margin-top: var(--sn-space-1); }
 .notification-center :is(.notification-card__open, .notification-card__mark-read) { display: inline-flex; min-height: var(--sn-touch-target); align-items: center; gap: var(--sn-space-1); padding: 0 var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-primary-strong); font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
 .notification-card__actions svg { width: 18px; height: 18px; }
+
+/* Empty filter: plain content (the list's own status region announces it once). */
+.notification-center__empty { display: grid; justify-items: center; gap: var(--sn-space-2); padding: var(--sn-space-8) var(--sn-space-4); text-align: center; }
+.notification-center__empty > span { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--sn-color-primary-light); color: var(--sn-color-primary); }
+.notification-center__empty > span svg { width: 24px; height: 24px; }
+.notification-center__empty h2 { margin: 0; font-size: var(--sn-font-size-title); font-weight: 700; line-height: 1.3; }
+.notification-center__empty p { max-width: 34ch; margin: 0; color: var(--sn-color-text-muted); }

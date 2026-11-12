@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
 import { ArrowLeft, Bell, Check, CheckCheck, ChevronRight } from 'lucide-react'
-import StatusState from '../../components/ui/StatusState'
 import type { AccountRole } from '../account/types'
 import type { NotificationFilter, NotificationItem } from './types'
 import '../../components/ui/ui.css'
@@ -37,6 +36,12 @@ export default function NotificationCenter({ role, notifications, readIds, previ
     return filter === 'all' || (filter === 'read' ? isRead : !isRead)
   }), [filter, notifications, readIds])
 
+  // "Đánh dấu tất cả đã đọc" disables itself once everything is read, which would drop focus to the page: keep it on the list.
+  function markAllRead() {
+    onMarkAllRead()
+    window.setTimeout(() => list.current?.focus(), 0)
+  }
+
   // The "đánh dấu đã đọc" button disappears once used: keep focus on its item (or the list if the item left the filter).
   function markRead(id: string) {
     onMarkRead(id)
@@ -61,11 +66,13 @@ export default function NotificationCenter({ role, notifications, readIds, previ
             </button>
           ))}
         </div>
-        <button className="notification-center__mark-all" type="button" disabled={unreadCount === 0} onClick={onMarkAllRead}><CheckCheck aria-hidden="true" /> Đánh dấu tất cả đã đọc</button>
+        <button className="notification-center__mark-all" type="button" disabled={unreadCount === 0} onClick={markAllRead}><CheckCheck aria-hidden="true" /> Đánh dấu tất cả đã đọc</button>
       </div>
 
-      <div className="notification-center__list" ref={list} tabIndex={-1} aria-label="Danh sách thông báo">
-        <p className="sn-visually-hidden" role="status">{visibleNotifications.length ? `${visibleNotifications.length} thông báo` : ''}</p>
+      <div className="notification-center__list" ref={list} tabIndex={-1} role="region" aria-label="Danh sách thông báo">
+        {/* The one live region of the list (always mounted): it carries the count, or the empty-state title, so each change is
+            announced once. The empty-state box below is plain content, not a second live region. */}
+        <p className="sn-visually-hidden" role="status">{visibleNotifications.length ? `${visibleNotifications.length} thông báo` : emptyTitle(filter)}</p>
         {visibleNotifications.length ? (
           <ul>
             {visibleNotifications.map((item) => {
@@ -89,7 +96,13 @@ export default function NotificationCenter({ role, notifications, readIds, previ
               )
             })}
           </ul>
-        ) : <StatusState kind="empty" title={emptyTitle(filter)} message={emptyDescription(filter)} />}
+        ) : (
+          <div className="notification-center__empty">
+            <span aria-hidden="true"><Bell /></span>
+            <h2>{emptyTitle(filter)}</h2>
+            <p>{emptyDescription(filter)}</p>
+          </div>
+        )}
       </div>
     </main>
   )
