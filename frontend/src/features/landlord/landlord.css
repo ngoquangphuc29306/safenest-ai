@@ -1,92 +1,76 @@
-.landlord-dashboard { position: relative; display: flex; flex-direction: column; background: #faf9f7; color: #173f30; }
-.landlord-dashboard__header { display: flex; flex: none; align-items: flex-end; justify-content: space-between; padding-inline: 22px; padding-bottom: 4px; }
-.landlord-dashboard__notification-button { position: relative; display: grid; width: 40px; height: 40px; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #173f30; }
-.landlord-dashboard__notification-button svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-.landlord-dashboard__notification-button > span { position: absolute; top: 2px; right: 0; display: grid; min-width: 16px; height: 16px; place-items: center; padding: 0 3px; border: 1.5px solid #faf9f7; border-radius: 999px; background: #00c99a; color: #064b39; font-size: 8px; font-weight: 700; line-height: 1; }
-.landlord-dashboard__scroll { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 11px; overflow-x: hidden; overflow-y: auto; padding: 6px 22px calc(92px + env(safe-area-inset-bottom)); scrollbar-width: none; }
-.landlord-dashboard__scroll::-webkit-scrollbar { display: none; }
-.landlord-dashboard__preview-note { margin: 0; color: #82938a; font-size: 7px; line-height: 1.3; text-align: center; }
-.landlord-dashboard__greeting { min-width: 0; }
-.landlord-dashboard__greeting h1 { overflow: hidden; margin: 0; color: #173f30; font-size: clamp(15px,4vw,17px); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; text-overflow: ellipsis; white-space: nowrap; }
-.landlord-dashboard__greeting p { margin: 3px 0 0; color: #9aa79f; font-size: 10px; line-height: 1.35; }
-.landlord-dashboard__account-badge { display: flex; min-height: 27px; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border-radius: 999px; background: #e6f7f1; color: #007b61; font-size: 9px; }
-.landlord-dashboard__account-badge > span { display: inline-flex; min-width: 0; align-items: center; gap: 5px; }
-.landlord-dashboard__account-badge svg { width: 12px; height: 12px; padding: 2px; border-radius: 50%; background: #00b88a; color: #fff; fill: none; stroke: currentColor; stroke-width: 2.5; }
-.landlord-dashboard__account-badge b { flex: none; font-size: 9px; font-weight: 600; }
-.landlord-dashboard__account-badge b.is-unverified { color: #9a6e1d; }
-.landlord-dashboard__account-badge b.is-pending { color: #bb791c; }
-.landlord-dashboard__stats h2, .landlord-dashboard__section-heading h2, .landlord-dashboard__notices h2 { margin: 0; color: #173f30; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; }
-.landlord-dashboard__stat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 7px; }
-.landlord-dashboard__stat-card { display: flex; min-width: 0; min-height: 70px; align-items: center; justify-content: space-between; gap: 4px; padding: 8px 10px 8px 13px; border: 1px solid #dce9e2; border-radius: 14px; background: #fff; }
-.landlord-dashboard__stat-card > div { display: grid; min-width: 0; gap: 3px; }
-.landlord-dashboard__stat-card > div span { overflow: hidden; color: #82948a; font-size: 9px; line-height: 1.3; letter-spacing: .005em; text-overflow: ellipsis; white-space: nowrap; }
-.landlord-dashboard__stat-card > div strong { color: #173f30; font-size: 24px; font-weight: 650; line-height: 1; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
-.landlord-dashboard__stat-card > i { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 50%; background: #e4f8f1; color: #00a77d; font-style: normal; }
-.landlord-dashboard__stat-card > i svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2; }
-.landlord-dashboard__stat-card.is-amber > div strong, .landlord-dashboard__stat-card.is-amber > i { color: #dd8914; }
-.landlord-dashboard__stat-card.is-amber > i { background: #fff3dd; }
-.landlord-dashboard__stat-card.is-red > div strong, .landlord-dashboard__stat-card.is-red > i { color: #e54b52; }
-.landlord-dashboard__stat-card.is-red > i { background: #ffeded; }
-.landlord-dashboard__stat-card.is-green > div strong { color: #00a67e; }
-.landlord-dashboard__stat-card.is-mint > i { color: #00aa80; }
-.landlord-dashboard__create-button { display: flex; min-height: 47px; flex: none; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 13px; background: linear-gradient(100deg,#00d7ad,#00a987); color: #fff !important; font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: -.005em; box-shadow: 0 3px 7px #00a98724; }
-.landlord-dashboard__create-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.landlord-dashboard__section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
-.landlord-dashboard__section-heading button { flex: none; padding: 3px 0; border: 0; background: transparent; color: #009b77; font-size: 10px; font-weight: 600; }
-.landlord-dashboard__listing-list { display: grid; gap: 9px; }
-.landlord-dashboard__listing-card { display: flex; min-width: 0; min-height: 94px; align-items: center; gap: 10px; padding: 8px; border: 1px solid #dce9e2; border-radius: 14px; background: #fff; }
-.landlord-dashboard__listing-image, .landlord-dashboard__listing-placeholder { display: grid; width: 76px; height: 76px; flex: none; place-items: center; overflow: hidden; border-radius: 10px; object-fit: cover; }
-.landlord-dashboard__listing-placeholder { position: relative; background: #dcebe3; }
-.landlord-dashboard__listing-card:nth-child(2) .landlord-dashboard__listing-placeholder { background: #e8e3d8; }
-.landlord-dashboard__listing-scene { position: absolute; inset: 14px 8px 11px; overflow: hidden; border-radius: 3px; background: #f8f7f1; }
-.landlord-dashboard__listing-window { position: absolute; top: 7px; width: 22px; height: 24px; background: #b4d1c1; }
-.landlord-dashboard__listing-window:first-child { left: 6px; }
-.landlord-dashboard__listing-window:nth-child(2) { right: 6px; }
-.landlord-dashboard__listing-door { position: absolute; bottom: 0; left: 50%; width: 13px; height: 17px; transform: translateX(-50%); background: #a88568; }
-.landlord-dashboard__listing-copy { display: grid; min-width: 0; flex: 1; align-content: center; gap: 3px; }
-.landlord-dashboard__listing-copy h3 { overflow: hidden; margin: 0; color: #173f30; font-size: 11px; font-weight: 600; line-height: 1.35; letter-spacing: -.005em; text-overflow: ellipsis; white-space: nowrap; }
-.landlord-dashboard__listing-copy p { overflow: hidden; margin: 0; color: #8a9b91; font-size: 9px; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
-.landlord-dashboard__listing-copy > strong { color: #00a67e; font-size: 11px; font-weight: 600; line-height: 1.3; }
-.landlord-dashboard__listing-status { justify-self: start; padding: 3px 8px; border-radius: 999px; background: #e5f8ef; color: #008760; font-size: 8px; line-height: 1.2; }
-.landlord-dashboard__listing-status.is-pending_review { background: #fff2d9; color: #bc7613; }
-.landlord-dashboard__listing-status.is-rejected { background: #ffeded; color: #cb4248; }
-.landlord-dashboard__notices h2 { margin-bottom: 7px; }
-.landlord-dashboard__notice { display: flex; align-items: flex-start; gap: 8px; padding: 10px; border: 1px solid #f4dfb4; border-radius: 14px; background: #fff8e9; }
-.landlord-dashboard__notice-icon { display: grid; width: 24px; height: 24px; flex: none; place-items: center; border-radius: 50%; background: #ffedc5; color: #b57a19; }
-.landlord-dashboard__notice-icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
-.landlord-dashboard__notice strong { display: block; color: #76521b; font-size: 10px; font-weight: 600; line-height: 1.4; }
-.landlord-dashboard__notice p { margin: 3px 0 0; color: #a2885b; font-size: 9px; line-height: 1.4; }
-.landlord-dashboard__notice-empty { margin: 0; padding: 12px; border: 1px solid #dce9e2; border-radius: 13px; background: #fff; color: #7a8a82; font-size: 10px; }
-.landlord-dashboard__empty { display: grid; min-height: 150px; align-content: center; justify-items: center; gap: 6px; padding: 18px; border: 1px dashed #d1e1d8; border-radius: 16px; background: #fff; color: #708178; text-align: center; }
-.landlord-dashboard__empty svg { width: 28px; height: 28px; fill: none; stroke: #149978; stroke-width: 1.5; }
-.landlord-dashboard__empty p { margin: 0; color: #173f30; font-size: 12px; font-weight: 600; }
-.landlord-dashboard__empty span { font-size: 10px; }
-.landlord-dashboard__rooms-heading { margin: 5px 0 0; }
-.landlord-dashboard__rooms-heading h1 { margin: 0; color: #173f30; font-size: 18px; }
-.landlord-dashboard__rooms-heading span { color: #008d70; font-size: 10px; }
-.landlord-dashboard__toast { position: sticky; z-index: 2; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding: 10px 12px; border-radius: 12px; background: #effaf6; color: #245d4b; font-size: 10px; line-height: 1.4; box-shadow: 0 3px 12px #173f3020; }
-.landlord-dashboard__toast button { border: 0; background: none; color: inherit; font-size: 17px; }
-.landlord-navigation { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: grid; height: calc(83px + env(safe-area-inset-bottom)); grid-template-columns: repeat(4,minmax(0,1fr)); padding: 8px 4px env(safe-area-inset-bottom); border-radius: 24px 24px 0 0; background: #fff; box-shadow: 0 -3px 12px #0000000d; }
-.safe-room .landlord-navigation__item { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 1px 25px; border: 0; background: transparent; color: #456154; font-family: var(--safenest-font-family); font-size: 10px; font-weight: 400; line-height: 13px; text-align: center; white-space: nowrap; }
-.landlord-navigation__item.is-active { color: #00cc8b; font-weight: 700; }
-.landlord-navigation__item--account.is-active { color: #00cfa0; font-weight: 600; }
-.landlord-navigation__icon { display: block; width: 27px; height: 27px; flex: none; stroke-width: 1.9; }
-.landlord-navigation__account-icon-slot { display: grid; width: 26px; height: 26px; flex: none; place-items: center; }
-.landlord-navigation__account-icon-slot .landlord-navigation__icon { width: 24px; height: 24px; }
-.landlord-navigation__item--account.is-active .landlord-navigation__account-icon-slot .landlord-navigation__icon { width: 26px; height: 26px; }
-.landlord-dashboard button:focus-visible { outline: 3px solid #00c985; outline-offset: 2px; }
+/* Landlord screens (Task 8), on styles/tokens.css: fluid phone width, 16 px body text, 44 px controls. The landlord
+   navigation and status chips below are shared by the dashboard, rooms, listing form and the landlord account screen. */
+.safe-room:is(.landlord-dashboard, .landlord-rooms, .landlord-create) { background: var(--sn-color-canvas); color: var(--sn-color-text); font-size: var(--sn-font-size-body); line-height: var(--sn-line-height-body); }
+@media (max-width: 599px) { .safe-room:is(.landlord-dashboard, .landlord-rooms, .landlord-create) { width: 100%; } }
+:is(.landlord-dashboard, .landlord-rooms, .landlord-create) :where(button, input, select, textarea) { font: inherit; }
+/* Screen content only: the landlord navigation draws its own (filled) icons. */
+:is(.landlord-dashboard__header, .landlord-dashboard__scroll, .landlord-rooms__content, .landlord-create__form) svg { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.landlord-dashboard, .landlord-rooms, .landlord-create) :is(button, a, input, select, textarea):focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
-@media (max-width: 350px) {
-  .landlord-dashboard__header { padding-right: 16px; padding-left: 16px; }
-  .landlord-dashboard__scroll { gap: 11px; padding-right: 16px; padding-left: 16px; }
-  .landlord-dashboard__listing-card { gap: 8px; padding: 7px; }
-  .landlord-dashboard__listing-image, .landlord-dashboard__listing-placeholder { width: 66px; height: 66px; }
-  .landlord-dashboard__listing-copy h3, .landlord-dashboard__listing-copy > strong { font-size: 10px; }
-}
+/* Dashboard */
+.landlord-dashboard { position: relative; display: flex; flex-direction: column; }
+.landlord-dashboard__header { display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--sn-space-2); padding: 0 var(--sn-space-2) var(--sn-space-2) var(--sn-space-4); border-bottom: 1px solid var(--sn-color-border); }
+.landlord-dashboard__notification-button { position: relative; display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); flex: none; place-items: center; padding: 0; border: 0; border-radius: var(--sn-radius-pill); background: transparent; color: var(--sn-color-text); cursor: pointer; }
+.landlord-dashboard__notification-button svg { width: 24px; height: 24px; }
+.landlord-dashboard__notification-button > span { position: absolute; top: 4px; right: 2px; display: grid; min-width: 18px; height: 18px; place-items: center; padding: 0 4px; border-radius: var(--sn-radius-pill); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font-size: var(--sn-font-size-caption); font-weight: 700; line-height: 1; }
+.landlord-dashboard__scroll { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: var(--sn-space-4); overflow-x: hidden; overflow-y: auto; padding: var(--sn-space-4); overflow-wrap: anywhere; }
+.landlord-dashboard__greeting h1 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.landlord-dashboard__greeting p { margin: var(--sn-space-1) 0 0; color: var(--sn-color-text-muted); }
+.landlord-dashboard__panel { border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); }
+.landlord-dashboard__panel .sn-status { min-height: 0; padding: var(--sn-space-6) var(--sn-space-4); }
+.landlord-dashboard__preview-note { margin: 0; padding: var(--sn-space-2) var(--sn-space-3); border-radius: var(--sn-radius-sm); background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); font-size: var(--sn-font-size-caption); font-weight: 600; }
+.landlord-dashboard__account-badge { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sn-space-1) var(--sn-space-2); margin: 0; padding: var(--sn-space-2) var(--sn-space-3); border-radius: var(--sn-radius-md); background: var(--sn-color-surface-muted); font-size: var(--sn-font-size-small); }
+.landlord-dashboard__account-badge b { font-weight: 700; }
+.landlord-dashboard__section { display: grid; gap: var(--sn-space-3); }
+.landlord-dashboard__section h2 { margin: 0; font-size: var(--sn-font-size-title); font-weight: 700; line-height: 1.3; }
+.landlord-dashboard__section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sn-space-2); }
+.landlord-dashboard .landlord-dashboard__section-heading button { display: inline-flex; min-height: var(--sn-touch-target); align-items: center; gap: var(--sn-space-1); padding: 0 var(--sn-space-2); border: 0; border-radius: var(--sn-radius-sm); background: transparent; color: var(--sn-color-primary-strong); font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
+.landlord-dashboard__section-heading button svg { width: 18px; height: 18px; }
+.landlord-dashboard__stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--sn-space-2); margin: 0; }
+.landlord-dashboard__stat-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sn-space-2); padding: var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); }
+.landlord-dashboard__stat-card dt { grid-column: 1; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.landlord-dashboard__stat-card dd { grid-column: 1; margin: 0; font-size: 24px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.landlord-dashboard__stat-card > span { grid-column: 2; grid-row: 1 / span 2; display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--sn-color-primary-light); color: var(--sn-color-primary); }
+.landlord-dashboard__stat-card > span svg { width: 20px; height: 20px; }
+.landlord-dashboard__stat-card.is-pending > span { background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); }
+.landlord-dashboard__stat-card.is-rejected > span { background: #fbe9eb; color: var(--sn-color-danger); }
+.landlord-dashboard__listing-list, .landlord-dashboard__notices { display: grid; gap: var(--sn-space-2); margin: 0; padding: 0; list-style: none; }
+.landlord-dashboard__listing-card { display: flex; min-width: 0; align-items: flex-start; gap: var(--sn-space-3); padding: var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); }
+.landlord-dashboard__listing-image { display: grid; width: 72px; height: 72px; flex: none; place-items: center; overflow: hidden; border-radius: var(--sn-radius-sm); object-fit: cover; }
+.landlord-dashboard__listing-image--none { background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); }
+.landlord-dashboard__listing-image--none svg { width: 28px; height: 28px; }
+.landlord-dashboard__listing-copy { display: grid; min-width: 0; flex: 1; justify-items: start; gap: 2px; }
+.landlord-dashboard__listing-copy h3 { margin: 0; font-size: var(--sn-font-size-body); font-weight: 600; line-height: 1.35; }
+.landlord-dashboard__listing-copy p { margin: 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.landlord-dashboard__listing-copy > strong { color: var(--sn-color-primary-strong); font-weight: 700; }
+.landlord-dashboard__notice { display: flex; gap: var(--sn-space-2); padding: var(--sn-space-3); border-radius: var(--sn-radius-md); background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); }
+.landlord-dashboard__notice svg { width: 20px; height: 20px; margin-top: 2px; }
+.landlord-dashboard__notice strong { display: block; font-weight: 700; }
+.landlord-dashboard__notice p { margin: var(--sn-space-1) 0 0; font-size: var(--sn-font-size-small); }
+.landlord-dashboard__empty { display: flex; align-items: center; gap: var(--sn-space-2); margin: 0; padding: var(--sn-space-3); border: 1px dashed var(--sn-color-border); border-radius: var(--sn-radius-md); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.landlord-dashboard__empty svg { width: 20px; height: 20px; }
+.landlord-dashboard__toast-region { position: sticky; z-index: 2; bottom: 0; margin-top: auto; }
+.landlord-dashboard__toast { position: static; display: flex; align-items: center; justify-content: space-between; gap: var(--sn-space-2); margin-top: auto; padding: var(--sn-space-1) var(--sn-space-1) var(--sn-space-1) var(--sn-space-3); border-radius: var(--sn-radius-md); background: var(--sn-color-text); color: var(--sn-color-surface); font-size: var(--sn-font-size-small); box-shadow: var(--sn-elevation-1); }
+.landlord-dashboard__toast button { display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); flex: none; place-items: center; padding: 0; border: 0; border-radius: var(--sn-radius-pill); background: transparent; color: inherit; cursor: pointer; }
+.landlord-dashboard__toast button svg { width: 20px; height: 20px; }
+.landlord-dashboard__toast button:focus-visible { outline-color: var(--sn-color-surface); }
+
+/* Moderation status chip (text always carries the meaning). */
+.landlord-status { display: inline-flex; align-items: center; padding: 2px var(--sn-space-2); border-radius: var(--sn-radius-pill); background: var(--sn-color-primary-light); color: var(--sn-color-primary-strong); font-size: var(--sn-font-size-caption); font-weight: 700; line-height: 1.5; white-space: nowrap; }
+.landlord-status.is-pending_review { background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); }
+.landlord-status.is-rejected { background: #fbe9eb; color: var(--sn-color-danger); }
+
+/* Landlord bottom navigation (dashboard, rooms, listing form, account). */
+/* In the column flow (not overlaid): content can never sit under it, whatever its height at 200% zoom. */
+.landlord-navigation { position: relative; z-index: 3; display: grid; flex: none; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: var(--sn-space-1) var(--sn-space-1) calc(var(--sn-space-1) + var(--sn-safe-bottom)); border-top: 1px solid var(--sn-color-border); background: var(--sn-color-surface); }
+.safe-room .landlord-navigation__item { display: flex; min-width: 0; min-height: 56px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: var(--sn-space-1) 2px; border: 0; border-radius: var(--sn-radius-sm); background: transparent; color: var(--sn-color-text-muted); font-family: var(--sn-font-family); font-size: var(--sn-font-size-caption); font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.safe-room .landlord-navigation__item.is-active { color: var(--sn-color-primary); font-weight: 700; }
+.landlord-navigation__icon { display: block; width: 24px; height: 24px; flex: none; }
+.landlord-navigation__account-icon-slot { display: grid; width: 24px; height: 24px; flex: none; place-items: center; }
+.landlord-navigation__account-icon-slot .landlord-navigation__icon { width: 24px; height: 24px; }
+.safe-room .landlord-navigation__item:focus-visible { outline: var(--sn-focus-ring); outline-offset: calc(var(--sn-focus-offset) * -1); }
 
 @media (min-width: 600px) {
-  .landlord-dashboard { width: min(100vw,780px); }
-  .landlord-dashboard__scroll { padding-right: 32px; padding-left: 32px; }
-  .landlord-dashboard__stat-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-  .landlord-dashboard__listing-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .landlord-dashboard__scroll { padding-right: var(--sn-space-8); padding-left: var(--sn-space-8); }
+  .landlord-dashboard__listing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

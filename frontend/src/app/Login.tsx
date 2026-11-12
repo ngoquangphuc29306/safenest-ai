@@ -34,17 +34,6 @@ export function VisibilityIcon({ visible }: { visible: boolean }) {
   )
 }
 
-export function GoogleIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <path fill="#4285F4" d="M22.6 12.25c0-.73-.07-1.25-.21-1.8H12v3.9h6.1a5.4 5.4 0 0 1-2.26 3.55v2.65h3.43c2-1.84 3.33-4.55 3.33-8.3Z" />
-      <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.27-2.45l-3.43-2.65c-.95.64-2.18 1.02-3.84 1.02a6.88 6.88 0 0 1-6.46-4.77H2v2.73A11 11 0 0 0 12 23Z" />
-      <path fill="#FBBC05" d="M5.54 14.15A6.7 6.7 0 0 1 5.18 12c0-.75.13-1.48.36-2.15V7.12H2a11 11 0 0 0 0 9.76l3.54-2.73Z" />
-      <path fill="#EA4335" d="M12 5.08c1.62 0 3.06.56 4.2 1.65l3.15-3.15A10.72 10.72 0 0 0 12 1 11 11 0 0 0 2 7.12l3.54 2.73A6.88 6.88 0 0 1 12 5.08Z" />
-    </svg>
-  )
-}
-
 function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: LoginProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -57,6 +46,7 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
     if (busy) return
     if (!email.trim() || !password) {
       setFeedback('Vui lòng nhập email và mật khẩu.')
+      document.getElementById(email.trim() ? 'login-password' : 'login-username')?.focus()
       return
     }
     setBusy(true)
@@ -75,7 +65,7 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
       <button className="login__back" type="button" aria-label="Quay lại giới thiệu" onClick={onBack}>
         <BackArrowIcon />
       </button>
-      <SmallBrandLogo className="login__logo" />
+      <SmallBrandLogo className="login__logo small-brand-logo--flow" />
 
       <h1 className="login__title">Đăng nhập</h1>
       <p className="login__intro">Chào mừng bạn quay trở lại với SafeNest</p>
@@ -91,7 +81,9 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
             inputMode="email"
             placeholder="email@example.com"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            aria-invalid={Boolean(feedback) || undefined}
+            aria-describedby={feedback ? 'login-error' : undefined}
+            onChange={(event) => { setEmail(event.target.value); setFeedback('') }}
           />
         </div>
 
@@ -104,7 +96,9 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
               name="password"
               autoComplete="current-password"
               value={password}
-              onChange={(event) => setPassword(event.target.value)}
+              aria-invalid={Boolean(feedback) || undefined}
+              aria-describedby={feedback ? 'login-error' : undefined}
+              onChange={(event) => { setPassword(event.target.value); setFeedback('') }}
             />
             <button
               className="login__visibility"
@@ -120,14 +114,12 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
 
         <button className="login__forgot" type="button" onClick={onForgotPassword}>Quên mật khẩu?</button>
         <button className="login__submit" type="submit" disabled={busy} aria-busy={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
+        {/* Errors sit next to the form they belong to and are tied to both fields; a session notice is only a status. */}
+        {feedback && <p className="login__feedback login__feedback--error" id="login-error" role="alert">{feedback}</p>}
+        {/* Always present, so the session notice is written into an existing live region. */}
+        <div role="status">{!feedback && notice && <p className="login__feedback">{notice}</p>}</div>
       </form>
 
-      <div className="login__divider" aria-hidden="true"><span>hoặc</span></div>
-      <button className="login__google" type="button" onClick={() => setFeedback('Đăng nhập Google hiện chưa khả dụng.')}>
-        <GoogleIcon />
-        Tiếp tục với Google
-      </button>
-      <p className="login__feedback" role="status">{feedback || notice}</p>
       <p className="login__register">Chưa có tài khoản? <button type="button" onClick={onRegister}>Đăng ký ngay</button></p>
     </main>
   )

@@ -1,6 +1,7 @@
 import type { LandlordNavigationDestination } from './types'
 import AccountOutlineIcon from '../../components/AccountOutlineIcon'
 import AccountFilledIcon from '../../components/AccountFilledIcon'
+import './landlord.css'
 
 interface LandlordNavigationProps {
   activeDestination: LandlordNavigationDestination

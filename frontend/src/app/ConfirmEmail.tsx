@@ -15,7 +15,7 @@ function ConfirmEmail({ email, onLogin }: ConfirmEmailProps) {
         <button className="forgot-password__back" type="button" aria-label="Quay lại đăng nhập" onClick={onLogin}>
           <BackArrowIcon />
         </button>
-        <SmallBrandLogo className="forgot-password__logo" />
+        <SmallBrandLogo className="forgot-password__logo small-brand-logo--flow" />
       </header>
       <div className="forgot-password__heading">
         <h1>Kiểm tra email của bạn</h1>

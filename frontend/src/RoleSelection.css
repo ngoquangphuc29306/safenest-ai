@@ -32,11 +32,14 @@
 .role-selection__back {
   position: absolute;
   left: 3px;
-  top: 27px;
+  top: 19px;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 28px;
+  /* 44 px target (Task 10); the arrow stays where it was. */
+  width: var(--sn-touch-target);
+  height: var(--sn-touch-target);
+  margin-left: -4px;
+  border-radius: var(--sn-radius-pill);
   padding: 0;
   border: 0;
   background: transparent;

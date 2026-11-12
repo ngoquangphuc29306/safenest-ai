@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import '../Register.css'
 import SmallBrandLogo from './SmallBrandLogo'
-import { BackArrowIcon, GoogleIcon, VisibilityIcon } from './Login'
+import { BackArrowIcon, VisibilityIcon } from './Login'
 import type { ActionResult } from '../lib/auth/actions'
 
 export type RegisterValues = {
@@ -75,6 +75,8 @@ function Register({ onSubmit, onBack, onLogin }: RegisterProps) {
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) {
       setFeedback('Vui lòng kiểm tra lại thông tin đã nhập.')
+      // After React has marked the fields invalid, focus the first one so its error is read out.
+      window.setTimeout(() => document.querySelector<HTMLElement>('.register [aria-invalid="true"]')?.focus(), 0)
       return
     }
     setFeedback('')
@@ -92,7 +94,7 @@ function Register({ onSubmit, onBack, onLogin }: RegisterProps) {
         <button className="register__back" type="button" aria-label="Quay lại" onClick={onBack}>
           <BackArrowIcon />
         </button>
-        <SmallBrandLogo className="register__logo" />
+        <SmallBrandLogo className="register__logo small-brand-logo--flow" />
       </header>
 
       <div className="register__heading">
@@ -145,14 +147,8 @@ function Register({ onSubmit, onBack, onLogin }: RegisterProps) {
           })}
         </div>
         <button className="register__submit" type="submit" disabled={busy} aria-busy={busy}>{busy ? 'Đang tạo tài khoản…' : 'Tạo tài khoản'}</button>
+        {feedback && <p className="register__feedback" role="alert">{feedback}</p>}
       </form>
-
-      <div className="register__divider" aria-hidden="true"><span>hoặc</span></div>
-      <button className="register__google" type="button" onClick={() => setFeedback('Đăng ký với Google hiện chưa khả dụng.')}>
-        <GoogleIcon />
-        Tiếp tục với Google
-      </button>
-      {feedback && <p className="register__feedback" role="status">{feedback}</p>}
       <footer className="register__footer">Đã có tài khoản? <button type="button" onClick={onLogin}>Đăng nhập</button></footer>
     </main>
   )
