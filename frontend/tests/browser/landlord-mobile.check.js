@@ -141,6 +141,15 @@ async page => {
       await page.getByRole('heading', { level: 1 }).first().waitFor()
       const m = await measure()
       expect(m.overflow <= 0, `${width}px ${path}: page scrolls sideways by ${m.overflow}px`)
+      // Nothing (the bottom navigation in particular) may cover the screen's own buttons once they are scrolled into view.
+      const covered = await page.evaluate(() => [...document.querySelectorAll('main button:not(nav button)')].filter((button) => {
+        if (!button.getBoundingClientRect().height) return false
+        button.scrollIntoView({ block: 'nearest' })
+        const r = button.getBoundingClientRect()
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return !(hit && button.contains(hit))
+      }).map((button) => button.textContent.trim().slice(0, 24)))
+      expect(covered.length === 0, `${width}px ${path}: buttons covered by other content: ${covered.join('; ')}`)
     }
     results.push({ width, zoom: '200%' })
   }

@@ -2,7 +2,7 @@
 .landlord-create { display: flex; flex-direction: column; }
 .landlord-create__header { flex: none; padding: 0 var(--sn-space-4) var(--sn-space-3); border-bottom: 1px solid var(--sn-color-border); }
 .landlord-create__header h1 { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.25; }
-.landlord-create__form { display: flex; min-height: 0; flex: 1; flex-direction: column; padding-bottom: calc(64px + var(--sn-safe-bottom)); }
+.landlord-create__form { display: flex; min-height: 0; flex: 1; flex-direction: column; }
 .landlord-create__scroll { display: grid; min-height: 0; flex: 1; align-content: start; gap: var(--sn-space-4); overflow-x: hidden; overflow-y: auto; padding: var(--sn-space-4); overflow-wrap: anywhere; }
 .landlord-create__section { display: grid; gap: var(--sn-space-3); padding: var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); }
 .landlord-create__section h2 { margin: 0; font-size: var(--sn-font-size-title); font-weight: 700; line-height: 1.3; }

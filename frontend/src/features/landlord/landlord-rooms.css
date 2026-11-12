@@ -6,7 +6,7 @@
 .landlord-rooms__tabs { display: flex; flex: none; flex-wrap: wrap; gap: var(--sn-space-2); padding: var(--sn-space-3) var(--sn-space-4) 0; }
 .landlord-rooms .landlord-rooms__tab { min-height: var(--sn-touch-target); padding: 0 var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-pill); background: var(--sn-color-surface); color: var(--sn-color-text); font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
 .landlord-rooms .landlord-rooms__tab.is-active { border-color: var(--sn-color-primary); background: var(--sn-color-primary-light); color: var(--sn-color-primary-strong); }
-.landlord-rooms__content { display: grid; min-height: 0; flex: 1; align-content: start; gap: var(--sn-space-3); overflow-x: hidden; overflow-y: auto; padding: var(--sn-space-4) var(--sn-space-4) calc(100px + var(--sn-safe-bottom)); overflow-wrap: anywhere; }
+.landlord-rooms__content { display: grid; min-height: 0; flex: 1; align-content: start; gap: var(--sn-space-3); overflow-x: hidden; overflow-y: auto; padding: var(--sn-space-4); overflow-wrap: anywhere; }
 .landlord-rooms__list { display: grid; gap: var(--sn-space-3); margin: 0; padding: 0; list-style: none; }
 .landlord-room-card { display: grid; gap: var(--sn-space-1); padding: var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); }
 .landlord-room-card h2 { margin: 0; font-size: var(--sn-font-size-body); font-weight: 600; line-height: 1.35; }
