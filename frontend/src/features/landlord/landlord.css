@@ -74,3 +74,10 @@
   .landlord-dashboard__scroll { padding-right: var(--sn-space-8); padding-left: var(--sn-space-8); }
   .landlord-dashboard__listing-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* 200% zoom (a 320-430 px phone shows 160-215 CSS px): four columns are only ~40 px wide. Edge-to-edge columns and 10 px labels
+   keep every word whole (labels wrap at spaces only), as on the tenant navigation. */
+@media (max-width: 300px) {
+  .landlord-navigation { padding-inline: 0; }
+  .safe-room .landlord-navigation__item { padding-inline: 1px; font-size: 10px; line-height: 11px; }
+}

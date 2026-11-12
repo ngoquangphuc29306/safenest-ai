@@ -64,6 +64,22 @@ async page => {
     await signedOut()
     await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 })
     await layoutOk(width, 'onboarding')
+    if (width === 390) {
+      // The slide illustration reserves its space: delaying the image must not shift the title and description when it arrives.
+      await page.route('**/onboarding-*.svg*', async (route) => { await new Promise((resolve) => setTimeout(resolve, 900)); await route.continue().catch(() => {}) })
+      await page.addInitScript(() => {
+        if (window.__clsObserved) return // idempotent: repeated runs in one browser must not stack observers (they double-count)
+        window.__clsObserved = true
+        window.__cls = 0
+        new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value }).observe({ type: 'layout-shift', buffered: true })
+      })
+      await signedOut()
+      await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 })
+      await page.waitForTimeout(1600)
+      const shift = await page.evaluate(() => window.__cls)
+      await page.unroute('**/onboarding-*.svg*')
+      expect(shift < 0.01, `${width}px: onboarding shifts by ${shift.toFixed(3)} when its illustration loads (image space not reserved)`)
+    }
 
     // 2. Sign in: no dead "Google" control; empty submit and a wrong password are alerts next to the form, tied to the fields.
     await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
@@ -133,13 +149,37 @@ async page => {
   for (const width of [160, 195, 215]) {
     await page.setViewportSize({ width, height: 420 })
     await signedOut()
-    await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
+    await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 })
     let m = await measure()
+    expect(m.overflow <= 0, `${width}px onboarding: sideways ${m.overflow}px`)
+    await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
+    m = await measure()
     expect(m.overflow <= 0, `${width}px login: sideways ${m.overflow}px`)
     await page.getByRole('button', { name: 'Đăng ký ngay' }).click()
     m = await measure()
     expect(m.overflow <= 0, `${width}px register: sideways ${m.overflow}px`)
     results.push({ width, zoom: '200%' })
   }
+  // 7. Onboarding auto-advance (WCAG 2.2.2): it never runs under prefers-reduced-motion, it runs by default, and any touch, click
+  //    or keyboard focus inside the screen stops it for good. (A screen-reader user who neither touches nor focuses anything cannot be
+  //    simulated here: see FINAL_FRONTEND_AUDIT_REPORT.md, limitations.)
+  await page.setViewportSize({ width: 390, height: 780 })
+  const slideTitle = () => page.locator('.onboarding__title').first().textContent()
+  const openOnboarding = async () => { await signedOut(); await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 }) }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openOnboarding()
+  const first = await slideTitle()
+  await page.waitForTimeout(6500)
+  expect(await slideTitle() === first, 'onboarding advanced by itself under prefers-reduced-motion')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await openOnboarding()
+  await page.waitForTimeout(6500)
+  expect(await slideTitle() !== first, 'onboarding no longer auto-advances by default (the stop-on-interaction check below would prove nothing)')
+  await openOnboarding()
+  const held = await slideTitle()
+  await page.getByRole('button', { name: 'Trang 1' }).focus() // keyboard focus counts as interaction
+  await page.waitForTimeout(6500)
+  expect(await slideTitle() === held, 'onboarding kept auto-advancing after keyboard focus entered it')
+  results.push({ onboardingAutoAdvance: 'ok' })
   return results
 }

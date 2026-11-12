@@ -95,7 +95,7 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
         </button>
       </div>
       <div className="room-card__body">
-        <h3 className="room-card__title" id={titleId} title={room.title}>{room.title}</h3>
+        <h2 className="room-card__title" id={titleId} title={room.title}>{room.title}</h2>
         <p className="room-card__price"><strong>{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ</strong><span>/tháng</span></p>
         <p className="room-card__facts">
           <span className="room-card__area"><Icon name="area" />{room.area_m2} m²</span>
@@ -188,11 +188,13 @@ export function BottomNavigation({ activeDestination, onNavigate, enabledDestina
                 <img className="safe-room__ai-disc" src={aiButtonActive} alt="" />
               </span>
               <img className="safe-room__ai-label-image" src={aiLabelActive} alt="" />
+              {/* Real text for narrow screens / 200% zoom, where the fixed-width label image would cover its neighbours. */}
+              <span className="safe-room__ai-label-text">{item.label}</span>
             </>
           ) : (
             <>
               <NavigationIcon name={item.icon} active={item.id === activeDestination} />
-              <span>{item.label}</span>
+              <span>{item.id === 'safe-room' ? <>Safe<wbr />Room</> : item.label}</span>
             </>
           )}
         </button>
@@ -266,6 +268,8 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
 
   return (
     <main className="safe-room safe-room--discovery" aria-label="SafeRoom">
+      {/* The screen's title for assistive technology: the page had no heading before the room cards. */}
+      <h1 className="safe-room__visually-hidden">Tìm phòng trọ</h1>
       <header className="safe-room__header safenest-centered-header">
         <SafeNestBrand />
         <div className="safe-room__controls">

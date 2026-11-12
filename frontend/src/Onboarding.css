@@ -20,11 +20,12 @@
 .onboarding :where(button) { font: inherit; color: inherit; cursor: pointer; }
 .onboarding button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
-.onboarding__header { display: flex; align-items: center; justify-content: space-between; gap: var(--sn-space-2); }
+.onboarding__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--sn-space-2); } /* wraps at 200% zoom (the logo is 210 px) instead of scrolling sideways */
 .onboarding .onboarding__skip { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-2); border: 0; border-radius: var(--sn-radius-sm); background: none; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); font-weight: 600; }
 
 .onboarding__slide { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--sn-space-3); text-align: center; }
-.onboarding__art { display: block; width: min(100%, 420px); height: auto; max-height: 38svh; object-fit: contain; pointer-events: none; }
+/* aspect-ratio reserves the illustration's box before it loads (all slides are 519 x 407), so the text below never jumps. */
+.onboarding__art { display: block; width: min(100%, 420px); height: auto; aspect-ratio: 519 / 407; max-height: 38svh; object-fit: contain; pointer-events: none; }
 /* The roommates illustration is a stack of absolutely placed parts inside its own box; only the box joins the flow. */
 .onboarding__art--roommates { position: relative; aspect-ratio: 519 / 407; max-height: none; overflow: hidden; }
 .onboarding__art--roommates img, .roommates__emoji { position: absolute; display: block; height: auto; }

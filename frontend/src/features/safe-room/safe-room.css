@@ -37,11 +37,11 @@
 .safe-room__control { display: flex; min-width: 0; height: var(--sn-touch-target); align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-text); font-size: 15px; font-weight: 500; }
 .safe-room__control:hover { border-color: var(--sn-color-accent-border); }
 .safe-room__control svg { width: 18px; height: 18px; flex: none; color: var(--sn-color-primary); }
-.safe-room__control select { min-width: 0; flex: 1; align-self: stretch; appearance: none; border: 0; background: transparent; color: var(--sn-color-text); font-size: 15px; font-weight: 500; }
+.safe-room__control select { min-width: 0; flex: 1; align-self: stretch; appearance: none; border: 0; background: transparent; color: var(--sn-color-text); font-size: 16px; font-weight: 500; }
 .safe-room__control select:focus-visible { outline-offset: -2px; }
 /* The whole sort control is the select's hit area: the select covers the box (border included), icons are drawn on top of it. */
 .safe-room__control:has(select) { position: relative; }
-.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 32px 0 38px; border-radius: inherit; cursor: pointer; }
+.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 30px 0 34px; border-radius: inherit; cursor: pointer; } /* 16 px text (iOS does not zoom on focus): 4 px less padding than at 15 px so every label fits */
 .safe-room__control:has(select) svg { position: relative; z-index: 1; pointer-events: none; }
 .safe-room__control:has(select) svg:last-of-type { margin-left: auto; }
 .safe-room__filter-trigger span { font-size: 15px; }
@@ -112,16 +112,29 @@
 
 .safe-room__navigation { --ai-button-size: clamp(48px, 13.33vw, 52px); }
 
-/* 200% zoom (a 320-430 px phone shows 160-215 CSS px): navigation labels wrap inside their own column instead of overlapping. */
+/* The AI item's text label exists for narrow screens only; elsewhere the label image is used and this text stays out of sight. */
+.safe-room button.safe-room__navigation-item--ai > .safe-room__ai-label-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 200% zoom (a 320-430 px phone shows 160-215 CSS px): five columns are only 32 px wide. Labels are real text, 10 px, wrapping at
+   spaces (and at Safe|Room) inside their own column; the fixed 132 px AI label image is replaced by text; the bar is a little
+   taller (92 px, under the 96 px content padding) so three lines fit and nothing overlaps its neighbour. */
 @media (max-width: 300px) {
-  .safe-room .safe-room__navigation-item { padding-bottom: 18px; }
-  .safe-room .safe-room__navigation-item > span:last-child { max-width: 100%; font-size: 11px; line-height: 12px; white-space: normal; overflow-wrap: anywhere; }
+  .safe-room__navigation { height: calc(92px + env(safe-area-inset-bottom)); padding-inline: 0; }
+  .safe-room .safe-room__navigation-item { padding: 0 1px 14px; }
+  .safe-room .safe-room__navigation-item > span:last-child { max-width: 100%; font-size: 10px; line-height: 11px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .safe-room__ai-label-image { display: none; }
+  /* Five 32 px columns: lift the AI disc so it clears the neighbouring items' icons instead of sitting on them. */
+  .safe-room__ai-button { top: calc(var(--ai-button-size) * -0.85); }
+  .safe-room button.safe-room__navigation-item--ai > .safe-room__ai-label-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; max-width: 100%; font-size: 10px; line-height: 11px; text-align: center; overflow-wrap: anywhere; }
 }
 
 /* 200% zoom on a small phone: the decorative leading icon gives its room to the label. */
 @media (max-width: 200px) {
   .safe-room__control:has(select) svg:first-of-type { display: none; }
-  .safe-room__control:has(select) select { padding-right: 30px; padding-left: 12px; }
+  /* At <= 200 px (a 320 px phone at 200% zoom) the select stays 16 px (iOS does not zoom on focus): the leading icon is gone and the
+     control and select padding shrink so the longest label still fits and stops before the chevron. */
+  .safe-room__control:has(select) { padding-inline: 8px; }
+  .safe-room__control:has(select) select { padding-right: 28px; padding-left: 8px; }
 }
 
 @media (max-width: 350px) {

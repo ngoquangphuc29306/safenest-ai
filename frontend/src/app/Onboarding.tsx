@@ -75,7 +75,7 @@ function Onboarding({ initialSlide = 0, onLogin, onRegister }: OnboardingProps) 
 
       <section className="onboarding__slide" aria-live="polite" aria-label={`Giới thiệu ${activeSlide + 1} trên ${slides.length}`}>
         {slide.image
-          ? <img className={`onboarding__art ${slide.imageClass}`} src={slide.image} alt="" />
+          ? <img className={`onboarding__art ${slide.imageClass}`} src={slide.image} width="519" height="407" alt="" />
           : <RoommatesIllustration />}
         <h1 className="onboarding__title">{slide.title}</h1>
         <p className="onboarding__description">{slide.description}</p>

@@ -66,7 +66,7 @@ async page => {
       const box = (sel) => card.querySelector(sel).getBoundingClientRect()
       const size = (el) => parseFloat(getComputedStyle(el).fontSize)
       const media = box('.room-card__media')
-      const title = card.querySelector('h3.room-card__title')
+      const title = card.querySelector('.room-card__title')
       const price = card.querySelector('.room-card__price')
       const secondary = [...card.querySelectorAll('.room-card__area, .room-card__location')]
       const last = [...card.querySelectorAll('.room-card__body > *')].pop().getBoundingClientRect()
@@ -149,9 +149,12 @@ async page => {
         const context = document.createElement('canvas').getContext('2d')
         context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
         const text = context.measureText(el.options[el.selectedIndex].text).width
-        return { text: Math.ceil(text), room: el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) }
+        return { text: Math.ceil(text), room: el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight), size: parseFloat(style.fontSize), leftPad: parseFloat(style.paddingLeft), chevronLeft: (el.parentElement.querySelector('svg:last-of-type')?.getBoundingClientRect().left ?? Infinity) - el.getBoundingClientRect().left }
       })
       expect(fit.text <= fit.room, `${width}px: sort label "${option}" needs ${fit.text}px, has ${fit.room}px`)
+      expect(fit.size >= 16, `${width}px: sort select text is ${fit.size}px (< 16: iOS zooms the page on focus)`)
+      // The longest label must also stop before the chevron that sits on the right (nothing overlaps).
+      expect(parseFloat(String(fit.leftPad ?? 0)) + fit.text <= fit.chevronLeft + 0.5, `${width}px: sort label "${option}" runs into the chevron`)
     }
   }
 
