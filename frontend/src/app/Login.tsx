@@ -83,7 +83,7 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
             value={email}
             aria-invalid={Boolean(feedback) || undefined}
             aria-describedby={feedback ? 'login-error' : undefined}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => { setEmail(event.target.value); setFeedback('') }}
           />
         </div>
 
@@ -98,7 +98,7 @@ function Login({ onBack, onRegister, onForgotPassword, onSignIn, notice }: Login
               value={password}
               aria-invalid={Boolean(feedback) || undefined}
               aria-describedby={feedback ? 'login-error' : undefined}
-              onChange={(event) => setPassword(event.target.value)}
+              onChange={(event) => { setPassword(event.target.value); setFeedback('') }}
             />
             <button
               className="login__visibility"

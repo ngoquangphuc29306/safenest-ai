@@ -91,6 +91,10 @@ async page => {
     })
     expect(tied.insideForm && tied.described && tied.invalid, `${width}px: sign-in error not next to / tied to the fields ${JSON.stringify(tied)}`)
     await layoutOk(width, 'login error')
+    // Correcting a field clears the error: the fields must not stay marked invalid while the person retypes.
+    await page.locator('#login-username').fill('dung@example.invalid')
+    expect(await page.locator('[aria-invalid="true"]').count() === 0 && await page.getByRole('alert').count() === 0,
+      `${width}px: sign-in fields stay invalid while being corrected`)
 
     // 3. Register: same rules; a sign-up without a session goes to "confirm your email" (no sign-in is faked).
     await page.getByRole('button', { name: 'Đăng ký ngay' }).click()
