@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { X } from 'lucide-react'
+import StatusState from '../../components/ui/StatusState'
 import SafeNestBrand from '../../components/SafeNestBrand'
 import { BottomNavigation, type SafeRoomNavigationDestination } from '../safe-room/SafeRoom'
 import type { AccountProfile, AccountRole } from './types'
 import EditProfileScreen from './EditProfileScreen'
 import LandlordNavigation from '../landlord/LandlordNavigation'
 import type { LandlordNavigationDestination } from '../landlord/types'
+import '../../components/ui/ui.css'
 import './account.css'
 
 /** Present only for a real signed-in account: roles come from the backend, saves go to `PATCH /me`, logout ends the session. */
@@ -34,9 +37,21 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
   const [message, setMessage] = useState('')
   const [pendingRole, setPendingRole] = useState<AccountRole | null>(null)
   const [busy, setBusy] = useState(false)
+  // Coming back from the edit screen, focus returns to the control that opened it (it was unmounted meanwhile).
+  const editButton = useRef<HTMLButtonElement>(null)
+  const returnFocus = useRef(false)
+  useEffect(() => {
+    if (!editing && returnFocus.current) { editButton.current?.focus(); returnFocus.current = false }
+  }, [editing])
+
+  function closeEditor(saved: boolean) {
+    returnFocus.current = true
+    setEditing(false)
+    if (saved) setMessage(real ? 'Đã lưu thay đổi hồ sơ.' : 'Đã cập nhật hồ sơ trong bản xem trước; thông tin chưa được gửi lên máy chủ.')
+  }
 
   if (editing && profile) {
-    return <EditProfileScreen profile={profile} real={real ? { onSave: real.onSaveProfile } : undefined} onSave={(updated) => { onProfileChange(updated); setEditing(false) }} onCancel={() => setEditing(false)} />
+    return <EditProfileScreen profile={profile} real={real ? { onSave: real.onSaveProfile } : undefined} onSave={(updated) => { onProfileChange(updated); closeEditor(true) }} onCancel={() => closeEditor(false)} />
   }
 
   async function run(action: () => Promise<string | void>) {
@@ -46,33 +61,30 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
     if (failure) setMessage(failure)
   }
 
-  function showUnavailable(feature: string) {
-    setMessage(`${feature} chưa được kết nối với dịch vụ tài khoản.`)
-  }
-
   return (
     <main className="safe-room account-screen" aria-label="Tài khoản">
       <header className="account-screen__header safenest-centered-header"><SafeNestBrand /></header>
       <section className="account-screen__content">
         {profileLoading ? (
-          <p className="account-screen__state" role="status">Đang tải hồ sơ xem trước…</p>
+          <StatusState kind="loading" title="Đang tải hồ sơ…" message="Hồ sơ xem trước đang được chuẩn bị." />
         ) : profile ? (
           <>
-            {!real && import.meta.env.DEV && <p className="account-preview-note">Bản xem trước phát triển · Dữ liệu minh họa, chưa kết nối tài khoản thật.</p>}
-            <section className="account-card account-profile-card">
+            {!real && import.meta.env.DEV && <p className="account-preview-note" role="note">Bản xem trước phát triển · Dữ liệu minh họa, chưa kết nối tài khoản thật.</p>}
+            <section className="account-card account-profile-card" aria-labelledby="account-name">
               <ProfileAvatar profile={profile} />
               <div className="account-profile-card__details">
-                <h1>{profile.fullName || 'Chưa cập nhật tên'}</h1>
+                <h1 id="account-name">{profile.fullName || 'Chưa cập nhật tên'}</h1>
                 <p><PhoneIcon /> {profile.phone || 'Chưa cập nhật số điện thoại'}</p>
                 <p><MailIcon /> {profile.email}</p>
-                <span className="account-status account-status--preview"><ShieldIcon /> Chưa xác minh danh tính hoặc liên hệ</span>
+                {/* The backend reports no verification state for an account; only the preview shows its sample one. */}
+                {!real && <span className="account-status"><ShieldIcon /> Chưa xác minh danh tính hoặc liên hệ</span>}
               </div>
-              <button className="account-profile-card__edit" type="button" onClick={() => setEditing(true)}><PencilIcon /> Sửa</button>
+              <button ref={editButton} className="sn-button sn-button--secondary account-profile-card__edit" type="button" onClick={() => setEditing(true)}><PencilIcon /> Sửa hồ sơ</button>
             </section>
 
-            <section className="account-card account-role-card">
-              <h2><SwitchIcon /> Vai trò hiện tại</h2>
-              <p>{profile.role === 'tenant' ? 'Chuyển đổi linh hoạt giữa Người tìm trọ và Chủ trọ' : real ? 'Bạn đang dùng vai trò Chủ cho thuê' : 'Chế độ xem trước vai trò Chủ cho thuê'}</p>
+            <section className="account-card account-role-card" aria-labelledby="account-role-title">
+              <h2 id="account-role-title"><SwitchIcon /> Vai trò hiện tại</h2>
+              <p>{profile.role === 'tenant' ? 'Chuyển đổi giữa Người thuê trọ và Chủ cho thuê' : real ? 'Bạn đang dùng vai trò Chủ cho thuê' : 'Chế độ xem trước vai trò Chủ cho thuê'}</p>
               <div className="account-role-card__options" role="group" aria-label={real ? 'Vai trò' : 'Vai trò xem trước'}>
                 {(['tenant', 'landlord'] as const).map((role) => (
                   <RoleButton key={role} role={role} currentRole={profile.role} disabled={busy}
@@ -82,44 +94,54 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
                 ))}
               </div>
               {real && pendingRole && (
-                <div className="account-role-card__notice" role="alert">
-                  <InfoIcon />
-                  <span>Thêm vai trò {pendingRole === 'landlord' ? 'Chủ cho thuê' : 'Người thuê trọ'} vào tài khoản? Vai trò đã thêm không thể gỡ.</span>
-                  <button type="button" disabled={busy} onClick={() => { const role = pendingRole; setPendingRole(null); void run(() => real.onActivateRole(role)) }}>Xác nhận</button>
-                  <button type="button" disabled={busy} onClick={() => setPendingRole(null)}>Huỷ</button>
+                <div className="account-role-card__confirm" role="alert">
+                  <p><InfoIcon /> Thêm vai trò {pendingRole === 'landlord' ? 'Chủ cho thuê' : 'Người thuê trọ'} vào tài khoản? Vai trò đã thêm không thể gỡ.</p>
+                  <div>
+                    <button className="sn-button sn-button--primary" type="button" disabled={busy} onClick={() => { const role = pendingRole; setPendingRole(null); void run(() => real.onActivateRole(role)) }}>Xác nhận</button>
+                    <button className="sn-button sn-button--secondary" type="button" disabled={busy} onClick={() => setPendingRole(null)}>Huỷ</button>
+                  </div>
                 </div>
               )}
-              <div className="account-role-card__notice"><InfoIcon /><span>{real ? 'Vai trò được máy chủ xác nhận cho tài khoản của bạn.' : 'Vai trò chỉ thay đổi trong bản xem trước này; quyền truy cập chưa được máy chủ xác nhận.'}</span></div>
+              <p className="account-role-card__notice"><InfoIcon /><span>{real ? 'Vai trò được máy chủ xác nhận cho tài khoản của bạn.' : 'Vai trò chỉ thay đổi trong bản xem trước này; quyền truy cập chưa được máy chủ xác nhận.'}</span></p>
             </section>
 
-            <section className="account-security">
-              <h2>BẢO MẬT &amp; TIỆN ÍCH</h2>
-              <div className="account-card account-security-card">
-                <button type="button" className="account-setting" onClick={() => showUnavailable('Đổi mật khẩu')}>
-                  <span className="account-setting__icon"><ResetIcon /></span><span className="account-setting__copy"><b>Đổi mật khẩu</b></span><ChevronIcon />
-                </button>
-                {!real && <div className="account-setting">
+            <section className="account-security" aria-labelledby="account-security-title">
+              <h2 id="account-security-title">Bảo mật và tiện ích</h2>
+              <ul className="account-card account-security-card">
+                {/* Not connected to an account service: shown as information, not as buttons that do nothing. */}
+                <li className="account-setting is-unavailable">
+                  <span className="account-setting__icon"><ResetIcon /></span>
+                  <span className="account-setting__copy"><b>Đổi mật khẩu</b><small>Chưa khả dụng trong ứng dụng</small></span>
+                </li>
+                {!real && <li className="account-setting">
                   <span className="account-setting__icon"><BellIcon /></span><span className="account-setting__copy"><b>Thông báo</b><small>Thay đổi cục bộ trong bản xem trước</small></span>
                   <button className={`account-switch${notificationsEnabled ? ' is-on' : ''}`} type="button" role="switch" aria-checked={notificationsEnabled} aria-label="Thông báo trong bản xem trước" onClick={() => setNotificationsEnabled((enabled) => !enabled)}><span /></button>
-                </div>}
-                {!real && <button type="button" className="account-setting" onClick={onOpenNotifications}>
-                  <span className="account-setting__icon"><NotificationIcon /></span><span className="account-setting__copy"><b>Trung tâm thông báo</b><small>Xem hoạt động và cập nhật</small></span><ChevronIcon />
-                </button>}
-                <button type="button" className="account-setting" onClick={() => showUnavailable('Cài đặt ứng dụng & ngôn ngữ')}>
-                  <span className="account-setting__icon"><GlobeIcon /></span><span className="account-setting__copy"><b>Cài đặt ứng dụng &amp; Ngôn ngữ</b><small>Tiếng Việt (VN)</small></span><ChevronIcon />
-                </button>
-              </div>
+                </li>}
+                {!real && <li>
+                  <button type="button" className="account-setting" onClick={onOpenNotifications}>
+                    <span className="account-setting__icon"><NotificationIcon /></span><span className="account-setting__copy"><b>Trung tâm thông báo</b><small>Xem hoạt động và cập nhật</small></span><ChevronIcon />
+                  </button>
+                </li>}
+                <li className="account-setting is-unavailable">
+                  <span className="account-setting__icon"><GlobeIcon /></span>
+                  <span className="account-setting__copy"><b>Cài đặt ứng dụng và ngôn ngữ</b><small>Tiếng Việt · Chưa khả dụng để thay đổi</small></span>
+                </li>
+              </ul>
             </section>
 
-            <button className="account-logout" type="button" disabled={busy} onClick={real ? () => void run(real.onSignOut) : () => showUnavailable('Đăng xuất tài khoản')}><LogoutIcon /> Đăng xuất tài khoản</button>
+            <button className="sn-button account-logout" type="button" disabled={busy} aria-busy={busy}
+              onClick={real ? () => void run(real.onSignOut) : () => setMessage('Đăng xuất chưa khả dụng trong bản xem trước.')}>
+              <LogoutIcon /> Đăng xuất tài khoản
+            </button>
           </>
         ) : (
-          <section className="account-screen__state" aria-live="polite">
-            <h1>Chưa có hồ sơ tài khoản</h1>
-            <p>Hồ sơ sẽ hiển thị sau khi tích hợp Supabase Auth và API tài khoản.</p>
-          </section>
+          <StatusState kind="empty" title="Chưa có hồ sơ tài khoản" message="Không có hồ sơ để hiển thị trong bản xem trước này." />
         )}
-        {message && <div className="account-message" role="status"><span>{message}</span><button type="button" aria-label="Đóng thông báo" onClick={() => setMessage('')}>×</button></div>}
+        {/* Always mounted so each confirmation or failure is announced. */}
+        <div className="account-message" role="status" hidden={!message}>
+          <span>{message}</span>
+          <button type="button" aria-label="Đóng thông báo" onClick={() => setMessage('')}><X aria-hidden="true" /></button>
+        </div>
       </section>
       {landlordMode && onLandlordNavigate
         ? <LandlordNavigation activeDestination="account" onNavigate={onLandlordNavigate} />

@@ -12,6 +12,11 @@ interface EditProfileScreenProps {
 
 type FieldErrors = Partial<Record<ProfileField, string>>
 
+/** After React has marked the fields invalid, move focus to the first one so its error is read out. */
+function focusFirstInvalid() {
+  window.setTimeout(() => document.querySelector<HTMLElement>('.edit-profile [aria-invalid="true"]')?.focus(), 0)
+}
+
 function UserAvatar({ profile, onCameraClick }: { profile: AccountProfile; onCameraClick?: () => void }) {
   return (
     <div className="account-avatar-wrap">
@@ -110,7 +115,7 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
     if (busy || !real) return
     const nextErrors = validateReal()
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length) return setNotice('Vui lòng kiểm tra các trường được đánh dấu.')
+    if (Object.keys(nextErrors).length) { setNotice('Vui lòng kiểm tra các trường được đánh dấu.'); focusFirstInvalid(); return }
     const patch: { full_name?: string; phone?: string } = {}
     const name = draft.fullName.trim()
     const phone = draft.phone.trim() ? normalizePhone(draft.phone) : null
@@ -140,7 +145,7 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
     const nextErrors = validate()
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) {
-      setNotice('Vui lòng kiểm tra các trường được đánh dấu.')
+      setNotice('Vui lòng kiểm tra các trường được đánh dấu.'); focusFirstInvalid()
       return
     }
     setNotice('Đã cập nhật bản xem trước trong phiên này. Thông tin chưa được gửi lên máy chủ.')
@@ -158,13 +163,13 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
       <form className="edit-profile__scroll" onSubmit={submitReal} noValidate>
         <div className="edit-profile__fields">
           <Field label="Họ và tên" name="fullName" value={draft.fullName} onChange={updateField} error={errors.fullName} />
-          <Field label="Số điện thoại" name="phone" value={draft.phone} type="tel" trailing="Chưa xác minh OTP" onChange={updateField} error={errors.phone} />
+          <Field label="Số điện thoại" name="phone" value={draft.phone} type="tel" onChange={updateField} error={errors.phone} />
           <Field label="Email" name="email" value={draft.email} type="email" trailing="Không thể thay đổi tại đây" onChange={updateField} readOnly />
         </div>
         {notice && <p className="edit-profile__notice" role="alert">{notice}</p>}
         <div className="edit-profile__actions">
-          <button className="account-button account-button--primary" type="submit" disabled={busy} aria-busy={busy}><SaveIcon /> {busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>
-          <button className="account-button account-button--secondary" type="button" onClick={onCancel}>Hủy bỏ và quay lại</button>
+          <button className="sn-button sn-button--primary" type="submit" disabled={busy} aria-busy={busy}><SaveIcon /> {busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>
+          <button className="sn-button sn-button--secondary" type="button" onClick={onCancel}>Hủy bỏ và quay lại</button>
         </div>
       </form>
       ) : (
@@ -194,7 +199,7 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
           <div role="radiogroup" aria-label="Giới tính">
             {(['male', 'female', 'other'] as const).map((gender) => (
               <button key={gender} type="button" role="radio" aria-checked={draft.gender === gender} className={draft.gender === gender ? 'is-selected' : ''} onClick={() => setDraft((current) => ({ ...current, gender }))}>
-                {gender === 'male' ? '♂' : gender === 'female' ? '♀' : '⚥'} <span>{gender === 'male' ? 'Nam' : gender === 'female' ? 'Nữ' : 'Khác'}</span>
+                <span>{gender === 'male' ? 'Nam' : gender === 'female' ? 'Nữ' : 'Khác'}</span>
               </button>
             ))}
           </div>
@@ -202,8 +207,8 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
         {import.meta.env.DEV && <p className="account-preview-note" role="status">Bản xem trước phát triển · Thông tin chỉ lưu trong bộ nhớ phiên này.</p>}
         {notice && <p className="edit-profile__notice" role="status">{notice}</p>}
         <div className="edit-profile__actions">
-          <button className="account-button account-button--primary" type="submit"><SaveIcon /> Lưu thay đổi</button>
-          <button className="account-button account-button--secondary" type="button" onClick={onCancel}>Hủy bỏ và quay lại</button>
+          <button className="sn-button sn-button--primary" type="submit"><SaveIcon /> Lưu thay đổi</button>
+          <button className="sn-button sn-button--secondary" type="button" onClick={onCancel}>Hủy bỏ và quay lại</button>
         </div>
       </form>
       )}
