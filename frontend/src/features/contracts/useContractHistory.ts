@@ -15,11 +15,14 @@ function sizeLabel(bytes: number): string {
 
 export function toRecord(entry: HistoryEntry & { reviewError?: boolean }): SavedContractRecord {
   const { contract, review } = entry
+  const savedAtIso = review?.created_at ?? contract.created_at
   return {
     id: contract.contract_id,
     fileName: contract.original_filename,
     fileSizeLabel: sizeLabel(contract.size_bytes),
-    savedAt: formatDateTime(review?.created_at ?? contract.created_at) ?? '',
+    savedAt: formatDateTime(savedAtIso) ?? '',
+    // Only a timestamp the app could read is exposed as machine-readable; an unreadable one shows no date at all.
+    savedAtIso: formatDateTime(savedAtIso) ? savedAtIso : undefined,
     reviewStatus: review?.status,
     review: review ?? undefined,
     reviewId: review?.review_id,

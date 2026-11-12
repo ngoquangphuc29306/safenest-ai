@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
+import { AlertCircle, AlertTriangle, ArrowLeft, BookmarkPlus, FileText, Info } from 'lucide-react'
 import { passagesForFinding, unlinkedPassages } from '../../lib/api/referencePassages.ts'
 import CoverageLedgerSection from './CoverageLedger'
-import { focusCoverageEntry } from './reportNavigation.ts'
+import { focusCoverageEntry, focusFinding } from './reportNavigation.ts'
 import ReferencePassages from './ReferencePassages'
 import type { ContractReviewReport, CoverageEntry, Finding, FindingSeverity, ReferencePassage, ReviewResponse } from './types'
 import { clauseLabel, userFacingLimitations } from './reportPresentation.ts'
@@ -22,6 +23,7 @@ import {
   safeHttpUrl,
   severityLabel,
 } from './reportText'
+import '../../components/ui/ui.css'
 import './report.css'
 
 interface ReportScreenProps {
@@ -42,13 +44,9 @@ function severityClass(severity: FindingSeverity): string {
 }
 
 function SeverityIcon({ severity }: { severity: FindingSeverity }) {
-  if (severity === 'high') {
-    return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 17H2z" /><path d="M10 7v4m0 2.5v.1" /></svg>
-  }
-  if (severity === 'medium') {
-    return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.5 8 10l3 2.5 6-7" /><path d="M13 5.5h4v4" /></svg>
-  }
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6M7 10h6M7 13h4" /></svg>
+  if (severity === 'high') return <AlertTriangle aria-hidden="true" />
+  if (severity === 'medium') return <AlertCircle aria-hidden="true" />
+  return <Info aria-hidden="true" />
 }
 
 function TextList({ title, items, className = '' }: { title: string; items: string[]; className?: string }) {
@@ -82,10 +80,8 @@ function ReportFinding({ finding, passages, coverage }: { finding: Finding; pass
       </section>
 
       <section className="report-explanation">
-        <span className={`report-explanation__icon report-explanation__icon--${finding.severity}`} aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.7 2.9 8.3 7 10 4.1-1.7 7-5.3 7-10V6z" /><path d="M12 8v5m0 3h.01" /></svg>
-        </span>
-        <div><h4>Giải thích của AI</h4><p>{finding.explanation}</p></div>
+        <h4>Giải thích của AI</h4>
+        <p>{finding.explanation}</p>
       </section>
 
       <TextList title="Câu hỏi nên làm rõ" items={finding.recommended_questions} />
@@ -123,6 +119,24 @@ function ReportFinding({ finding, passages, coverage }: { finding: Finding; pass
   )
 }
 
+/** A table of contents for long reports: one entry per finding, in report order; each moves focus to its finding. */
+function FindingsIndex({ findings }: { findings: Finding[] }) {
+  return (
+    <nav className="report-index" aria-label="Các điểm cần chú ý">
+      <ol>
+        {findings.map((finding) => (
+          <li key={finding.finding_id}>
+            <button type="button" onClick={() => focusFinding(finding.finding_id)}>
+              <span className={severityClass(finding.severity)}><SeverityIcon severity={finding.severity} />{severityLabel[finding.severity]}</span>
+              <span className="report-index__title">{finding.title}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
 function ReportBody({ report }: { report: ContractReviewReport }) {
   const { overall_assessment: overall } = report
   const passages = report.schema_version === '1.1' ? report.reference_passages ?? [] : []
@@ -141,7 +155,7 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
         <p className="report-summary__quality">{inputQualityText[report.input_quality]}</p>
         {limitations.length > 0 && (
           <section className="report-list report-list--limits">
-            <h4>Giới hạn của báo cáo</h4>
+            <h3>Giới hạn của báo cáo</h3>
             <ul>{limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
           </section>
         )}
@@ -152,6 +166,7 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
           <h2 id="report-findings-title">Điểm cần chú ý</h2>
           <span>{report.findings.length}</span>
         </div>
+        {report.findings.length > 1 && <FindingsIndex findings={report.findings} />}
         {report.findings.length > 0
           ? <div className="report-findings">{report.findings.map((finding) => <ReportFinding key={finding.finding_id} finding={finding} passages={passagesForFinding(passages, finding.finding_id)} coverage={coverageByFinding.get(finding.finding_id)} />)}</div>
           : <p className="report-note">{NO_FINDINGS_NOTE}</p>}
@@ -182,7 +197,7 @@ export default function ReportScreen({ review, fileName, devNotice, devControls,
     <main className="review-flow-screen review-report-screen">
       <header className="review-flow-header">
         <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+          <ArrowLeft aria-hidden="true" />
         </button>
         <h1>Báo cáo chi tiết</h1>
         <span aria-hidden="true" />
@@ -191,11 +206,8 @@ export default function ReportScreen({ review, fileName, devNotice, devControls,
       {devControls}
 
       <section className="review-flow-scroll review-report-scroll" aria-label="Báo cáo rà soát">
-        <article className="review-document-card review-report-document">
-          <span className="review-report-document__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5M8.5 12h8M8.5 15h8" /></svg>
-            <b>PDF</b>
-          </span>
+        <article className="review-document-card">
+          <span className="review-document-card__icon" aria-hidden="true"><FileText /></span>
           <span className="review-document-card__details">
             <strong title={fileName}>{fileName ?? 'Hợp đồng đã rà soát'}</strong>
             <span>{completedAt ? `Kết thúc lúc ${completedAt}` : reviewStatusLabel[review.status]}</span>
@@ -223,14 +235,15 @@ export default function ReportScreen({ review, fileName, devNotice, devControls,
         )}
       </section>
 
-      <footer className="review-flow-footer review-report-footer">
-        <button type="button" className="review-report-footer__export" disabled>
-          <span aria-hidden="true">▣</span> Xuất PDF
-        </button>
-        <button type="button" className="review-report-footer__save" disabled={isSaved || !onSavePreview} onClick={onSavePreview}>
-          <span aria-hidden="true">▮</span> {isSaved ? 'Đã lưu vào Hợp đồng' : 'Lưu vào Hợp đồng'}
-        </button>
-      </footer>
+      {/* Saving exists only for the development preview (a real review is already in the user's contract history), and a
+          disabled "export" with no feature behind it is not shown. */}
+      {onSavePreview && !isSaved && (
+        <footer className="review-flow-footer">
+          <button type="button" className="sn-button sn-button--primary" onClick={onSavePreview}>
+            <BookmarkPlus aria-hidden="true" /> Lưu vào Hợp đồng
+          </button>
+        </footer>
+      )}
     </main>
   )
 }

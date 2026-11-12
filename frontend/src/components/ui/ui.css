@@ -31,3 +31,13 @@
 .sn-sheet__footer { flex: none; padding: var(--sn-space-3) var(--sn-space-4) calc(var(--sn-space-3) + var(--sn-safe-bottom)); border-top: 1px solid var(--sn-color-border); background: var(--sn-color-surface); }
 /* The page behind a modal sheet does not scroll. */
 html:has(.sn-sheet[open]) { overflow: hidden; }
+
+/* Button: one shape for screen-level actions (primary = the screen's main action, secondary = its alternative).
+   Doubled class: screen stylesheets reset `button { font: inherit; color: inherit }` and must not win over the primitive. */
+.sn-button.sn-button { display: inline-flex; width: 100%; min-height: var(--sn-touch-target); align-items: center; justify-content: center; gap: var(--sn-space-2); padding: var(--sn-space-2) var(--sn-space-4); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: inherit; font-size: var(--sn-font-size-body); font-weight: 600; line-height: 1.3; text-align: center; cursor: pointer; transition: background-color var(--sn-motion-duration) var(--sn-motion-ease); }
+.sn-button svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; }
+.sn-button.sn-button--primary:hover:not(:disabled) { background: var(--sn-color-primary-strong); }
+.sn-button.sn-button--secondary { background: var(--sn-color-surface); color: var(--sn-color-primary-strong); border-color: var(--sn-color-border); }
+.sn-button.sn-button--secondary:hover:not(:disabled) { background: var(--sn-color-surface-muted); }
+.sn-button.sn-button:disabled { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
+.sn-button.sn-button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }

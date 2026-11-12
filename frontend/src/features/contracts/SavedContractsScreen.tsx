@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import { ArrowLeft, ArrowRight, FileText, Trash2 } from 'lucide-react'
 import SafeNestBrand from '../../components/SafeNestBrand'
+import StatusState from '../../components/ui/StatusState'
 import type { ReviewResponse } from '../contract-review/types'
 import { reviewStatusLabel } from '../contract-review/reportText'
 import type { SafeRoomNavigationDestination } from '../safe-room/SafeRoom'
 import { BottomNavigation } from '../safe-room/SafeRoom'
 import type { SavedContractRecord } from './types'
+import '../../components/ui/ui.css'
 import './saved-contracts.css'
 
 type ReportScreenComponent = (typeof import('../contract-review/ReportScreen'))['default']
@@ -25,10 +28,6 @@ interface SavedContractsScreenProps {
     onLoadMore: () => void
     onOpen: (reviewId: string) => void
   }
-}
-
-function DocumentIcon({ className = '' }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 1v5h5M8 13h8M8 17h6" /></svg>
 }
 
 /** Counts taken straight from the stored review; no verdict, score or progress is derived from them. */
@@ -54,48 +53,58 @@ function SavedContractCard({ record, onView, onRemove, preview, live }: {
     if (confirmed) onRemove()
   }
 
+  const summary = reviewSummaryLine(record.review)
+  // A real record without a review has nothing to open: say so instead of showing a disabled button.
+  const canOpen = !live || record.reviewId !== undefined
+  const inProgress = record.reviewStatus === 'queued' || record.reviewStatus === 'processing'
+
   return (
     <article className="saved-contract-card">
       <div className="saved-contract-card__document">
-        <span className="saved-contract-card__file-icon" aria-hidden="true"><DocumentIcon /><b>PDF</b></span>
+        <span className="saved-contract-card__file-icon" aria-hidden="true"><FileText /></span>
         <div className="saved-contract-card__file-copy">
           <h2 title={record.fileName}>{record.fileName}</h2>
           <p>
-            <span>{record.savedAt}</span>
-            {record.fileSizeLabel && <><i aria-hidden="true">•</i><span>{record.fileSizeLabel}</span></>}
-            {record.pageCount !== undefined && <><i aria-hidden="true">•</i><span>▱ {record.pageCount} trang scan</span></>}
+            {/* Only the parts that exist, separated by dots; a <time> only with a machine-readable timestamp (dev records have none). */}
+            {[
+              record.savedAt && (record.savedAtIso
+                ? <time key="at" dateTime={record.savedAtIso}>{record.savedAt}</time>
+                : <span key="at">{record.savedAt}</span>),
+              record.fileSizeLabel && <span key="size">{record.fileSizeLabel}</span>,
+              record.pageCount !== undefined && <span key="pages">{record.pageCount} trang scan</span>,
+            ].filter(Boolean).flatMap((part, index) => index === 0 ? [part] : [<span key={`dot-${index}`} aria-hidden="true">·</span>, part])}
           </p>
         </div>
       </div>
 
       {record.reviewStatus ? (
-        <section className="saved-contract-card__audit" aria-label="Trạng thái rà soát">
-          <h3>Kết quả rà soát {record.isSample && <small>Dữ liệu minh họa</small>}</h3>
-          <div className="saved-contract-card__audit-summary">
-            <span className={`saved-contract-card__status saved-contract-card__status--${record.reviewStatus}`}>
-              {reviewStatusLabel[record.reviewStatus]}
-            </span>
-            {reviewSummaryLine(record.review) && <p>{reviewSummaryLine(record.review)}</p>}
-          </div>
+        <section className="saved-contract-card__audit" aria-label="Kết quả rà soát">
+          <span className={`saved-contract-card__status saved-contract-card__status--${record.reviewStatus}`}>
+            {reviewStatusLabel[record.reviewStatus]}
+          </span>
+          {record.isSample && <span className="saved-contract-card__sample">Dữ liệu minh họa</span>}
+          {summary && <p>{summary}</p>}
         </section>
       ) : (
         <p className="saved-contract-card__no-audit">
-          {record.reviewUnavailable ? 'Không đọc được trạng thái rà soát lúc này. Hãy tải lại danh sách.' : 'Chưa có dữ liệu rà soát cho hồ sơ này.'}
+          {record.reviewUnavailable ? 'Không đọc được trạng thái rà soát lúc này. Hãy tải lại danh sách.' : 'Chưa có lần rà soát cho hợp đồng này.'}
         </p>
       )}
 
-      <div className="saved-contract-card__actions">
-        <button className="saved-contract-card__view" type="button" onClick={onView} disabled={live && !record.reviewId}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" /><circle cx="12" cy="12" r="2.5" /></svg>
-          {record.reviewStatus === 'queued' || record.reviewStatus === 'processing' ? 'Xem tiến trình' : 'Xem kết quả'}
-        </button>
-        {import.meta.env.DEV && preview && (
-          <button className="saved-contract-card__remove" type="button" onClick={requestRemoval}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg>
-            Yêu cầu xóa
-          </button>
-        )}
-      </div>
+      {(canOpen || (import.meta.env.DEV && preview)) && (
+        <div className="saved-contract-card__actions">
+          {canOpen && (
+            <button className="sn-button sn-button--secondary" type="button" onClick={onView}>
+              {inProgress ? 'Xem tiến trình' : 'Xem kết quả'} <ArrowRight aria-hidden="true" />
+            </button>
+          )}
+          {import.meta.env.DEV && preview && (
+            <button className="sn-button sn-button--secondary saved-contract-card__remove" type="button" onClick={requestRemoval}>
+              <Trash2 aria-hidden="true" /> Yêu cầu xóa
+            </button>
+          )}
+        </div>
+      )}
     </article>
   )
 }
@@ -134,68 +143,70 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate, pr
       <main className="safe-room saved-contracts saved-contracts--detail" aria-label="Chi tiết hồ sơ đã rà soát">
         <header className="saved-contracts__detail-header">
           <button type="button" onClick={() => setSelectedRecord(null)} aria-label="Quay lại danh sách hợp đồng">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
+            <ArrowLeft aria-hidden="true" />
           </button>
           <h1>Báo cáo chi tiết</h1><span />
         </header>
         <section className="saved-contracts__unavailable">
-          <DocumentIcon />
+          <FileText aria-hidden="true" />
           <h2>{selectedRecord.fileName}</h2>
           <p>Chưa có dữ liệu báo cáo chi tiết cho hồ sơ này. Không có kết quả rà soát thật được tạo.</p>
-          <button type="button" onClick={() => setSelectedRecord(null)}>Quay lại danh sách</button>
+          <button className="sn-button sn-button--secondary" type="button" onClick={() => setSelectedRecord(null)}>Quay lại danh sách</button>
         </section>
       </main>
     )
   }
 
+  const count = `${records.length}${live?.hasMore ? '+' : ''}`
   return (
     <main className="safe-room saved-contracts" aria-label="Hợp đồng đã rà soát">
       <header className="saved-contracts__header safenest-centered-header">
         <SafeNestBrand />
         <div className="saved-contracts__heading">
-          <h1><DocumentIcon /> Danh sách hợp đồng đã rà soát</h1>
-          <span>{records.length}{live?.hasMore ? '+' : ''} hồ sơ</span>
+          <h1>Hợp đồng đã rà soát</h1>
+          {!live?.loading && !live?.error && records.length > 0 && <span>{count}<span className="sn-visually-hidden"> hồ sơ</span></span>}
         </div>
       </header>
 
       {import.meta.env.DEV && preview && <p className="saved-contracts__dev-note">DEV PREVIEW · Hồ sơ và tóm tắt minh họa, chỉ lưu trong bộ nhớ phiên này.</p>}
 
-      {live?.loading ? (
-        <section className="saved-contracts__empty" role="status" aria-live="polite">
-          <h2>Đang tải danh sách hợp đồng…</h2>
-        </section>
-      ) : live?.error ? (
-        <section className="saved-contracts__empty" role="alert">
-          <h2>Không tải được danh sách</h2>
-          <p>{live.error}</p>
-          <button type="button" onClick={live.onRetry}>Thử lại</button>
-        </section>
-      ) : records.length ? (
-        <section className="saved-contracts__list" aria-label="Danh sách hồ sơ đã lưu" aria-live="polite">
-          {records.map((record) => (
-            <SavedContractCard
-              key={record.id}
-              record={record}
-              onView={() => { void viewRecord(record) }}
-              onRemove={() => onRemove(record.id)}
-              preview={preview}
-              live={live !== undefined}
-            />
-          ))}
-          {live?.hasMore && (
-            <button className="saved-contracts__more" type="button" onClick={live.onLoadMore} disabled={live.loadingMore}>
-              {live.loadingMore ? 'Đang tải…' : 'Tải thêm'}
-            </button>
-          )}
-        </section>
-      ) : (
-        <section className="saved-contracts__empty" aria-live="polite">
-          <span aria-hidden="true"><DocumentIcon /></span>
-          <h2>Chưa có hợp đồng đã rà soát</h2>
-          <p>Các hợp đồng sẽ xuất hiện tại đây khi được lưu sau khi rà soát.</p>
-          <button type="button" onClick={() => onNavigate('ai-review')}>Tải hợp đồng lên</button>
-        </section>
-      )}
+      <div className="saved-contracts__list">
+        {/* Always mounted, so the count is announced when it arrives (a region inserted with its text often is not). */}
+        <p className="sn-visually-hidden" role="status">{!live?.loading && !live?.error && records.length > 0 ? `Đã tải ${count} hồ sơ.` : ''}</p>
+        {live?.loading ? (
+          <StatusState kind="loading" title="Đang tải danh sách hợp đồng…" message="Danh sách được lấy từ tài khoản của bạn." />
+        ) : live?.error ? (
+          <StatusState kind="error" title="Không tải được danh sách" message={live.error} onRetry={live.onRetry} />
+        ) : records.length ? (
+          <>
+            <ul className="saved-contracts__items" aria-label="Danh sách hồ sơ đã lưu">
+              {records.map((record) => (
+                <li key={record.id}>
+                  <SavedContractCard
+                    record={record}
+                    onView={() => { void viewRecord(record) }}
+                    onRemove={() => onRemove(record.id)}
+                    preview={preview}
+                    live={live !== undefined}
+                  />
+                </li>
+              ))}
+            </ul>
+            {live?.hasMore && (
+              <button className="sn-button sn-button--secondary saved-contracts__more" type="button" onClick={live.onLoadMore} disabled={live.loadingMore} aria-busy={live.loadingMore}>
+                {live.loadingMore ? 'Đang tải…' : 'Tải thêm'}
+              </button>
+            )}
+          </>
+        ) : (
+          <StatusState
+            kind="empty"
+            title="Chưa có hợp đồng nào"
+            message="Hợp đồng bạn tải lên để rà soát sẽ xuất hiện tại đây."
+            action={{ label: 'Tải hợp đồng lên', onClick: () => onNavigate('ai-review') }}
+          />
+        )}
+      </div>
 
       <BottomNavigation
         activeDestination="contracts"
