@@ -160,5 +160,26 @@ async page => {
     expect(m.overflow <= 0, `${width}px register: sideways ${m.overflow}px`)
     results.push({ width, zoom: '200%' })
   }
+  // 7. Onboarding auto-advance (WCAG 2.2.2): it never runs under prefers-reduced-motion, it runs by default, and any touch, click
+  //    or keyboard focus inside the screen stops it for good. (A screen-reader user who neither touches nor focuses anything cannot be
+  //    simulated here: see FINAL_FRONTEND_AUDIT_REPORT.md, limitations.)
+  await page.setViewportSize({ width: 390, height: 780 })
+  const slideTitle = () => page.locator('.onboarding__title').first().textContent()
+  const openOnboarding = async () => { await signedOut(); await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 }) }
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await openOnboarding()
+  const first = await slideTitle()
+  await page.waitForTimeout(6500)
+  expect(await slideTitle() === first, 'onboarding advanced by itself under prefers-reduced-motion')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await openOnboarding()
+  await page.waitForTimeout(6500)
+  expect(await slideTitle() !== first, 'onboarding no longer auto-advances by default (the stop-on-interaction check below would prove nothing)')
+  await openOnboarding()
+  const held = await slideTitle()
+  await page.getByRole('button', { name: 'Trang 1' }).focus() // keyboard focus counts as interaction
+  await page.waitForTimeout(6500)
+  expect(await slideTitle() === held, 'onboarding kept auto-advancing after keyboard focus entered it')
+  results.push({ onboardingAutoAdvance: 'ok' })
   return results
 }

@@ -188,11 +188,13 @@ export function BottomNavigation({ activeDestination, onNavigate, enabledDestina
                 <img className="safe-room__ai-disc" src={aiButtonActive} alt="" />
               </span>
               <img className="safe-room__ai-label-image" src={aiLabelActive} alt="" />
+              {/* Real text for narrow screens / 200% zoom, where the fixed-width label image would cover its neighbours. */}
+              <span className="safe-room__ai-label-text">{item.label}</span>
             </>
           ) : (
             <>
               <NavigationIcon name={item.icon} active={item.id === activeDestination} />
-              <span>{item.label}</span>
+              <span>{item.id === 'safe-room' ? <>Safe<wbr />Room</> : item.label}</span>
             </>
           )}
         </button>
