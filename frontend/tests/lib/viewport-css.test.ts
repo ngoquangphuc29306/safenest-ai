@@ -29,9 +29,20 @@ test('screen heights use the dynamic viewport (dvh), never the small one (svh): 
   assert.match(tokens, /@supports\s*\(height:\s*100dvh\)\s*\{\s*:root\s*\{\s*--sn-vh:\s*100dvh/)
   const offenders = cssFiles(join(root, 'src'))
     .filter((file) => !PREVIEW_ONLY.test(file))
-    .filter((file) => /\d+svh/.test(readFileSync(file, 'utf8').replace(/max-height:\s*calc\(100dvh/g, '')))
+    .filter((file) => /\d+[sl]vh/.test(readFileSync(file, 'utf8')))
     .map((file) => relative(root, file))
-  assert.deepEqual(offenders, [], `production CSS still uses svh: ${offenders.join(', ')}`)
+  assert.deepEqual(offenders, [], `production CSS still uses svh/lvh: ${offenders.join(', ')}`)
+})
+
+test('every full-screen shell takes its height from --sn-vh (not 100vh or 100%)', () => {
+  const shells: Array<[string, RegExp]> = [
+    ['src/App.css', /\.splash\s*\{[^}]*height:\s*var\(--sn-vh\)/],
+    ['src/RoleSelection.css', /\.role-selection\s*\{[^}]*height:\s*var\(--sn-vh\)/],
+    ['src/features/safe-room/safe-room.css', /\.safe-room\s*\{[^}]*height:\s*var\(--sn-vh\)/],
+    ['src/features/contract-review/contract-review.css', /\.contract-review\s*\{[^}]*height:\s*var\(--sn-vh\)/],
+    ['src/features/contract-review/workflow-screens.css', /\.review-flow-screen\s*\{[^}]*height:\s*var\(--sn-vh\)/],
+  ]
+  for (const [file, rule] of shells) assert.match(read(file), rule, `${file}: shell height must use var(--sn-vh)`)
 })
 
 test('the page behind the screens is the canvas colour, not white, and #root only centres its child on desktop', () => {
