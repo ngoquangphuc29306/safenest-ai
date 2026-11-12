@@ -52,3 +52,5 @@
 
 .review-flow-footer { display: grid; flex: none; gap: var(--sn-space-2); padding: var(--sn-space-3) var(--sn-space-4) calc(var(--sn-space-3) + var(--sn-safe-bottom)); border-top: 1px solid var(--sn-color-border); background: var(--sn-color-canvas); }
 .review-processing-footer__note { margin: 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+/* A title focused by script (screen change) is a reading position, not a control: no ring. */
+.review-flow-header h1[tabindex="-1"]:focus { outline: none; }

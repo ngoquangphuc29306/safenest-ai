@@ -17,6 +17,7 @@ async page => {
   const mock = { upload: 'ok', create: 'ok', hold: false, review: null }
   const calls = { upload: 0, create: 0, keys: [] }
   let release = () => {}
+  let releaseCreate = () => {}
 
   const json = (route, status, body) => route.fulfill({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(body) }).catch(() => {})
   await page.context().unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {})
@@ -34,6 +35,7 @@ async page => {
     if (path === `/api/v1/contracts/${CID}/reviews`) {
       calls.create += 1
       calls.keys.push(req.headers()['idempotency-key'])
+      if (mock.holdCreate) await new Promise((resolve) => { releaseCreate = resolve })
       if (mock.create === 'error') return json(route, 503, { error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } })
       return json(route, 202, { review_id: RID, contract_id: CID, status: 'queued' })
     }
@@ -149,6 +151,70 @@ async page => {
     expect(await page.getByRole('button', { name: 'Xem báo cáo' }).count() === 0, `${width}px: report action on a failed review`)
     results.push({ width, ok: true })
   }
+
+  // 7b. Rapid transitions (390 px). The page's fetch is wrapped so a tap on "Hủy tải lên" can be fired at an exact moment
+  //     relative to the upload response: as it lands (still uploading) or after the upload finished (a stale button).
+  await page.setViewportSize({ width: 390, height: 780 })
+  const tapCancelWhenUploadLands = (timing) => page.evaluate((when) => {
+    const original = window.__originalFetch ?? window.fetch
+    window.__originalFetch = original
+    // 'landing': tapped as the upload response arrives (the upload is still being read). 'late': tapped the moment the review
+    // request starts, i.e. after the upload finished but before React re-rendered, so the upload-step button is still mounted.
+    const tap = () => { window.__cancelTapped = Boolean(document.querySelector('.contract-review__cancel')); document.querySelector('.contract-review__cancel')?.click() }
+    window.fetch = (input, init) => {
+      const url = String(input)
+      if (when === 'late' && /\/api\/v1\/contracts\/[^/]+\/reviews$/.test(url)) { window.fetch = original; tap() }
+      const promise = original(input, init)
+      if (when === 'landing' && url.endsWith('/api/v1/contracts') && init?.method === 'POST') {
+        window.fetch = original
+        promise.then(() => queueMicrotask(tap), () => {})
+      }
+      return promise
+    }
+  }, timing)
+  const freshUpload = async () => {
+    await page.goto(`${APP}/ai-review`)
+    await page.getByRole('heading', { level: 1, name: 'Rà soát hợp đồng bằng AI' }).waitFor()
+    await pick(pdf)
+  }
+  mock.upload = 'ok'; mock.create = 'ok'; mock.hold = false; mock.review = dto('processing')
+
+  // A tap as the response lands: the upload is stopped, nothing is created and nothing stale is published.
+  await freshUpload()
+  let created = calls.create
+  await tapCancelWhenUploadLands('landing')
+  await start().click()
+  await page.getByRole('status').filter({ hasText: 'Đã dừng tải lên' }).waitFor()
+  await page.waitForTimeout(600)
+  expect(calls.create === created, `rapid: a review was created after a cancel that landed with the upload response (${calls.create - created})`)
+  expect(await page.getByRole('heading', { name: 'Đang xử lý' }).count() === 0, 'rapid: a stale review screen replaced the cancelled upload')
+
+  // A late tap (the button was rendered for the upload step, the upload has finished): ignored, exactly one review.
+  await freshUpload()
+  created = calls.create
+  await tapCancelWhenUploadLands('late')
+  await start().click()
+  await page.getByRole('heading', { name: 'Đang xử lý' }).waitFor()
+  await page.waitForTimeout(600)
+  expect(calls.create === created + 1, `rapid: late cancel produced ${calls.create - created} review requests (expected 1)`)
+  expect(await page.evaluate(() => window.__cancelTapped) === true, 'rapid: the late tap did not hit a mounted cancel button, so the race was not exercised')
+  expect(await page.getByText('Đã dừng tải lên').count() === 0, 'rapid: a late cancel claimed the upload was stopped while the review went ahead')
+
+  // Focus when "Hủy tải lên" unmounts on its own (upload done, review being created) and when the status screen opens.
+  await freshUpload()
+  mock.hold = true; mock.holdCreate = true
+  await start().click()
+  await page.getByRole('button', { name: 'Hủy tải lên' }).waitFor()
+  expect(await page.evaluate(() => document.activeElement?.textContent?.trim()) === 'Hủy tải lên', 'rapid: focus not on cancel during upload')
+  mock.hold = false; release()
+  await page.getByRole('status').filter({ hasText: 'Đang tạo yêu cầu rà soát' }).waitFor()
+  const duringCreate = await page.evaluate(() => ({ tag: document.activeElement?.tagName, text: document.activeElement?.textContent?.trim().slice(0, 30) }))
+  expect(duringCreate.tag !== 'BODY' && duringCreate.tag !== undefined, `rapid: focus fell to <body> when cancel unmounted (${JSON.stringify(duringCreate)})`)
+  mock.holdCreate = false; releaseCreate()
+  await page.getByRole('heading', { name: 'Đang xử lý' }).waitFor()
+  const onStatus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, text: document.activeElement?.textContent?.trim().slice(0, 30) }))
+  expect(onStatus.tag !== 'BODY', `rapid: focus fell to <body> when the status screen opened (${JSON.stringify(onStatus)})`)
+  results.push({ rapid: 'ok', duringCreate: duringCreate.text, onStatus: onStatus.text })
 
   // 8. 200% zoom on 320-430 px phones (160-215 CSS px): no sideways scroll, the start action stays reachable.
   for (const width of [160, 195, 215]) {

@@ -67,8 +67,8 @@
 .contract-review__start,
 .contract-review__cancel { display: flex; min-height: var(--sn-touch-target); align-items: center; justify-content: center; gap: var(--sn-space-2); padding: var(--sn-space-2) var(--sn-space-4); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); font-weight: 600; cursor: pointer; }
 .contract-review__start { background: var(--sn-color-primary); color: var(--sn-color-on-primary); }
-.contract-review__start:hover:not(:disabled) { background: var(--sn-color-primary-strong); }
-.contract-review__start:disabled { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
+.contract-review__start:hover:not(:disabled, [aria-disabled="true"]) { background: var(--sn-color-primary-strong); }
+.contract-review__start:disabled, .contract-review__start[aria-disabled="true"] { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
 .contract-review__cancel { border-color: var(--sn-color-border); background: var(--sn-color-surface); color: var(--sn-color-text); }
 
 /* Development-only navigation keeps its own (non-production) look; it only needs to fit the fluid screen. */

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { AlertTriangle, ArrowLeft, ArrowRight, Check, FileText, X } from 'lucide-react'
 import type { ReviewLifecycle } from './types'
 import { formatDateTime, hasReport, reviewErrorText, reviewStatusDescription, reviewStatusLabel } from './reportText'
@@ -29,6 +29,11 @@ function StatusMark({ status }: { status: ReviewLifecycle['status'] }) {
 
 export default function ProcessingScreen({ review, fileName, devNotice, devControls, onViewReport, onBack }: ProcessingScreenProps) {
   const inProgress = review.status === 'queued' || review.status === 'processing'
+  // Arriving from the upload screen unmounts the focused control: give focus to this screen's title, never steal it otherwise.
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    if (document.activeElement === null || document.activeElement === document.body) titleRef.current?.focus()
+  }, [])
   const canViewReport = hasReport(review.status) && onViewReport !== undefined
   const times: Array<[string, string | null]> = [
     ['Tạo yêu cầu', formatDateTime(review.created_at)],
@@ -42,7 +47,7 @@ export default function ProcessingScreen({ review, fileName, devNotice, devContr
         <button className="review-flow-header__back" type="button" onClick={onBack} aria-label="Quay lại">
           <ArrowLeft aria-hidden="true" />
         </button>
-        <h1>Trạng thái rà soát</h1>
+        <h1 ref={titleRef} tabIndex={-1}>Trạng thái rà soát</h1>
         <span aria-hidden="true" />
       </header>
 

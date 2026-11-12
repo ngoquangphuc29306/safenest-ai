@@ -47,15 +47,19 @@ export default function ContractReview({
 }: ContractReviewProps) {
   const busy = liveStart?.busy ?? false
   const cancellable = liveStart?.onCancel !== undefined
-  // The control the user pressed disappears (start is disabled while busy, cancel unmounts): keep keyboard focus on the
-  // control that takes its place instead of letting it fall back to the page.
+  // Keyboard focus must not fall back to the page while the controls change under it. The start button stays focusable while
+  // busy (aria-disabled, clicks ignored); "Hủy tải lên" takes focus when it appears after a start, and when it unmounts while
+  // focused (tapped, or the upload finished and the review is being created) focus returns to the start button.
   const startRef = useRef<HTMLButtonElement>(null)
   const cancelRef = useRef<HTMLButtonElement>(null)
-  const focusNext = useRef<'start' | 'cancel' | null>(null)
+  const focusCancelNext = useRef(false)
+  const wasCancellable = useRef(cancellable)
   useEffect(() => {
-    if (focusNext.current === 'cancel' && cancellable) { cancelRef.current?.focus(); focusNext.current = null }
-    else if (focusNext.current === 'start' && !busy) { startRef.current?.focus(); focusNext.current = null }
-  }, [busy, cancellable])
+    if (cancellable && focusCancelNext.current) { cancelRef.current?.focus(); focusCancelNext.current = false }
+    const focusLost = document.activeElement === null || document.activeElement === document.body
+    if (wasCancellable.current && !cancellable && focusLost) startRef.current?.focus()
+    wasCancellable.current = cancellable
+  }, [cancellable])
 
   // The object URL exists only while the preview tab opens: nothing to keep in state or to reset in an effect.
   function previewFile() {
@@ -170,13 +174,14 @@ export default function ContractReview({
         {/* Always mounted, so a changed message is announced (a region inserted together with its text often is not). */}
         <p className="contract-review__notice" role="status" hidden={!status}>{status}</p>
         {liveStart?.isError && <p className="contract-review__notice contract-review__notice--error" role="alert">{liveStart.message}</p>}
-        <button ref={startRef} className="contract-review__start" type="button" disabled={liveStart ? !selectedFile || busy : true} aria-busy={busy}
-          onClick={() => { focusNext.current = 'cancel'; liveStart?.onStart() }}>
+        <button ref={startRef} className="contract-review__start" type="button" disabled={liveStart ? !selectedFile : true}
+          aria-disabled={busy || undefined} aria-busy={busy}
+          onClick={() => { if (busy) return; focusCancelNext.current = true; liveStart?.onStart() }}>
           {busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
           {!busy && <ArrowRight aria-hidden="true" />}
         </button>
         {liveStart?.onCancel && (
-          <button ref={cancelRef} className="contract-review__cancel" type="button" onClick={() => { focusNext.current = 'start'; liveStart.onCancel?.() }}>Hủy tải lên</button>
+          <button ref={cancelRef} className="contract-review__cancel" type="button" onClick={liveStart.onCancel}>Hủy tải lên</button>
         )}
       </div>
     </main>
