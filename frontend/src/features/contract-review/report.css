@@ -27,7 +27,7 @@
 .report-summary .report-summary__quality { color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
 
 /* Lists inside the summary and inside a finding: questions, actions, limitations. */
-.report-list h4,
+.report-list h3, .report-list h4,
 .report-quote h4,
 .report-explanation h4,
 .report-legal-basis h4,

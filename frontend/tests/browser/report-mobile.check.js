@@ -130,6 +130,10 @@ async page => {
     expect(refs.includes('Chưa xác minh tính áp dụng') && refs.includes('Chưa phải căn cứ pháp lý'), `${width}px: reference caveats missing`)
     m = await measure()
     expect(m.overflow <= 0 && m.scrollerOverflow <= 0 && m.tiny.length === 0, `${width}px: references ${m.overflow}/${m.scrollerOverflow} ${m.tiny.join('; ')}`)
+    await openReport(dto('v11-legal-reference-supplied'))
+    const legal = await page.locator('.report-legal-basis').first().textContent()
+    expect(legal.includes('chưa được xác minh trong ứng dụng này'), `${width}px: legal reference caveat missing`)
+    expect(await page.locator('.report-quote .report-chip').first().textContent() !== '', `${width}px: quote status chip missing`)
     await openReport(dto('v11-no-risk-selected'))
     expect(/không có nghĩa là hợp đồng an toàn/.test(await page.locator('.review-flow-scroll').textContent()), `${width}px: no-findings caveat missing`)
 
@@ -145,6 +149,8 @@ async page => {
     expect(await cards.nth(0).getByRole('button', { name: /Xem kết quả/ }).count() === 1, `${width}px: reviewed contract has no open action`)
     expect(await cards.nth(1).getByRole('button').count() === 0 && /Chưa có lần rà soát/.test(await cards.nth(1).textContent()), `${width}px: unreviewed contract offers a dead action`)
     expect(await cards.nth(0).locator('time').count() === 1, `${width}px: timestamp is not a <time>`)
+    expect(await cards.nth(0).locator('h2').evaluate((el) => el.scrollHeight <= el.clientHeight + 1 && getComputedStyle(el).webkitLineClamp === 'none'),
+      `${width}px: contract file name is cut`)
     await cards.nth(0).getByRole('button', { name: /Xem kết quả/ }).click()
     await page.waitForURL(/\/ai-review\?review=/)
 

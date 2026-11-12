@@ -159,20 +159,21 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate, pr
         <SafeNestBrand />
         <div className="saved-contracts__heading">
           <h1>Hợp đồng đã rà soát</h1>
-          {!live?.loading && !live?.error && records.length > 0 && <span aria-label={`${count} hồ sơ`}>{count}</span>}
+          {!live?.loading && !live?.error && records.length > 0 && <span>{count}<span className="sn-visually-hidden"> hồ sơ</span></span>}
         </div>
       </header>
 
       {import.meta.env.DEV && preview && <p className="saved-contracts__dev-note">DEV PREVIEW · Hồ sơ và tóm tắt minh họa, chỉ lưu trong bộ nhớ phiên này.</p>}
 
       <div className="saved-contracts__list">
+        {/* Always mounted, so the count is announced when it arrives (a region inserted with its text often is not). */}
+        <p className="sn-visually-hidden" role="status">{!live?.loading && !live?.error && records.length > 0 ? `Đã tải ${count} hồ sơ.` : ''}</p>
         {live?.loading ? (
           <StatusState kind="loading" title="Đang tải danh sách hợp đồng…" message="Danh sách được lấy từ tài khoản của bạn." />
         ) : live?.error ? (
           <StatusState kind="error" title="Không tải được danh sách" message={live.error} onRetry={live.onRetry} />
         ) : records.length ? (
           <>
-            <p className="sn-visually-hidden" role="status">Đã tải {count} hồ sơ.</p>
             <ul className="saved-contracts__items" aria-label="Danh sách hồ sơ đã lưu">
               {records.map((record) => (
                 <li key={record.id}>

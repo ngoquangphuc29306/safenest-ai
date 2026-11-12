@@ -155,7 +155,7 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
         <p className="report-summary__quality">{inputQualityText[report.input_quality]}</p>
         {limitations.length > 0 && (
           <section className="report-list report-list--limits">
-            <h4>Giới hạn của báo cáo</h4>
+            <h3>Giới hạn của báo cáo</h3>
             <ul>{limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
           </section>
         )}
