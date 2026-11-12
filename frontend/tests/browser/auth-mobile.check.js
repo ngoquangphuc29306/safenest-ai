@@ -68,6 +68,8 @@ async page => {
       // The slide illustration reserves its space: delaying the image must not shift the title and description when it arrives.
       await page.route('**/onboarding-*.svg*', async (route) => { await new Promise((resolve) => setTimeout(resolve, 900)); await route.continue().catch(() => {}) })
       await page.addInitScript(() => {
+        if (window.__clsObserved) return // idempotent: repeated runs in one browser must not stack observers (they double-count)
+        window.__clsObserved = true
         window.__cls = 0
         new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value }).observe({ type: 'layout-shift', buffered: true })
       })
@@ -147,8 +149,11 @@ async page => {
   for (const width of [160, 195, 215]) {
     await page.setViewportSize({ width, height: 420 })
     await signedOut()
-    await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
+    await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 })
     let m = await measure()
+    expect(m.overflow <= 0, `${width}px onboarding: sideways ${m.overflow}px`)
+    await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
+    m = await measure()
     expect(m.overflow <= 0, `${width}px login: sideways ${m.overflow}px`)
     await page.getByRole('button', { name: 'Đăng ký ngay' }).click()
     m = await measure()
