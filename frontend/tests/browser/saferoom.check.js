@@ -66,7 +66,7 @@ async page => {
       const box = (sel) => card.querySelector(sel).getBoundingClientRect()
       const size = (el) => parseFloat(getComputedStyle(el).fontSize)
       const media = box('.room-card__media')
-      const title = card.querySelector('h3.room-card__title')
+      const title = card.querySelector('.room-card__title')
       const price = card.querySelector('.room-card__price')
       const secondary = [...card.querySelectorAll('.room-card__area, .room-card__location')]
       const last = [...card.querySelectorAll('.room-card__body > *')].pop().getBoundingClientRect()
