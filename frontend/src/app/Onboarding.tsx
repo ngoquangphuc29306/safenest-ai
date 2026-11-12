@@ -55,19 +55,21 @@ type OnboardingProps = {
 
 function Onboarding({ initialSlide = 0, onLogin, onRegister }: OnboardingProps) {
   const [activeSlide, setActiveSlide] = useState(initialSlide)
+  // Auto-advance stops for good once the person touches or tabs into the screen (they are reading or choosing).
+  const [autoplay, setAutoplay] = useState(true)
 
   useEffect(() => {
-    if (activeSlide === slides.length - 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!autoplay || activeSlide === slides.length - 1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timer = window.setTimeout(() => setActiveSlide((index) => index + 1), 5000)
     return () => window.clearTimeout(timer)
-  }, [activeSlide])
+  }, [activeSlide, autoplay])
 
   const slide = slides[activeSlide]
 
   return (
-    <main className="onboarding" aria-label="Giới thiệu SafeNest">
+    <main className="onboarding" aria-label="Giới thiệu SafeNest" onPointerDown={() => setAutoplay(false)} onFocus={() => setAutoplay(false)}>
       <header className="onboarding__header">
-        <SmallBrandLogo className="onboarding__logo" />
+        <SmallBrandLogo className="onboarding__logo small-brand-logo--flow" />
         <button className="onboarding__skip" type="button" onClick={() => setActiveSlide(slides.length - 1)}>Bỏ qua</button>
       </header>
 

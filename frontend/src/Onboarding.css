@@ -1,87 +1,33 @@
+/* Onboarding (Task 10). Same content and order as the reference frame, but in normal column flow on styles/tokens.css
+   (it was absolutely positioned in container units: text shrank below 12 px at 320 px and parts collided at 200% zoom). */
 .onboarding {
   position: relative;
   isolation: isolate;
-  width: min(100vw, 390px);
-  height: min(100svh, 844px);
-  overflow: hidden;
-  border-radius: 24px;
-  background: #fafafa;
-  color: #1b4332;
-  container-type: size;
+  display: flex;
+  width: min(100vw, 600px);
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sn-space-4);
+  padding: max(var(--sn-space-4), var(--sn-safe-top)) var(--sn-space-4) calc(var(--sn-space-4) + var(--sn-safe-bottom));
+  background: var(--sn-color-canvas);
+  color: var(--sn-color-text);
+  font-family: var(--sn-font-family);
+  font-size: var(--sn-font-size-body);
+  line-height: var(--sn-line-height-body);
+  overflow-wrap: anywhere;
 }
+.onboarding :where(button) { font: inherit; color: inherit; cursor: pointer; }
+.onboarding button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
 
-.onboarding button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
+.onboarding__header { display: flex; align-items: center; justify-content: space-between; gap: var(--sn-space-2); }
+.onboarding .onboarding__skip { min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-2); border: 0; border-radius: var(--sn-radius-sm); background: none; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); font-weight: 600; }
 
-.onboarding button:focus-visible {
-  outline: 3px solid #1b4332;
-  outline-offset: 3px;
-}
-
-.onboarding__logo,
-.onboarding__skip,
-.onboarding__art,
-.onboarding__title,
-.onboarding__description,
-.onboarding__pagination,
-.onboarding__next,
-.onboarding__login {
-  position: absolute;
-}
-
-.onboarding__logo {
-  left: 4.615cqw;
-  top: 5.213cqh;
-}
-
-.onboarding__skip {
-  top: 8.531cqh;
-  right: 5.385cqw;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: 3.59cqw !important;
-  line-height: 4.359cqw;
-}
-
-.onboarding__slide { display: contents; }
-
-.onboarding__art {
-  display: block;
-  height: auto;
-  pointer-events: none;
-}
-
-.onboarding__art--safe-room {
-  left: -16.41cqw;
-  top: 16.469cqh;
-  width: 133.077cqw;
-}
-
-.onboarding__art--contract {
-  left: -16.154cqw;
-  top: 16.469cqh;
-  width: 133.077cqw;
-}
-
-.onboarding__art--roommates {
-  left: -16.667cqw;
-  top: 15.521cqh;
-  width: 133.077cqw;
-  aspect-ratio: 519 / 407;
-  overflow: hidden;
-}
-
-.onboarding__art--roommates img,
-.roommates__emoji {
-  position: absolute;
-  display: block;
-  height: auto;
-}
-
+.onboarding__slide { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: var(--sn-space-3); text-align: center; }
+.onboarding__art { display: block; width: min(100%, 420px); height: auto; max-height: 38svh; object-fit: contain; pointer-events: none; }
+/* The roommates illustration is a stack of absolutely placed parts inside its own box; only the box joins the flow. */
+.onboarding__art--roommates { position: relative; aspect-ratio: 519 / 407; max-height: none; overflow: hidden; }
+.onboarding__art--roommates img, .roommates__emoji { position: absolute; display: block; height: auto; }
 .roommates__circle { left: 17.19%; top: 9.62%; width: 65.62%; }
 .roommates__accent { left: 17.19%; top: 19.23%; width: 28.12%; }
 .roommates__roof { left: 26.13%; top: 10.99%; width: 47.74%; }
@@ -89,98 +35,17 @@
 .roommates__person-one { left: 25.38%; top: 33.15%; width: 17.98%; }
 .roommates__person-two { left: 56.59%; top: 33.1%; width: 18.08%; }
 .roommates__handshake { left: 40.44%; top: 59.37%; width: 19.14%; }
+.roommates__emoji { left: 47.81%; top: 61.54%; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
+.onboarding__title { margin: 0; font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+.onboarding__description { max-width: 36ch; margin: 0; color: var(--sn-color-text-muted); }
 
-.roommates__emoji {
-  left: 47.81%;
-  top: 61.54%;
-  color: #fff;
-  font-size: 3.59cqw;
-  font-weight: 700;
-  line-height: 1;
-}
+.onboarding__pagination { display: flex; justify-content: center; }
+/* 44 px targets; the visible dot is drawn inside. */
+.onboarding .onboarding__page { display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 0; border-radius: var(--sn-radius-pill); background: none; }
+.onboarding__page::before { content: ""; width: 10px; height: 10px; border-radius: var(--sn-radius-pill); background: var(--sn-color-border); transition: width var(--sn-motion-duration) var(--sn-motion-ease); }
+.onboarding__page--active::before { width: 24px; background: var(--sn-color-primary); }
 
-.onboarding__title {
-  top: 60.9cqh;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  font-size: 6.667cqw;
-  font-weight: 800;
-  line-height: 8.205cqw;
-  letter-spacing: -0.015em;
-}
-
-.onboarding__description {
-  top: 70.616cqh;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  font-size: 4.103cqw;
-  font-weight: 400;
-  line-height: 6.41cqw;
-}
-
-.onboarding__pagination {
-  top: 79.028cqh;
-  left: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4.103cqw;
-}
-
-.onboarding__page {
-  width: 2.564cqw;
-  height: 2.564cqw;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: #d9d9d9;
-}
-
-.onboarding__page--active {
-  width: 6.154cqw;
-  background: #40916c;
-}
-
-.onboarding__next {
-  left: 5.641cqw;
-  top: 84.716cqh;
-  width: 88.718cqw;
-  height: 5.924cqh;
-  padding: 0;
-  border: 0;
-  border-radius: 15px;
-  background: #0eecb1;
-  font-size: 6.154cqw !important;
-  font-weight: 800 !important;
-  line-height: 1;
-}
-
-.onboarding__login {
-  top: 92.891cqh;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  text-align: center;
-  font-size: 3.59cqw;
-  font-weight: 300;
-  line-height: 4.359cqw;
-}
-
-.onboarding__login button {
-  margin-left: 3.077cqw;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-weight: 700;
-}
-
-@media (max-height: 620px) {
-  .onboarding__art--safe-room { width: 120cqw; left: -10cqw; }
-  .onboarding__art--contract,
-  .onboarding__art--roommates { width: 120cqw; left: -10cqw; }
-}
+.onboarding .onboarding__next { min-height: 48px; padding: var(--sn-space-2) var(--sn-space-4); border: 0; border-radius: var(--sn-radius-md); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font-size: var(--sn-font-size-title); font-weight: 700; }
+.onboarding .onboarding__next:hover { background: var(--sn-color-primary-strong); }
+.onboarding__login { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--sn-space-1); margin: 0; color: var(--sn-color-text-muted); text-align: center; }
+.onboarding .onboarding__login button { min-height: var(--sn-touch-target); padding: 0 var(--sn-space-2); border: 0; border-radius: var(--sn-radius-sm); background: none; color: var(--sn-color-primary-strong); font-weight: 700; }

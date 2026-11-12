@@ -34,7 +34,7 @@ function ResetPassword({ onSubmit, onCancel }: ResetPasswordProps) {
   return (
     <main className="forgot-password" aria-label="Đặt lại mật khẩu SafeNest">
       <header className="forgot-password__top">
-        <SmallBrandLogo className="forgot-password__logo" />
+        <SmallBrandLogo className="forgot-password__logo small-brand-logo--flow" />
       </header>
       <div className="forgot-password__heading">
         <h1>Đặt mật khẩu mới</h1>

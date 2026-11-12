@@ -54,7 +54,7 @@ function ForgotPassword({ onBack, onRequestReset, notice }: ForgotPasswordProps)
         <button className="forgot-password__back" type="button" aria-label="Quay lại đăng nhập" onClick={onBack}>
           <BackArrowIcon />
         </button>
-        <SmallBrandLogo className="forgot-password__logo" />
+        <SmallBrandLogo className="forgot-password__logo small-brand-logo--flow" />
       </header>
 
       <div className="forgot-password__heading">
