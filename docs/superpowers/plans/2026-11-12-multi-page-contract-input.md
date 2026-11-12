@@ -4,105 +4,125 @@
 
 **Mục tiêu:** cho phép chọn nhiều ảnh từ thư viện hoặc chụp nhiều trang liên tiếp, xem trước/thêm/xóa/đổi thứ tự, ghép thành **một** PDF trên máy và gửi qua `POST /contracts` hiện có, ra một hợp đồng và một review AI.
 
-**Kiến trúc:** logic thuần (`.ts`, chạy được bằng `node --test`) tách khỏi React. Một reducer quản lý danh sách trang; một `Rasterizer` (canvas) chuẩn hóa từng ảnh thành JPEG đúng chiều và đúng cỡ; `buildContractPdf` nạp động `pdf-lib` để ghép PDF; `resolveUploadFile` quyết định tệp gửi (đường cũ trả đúng đối tượng `File` gốc). `ContractReviewFlow` điều phối thêm trạng thái "đang tạo PDF"; `useLiveReview` và `reviewApi` **không đổi**.
+**Kiến trúc:** logic thuần (`.ts`, chạy được bằng `node --test`, môi trường trình duyệt được **tiêm** vào để giả lập lỗi) tách khỏi React. Reducer quản lý danh sách trang; `Rasterizer` chuẩn hóa từng ảnh thành JPEG đúng chiều/cỡ **với một lần giải mã**; `buildContractPdf` nạp động `pdf-lib`; `resolveUploadFile` quyết định tệp gửi (đường cũ trả đúng đối tượng `File` gốc); `PreparationGuard` chặn mọi kết quả bất đồng bộ đã cũ. `ContractReviewFlow` thêm trạng thái "đang tạo PDF"; `useLiveReview` và `reviewApi` **không đổi**.
 
-**Công nghệ:** React 19, TypeScript (`erasableSyntaxOnly`), Vite 8, `node:test` với `--experimental-strip-types`, `playwright-cli` (kiểm tra trình duyệt, mock mọi request), `pdf-lib@1.17.1` (ghim chính xác, `import()` động), backend `.venv` chỉ để chạy probe đọc-chỉ.
+**Công nghệ:** React 19, TypeScript (`erasableSyntaxOnly`), Vite 8, `node:test` với `--experimental-strip-types`, `playwright-cli` (mock mọi request), `pdf-lib@1.17.1` (ghim chính xác, `import()` động), `.venv` backend + PyMuPDF chỉ để chạy probe đọc-chỉ.
 
-**Spec:** `docs/superpowers/specs/2026-11-12-multi-page-contract-input-design.md` (commit `bf29830`). Đọc cùng file này. Spec là bản thiết kế, **không chứng minh tính khả thi**: Phase 0 phải chứng minh.
+**Spec:** `docs/superpowers/specs/2026-11-12-multi-page-contract-input-design.md` (`bf29830`). Spec là thiết kế, **không chứng minh tính khả thi**; Phase 0 phải chứng minh. Kế hoạch này có **một điểm lệch so với spec** (bỏ phát hiện trùng bằng SHA-256, xem D-6); spec chỉ được sửa theo commit tài liệu riêng sau khi owner duyệt.
 
-## Ràng buộc chung (sao chép nguyên văn từ spec và quyết định của owner)
+## Những thay đổi so với bản trước (theo góp ý review)
 
-- Chỉ frontend. **Không** sửa backend, API, DB, pipeline AI; không tạo migration.
-- Luồng nhiều ảnh: **tối đa 5 trang ảnh** (`MAX_PAGES = 5`). Không nâng nếu chưa có quyết định riêng.
+| # | Góp ý | Xử lý | Task |
+|---|---|---|---|
+| 1 | Task 12 từ chối 1 trang nhưng Task 18 cần PDF 1 trang | `buildContractPdf` nhận **1–5** trang; "1 trang ⇒ gửi tệp gốc" là việc của `resolveUploadFile` | 12, 13, 18 |
+| 2 | Giới hạn 5 trang và test mâu thuẫn | Hành vi thống nhất: còn chỗ thì nhận phần vừa đủ và liệt kê **mọi** tệp thừa; đủ 5 thì các điều khiển thêm bị khóa kèm lời giải thích | 9, 16, 19 |
+| 3 | Chống đua bất đồng bộ | Thêm `PreparationGuard` (hủy, đổi trang, điều hướng, unmount, bắt đầu hai lần); run cũ **không bao giờ** gọi upload | 10, 17, 19 |
+| 4–5 | Đếm trang/kiểm metadata bằng byte thô | Dùng trình phân tích cấu trúc: `pdf-lib` (trong Node test và trong trang) và PyMuPDF (probe backend) | 2, 12, 18, 19 |
+| 6 | Hash SHA-256 cả ảnh trên iPhone | **Bỏ** phát hiện trùng khỏi MVP (bộ nhớ, đơn giản); thumbnail + số trang để người dùng tự nhìn | 9, 10, 16 |
+| 7 | Dọn dẹp ≠ thu hồi bộ nhớ | Bộ đếm URL/canvas chỉ chứng minh **đã nhả tham chiếu**; không tuyên bố bộ nhớ đã được hệ điều hành thu hồi | 3, 5, 11, 22 |
+| 8 | G-PRIV chỉ chặn bản phát hành | Nội dung thử nghiệm nhãn rõ được phép khi phát triển; kiểm tra cổng phát hành tách riêng; không bịa nội dung/URL | 14, 24 |
+| 9 | Test lỗi canvas/giải mã/`toBlob`/nền-trước/kết quả cũ | Rasterizer tiêm môi trường để giả lập lỗi; test guard; kiểm tra sự kiện trang | 10, 11, 17, 19 |
+| 10 | iPhone Safari thật bắt buộc | Không có miễn trừ cho việc thiếu thiết bị; chỉ phần đo bằng Mac là tùy chọn | 5, 22 |
+| D-4 | Không gọi Gemini trả phí ở Phase 0 | Task 4 thành kiểm tra độ nét **cục bộ**; OCR trả phí không có trong kế hoạch này | 4 |
+
+**Vòng review độc lập thứ hai (đã sửa):** `onProgress` của run cũ không được đổi state; `preparing` được tắt ngay sau `claim()` và ở mọi đường hủy; một điểm `claim` duy nhất kể cả khi trúng cache; guard giữ `busy` tới khi công việc cũ dừng hẳn (không giải mã chồng) và bỏ `invalidate()`; thumbnail phải idempotent dưới `StrictMode` và `startGate` chờ thumbnail xong; ẩn trang khi đang chuẩn bị ⇒ hủy (khớp "không upload ngoài ý muốn"); bộ đếm tài nguyên do chính rasterizer cập nhật (test giả có ý nghĩa) và có kiểm canvas trống; `window.__hold` thay cho thời gian chờ trong test đua; ảnh đơn gốc phải trong giới hạn backend (≤ 20 MiB, ≤ 20 Mpx) nếu không thì tạo PDF 1 trang; cập nhật các browser check cũ (ô xác nhận, thứ tự `input[type=file]`); ghim đường dẫn `.venv` có Pillow/PyMuPDF; biên 6 Mpx là "> 6,0 Mpx bị từ chối"; làm rõ "bản phát hành sản xuất" và D-7; thêm ca ảnh 48 MP ở Task 5.
+
+## Ràng buộc chung (nguyên văn từ spec và quyết định của owner)
+
+- Chỉ frontend. **Không** sửa backend, API, DB, pipeline AI; không migration.
+- Luồng nhiều ảnh: **tối đa 5 trang ảnh** (`MAX_PAGES = 5`). Không loại tệp âm thầm: mọi tệp không được thêm phải được liệt kê tên.
 - PDF sinh ra **≤ 20 MiB** (`MAX_PDF_BYTES = 20 * 1024 * 1024`), gửi qua `POST /contracts` hiện có: một trường `file`, `application/pdf`.
-- Giữ nguyên hành vi upload PDF đơn và ảnh đơn: đối tượng `File` gốc, byte, tên, `Content-Type` không đổi.
-- `pdf-lib@1.17.1` ghim **chính xác** (không `^`), nạp bằng `import()` động, chỉ sau khi qua cổng `G-DEP`.
-- Giả thuyết Phase 0 (không phải cấu hình cuối): cạnh dài **2600 px**, JPEG **0,85**, cảnh báo dưới **1200 px**, trần diện tích **5 500 000 px**; trang PDF (pt) = pixel ÷ 2.
-- Backend thật: render ×2 bằng PyMuPDF; mỗi trang `(w·2)·(h·2) ≤ 6 000 000`; ≤ 5 trang; PDF ảnh-only đi đường OCR cả file.
-- **Không** benchmark CER, không bộ dữ liệu ground-truth, không thử nghiệm Gemini quy mô lớn (quyết định mới nhất của owner). Chỉ có **OCR smoke test nhẹ, dữ liệu tổng hợp, ≤ 6 lần gọi**, và chỉ khi owner cho phép.
-- Giữ ngữ nghĩa retry hiện có; **không bao giờ** tuyên bố "tải lên đúng một lần" sau một lỗi mạng mơ hồ (upload không có `Idempotency-Key`).
-- **Không bịa** cam kết riêng tư, chính sách đồng ý hay URL. Nội dung thông báo và URL chỉ dùng bản **owner cung cấp và đã duyệt** (`G-PRIV`).
-- Không lưu ảnh/PDF vào `localStorage`/`sessionStorage`/IndexedDB/Cache API; không log tên tệp hay nội dung; thu hồi mọi object URL; giải phóng canvas ngay.
-- Không cài dependency, không push, không merge, không deploy khi chưa được duyệt từng bước (xem mục "Cổng và người duyệt"). Tuân thủ `AGENTS.md` (gốc và `frontend/AGENTS.md`): không đọc/in `.env` thật.
+- Giữ nguyên upload PDF đơn và ảnh đơn: đối tượng `File` gốc, byte, tên, `Content-Type` không đổi.
+- `pdf-lib@1.17.1` ghim **chính xác**, `import()` động, chỉ sau cổng `G-DEP`.
+- Giả thuyết Phase 0 (chưa là cấu hình cuối): cạnh dài **2600 px**, JPEG **0,85**, cảnh báo dưới **1200 px**, trần diện tích **5 500 000 px**; trang PDF (pt) = pixel ÷ 2.
+- Backend thật: render ×2 bằng PyMuPDF; mỗi trang `(w·2)·(h·2) ≤ 6 000 000` (gồm biên); ≤ 5 trang; PDF ảnh-only đi đường OCR cả file.
+- Không benchmark CER; **không gọi OCR/Gemini trả phí trong Phase 0** (D-4).
+- Giữ ngữ nghĩa retry hiện có; **không bao giờ** tuyên bố "tải lên đúng một lần" sau lỗi mạng mơ hồ (upload không có `Idempotency-Key`).
+- **Không bịa** cam kết riêng tư, chính sách đồng ý hay URL. `G-PRIV` chặn **bản phát hành sản xuất**; trong phát triển chỉ được dùng nội dung thử nghiệm có nhãn "chưa được duyệt".
+- Không lưu ảnh/PDF vào `localStorage`/`sessionStorage`/IndexedDB/Cache API; không log tên tệp hay nội dung; không đọc/in `.env` thật.
+- Không cài dependency, không push, không merge, không deploy khi chưa được duyệt (xem "Cổng và người duyệt"). Tuân thủ `AGENTS.md` gốc và `frontend/AGENTS.md`.
 
-## Review Focus (các tình huống dễ làm hỏng, spec không nêu hết; mỗi dòng có test ở task chủ)
+## Review Focus (mỗi dòng có test ở task chủ)
 
-1. **Ảnh chụp dọc có EXIF orientation 6/8** phải đứng đúng chiều trong PDF (Task 11, 18, 19).
-2. **PNG có nền trong suốt** (ảnh chụp màn hình): nền phải **trắng**, không đen sau khi sang JPEG (Task 11, 19).
-3. **Ảnh rất lớn (6000×4000, 48 MP) hoặc không giải mã được**: lỗi theo từng trang, giao diện không treo, danh sách giữ nguyên (Task 11, 16, 19).
-4. **Sửa danh sách trang hoặc bấm bắt đầu hai lần khi đang tạo PDF**: không gửi PDF cũ, không tạo hai lần (Task 13, 17, 19).
-5. **Chọn vượt chỗ còn lại, có tệp trùng nội dung hoặc trùng tên/kích thước**: không loại âm thầm, liệt kê tên tệp chưa thêm, trùng chỉ gắn cờ (Task 9, 10, 19).
-6. Phụ: `crypto.subtle` không có trên HTTP thường (kiểm thử LAN) → không gắn cờ trùng, không lỗi (Task 10); camera bị hủy (không có tệp) → không đổi trạng thái (Task 16, 19).
+1. **Kết quả bất đồng bộ đã cũ** (hủy, rời màn hình, unmount, bấm hai lần, `onProgress` muộn) không bao giờ gọi upload **và không đổi state** (Task 10, 17, 19).
+2. **Lỗi cấp phát canvas, giải mã ảnh, `toBlob()` trả `null`/ném lỗi**: không treo, không rò canvas/URL, danh sách giữ nguyên, thử lại được (Task 11, 19).
+3. **Ảnh chụp dọc EXIF 6/8** đứng đúng chiều và **PNG trong suốt** có nền trắng (Task 3, 11, 19).
+4. **Chọn vượt chỗ còn lại** (ví dụ có 3 trang, chọn thêm 4 tệp): nhận 2, liệt kê tên 2 tệp còn lại; đủ 5 trang: điều khiển thêm bị khóa có giải thích; hai tệp cùng tên/kích thước/ngày đều được nhận (Task 9, 16, 19).
+5. **Đưa app xuống nền / `pagehide` / khóa màn hình khi đang tạo PDF**: chuẩn bị bị **hủy** (không upload ngoài ý muốn), danh sách giữ nguyên, bấm lại được; sau khi upload đã bắt đầu thì ẩn trang không làm gì (Task 17, 19, 22).
+6. Phụ: camera bị hủy (không có tệp) không đổi trạng thái (Task 16, 19); ảnh 1×1 hoặc tỷ lệ cực đoan (Task 8); **ảnh 24 MP chọn một mình** không được gửi nguyên bản (backend từ chối > 20 Mpx) (Task 8, 13); thumbnail hiển thị được dưới StrictMode (Task 16, 19).
 
 ## Sổ quyết định
 
-**Đã được duyệt:** hướng A (ghép PDF ở frontend); Q1 (5 trang, không đổi backend); Q2 (giả thuyết 2600/0,85/1200 chờ Phase 0); Q3 (thông báo + ô xác nhận không tích sẵn, chỉ dùng văn bản đã duyệt); Q4 (`pdf-lib@1.17.1` có điều kiện); **CER bị loại khỏi MVP**.
+**Đã duyệt:** hướng A; Q1 (5 trang, không đổi backend); Q2 (giả thuyết 2600/0,85/1200 chờ Phase 0); Q3 (thông báo + ô xác nhận chưa tích, chỉ dùng văn bản đã duyệt cho bản phát hành); Q4 (`pdf-lib@1.17.1` có điều kiện); CER bị loại khỏi MVP.
 
-**Chưa giải quyết (không được tự quyết; cần owner trả lời trước task nêu):**
+**Đề xuất chờ owner duyệt (khuyến nghị của owner, chưa là quyết định chốt):**
 
-| ID | Câu hỏi | Cần trước | Đề xuất mặc định (nếu owner không đổi) |
-|---|---|---|---|
-| D-1 | Nút "Chụp ảnh" cũ (một ảnh) có chuyển thành lối vào chế độ nhiều trang không? Một trang thì vẫn gửi **tệp ảnh gốc nguyên vẹn** | Task 17 | Có |
-| D-2 | Ô xác nhận dữ liệu áp dụng cho **mọi** upload hay chỉ chế độ nhiều trang (spec 13.3 đề xuất mọi upload; đổi giao diện đường cũ, không đổi byte) | Task 14, 17 | Mọi upload |
-| D-3 | Khi chọn vượt chỗ: thêm phần vừa đủ + liệt kê tên tệp chưa thêm (spec 5.D) | Task 9 | Như spec |
-| D-4 | Cho phép OCR smoke test (≤ 6 lần gọi thật, dữ liệu tổng hợp, ai cấp khóa/chạy) | Task 4 | Hỏi lại; nếu không cho phép → bỏ, ghi rõ |
-| D-5 | Mẫu iPhone/iOS, có Mac để dùng Web Inspector không | Task 5, 22 | Ghi vào báo cáo |
+| ID | Đề xuất | Cần trước |
+|---|---|---|
+| D-1 | Chụp tuần tự (mỗi lần một ảnh); nút "Chụp ảnh" cũ thành lối vào chế độ nhiều trang; **một trang ⇒ gửi tệp gốc** (ngoại lệ cần owner xác nhận: ảnh vượt giới hạn gốc của backend ⇒ PDF 1 trang) | Task 17 |
+| D-2 | Thông báo + ô xác nhận không tích sẵn cho **mọi** upload (đổi giao diện đường cũ, không đổi byte) | Task 14, 17 |
+| D-3 | Nhận các chỗ còn trống, **báo mọi tệp thừa** | Task 9 |
+| D-4 | Không gọi Gemini trả phí ở Phase 0 | Task 4 |
+| D-5 | QA iPhone **thật bắt buộc**; Mac đo bộ nhớ tùy chọn, ghi rõ giới hạn nếu không có | Task 5, 22 |
+| D-7 *(mới)* | Cho phép merge PR vào `dev` khi G-PRIV còn dùng nội dung thử nghiệm (G-PRIV chỉ chặn `dev` → `main`/triển khai); nếu không, PR giữ Draft tới khi có văn bản duyệt | Task 24 |
+| D-6 *(mới, tôi đề xuất)* | **Bỏ** phát hiện ảnh trùng bằng SHA-256 khỏi MVP: đọc cả tệp vào bộ nhớ trên iPhone, `crypto.subtle` không có trên HTTP, ít giá trị. Người dùng tự thấy trùng qua thumbnail và số trang. Là điểm lệch so với spec 5.D và tiêu chí 6 | Task 9, 16 |
 
-## Cổng và người duyệt (tất cả đang **BLOCKED** tại thời điểm viết kế hoạch)
+## Cổng và người duyệt (tất cả đang **BLOCKED**)
 
-| Cổng | Nội dung phải chứng minh | Bằng chứng | Người duyệt | Trạng thái |
+| Cổng | Phải chứng minh | Bằng chứng | Người duyệt | Trạng thái |
 |---|---|---|---|---|
-| **G-PDF** | PDF do `pdf-lib` tạo được backend chấp nhận: `validate_file`, trần pixel biên 5,5/6,0 Mpx, `render_pages` ra đúng pixel ảnh, đi đường OCR, ≤ 5 trang | Task 2 (spike) và Task 18 (module thật); đầu ra probe lưu trong báo cáo Phase 0 | Owner, sau review độc lập | **BLOCKED** |
-| **G-MEM** | Trên **iPhone Safari thật**: camera/`capture`/`multiple`, EXIF 1–8, bộ nhớ khi tạo PDF 5 trang (kể cả ảnh lớn), dọn dẹp, danh tính retry | Task 5 (spike) và Task 22; ghi mẫu máy, iOS, kết quả từng bước | **Chỉ owner** (cần thiết bị thật) | **BLOCKED** |
-| **G-PRIV** | Thông báo xử lý dữ liệu **đã duyệt** và URL chính sách **hợp lệ** do owner cung cấp; ô xác nhận không tích sẵn | Task 14 (khung + test bất biến); nội dung và URL do owner giao | **Owner** (và bên pháp lý/vận hành nếu owner yêu cầu: `DATA_RETENTION.md` v1.1 tự ghi "cần rà soát") | **BLOCKED** (không có văn bản đã duyệt trong repo) |
-| **G-REGRESSION** | Luồng PDF đơn/ảnh đơn và review hiện có không đổi: byte upload, tên, `Content-Type`, không request thừa; toàn bộ test hiện có đạt | Task 20, 21; đối chứng với `f833501` | Owner, sau review độc lập | **BLOCKED** |
-| G-DEP *(phụ)* | `pdf-lib@1.17.1`: `npm audit` = 0, lockfile chỉ có gói dự kiến, chunk động tách khỏi chunk đầu, chạy được trên Safari | Task 1; Task 7 | Owner (phê duyệt cài đặt, `frontend/AGENTS.md`) | **BLOCKED** |
-| G-OCR *(phụ, thông tin)* | OCR smoke test đọc được các token mẫu có dấu ở cấu hình mặc định (không có CER) | Task 4, nếu D-4 cho phép | Owner | **BLOCKED / có thể bỏ theo D-4** |
+| **G-PDF** | PDF do `pdf-lib` tạo được backend chấp nhận: `validate_file`, biên 5,5/6,0 Mpx, `render_pages` ra đúng pixel, đường OCR, ≤ 5 trang; PDF qua trình phân tích cấu trúc (không có đối tượng cấm, metadata trống) | Task 2, 18 | Owner, sau review độc lập | **BLOCKED** |
+| **G-MEM** | Trên **iPhone Safari thật**: camera/`capture`/`multiple`, EXIF, tạo PDF 5 trang nhiều lần **không crash/tải lại tab**, bộ đếm tài nguyên về 0, danh tính retry. Đo bộ nhớ bằng Web Inspector là tùy chọn. **Bắt buộc trước khi merge sản xuất; không có miễn trừ** | Task 5, 22 | **Chỉ owner** (thiết bị thật) | **BLOCKED** |
+| **G-PRIV** | Nội dung thông báo **đã duyệt** + URL chính sách hợp lệ do owner cung cấp; ô xác nhận không tích sẵn. **Chặn bản phát hành sản xuất, không chặn phát triển** | Task 14, 24 (kiểm tra cổng phát hành) | **Owner** (và pháp lý/vận hành nếu owner yêu cầu) | **BLOCKED** |
+| **G-REGRESSION** | PDF đơn/ảnh đơn và review hiện có không đổi: byte, tên, `Content-Type`, không request thừa; toàn bộ test hiện có đạt | Task 20, 21 | Owner, sau review độc lập | **BLOCKED** |
+| G-DEP *(phụ)* | `pdf-lib@1.17.1`: `npm audit` = 0, lockfile chỉ gói dự kiến, chunk động tách riêng, chạy được trên Safari | Task 1, 7 | Owner | **BLOCKED** |
 
-Quy tắc: một cổng chỉ chuyển sang PASSED khi có bằng chứng trong báo cáo Phase 0 hoặc PR **và** người duyệt ghi nhận. Agent không tự chuyển cổng. Không merge Draft PR khi còn cổng **BLOCKED**.
+Các cổng của spec được gộp: G-CANCEL → kiểm trong G-REGRESSION (Task 19); G-EXIF, G-RETRY, G-INPUT → G-MEM; G-OCR bỏ theo D-4. **"Bản phát hành sản xuất"** = đưa `dev` lên `main`/triển khai; G-PRIV phải PASS trước đó. Việc merge PR này vào `dev` khi còn nội dung thử nghiệm là quyết định riêng của owner (D-7). Một cổng chỉ chuyển sang PASSED khi có bằng chứng **và** người duyệt ghi nhận; agent không tự chuyển cổng. Không merge vào nhánh sản xuất khi còn cổng BLOCKED. Kiểm tra độ nét cục bộ (Task 4) là thông tin, không phải cổng.
 
 ## Cấu trúc file
 
-Tạo mới (mọi logic thuần là `.ts`, không import CSS/JSX để `node --test` chạy được):
+Mọi logic thuần là `.ts`, không import CSS/JSX để `node --test` chạy được.
 
 | File | Trách nhiệm |
 |---|---|
-| `frontend/src/features/contract-review/pages/limits.ts` | Hằng số, `fitWithin`, `pagePoints`, `withinBackendBudget`, `isLowResolution` |
-| `…/pages/types.ts` | Kiểu `ContractPage`, `PageProblem`, `PageWarning`, `NotAddedFile`, `MultiPageControls` |
+| `frontend/src/features/contract-review/pages/limits.ts` | Hằng số, `fitWithin`, `pagePoints`, `withinBackendBudget`, `isLowResolution`, `canSendOriginalImage` |
+| `…/pages/errors.ts` | `PageProcessingError`, `PdfBuildError`, `isAbortError` |
+| `…/pages/resourceStats.ts` | Bộ đếm chẩn đoán `liveCanvases`, `liveObjectUrls` (không chứa dữ liệu) |
+| `…/pages/types.ts` | `ContractPage`, `PageProblem`, `PageWarning`, `NotAddedFile`, `MultiPageControls` |
 | `…/pages/pagesState.ts` | `PagesState`, `pagesReducer`, `planAddition`, `pagesSignature` |
-| `…/pages/contentHash.ts` | `sha256Hex`, `flagDuplicates` |
 | `…/pages/preparedCache.ts` | Bộ nhớ một ô giữ `File` PDF theo chữ ký danh sách trang |
-| `…/pages/rasterizer.ts` | `Rasterizer`, `createCanvasRasterizer`, `normalizePage`, `PageProcessingError` |
-| `…/pages/buildContractPdf.ts` | `buildContractPdf`, `PdfBuildError` (nạp động `pdf-lib`) |
+| `…/pages/preparationGuard.ts` | Chặn đua bất đồng bộ khi chuẩn bị PDF |
+| `…/pages/rasterizer.ts` | `Rasterizer`, `RasterEnv`, `createBrowserEnv`, `createCanvasRasterizer` |
+| `…/pages/pdfLib.ts`, `…/pages/buildContractPdf.ts` | Điểm nạp động `pdf-lib`; ghép PDF 1–5 trang |
 | `…/pages/resolveUploadFile.ts` | `UploadSource`, `resolveUploadFile` |
-| `…/pages/startGate.ts` | `startGate` (khi nào được bấm bắt đầu) |
-| `…/pages/dataNotice.ts`, `DataNotice.tsx` | Nội dung thông báo (cổng G-PRIV) và ô xác nhận |
-| `…/pages/pageMessages.ts` | Mọi thông điệp tiếng Việt: lỗi trang, lỗi PDF, hủy, nhắc về upload mơ hồ |
+| `…/pages/startGate.ts` | Khi nào được bấm bắt đầu |
+| `…/pages/dataNotice.ts`, `DataNotice.tsx` | Nội dung thông báo (thử nghiệm tới khi được duyệt) và ô xác nhận |
+| `…/pages/pageMessages.ts` | Mọi thông điệp tiếng Việt |
 | `…/pages/useContractPages.ts`, `PageList.tsx`, `pages.css` | Hook React, danh sách trang, kiểu dáng |
-| `frontend/tests/lib/{page-limits,pages-state,content-hash,rasterizer,build-contract-pdf,resolve-upload-file,start-gate,data-notice,page-messages}.test.ts` | Unit test |
-| `frontend/tests/fixtures/pages/*` + `make_page_fixtures.py` | Ảnh tổng hợp (EXIF 1–8, PNG trong suốt, 6000×4000, hỏng, HEIC giả) |
-| `frontend/tests/compat/emit-sample-pdfs.test.ts`, `backend_pdf_probe.py` | Tương thích backend (G-PDF) |
+| `frontend/tests/lib/{page-limits,pages-state,prepared-cache,preparation-guard,rasterizer,build-contract-pdf,resolve-upload-file,start-gate,data-notice,page-messages}.test.ts` | Unit test |
+| `frontend/tests/fixtures/pages/*`, `make_page_fixtures.py` | Ảnh tổng hợp (EXIF 1–8, PNG trong suốt, 6000×4000, hỏng, HEIC giả) |
+| `frontend/tests/compat/emit-sample-pdfs.test.ts`, `backend_pdf_probe.py` | Tương thích backend và kiểm cấu trúc (G-PDF) |
 | `frontend/tests/browser/{multi-page-input,legacy-upload}.check.js` | Kiểm tra trình duyệt |
-| `docs/superpowers/specs/2026-11-12-multi-page-contract-input-phase0-findings.md` | Báo cáo Phase 0 (kết quả, giá trị `limits` cuối, trạng thái cổng) |
+| `docs/superpowers/specs/2026-11-12-multi-page-contract-input-phase0-findings.md` | Báo cáo Phase 0 |
 
-Sửa: `ContractReview.tsx`, `ContractReviewFlow.tsx`, `contract-review.css` (chỉ khi cần), `frontend/package.json` + `package-lock.json` (Task 7). **Không** sửa: `useLiveReview.ts`, `reviewApi.ts`, `backend/**`, `docs/api/**`.
+Sửa: `ContractReview.tsx`, `ContractReviewFlow.tsx`, `frontend/package.json` + `package-lock.json` (Task 7). **Không** sửa: `useLiveReview.ts`, `reviewApi.ts`, `backend/**`, `docs/api/**`.
 
 ## Thứ tự phụ thuộc
 
 ```
-Phase 0:  1 ─► 2 ─► 6
-          1 ─► 3 ─► 5 ─► 6        (4 song song sau 2, tùy D-4)
-                                   6 = cổng chuyển sang Phase 1 (owner duyệt)
-Phase 1:  7 ─► 8 ─► 9 ─► 10
-               8 ─► 11 ─► 12 ─► 13
-               14, 15 độc lập (sau 8)
-               9,10,13,14,15 ─► 16 ─► 17
-Phase 2:  12 ─► 18 ;  17 ─► 19, 20 ─► 21 ─► 22 (owner) ─► 23 ─► 24
+Phase 0:  1 ─► 3 ─► 2 ─► 6     3 ─► 5 ─► 6        4 (cục bộ) sau 2 ─► 6
+                                6 = cổng sang Phase 1 (owner duyệt)
+Phase 1:  7 ─► 8 ─► 9
+               8 ─► 10          8 ─► 11          7,8 ─► 12
+               7,8,9,11,12 ─► 13
+               8,9 ─► 15        8 ─► 14          (14, 15 độc lập với 10–13)
+               9,10,11,13,15 ─► 16 ─► 17 (17 cần thêm 14)
+Phase 2:  3,6,12 ─► 18 ;  17 ─► 19, 20 ─► 21 ─► 22 (owner) ─► 23 ─► 24
 ```
 
-Nhánh: Phase 0 làm trên nhánh vứt bỏ `spike/multipage-pdf-feasibility` (tạo từ `feat/mobile-multi-page-contract-input`); **chỉ sao chép** fixtures, script probe và báo cáo về nhánh tính năng, không merge nhánh spike. Phase 1–2 làm trên `feat/mobile-multi-page-contract-input`.
+Nhánh: Phase 0 trên nhánh vứt bỏ `spike/multipage-pdf-feasibility` (từ `feat/mobile-multi-page-contract-input`); **chỉ sao chép** fixtures, probe và báo cáo về nhánh tính năng. Phase 1–2 trên `feat/mobile-multi-page-contract-input`.
 
-Lệnh dùng chung (chạy từ `frontend/`): unit `node --test --experimental-strip-types tests/lib/<file>.test.ts`; toàn bộ `node --test --experimental-strip-types "tests/**/*.test.ts"`; kiểm tra tĩnh `npm run lint`, `npx tsc -b`, `npm run build`; trình duyệt `playwright-cli run-code --filename=tests/browser/<name>.check.js` với dev server `VITE_ENABLE_FRONTEND_PREVIEW=false VITE_SUPABASE_URL=http://sbmock.localhost:54321 VITE_SUPABASE_ANON_KEY=sb_publishable_mock VITE_API_BASE_URL=http://apimock.localhost:8000 npx vite --port 5182 --strictPort`. Probe backend: `PYTHON_DOTENV_DISABLED=1 <backend .venv python> -I …` chạy từ thư mục `backend` của worktree, không đọc `.env`.
+Lệnh dùng chung (từ `frontend/`): unit `node --test --experimental-strip-types tests/lib/<file>.test.ts`; toàn bộ `node --test --experimental-strip-types "tests/**/*.test.ts"`; `npm run lint`, `npx tsc -b`, `npm run build`; trình duyệt `playwright-cli run-code --filename=tests/browser/<name>.check.js` với dev server `VITE_ENABLE_FRONTEND_PREVIEW=false VITE_SUPABASE_URL=http://sbmock.localhost:54321 VITE_SUPABASE_ANON_KEY=sb_publishable_mock VITE_API_BASE_URL=http://apimock.localhost:8000 npx vite --port 5182 --strictPort`. Probe backend: `PYTHON_DOTENV_DISABLED=1 E:\project\safenest-ai\backend\.venv\Scripts\python.exe -I …` chạy với thư mục làm việc là `backend` của worktree này (worktree này **không** có `.venv` riêng; interpreter trên đã chạy được probe có Pillow và PyMuPDF 1.27.1), không đọc `.env`. **Lưu ý đã kiểm chứng:** `playwright-cli run-code` **không có** `fs`/`crypto` của Node (`require`/`import('node:…')` đều lỗi); mọi phân tích PDF, băm SHA-256 trong browser check phải chạy **trong trang** (`page.evaluate`) hoặc ở Node test/probe Python.
 
 ---
 
@@ -110,287 +130,286 @@ Lệnh dùng chung (chạy từ `frontend/`): unit `node --test --experimental-s
 
 ### Task 1: Cài `pdf-lib` trên nhánh spike và đo phụ thuộc (G-DEP)
 
-**Cần trước:** owner đã duyệt kế hoạch này và cho phép cài trên nhánh spike. **Phạm vi:** chỉ nhánh `spike/multipage-pdf-feasibility`.
-**Files:** sửa `frontend/package.json`, `frontend/package-lock.json` (chỉ trên spike); tạo `frontend/spike/measure-bundle.mjs`.
-
-- [ ] **Bước 1:** `git switch -c spike/multipage-pdf-feasibility feat/mobile-multi-page-contract-input`; ghi lại kích thước chunk của `npm run build` **trước khi cài** (tên chunk + gzip) làm đối chứng.
-- [ ] **Bước 2:** `npm install --save-exact pdf-lib@1.17.1`. Kỳ vọng: `package.json` ghi `"pdf-lib": "1.17.1"` (không `^`).
-- [ ] **Bước 3:** kiểm tra: `npm audit` (0 lỗ hổng), `npm ls pdf-lib pako @pdf-lib/upng @pdf-lib/standard-fonts tslib` và `git diff package-lock.json` chỉ thêm các gói đó; `npm ls --all --long` ghi giấy phép (MIT).
-- [ ] **Bước 4:** tạo một module thử `frontend/spike/pdfLoader.ts` với `await import('pdf-lib')`; `npm run build`; ghi: chunk đầu **không đổi**, chunk động của `pdf-lib` tách riêng (tên, KB, gzip).
-- [ ] **Bước 5 (kết quả):** ghi bảng số liệu vào bản nháp báo cáo Phase 0 (Task 6). Không commit lên nhánh tính năng.
-**Chấp nhận:** audit = 0; lockfile chỉ gói dự kiến; chunk động tách; số liệu đủ để so sánh ở Task 21. **Rủi ro:** chuỗi cung ứng (ghim chính xác + lockfile), kích thước bundle.
+**Cần trước:** owner duyệt kế hoạch và cho phép cài **trên nhánh spike**. **Files:** `frontend/package.json`, `package-lock.json` (chỉ trên spike); `frontend/spike/pdfLoader.ts`.
+- [ ] **Bước 1:** `git switch -c spike/multipage-pdf-feasibility feat/mobile-multi-page-contract-input`; `npm run build` **trước khi cài**, ghi tên chunk + KB + gzip làm đối chứng.
+- [ ] **Bước 2:** `npm install --save-exact pdf-lib@1.17.1`. Kỳ vọng: `"pdf-lib": "1.17.1"` không có `^`.
+- [ ] **Bước 3:** `npm audit` (0 lỗ hổng); `npm ls pdf-lib pako @pdf-lib/upng @pdf-lib/standard-fonts tslib`; `git diff package-lock.json` chỉ thêm các gói đó; ghi giấy phép (MIT).
+- [ ] **Bước 4:** `pdfLoader.ts` với `await import('pdf-lib')`; `npm run build`; ghi: chunk đầu **không đổi**, chunk động tách riêng (tên, KB, gzip). Ghi số liệu vào bản nháp báo cáo (Task 6); không commit lên nhánh tính năng.
+**Chấp nhận:** audit = 0; lockfile đúng; chunk động tách. **Rủi ro:** chuỗi cung ứng, bundle.
 
 ### Task 2: PDF do `pdf-lib` tạo so với backend thật (G-PDF, phần spike)
 
-**Cần trước:** Task 1. **Files:** tạo `frontend/spike/make-pdfs.mjs`, `frontend/spike/backend_pdf_probe.py` (bắt đầu từ probe có sẵn ngoài repo `…/tmp/pdfbudget_probe.py`).
-
-- [ ] **Bước 1 (probe viết trước):** mở rộng probe để đọc thư mục `PDF_COMPAT_IN` và với **mỗi** PDF in ra: `validate_file`, định tuyến (`DigitalPdfExtractor.extract` → embedded hay OCR), kết quả `render_pages` (kích thước từng trang) hoặc `document_exceeds_review_limits`, số trang, `/Producer`/`/Creator`/`/Title`/`/Author`/`/CreationDate` có hay không, và có `/Encrypt`, `/JavaScript`, `/AcroForm`, `/EmbeddedFile`, `/Rotate` hay không. Chạy với một PDF PyMuPDF để xác nhận probe đúng.
-- [ ] **Bước 2:** `make-pdfs.mjs` tạo bằng `pdf-lib` (`PDFDocument.create({ updateMetadata: false })`, `embedJpg`, `drawImage`) các ca: 2600×1950 (trang 1300×975), 1950×2600, 2500×2200 (đúng 5,5 Mpx), 2600×2600 (phải bị từ chối), 3000×4000 pt=px (phải bị từ chối), 5 trang, 6 trang (phải bị từ chối), 1 trang. Ảnh JPEG lấy từ `tests/fixtures/pages` (Task 3) hoặc sinh bằng PIL.
-- [ ] **Bước 3:** chạy probe trên thư mục đầu ra. **Tiêu chí:** `rect` trang = px/2; render = px ±1; chấp nhận ≤ 5,5 Mpx và từ chối ≥ 6,0 Mpx đúng biên (`(w·2)(h·2) ≤ 6 000 000` **bao gồm** biên); PDF ảnh-only đi đường OCR; `validate_file` (pypdf strict) chấp nhận; không có đối tượng cấm; metadata không chứa chuỗi riêng của `pdf-lib`.
-- [ ] **Bước 4:** nếu **bất kỳ** tiêu chí trượt (đặc biệt strict pypdf từ chối): ghi nguyên văn lỗi, **dừng** và báo owner; không tự chuyển sang thư viện khác.
-**Chấp nhận:** bảng kết quả đầy đủ trong báo cáo; G-PDF (phần spike) ghi PASS/FAIL có bằng chứng. **Rủi ro:** PDF hợp lệ với PyMuPDF nhưng bị pypdf strict từ chối.
+**Cần trước:** Task 1, 3 (fixtures). **Files:** `frontend/spike/make-pdfs.mjs`, `frontend/spike/backend_pdf_probe.py` (khởi đầu từ probe ngoài repo `…/tmp/pdfbudget_probe.py`).
+- [ ] **Bước 1 (probe trước):** probe đọc thư mục `PDF_COMPAT_IN`; với **mỗi** PDF in ra: `validate_file`, định tuyến (embedded hay OCR), `render_pages` (kích thước từng trang) hoặc `document_exceeds_review_limits`, và **kiểm cấu trúc bằng PyMuPDF**: `doc.page_count`, `page.rect`, `page.rotation == 0`, `len(page.get_images()) == 1` mỗi trang, `page.get_text() == ''`, `doc.metadata` mọi trường rỗng/`None`, `doc.is_encrypted == False`, `doc.embfile_count() == 0`, `doc.is_form_pdf == False`, và trong catalog (`doc.xref_get_key(doc.pdf_catalog(), key)`) không có `OpenAction`, `AA`, `Names`, `AcroForm`, `JavaScript`. Chạy trên một PDF PyMuPDF để xác nhận probe đúng.
+- [ ] **Bước 2:** `make-pdfs.mjs` tạo bằng `pdf-lib` (`PDFDocument.create({ updateMetadata: false })`, `embedJpg`, `drawImage`) các ca: 2600×1950 (trang 1300×975), 1950×2600, 2500×2200 (đúng 5,5 Mpx), 2600×2600 (phải bị từ chối), 3000×4000 với pt = px (phải bị từ chối), trang 1500×1000 pt (đúng biên, phải được nhận), trang 1500,5×1000 pt (phải bị từ chối), 1 trang, 5 trang, 6 trang (phải bị từ chối). *(Spec ghi "≥ 6,0 Mpx" bị từ chối: sửa thành "> 6,0 Mpx" trong commit tài liệu spec, Task 24.)*
+- [ ] **Bước 3:** chạy probe. **Tiêu chí:** `rect` = px/2; render = px ±1; chấp nhận ≤ 6,0 Mpx **gồm đúng 6 000 000 px** (trang 1500×1000 pt) và từ chối **> 6,0 Mpx** (ví dụ trang 1500,5×1000 pt = 6 002 000 px), đúng biên; đi đường OCR; `validate_file` (pypdf strict) chấp nhận; không đối tượng cấm; metadata trống.
+- [ ] **Bước 4:** bất kỳ tiêu chí trượt (đặc biệt strict pypdf): ghi nguyên văn lỗi, **dừng** và báo owner; không tự đổi thư viện.
+**Chấp nhận:** bảng kết quả đầy đủ; G-PDF (phần spike) PASS/FAIL có bằng chứng.
 
 ### Task 3: Fixtures tổng hợp và kiểm tra EXIF trên Chromium
 
-**Cần trước:** Task 1 (cho trang spike). **Files:** tạo `frontend/tests/fixtures/make_page_fixtures.py`, `frontend/tests/fixtures/pages/*`, `frontend/spike/feasibility.html` + `feasibility.ts`.
+**Files:** `frontend/tests/fixtures/make_page_fixtures.py`, `frontend/tests/fixtures/pages/*`, `frontend/spike/feasibility.html` + `feasibility.ts`.
+- [ ] **Bước 1:** `make_page_fixtures.py` (Pillow trong `.venv` backend) sinh dữ liệu **tổng hợp**: `orientation-1.jpg … orientation-8.jpg` (chữ "TOP-LEFT" ở góc trên-trái trước khi áp EXIF, gắn thẻ orientation 1–8), `transparent.png` (nền alpha 0, chữ đen), `huge-6000x4000.jpg`, `tiny-300x200.jpg`, `corrupt.jpg` (byte rác), `fake.heic` (byte rác). Tổng < 2 MB; script ghi cách tái tạo.
+- [ ] **Bước 2:** `feasibility.ts` (trang spike): nút chạy EXIF (`<img>` + canvas, nền trắng, JPEG 0,85), nút tạo PDF từ ảnh chọn rồi gửi tới receiver LAN `frontend/spike/receiver.mjs`; bộ đếm `window.__spike = { objectUrls, canvases }` (chỉ đếm tham chiếu đã nhả).
+- [ ] **Bước 3:** Playwright Chromium: mỗi `orientation-N.jpg` có chữ "TOP-LEFT" đúng chỗ (đọc pixel; 5–8 đổi chỗ rộng/cao); `transparent.png` pixel (0,0) trắng; `huge-6000x4000.jpg` ra ≤ 2600 px, ≤ 5,5 Mpx.
+**Chấp nhận:** 8/8 hướng đúng trên Chromium; nền trắng; hạ cỡ đúng. Chromium **không** thay cho iPhone. Nếu `<img>` sai hướng trên Safari ⇒ đổi phương án ở Task 6, không phải Task 11.
 
-- [ ] **Bước 1:** `make_page_fixtures.py` (chạy bằng `.venv` backend, dùng Pillow) sinh dữ liệu **tổng hợp** (không dùng hợp đồng thật): `orientation-1.jpg … orientation-8.jpg` (ảnh có chữ "TOP-LEFT" ở góc trên-trái trước khi áp EXIF, gắn thẻ EXIF orientation 1–8), `transparent.png` (nền alpha 0, vẽ chữ đen), `huge-6000x4000.jpg` (gradient dễ nén), `tiny-300x200.jpg`, `corrupt.jpg` (byte rác có đuôi .jpg), `fake.heic` (byte rác `.heic`). Tổng dung lượng fixtures < 2 MB; ghi vào script cách tái tạo.
-- [ ] **Bước 2:** `feasibility.ts`: nút "Chạy EXIF" nạp từng fixture bằng `<img>` + canvas (`drawImage`, nền trắng, JPEG 0,85), hiển thị kích thước đo được và ảnh kết quả; nút "Tạo PDF 5 trang" từ các ảnh người dùng chọn (dùng chuẩn hóa như spec, `pdf-lib`), gửi PDF tới receiver LAN `frontend/spike/receiver.mjs` (lưu vào thư mục tạm của hệ điều hành); bộ đếm công khai `window.__spike = { objectUrls, canvases }`.
-- [ ] **Bước 3:** Playwright Chromium: với mỗi `orientation-N.jpg`, đọc pixel để xác nhận chữ "TOP-LEFT" nằm đúng vị trí sau chuẩn hóa (kể cả kích thước đo đã đổi chỗ rộng/cao với 5–8); `transparent.png` → pixel (0,0) là trắng; `huge-6000x4000.jpg` → đầu ra ≤ 2600 px cạnh dài và ≤ 5,5 Mpx.
-- [ ] **Bước 4:** ghi kết quả Chromium vào báo cáo. Chromium **không** thay thế bằng chứng iPhone (Task 5).
-**Chấp nhận:** 8/8 hướng đúng trên Chromium; nền trong suốt thành trắng; ảnh lớn bị hạ cỡ đúng. **Rủi ro:** `<img>` không áp EXIF trên một số bản Safari → quyết định phương án thay ở Task 6, **không** ở Task 11.
+### Task 4: Kiểm tra độ nét cục bộ (D-4: không gọi OCR/Gemini trả phí)
 
-### Task 4: OCR smoke test nhẹ (G-OCR, tùy D-4)
-
-**Cần trước:** Task 2 và D-4 được owner cho phép; **không** đọc/in `.env`; owner hoặc môi trường được duyệt cấp khóa. **Không CER, không ground truth, không so sánh nhiều cấu hình.**
-
-- [ ] **Bước 1:** tạo 2 trang hợp đồng **giả** tiếng Việt (chữ có dấu dày, một số tiền, một ngày, một số điện thoại giả), PDF 2 trang bằng `pdf-lib` ở cấu hình mặc định (2600 px, 0,85).
-- [ ] **Bước 2:** chạy qua đường OCR sẵn có của dự án đúng một lần cho mỗi trang (tối đa 6 lần gọi tổng cộng cho cả task), kiểm tra thủ công/bằng so sánh chuỗi rằng các token mẫu (vài từ có dấu, số tiền, ngày) **có mặt** trong kết quả.
-- [ ] **Bước 3:** ghi: đạt/không đạt, số lần gọi, không lưu kết quả có dữ liệu thật. Nếu D-4 không cho phép: ghi "bỏ qua theo quyết định owner".
-**Chấp nhận:** ghi nhận kết quả hoặc việc bỏ qua. Cổng này không chặn Phase 1.
+**Cần trước:** Task 2. **Phạm vi:** thông tin, **không phải cổng**; không CER, không dữ liệu ground-truth, không OCR bên ngoài.
+- [ ] **Bước 1:** tạo 1–2 trang hợp đồng **giả** tiếng Việt (chữ có dấu dày cỡ 10 pt, một số tiền, một ngày) thành ảnh; chạy qua chuẩn hóa mặc định (2600 px, 0,85), ghép PDF, rồi `render_pages` của backend ra PNG đúng như pipeline thấy.
+- [ ] **Bước 2:** đưa các PNG vào báo cáo để owner xem bằng mắt: dấu thanh còn tách bạch không; đo chiều cao pixel của chữ 10 pt. Ghi nhận, không đặt ngưỡng đạt/trượt tự chế.
+**Chấp nhận:** ảnh minh họa và số đo trong báo cáo. OCR thật chỉ làm sau, ở staging, theo quyết định riêng của owner (ngoài kế hoạch này).
 
 ### Task 5: Safari/iPhone thật (G-MEM, phần spike — do owner thực hiện)
 
-**Cần trước:** Task 3; D-5. **Chỉ owner** có thiết bị. Agent chuẩn bị và ghi nhận kết quả.
-
-- [ ] **Bước 1:** agent chạy `vite --host` + receiver LAN và gửi owner danh sách thao tác. Lưu ý: trang HTTP trên LAN **không có `crypto.subtle`** (ghi lại; sản phẩm thật chạy HTTPS).
-- [ ] **Bước 2 (owner, trên iPhone):** ghi mẫu máy + phiên bản iOS; chạy "EXIF" với `orientation-1..8.jpg` (chép vào Ảnh) và **ảnh camera thật** dọc/ngang; chạy "PDF 5 trang" với 5 ảnh 12 MP từ thư viện, rồi 5 ảnh vừa chụp; lặp **3 lần liên tiếp**; thử `capture` (mỗi lần mở camera được một ảnh) và `multiple` (số ảnh chọn được); thử ảnh HEIC chọn với `accept="image/jpeg,image/png"` (tệp trả về là gì).
-- [ ] **Bước 3:** đọc `window.__spike`: sau mỗi lần phải `objectUrls = 0`, `canvases = 0`. Quan sát: tab có tự tải lại/crash không. Nếu có Mac: Web Inspector → Memory (đỉnh và mức sau dọn). Nếu không có Mac: ghi rõ giới hạn (Safari không có `performance.memory`).
-- [ ] **Bước 4:** PDF nhận ở receiver → chạy probe của Task 2 trên PDF thật từ iPhone.
-**Chấp nhận (đề xuất cho owner):** không tải lại/crash; bộ đếm = 0; EXIF 8/8 đúng hoặc ghi rõ hướng nào sai; PDF thật từ iPhone qua probe. Mọi điều chưa đo được ghi là **chưa kiểm chứng**. G-MEM **không** thể PASS nếu thiếu bước này.
+**Cần trước:** Task 3; D-5. Chỉ owner có thiết bị.
+- [ ] **Bước 1:** agent chạy `vite --host` + receiver LAN và đưa owner danh sách thao tác.
+- [ ] **Bước 2 (owner):** ghi mẫu máy + iOS; chạy EXIF với `orientation-1..8.jpg` và **ảnh camera thật** dọc/ngang; tạo PDF 5 trang từ 5 ảnh 12 MP (thư viện) rồi 5 ảnh vừa chụp, **và 1–5 ảnh 48 MP nếu máy hỗ trợ (đường giải mã rủi ro nhất)**; **3 lần liên tiếp**; thử `capture` (mỗi lần một ảnh), `multiple`, và HEIC với `accept="image/jpeg,image/png"` (tệp trả về là gì).
+- [ ] **Bước 3:** ghi nhận ba mức độc lập: (a) **bộ đếm** `window.__spike` về 0 (chỉ chứng minh nhả tham chiếu); (b) **quan sát gián tiếp**: tab không tự tải lại/crash qua 3 lần; (c) **đo thật** bằng Web Inspector Memory nếu có Mac (đỉnh và mức sau dọn). **Không** tuyên bố "bộ nhớ đã được thu hồi" nếu thiếu (c); ghi rõ giới hạn đó.
+- [ ] **Bước 4:** PDF từ iPhone đến receiver → chạy probe Task 2.
+**Chấp nhận (đề xuất):** không crash/tải lại; bộ đếm = 0; EXIF 8/8 hoặc ghi hướng sai; PDF thật từ iPhone qua probe. G-MEM **không** PASS nếu thiếu bước này.
 
 ### Task 6: Báo cáo Phase 0 và cổng sang Phase 1
 
-**Cần trước:** Task 1–3, 5 (và 4 nếu được phép). **Files:** tạo `docs/superpowers/specs/2026-11-12-multi-page-contract-input-phase0-findings.md` (trên nhánh tính năng; kèm fixtures và `backend_pdf_probe.py` sao chép từ spike).
-
-- [ ] **Bước 1:** báo cáo gồm: số liệu Task 1; bảng probe Task 2; kết quả EXIF/nền trong suốt/ảnh lớn (Chromium + iPhone); bộ nhớ; OCR smoke (hoặc "bỏ qua"); **giá trị `limits` cuối cùng đề xuất** (giữ hay đổi 2600/0,85/1200/5,5 Mpx, có lý do từ số liệu); phương án chỉnh hướng ảnh được chọn; bảng cổng với trạng thái thật.
-- [ ] **Bước 2:** commit chỉ tài liệu + fixtures + probe lên nhánh tính năng (`docs(phase0): …`). Xóa/giữ nhánh spike theo owner.
-- [ ] **Bước 3:** **dừng và xin owner duyệt** chuyển sang Phase 1 (và duyệt `G-DEP`). Nếu G-PDF trượt hoặc EXIF không khả thi: dừng, báo, đề xuất hướng thay thế.
-**Chấp nhận:** owner ghi nhận bằng văn bản các cổng PASSED/BLOCKED và giá trị `limits`. **Không bắt đầu Phase 1 nếu chưa có.**
+**Files:** `docs/superpowers/specs/2026-11-12-multi-page-contract-input-phase0-findings.md` (nhánh tính năng; kèm fixtures và `backend_pdf_probe.py` sao chép từ spike).
+- [ ] Báo cáo: số liệu Task 1; bảng probe Task 2; EXIF/nền trong suốt/ảnh lớn (Chromium + iPhone); bộ nhớ (ba mức như Task 5); độ nét cục bộ; **giá trị `limits` cuối đề xuất** (giữ hay đổi 2600/0,85/1200/5,5 Mpx, có lý do); phương án chỉnh hướng ảnh; bảng cổng với trạng thái thật.
+- [ ] Commit chỉ tài liệu + fixtures + probe (`docs(phase0): …`). Xóa/giữ nhánh spike theo owner.
+- [ ] **Dừng, xin owner duyệt** sang Phase 1 và duyệt G-DEP. G-PDF trượt hoặc EXIF không khả thi ⇒ dừng, báo, đề xuất hướng thay.
+**Chấp nhận:** owner ghi nhận bằng văn bản các cổng và giá trị `limits`.
 
 ---
 
-# PHASE 1 — Triển khai tính năng (nhánh `feat/mobile-multi-page-contract-input`)
+# PHASE 1 — Triển khai (nhánh `feat/mobile-multi-page-contract-input`)
 
-Quy ước mọi task Phase 1: viết **test trước**, chạy thấy FAIL, viết mã tối thiểu, chạy thấy PASS, `npm run lint`, rồi commit. Thông điệp commit dạng `feat(frontend): …` kèm dòng ghi công (Co-Authored-By/Claude-Session) theo chỉ dẫn phiên.
+Quy ước: **test trước, thấy FAIL**, mã tối thiểu, thấy PASS, `npm run lint`, commit. Với `node --test`: import tương đối trong `pages/*.ts` có đuôi `.ts`, import kiểu dùng `import type`, không `enum`/tham số-thuộc-tính (`erasableSyntaxOnly`) (`feat(frontend): …` + dòng ghi công theo chỉ dẫn phiên).
 
 ### Task 7: Thêm `pdf-lib@1.17.1` chính thức
+**Cần trước:** Task 6 được duyệt. **Files:** `frontend/package.json`, `package-lock.json`.
+- [ ] `npm install --save-exact pdf-lib@1.17.1`; `npm audit`; `git diff` chỉ `package.json` + lockfile; `npm run build`; commit `chore(frontend): add pdf-lib@1.17.1 (exact pin, dynamically imported)`.
+**Chấp nhận:** như Task 1 Bước 2–4; chunk đầu không đổi.
 
-**Cần trước:** Task 6 được duyệt (G-DEP). **Files:** `frontend/package.json`, `frontend/package-lock.json`.
-- [ ] `npm install --save-exact pdf-lib@1.17.1` ; `npm audit`; `git diff` chỉ `package.json` + lockfile; `npm run build`.
-- [ ] Commit `chore(frontend): add pdf-lib@1.17.1 (exact pin, dynamically imported)`.
-**Chấp nhận:** như Task 1 Bước 2–4; chunk đầu không đổi so với đối chứng.
-
-### Task 8: `limits.ts` (hằng số và phép tính kích thước)
-
-**Files:** tạo `…/pages/limits.ts`, `tests/lib/page-limits.test.ts`. **Produces:**
+### Task 8: `limits.ts`, `errors.ts`, `resourceStats.ts`
+**Files:** tạo ba file trên và `tests/lib/page-limits.test.ts`. **Produces:**
 ```ts
 export const MAX_PAGES = 5, MAX_PDF_BYTES = 20 * 1024 * 1024, MAX_LONG_EDGE_PX = 2600, MAX_PIXELS = 5_500_000,
-  JPEG_QUALITY = 0.85, WARN_LONG_EDGE_PX = 1200, BACKEND_MAX_PAGE_PIXELS = 6_000_000, BACKEND_RENDER_SCALE = 2
-export const IMAGE_TYPES: readonly string[]      // ['image/jpeg','image/png']
+  JPEG_QUALITY = 0.85, WARN_LONG_EDGE_PX = 1200, BACKEND_MAX_PAGE_PIXELS = 6_000_000, BACKEND_RENDER_SCALE = 2,
+  BACKEND_MAX_IMAGE_PIXELS = 20_000_000                 // backend `MAX_IMAGE_PIXELS`: ảnh gốc lớn hơn bị từ chối (415)
 export interface Size { width: number; height: number }
-export function fitWithin(size: Size): Size         // giữ tỷ lệ, không phóng to, cạnh dài ≤ MAX_LONG_EDGE_PX, diện tích ≤ MAX_PIXELS, số nguyên ≥ 1; ném RangeError nếu cạnh ≤ 0 hoặc không hữu hạn
-export function pagePoints(size: Size): Size        // pixel ÷ 2
-export function withinBackendBudget(points: Size): boolean   // (w·2)·(h·2) ≤ 6 000 000, bao gồm biên
-export function isLowResolution(size: Size): boolean         // cạnh dài < WARN_LONG_EDGE_PX
+export function fitWithin(size: Size, limits?: { maxLongEdge: number; maxPixels: number }): Size  // mặc định MAX_LONG_EDGE_PX/MAX_PIXELS; giữ tỷ lệ, không phóng to, số nguyên ≥ 1; RangeError nếu cạnh ≤ 0/không hữu hạn
+export function pagePoints(size: Size): Size                      // pixel ÷ 2
+export function withinBackendBudget(points: Size): boolean        // (w·2)(h·2) ≤ 6 000 000, gồm biên
+export function isLowResolution(size: Size): boolean              // cạnh dài < WARN_LONG_EDGE_PX
+export function canSendOriginalImage(file: { size: number }, sourceSize: Size): boolean   // file.size ≤ MAX_PDF_BYTES && pixel ≤ BACKEND_MAX_IMAGE_PIXELS
+// errors.ts
+export type PageProcessingCode = 'decode-failed' | 'canvas-failed' | 'encode-failed' | 'aborted'
+export class PageProcessingError extends Error { code: PageProcessingCode }   // gán trường tường minh (erasableSyntaxOnly)
+export type PdfBuildErrorCode = 'no-pages' | 'too-many-pages' | 'too-large' | 'aborted' | 'failed'
+export class PdfBuildError extends Error { code: PdfBuildErrorCode }
+export function isAbortError(error: unknown): boolean             // một trong hai lỗi trên có code 'aborted'
+// resourceStats.ts
+export const resourceStats: { liveCanvases: number; liveObjectUrls: number }   // chẩn đoán: chỉ đếm tham chiếu chưa nhả, không phải bộ nhớ hệ điều hành
 ```
-(Nếu báo cáo Phase 0 đổi giá trị, dùng giá trị mới đã được owner duyệt.)
-- [ ] **Test (FAIL trước):** `fitWithin({3000,4000}) → {1950,2600}`; `({4000,3000}) → {2600,1950}`; `({3000,3000})`: `w===h` và `w*h ≤ 5_500_000`; `({800,600})` không đổi; `({10000,100})` cạnh dài 2600 và cạnh ngắn ≥ 1; `({0,10})` và `({NaN,10})` ném `RangeError`; `pagePoints({1950,2600}) → {975,1300}`; `withinBackendBudget`: `({1300,1300})` false, `({1250,1100})` true, `({1500,1000})` true (biên 6 000 000), `({3000,4000})` false; **thuộc tính:** với mọi cỡ trong `[1×1, 800×600, 3000×4000, 6000×4000, 8000×6000, 10000×100, 100×10000]`, `withinBackendBudget(pagePoints(fitWithin(s))) === true`; `isLowResolution({1199,800}) true`, `({1200,800}) false`.
-- [ ] Cài đặt; chạy PASS; commit `feat(frontend): page size limits`.
-**Chấp nhận:** test xanh. **Rủi ro:** làm tròn vượt trần diện tích (dùng `Math.floor`).
+(Nếu báo cáo Phase 0 đổi giá trị, dùng giá trị owner đã duyệt.)
+- [ ] **Test (FAIL trước):** `fitWithin({3000,4000}) → {1950,2600}`; `({4000,3000}) → {2600,1950}`; `({3000,3000})`: `w===h`, `w*h ≤ 5_500_000`; `({800,600})` không đổi; `({10000,100})` cạnh dài 2600, cạnh ngắn ≥ 1; `({1,1})` không đổi; `({0,10})` và `({NaN,10})` ném `RangeError`; `fitWithin({3000,4000},{maxLongEdge:320,maxPixels:200000})` có cạnh dài ≤ 320; `pagePoints({1950,2600}) → {975,1300}`; `withinBackendBudget`: `({1300,1300})` false, `({1250,1100})` true, `({1500,1000})` true, `({3000,4000})` false; **thuộc tính:** với mọi cỡ trong `[1×1, 800×600, 3000×4000, 6000×4000, 8000×6000, 10000×100, 100×10000]`, `withinBackendBudget(pagePoints(fitWithin(s)))` là true; `isLowResolution({1199,800})` true, `({1200,800})` false; `canSendOriginalImage({size:5e6},{4000,3000})` true; `({size:5e6},{6000,4000})` (24 MP) false; `({size:21*1024*1024},{1000,1000})` false; `isAbortError(new PdfBuildError('aborted'))` và `new PageProcessingError('aborted')` true, `new Error()` false.
+- [ ] Cài đặt (`Math.floor` để không vượt trần); PASS; commit `feat(frontend): page limits, errors and resource counters`.
+**Chấp nhận:** test xanh.
 
-### Task 9: `types.ts` và `pagesState.ts` (danh sách trang)
-
+### Task 9: `types.ts` và `pagesState.ts`
 **Cần trước:** Task 8. **Files:** `…/pages/types.ts`, `…/pages/pagesState.ts`, `tests/lib/pages-state.test.ts`. **Produces:**
 ```ts
 export type PageProblem = 'unsupported-type' | 'empty-file' | 'decode-failed'
-export type PageWarning = { kind: 'low-resolution' } | { kind: 'possible-duplicate'; ofPageId: string }
-export interface ContractPage { id: string; file: File; problem?: PageProblem; warnings: PageWarning[]; size?: Size }
+export type PageWarning = { kind: 'low-resolution' }
+export interface ContractPage { id: string; file: File; problem?: PageProblem; warnings: PageWarning[]; sourceSize?: Size }   // sourceSize: cỡ pixel gốc sau EXIF, từ lần giải mã thumbnail
 export interface NotAddedFile { name: string }
+export type StartBlock = 'nothing-selected' | 'page-problem' | 'thumbnails-pending' | 'not-acknowledged'   // dùng bởi startGate (Task 17) và pageMessages (Task 15)
 export interface PagesState { pages: ContractPage[]; notAdded: NotAddedFile[] }
 export type PagesAction =
-  | { type: 'add'; pages: ContractPage[]; notAdded: NotAddedFile[] }
-  | { type: 'patch'; id: string; patch: Partial<Pick<ContractPage, 'problem' | 'warnings' | 'size'>> }
+  | { type: 'add'; pages: ContractPage[]; notAdded: NotAddedFile[] }     // nối pages; nối notAdded; tràn quá MAX_PAGES chuyển sang notAdded
+  | { type: 'patch'; id: string; patch: Partial<Pick<ContractPage, 'problem' | 'warnings' | 'sourceSize'>> }
   | { type: 'remove'; id: string } | { type: 'move'; id: string; direction: 'up' | 'down' }
   | { type: 'dismissNotAdded' } | { type: 'clear' }
 export const emptyPages: PagesState
 export function pagesReducer(state: PagesState, action: PagesAction): PagesState
 export function planAddition(existing: number, files: readonly File[], newId: () => string): { pages: ContractPage[]; notAdded: NotAddedFile[] }
-export function pagesSignature(pages: readonly ContractPage[]): string   // id theo thứ tự, nối bằng '|'
+export function pagesSignature(pages: readonly ContractPage[]): string   // id theo thứ tự, nối '|'
+export function isAtCapacity(state: PagesState): boolean                  // pages.length >= MAX_PAGES
 ```
-- [ ] **Test (FAIL trước):** `planAddition(3, 4 tệp)` → 2 trang + `notAdded` đúng **tên và thứ tự** 2 tệp cuối; tệp `image/heic` → trang có `problem:'unsupported-type'` và **vẫn tính vào chỗ**; tệp rỗng → `'empty-file'`; hai tệp cùng tên, cùng kích thước, cùng `lastModified` → **cả hai** được thêm (không loại theo tên/kích thước/ngày); reducer: `move` ở đầu/cuối là no-op, `remove`, `clear`; `add` vượt `MAX_PAGES` chuyển phần dư vào `notAdded` (không bao giờ có 6 trang); `pagesSignature` đổi khi đổi chỗ hoặc xóa; `dismissNotAdded` xóa danh sách; không đổi `state` đầu vào (bất biến).
-- [ ] Cài đặt; PASS; commit `feat(frontend): contract page list state`.
-**Chấp nhận:** test xanh; **mọi** tệp không vào danh sách đều xuất hiện trong `notAdded`. **Rủi ro:** mất trang âm thầm (D-3).
+- [ ] **Test (FAIL trước):** `isAtCapacity` false với 4 trang, true với 5; `planAddition(3, 4 tệp)` ⇒ 2 trang + `notAdded` đúng **tên và thứ tự** 2 tệp cuối; `planAddition(5, 3 tệp)` ⇒ 0 trang + cả 3 tên trong `notAdded`; tệp `image/heic` ⇒ trang `problem:'unsupported-type'` và **vẫn tính vào chỗ**; tệp rỗng ⇒ `'empty-file'`; hai tệp cùng tên, kích thước, `lastModified` ⇒ **cả hai** được thêm (không loại theo tên/kích thước/ngày); hai lần `add` có tràn liên tiếp ⇒ `notAdded` **tích lũy đủ cả hai lần** cho tới `dismissNotAdded`; reducer: `move` ở đầu/cuối no-op, `remove`, `clear`; không bao giờ có 6 trang; `pagesSignature` đổi khi đổi chỗ/xóa; không đổi `state` đầu vào (bất biến).
+- [ ] Cài đặt; PASS; commit.
+**Chấp nhận:** mọi tệp không vào danh sách đều xuất hiện trong `notAdded` (D-3). Không có phát hiện trùng (D-6).
 
-### Task 10: `contentHash.ts` và `preparedCache.ts`
-
-**Cần trước:** Task 9. **Files:** `…/pages/contentHash.ts`, `…/pages/preparedCache.ts`, `tests/lib/content-hash.test.ts`. **Produces:**
+### Task 10: `preparedCache.ts` và `preparationGuard.ts` (chống đua bất đồng bộ)
+**Cần trước:** Task 8. **Files:** `…/pages/preparedCache.ts`, `…/pages/preparationGuard.ts`, `tests/lib/prepared-cache.test.ts`, `tests/lib/preparation-guard.test.ts`. **Produces:**
 ```ts
-export async function sha256Hex(blob: Blob): Promise<string | null>   // null nếu crypto.subtle không có hoặc lỗi
-export function flagDuplicates(pages: readonly ContractPage[], hashes: ReadonlyMap<string, string>): ContractPage[]
 export interface PreparedCache { get(signature: string): File | undefined; set(signature: string, file: File): void; clear(): void }
 export function createPreparedCache(): PreparedCache
+export interface PreparationRun {
+  readonly signature: string; readonly signal: AbortSignal
+  claim(): boolean   // true tối đa MỘT lần, và chỉ khi run chưa bị cancel (signal chưa abort)
+  end(): void        // gọi trong `finally` khi công việc bất đồng bộ của run đã thật sự dừng
+}
+export interface PreparationGuard {
+  begin(signature: string): PreparationRun | null   // null nếu còn run chưa `end()` (kể cả run đã bị cancel nhưng chưa dừng hẳn): không bao giờ có hai lần giải mã nặng chạy chồng
+  cancel(): void                                    // người dùng hủy, điều hướng, unmount, pagehide, ẩn trang: abort run hiện có; idempotent; không làm hỏng `begin` về sau
+  readonly busy: boolean                            // true từ `begin` tới `end()`
+}
+export function createPreparationGuard(): PreparationGuard   // mỗi lần gọi là một thể hiện riêng (không singleton mô-đun)
 ```
-- [ ] **Test (FAIL trước):** `sha256Hex(new Blob(['abc']))` = `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`; với `crypto.subtle` bị che (undefined) trả `null` không ném; `flagDuplicates`: hai trang cùng hash → trang sau có `possible-duplicate` trỏ trang trước, **cả hai còn**; hash khác → không cờ; thiếu hash → không cờ; giữ nguyên cảnh báo `low-resolution` có sẵn; không bao giờ giảm số trang. Cache: `set(sig,f); get(sig) === f` (cùng đối tượng); chữ ký khác → `undefined`; `clear()`.
+Quy tắc: chỉ được đụng tới cache, state hoặc mạng **sau** `claim()` true; `claim()` false ⇒ thoát im lặng. Mọi callback tiến độ gọi ra ngoài phải được bọc `if (run.signal.aborted) return`.
+- [ ] **Test cache (FAIL trước):** `set(sig,f)` rồi `get(sig) === f` (cùng đối tượng); chữ ký khác ⇒ `undefined`; `set` chữ ký mới thay ô cũ; `clear()`.
+- [ ] **Test guard (FAIL trước):** `begin('a')` hai lần liên tiếp ⇒ lần hai `null`; `cancel()` ⇒ `signal.aborted`, `claim()` false, nhưng **`begin('a')` vẫn `null` cho tới khi `end()`** (`busy` còn true); sau `end()` ⇒ `begin` được; `cancel()` khi không có run ⇒ no-op không ném, `begin` sau đó vẫn được (an toàn với React StrictMode: cleanup chạy ngay lúc mount); `claim()` true đúng một lần rồi false; `claim()` sau abort luôn false; **kết quả cũ:** run1 bị `cancel()`, run1 `end()`, rồi run2 `begin` ⇒ `run1.claim()` false và `run2.claim()` true dù run1 hoàn thành sau; hai thể hiện guard độc lập.
 - [ ] Cài đặt; PASS; commit.
-**Chấp nhận:** không xóa trang theo bất kỳ điều kiện nào. **Rủi ro:** giữ nguyên danh tính `File` cho retry.
+**Chấp nhận:** test xanh.
 
-### Task 11: `rasterizer.ts` (chuẩn hóa một ảnh)
-
+### Task 11: `rasterizer.ts` (một lần giải mã, môi trường tiêm được)
 **Cần trước:** Task 8. **Files:** `…/pages/rasterizer.ts`, `tests/lib/rasterizer.test.ts`. **Produces:**
 ```ts
-export interface Rasterizer { measure(file: File): Promise<Size>; render(file: File, target: Size): Promise<Blob> }
-export interface NormalizedPage { jpeg: Blob; size: Size }
-export type PageProcessingCode = 'decode-failed' | 'encode-failed'
-export class PageProcessingError extends Error { code: PageProcessingCode }   // gán trường tường minh (erasableSyntaxOnly)
-export async function normalizePage(file: File, rasterizer: Rasterizer): Promise<NormalizedPage>  // measure → fitWithin → render
-export function createCanvasRasterizer(quality?: number): Rasterizer   // <img> + canvas; nền trắng; áp EXIF; release canvas (width=0) và revoke URL trong finally
+export interface RasterCanvas { draw(source: unknown, size: Size): void; looksBlank(): boolean; toJpeg(quality: number): Promise<Blob | null>; release(): void }   // draw tô nền trắng rồi vẽ; ném lỗi nếu cấp phát/vẽ thất bại; looksBlank lấy mẫu một bản thu nhỏ (≈ 32×32), true nếu mọi mẫu giống hệt nhau (canvas trống/mất trên iOS); release đặt width = 0
+export interface RasterEnv { createObjectURL(blob: Blob): string; revokeObjectURL(url: string): void; loadImage(url: string): Promise<{ size: Size; source: unknown }>; createCanvas(size: Size): RasterCanvas }
+export interface RasterResult { jpeg: Blob; size: Size; sourceSize: Size }
+export interface Rasterizer { rasterize(file: File, options: { maxLongEdge: number; maxPixels: number; quality: number; signal?: AbortSignal }): Promise<RasterResult> }
+export function createBrowserEnv(): RasterEnv                      // <img> + <canvas>; áp EXIF qua trình duyệt
+export function createCanvasRasterizer(env?: RasterEnv, options?: { encodeTimeoutMs?: number }): Rasterizer   // encodeTimeoutMs mặc định 30 000: `toJpeg` không phản hồi ⇒ 'encode-failed'
 ```
-- [ ] **Test (FAIL trước, rasterizer giả):** `measure→{3000,4000}` ⇒ `render` được gọi với `{1950,2600}` và kết quả `size` = `{1950,2600}`; `measure` reject ⇒ `PageProcessingError('decode-failed')`; `measure` trả `{0,0}` ⇒ `decode-failed`; `render` reject hoặc trả Blob rỗng ⇒ `encode-failed`.
-- [ ] Cài đặt; PASS. `createCanvasRasterizer` **không** test được trong Node: kiểm chứng ở Task 19 (EXIF 1–8, nền trắng, ảnh lớn, đếm canvas) và Task 5.
+Luồng: `createObjectURL` → `loadImage` (một lần) → `fitWithin` → `createCanvas` → `draw` → `looksBlank` → `toJpeg` → trong `finally` luôn `release()` canvas và `revokeObjectURL`. **`createCanvasRasterizer` tự cập nhật `resourceStats`** (tăng khi `createObjectURL`/`createCanvas` thành công, giảm khi `revokeObjectURL`/`release`), nên test với môi trường giả là test thật.
+- [ ] **Test (FAIL trước, `RasterEnv` giả ghi lại lời gọi):** thành công `{3000,4000}` ⇒ `createCanvas` gọi một lần với `{1950,2600}`, `rasterize` trả `size {1950,2600}`, `sourceSize {3000,4000}`; **lỗi giải mã** (`loadImage` reject) ⇒ `PageProcessingError('decode-failed')`; ảnh `{0,0}` ⇒ `decode-failed`; **lỗi cấp phát canvas** (`createCanvas` ném) ⇒ `'canvas-failed'`; `draw` ném ⇒ `'canvas-failed'`; **`toJpeg` trả `null`** ⇒ `'encode-failed'`; `toJpeg` ném ⇒ `'encode-failed'`; `toJpeg` **không bao giờ phản hồi** (với `encodeTimeoutMs: 20`) ⇒ `'encode-failed'`, canvas vẫn được `release`; Blob rỗng ⇒ `'encode-failed'`; **`looksBlank()` true ⇒ `'canvas-failed'`** (canvas trống không được lọt vào PDF; một ảnh hoàn toàn đồng nhất cũng bị từ chối với thông báo "ảnh trống hoặc không đọc được", chấp nhận được vì trang trống không có gì để rà soát; các fixture `transparent.png`/`tiny` của Task 3 có chữ/chi tiết nên không đồng nhất); `signal` đã abort từ đầu ⇒ `'aborted'`, **không** gọi `createObjectURL` lẫn `loadImage` (kiểm abort trước khi tạo URL); abort sau khi giải mã ⇒ `'aborted'` và không gọi `toJpeg`; **ở mọi ca lỗi và thành công** `release` được gọi đúng một lần cho mỗi canvas đã tạo, mọi ca đã gọi `createObjectURL` đều gọi `revokeObjectURL`, và `resourceStats` về giá trị ban đầu (`liveCanvases`, `liveObjectUrls`); ngay **giữa** lúc `toJpeg` đang chờ, `resourceStats.liveCanvases === 1` (chứng minh bộ đếm có thật sự đếm).
+- [ ] Cài đặt; PASS. `createBrowserEnv` không test được trong Node: kiểm ở Task 19 (EXIF 1–8, nền trắng, ảnh lớn, lỗi chèn bằng init-script) và Task 5.
 - [ ] Commit.
-**Chấp nhận:** mọi nhánh lỗi có mã; `finally` luôn giải phóng. **Rủi ro:** rò canvas/URL trên Safari; nền trong suốt thành đen.
+**Chấp nhận:** mọi nhánh lỗi có mã và dọn dẹp. **Lưu ý:** bộ đếm chứng minh đã nhả tham chiếu, **không** chứng minh hệ điều hành đã thu hồi bộ nhớ.
 
-### Task 12: `buildContractPdf.ts`
-
-**Cần trước:** Task 7, 8, 11. **Files:** `…/pages/buildContractPdf.ts`, `tests/lib/build-contract-pdf.test.ts`. **Produces:**
+### Task 12: `pdfLib.ts` và `buildContractPdf.ts` (PDF 1–5 trang)
+**Cần trước:** Task 7, 8. **Files:** `…/pages/pdfLib.ts` (`export const loadPdfLib = () => import('pdf-lib')`, điểm nạp động duy nhất), `…/pages/buildContractPdf.ts`, `tests/lib/build-contract-pdf.test.ts`. **Produces:**
 ```ts
-export type PdfBuildErrorCode = 'too-many-pages' | 'too-few-pages' | 'too-large' | 'aborted' | 'failed'
-export class PdfBuildError extends Error { code: PdfBuildErrorCode }
-export interface PdfBuildOptions { signal?: AbortSignal; onProgress?: (done: number, total: number) => void; today?: () => string; maxBytes?: number }
-export async function buildContractPdf(pages: readonly NormalizedPage[], options?: PdfBuildOptions): Promise<File>
+export interface PdfPageInput { jpeg: Blob; size: Size }       // RasterResult thỏa kiểu này
+export interface PdfBuildOptions { signal?: AbortSignal; onProgress?: (done: number, total: number) => void; today?: () => string; maxBytes?: number; load?: typeof loadPdfLib }
+export async function buildContractPdf(pages: readonly PdfPageInput[], options?: PdfBuildOptions): Promise<File>
 ```
-Tên tệp `hop-dong-YYYY-MM-DD-<N>-trang.pdf`, `type: 'application/pdf'`. `PDFDocument.create({ updateMetadata: false })`; mỗi trang `[pagePoints(size).width, pagePoints(size).height]`, `embedJpg`, `drawImage` phủ kín trang; không đặt tiêu đề/tác giả/ngày; nạp bằng `await import('pdf-lib')`; kiểm `signal` giữa các trang.
-- [ ] **Test (FAIL trước, `pdf-lib` thật, JPEG nhỏ hợp lệ làm hằng số base64 trong test):** 2 trang `{1950,2600}` và `{2600,1950}` ⇒ `PDFDocument.load` cho `getPageCount()===2`, kích thước trang `975×1300` rồi `1300×975` **đúng thứ tự**; tên khớp `/^hop-dong-\d{4}-\d{2}-\d{2}-2-trang\.pdf$/` (với `today` cố định `'2026-11-12'`); byte thô không chứa `Hopding`, `/Title`, `/Author`, `/Encrypt`, `/JavaScript`, `/AcroForm`, `/EmbeddedFile`, `/Rotate`; 1 trang ⇒ `PdfBuildError('too-few-pages')`; 6 trang ⇒ `'too-many-pages'`; `signal` đã abort từ đầu ⇒ `'aborted'`; abort ngay trong `onProgress(1,2)` ⇒ `'aborted'` và không có `File` trả về; `maxBytes: 1000` ⇒ `'too-large'`; `onProgress` được gọi `(1,2)`, `(2,2)`.
+Nhận **1 đến `MAX_PAGES`** trang (0 trang ⇒ `PdfBuildError('no-pages')`; > 5 ⇒ `'too-many-pages'`). Chính sách "một trang gửi tệp gốc" **không** thuộc hàm này (xem Task 13). Tên `hop-dong-YYYY-MM-DD-<N>-trang.pdf`, `application/pdf`. `PDFDocument.create({ updateMetadata: false })`; trang `[pagePoints(size).width, pagePoints(size).height]`; `embedJpg` (nhận `Uint8Array`/`ArrayBuffer`, **không** nhận `Blob`: dùng `await blob.arrayBuffer()` cho **từng trang rồi bỏ tham chiếu ngay** để không giữ hai bản của mọi trang); `drawImage` phủ kín; không đặt metadata; kiểm `signal` giữa các trang.
+- [ ] **Test (FAIL trước, `pdf-lib` thật, JPEG nhỏ hợp lệ là hằng base64 trong test; kiểm bằng phân tích cấu trúc, **không** đếm chuỗi byte):** nạp lại bằng `PDFDocument.load(bytes, { updateMetadata: false })` (không cần `ignoreEncryption` ⇒ không mã hóa); (a) 2 trang `{1950,2600}`, `{2600,1950}` ⇒ `getPageCount() === 2`, `getPage(i).getSize()` lần lượt `975×1300` và `1300×975` **đúng thứ tự**; (b) **1 trang ⇒ thành công**, `getPageCount() === 1` (hợp lệ cho Task 18); (c) metadata: `getTitle/getAuthor/getSubject/getKeywords/getProducer/getCreator/getCreationDate/getModificationDate` đều `undefined`; (d) catalog không có `AcroForm`, `Names`, `OpenAction`, `AA`, `Metadata`, `Outlines`, `JavaScript`; `doc.context.trailerInfo.Encrypt` và `trailerInfo.Info` đều `undefined` (không có Info dict); mỗi trang không có `Rotate`, `Annots`, `AA`; mỗi trang có đúng **một** XObject ảnh với `Filter` `DCTDecode`; (e) tên tệp khớp `/^hop-dong-\d{4}-\d{2}-\d{2}-2-trang\.pdf$/` với `today` cố định `'2026-11-12'`; (f) 0 trang ⇒ `'no-pages'`; 6 trang ⇒ `'too-many-pages'`; (g) `signal` abort từ đầu ⇒ `'aborted'`; abort trong `onProgress(1,2)` ⇒ `'aborted'` và không trả `File`; (h) `maxBytes: 1000` ⇒ `'too-large'`; (i) `onProgress` gọi `(1,2)`,`(2,2)`; (j) `load` tiêm ném lỗi ⇒ `PdfBuildError('failed')`. *(Đối chiếu tên API với typings của `pdf-lib@1.17.1` khi cài đặt.)*
 - [ ] Cài đặt; PASS; commit.
-**Chấp nhận:** test xanh; PDF phẳng. **Rủi ro:** metadata mặc định của `pdf-lib`; `save()` không hủy giữa chừng (kết quả bị bỏ nếu đã abort).
+**Chấp nhận:** test xanh, PDF phẳng. Lưu ý: ở Task 12 và 19 cùng một thư viện vừa ghi vừa kiểm, nên **bằng chứng độc lập** là probe PyMuPDF + `validate_file` (`PdfReader(strict=True)`) ở Task 2 và 18. **Rủi ro:** metadata mặc định của `pdf-lib`; `save()` không hủy giữa chừng (kết quả bị bỏ nếu đã abort).
 
 ### Task 13: `resolveUploadFile.ts` (quyết định tệp gửi)
-
-**Cần trước:** Task 9, 11, 12. **Files:** `…/pages/resolveUploadFile.ts`, `tests/lib/resolve-upload-file.test.ts`. **Produces:**
+**Cần trước:** Task 7, 8, 9, 11, 12. **Files:** `…/pages/resolveUploadFile.ts`, `tests/lib/resolve-upload-file.test.ts`. **Produces:**
 ```ts
 export type UploadSource = { kind: 'file'; file: File } | { kind: 'pages'; pages: readonly ContractPage[] }
 export interface PrepareDeps { rasterizer: Rasterizer; signal?: AbortSignal; onProgress?: (done: number, total: number) => void }
 export async function resolveUploadFile(source: UploadSource, deps: PrepareDeps): Promise<File>
 ```
-- [ ] **Test (FAIL trước):** `kind:'file'` ⇒ kết quả `===` tệp đầu vào, rasterizer không được gọi; `pages` có 1 trang ⇒ `=== pages[0].file`, rasterizer không được gọi; 2 trang ⇒ PDF 2 trang, `render` gọi **tuần tự** (đếm đồng thời tối đa = 1) và theo thứ tự trang; abort sau trang 1 ⇒ `PdfBuildError('aborted')` và trang 2 **không** được render; trang có `problem` ⇒ ném `PageProcessingError('decode-failed')`; `onProgress` đúng `(1,2)`,`(2,2)`.
+Chính sách duy nhất: `file` ⇒ trả đúng tệp đó; `pages` có **1** trang **và** `canSendOriginalImage(file, sourceSize)` ⇒ trả `pages[0].file` (tệp gốc, **giữ nguyên cả EXIF/GPS như luồng ảnh đơn hiện có**; thông báo dữ liệu không được khẳng định rằng ảnh đã được ghép/loại metadata trên máy); 1 trang nhưng **vượt giới hạn gốc** (≥ 20 MiB hoặc > 20 Mpx, backend sẽ từ chối bằng 415) hoặc **≥ 2** trang ⇒ `rasterize` tuần tự từng trang (`MAX_LONG_EDGE_PX`, `MAX_PIXELS`, `JPEG_QUALITY`) rồi `buildContractPdf` (PDF 1 trang là hợp lệ). Lỗi abort từ rasterizer/builder đều thành `PdfBuildError('aborted')`.
+- [ ] **Test (FAIL trước):** `kind:'file'` ⇒ `=== ` tệp đầu vào, rasterizer không được gọi; 1 trang trong giới hạn ⇒ `=== pages[0].file`, rasterizer không được gọi; **`sourceSize` chưa biết (`undefined`) ⇒ coi như không gửi được tệp gốc ⇒ tạo PDF** (phòng thủ; `startGate` đã chặn khi thumbnail chưa xong); **1 trang 24 MP** (`sourceSize {6000,4000}`) ⇒ PDF 1 trang từ `rasterize`, không phải tệp gốc; 2 trang ⇒ PDF 2 trang, `rasterize` gọi **tuần tự** (đồng thời tối đa 1) theo thứ tự trang; abort sau trang 1 ⇒ `isAbortError` và trang 2 **không** được rasterize; trang có `problem` (phòng thủ; `startGate` đã chặn từ trước) ⇒ ném `PdfBuildError('failed')`; `rasterize` ném `canvas-failed` ⇒ lỗi được truyền nguyên; `onProgress` `(1,2)`,`(2,2)`.
 - [ ] Cài đặt; PASS; commit.
 **Chấp nhận (một phần G-REGRESSION):** đường cũ trả đúng đối tượng. **Rủi ro:** retry phụ thuộc danh tính `File`.
 
-### Task 14: Thông báo dữ liệu và ô xác nhận (G-PRIV: khung, không nội dung bịa)
-
+### Task 14: Thông báo dữ liệu thử nghiệm và ô xác nhận (G-PRIV)
 **Cần trước:** Task 8; D-2. **Files:** `…/pages/dataNotice.ts`, `…/pages/DataNotice.tsx`, `tests/lib/data-notice.test.ts`. **Produces:**
 ```ts
-export type NoticeStatus = 'pending-approval' | 'approved'
-export interface DataNotice { status: NoticeStatus; intro: readonly string[]; pagesNote: string; acknowledgementLabel: string; policyUrl: string | null }
+export type NoticeStatus = 'test-placeholder' | 'approved'
+export interface DataNotice { status: NoticeStatus; paragraphs: readonly string[]; acknowledgementLabel: string; policyUrl: string | null }
 export const DATA_NOTICE: DataNotice
-export function isNoticeReleasable(notice: DataNotice): boolean   // approved && intro.length>0 && policyUrl là https hợp lệ
-// DataNotice.tsx: ({ mode: 'file' | 'pages'; checked: boolean; onChange(v: boolean): void; disabled: boolean }) => JSX
+export function isNoticeReleasable(notice: DataNotice): boolean   // status 'approved' && paragraphs không rỗng && policyUrl là URL https hợp lệ, host không phải example.*/localhost
+// DataNotice.tsx: ({ checked: boolean; onChange(v: boolean): void; disabled: boolean }) => JSX
 ```
-`DATA_NOTICE.status = 'pending-approval'`, `policyUrl = null`. Văn bản tạm **chỉ gồm điều kiểm chứng được từ mã**: "Ảnh của bạn được ghép thành một PDF ngay trên thiết bị này trước khi tải lên" (chỉ `pagesNote`); "Chưa có gì được tải lên cho tới khi bạn bấm Bắt đầu rà soát"; "Kết quả do AI hỗ trợ và có thể chưa chính xác". Nhãn xác nhận cũng là văn bản chờ duyệt. Khi `policyUrl` null: không hiển thị liên kết.
-- [ ] **Test (FAIL trước):** `isNoticeReleasable` false khi `status:'pending-approval'`, hoặc `policyUrl` là `null`, `http://x`, `javascript:alert(1)`, chuỗi rỗng; true khi `approved` + `https://…` hợp lệ + `intro` không rỗng; **tripwire** văn bản tạm không khớp các mẫu `/mã hóa|bảo mật tuyệt đối|không (bao giờ )?chia sẻ|tuân thủ|GDPR|sẽ bị xóa|lưu trong \d/i` (chống tự bịa cam kết).
-- [ ] Cài đặt; PASS. Component: `<label>` + `<input type="checkbox">` **không tích sẵn**, vùng bấm ≥ 44 px, không `role="alert"` khi chưa tích (lỗi "chưa xác nhận" thuộc Task 17).
-- [ ] Commit. **Chấp nhận:** test xanh; **G-PRIV vẫn BLOCKED** cho tới khi owner giao văn bản và URL (thay `DATA_NOTICE` trong một commit riêng `docs/copy: approved data notice` chỉ chứa nội dung owner cung cấp).
-**Rủi ro:** nội dung pháp lý; không liên kết tới `DATA_RETENTION.md` vì tài liệu đó chưa được duyệt hướng người dùng.
+`DATA_NOTICE.status = 'test-placeholder'`, `policyUrl = null`; `paragraphs` chỉ là một dòng **nhãn rõ**: "[THỬ NGHIỆM, CHƯA ĐƯỢC DUYỆT] Nội dung thông báo xử lý dữ liệu sẽ do chủ dự án cung cấp." và `acknowledgementLabel` "[THỬ NGHIỆM] Tôi đã đọc thông báo xử lý dữ liệu." Không có khẳng định về lưu trữ, bảo mật, chia sẻ hay xóa; không liên kết khi `policyUrl` null. Component: `<label>` + `<input type="checkbox">` **không tích sẵn**, vùng bấm ≥ 44 px; khi `status !== 'approved'` luôn hiện nhãn thử nghiệm (không thể phát hành mà không ai thấy).
+- [ ] **Test (FAIL trước):** `isNoticeReleasable` false với `status:'test-placeholder'`, hoặc `policyUrl` là `null`, `''`, `http://x`, `javascript:alert(1)`, `data:text/html,x`, `https://example.org/p` (host ví dụ), `https://localhost/p`; true với `approved` + `https://policy.safenest.test/p` (URL **giả chỉ dùng trong test**) + paragraphs không rỗng; **tripwire:** `DATA_NOTICE` hiện tại (placeholder) không khớp `/mã hóa|bảo mật tuyệt đối|không (bao giờ )?chia sẻ|tuân thủ|GDPR|sẽ bị xóa|lưu trong \d|an toàn tuyệt đối/i`; **cổng phát hành (chỉ chạy khi `RELEASE_GATE=1`, ngược lại `skip`):** `isNoticeReleasable(DATA_NOTICE)` phải true.
+- [ ] Cài đặt; PASS (cổng phát hành `skip` mặc định); commit.
+**Chấp nhận:** `G-PRIV` vẫn **BLOCKED** cho tới khi owner giao văn bản + URL; khi đó thay `DATA_NOTICE` trong **một commit riêng** `docs(copy): approved data notice` chỉ chứa nội dung owner cung cấp rồi chạy `RELEASE_GATE=1 node --test …/data-notice.test.ts`. Không bịa nội dung/URL; không trỏ tới `DATA_RETENTION.md`. `RELEASE_GATE=1` là kiểm tra **thủ công** (CI hiện chỉ chạy eslint) và chỉ là bản ghi của chính owner; nó không phải rào chắn tự động.
 
 ### Task 15: `pageMessages.ts` (thông điệp)
-
-**Cần trước:** Task 9, 12. **Files:** `…/pages/pageMessages.ts`, `tests/lib/page-messages.test.ts`. **Produces:**
+**Cần trước:** Task 8, 9. **Files:** `…/pages/pageMessages.ts`, `tests/lib/page-messages.test.ts`. **Produces:**
 ```ts
 export const PAGE_PROBLEM_TEXT: Record<PageProblem, string>
+export const START_BLOCK_TEXT: Record<StartBlock, string>           // lý do không bắt đầu được (chưa chọn, trang lỗi, thumbnail chưa xong, chưa xác nhận)
+export const PROCESSING_ERROR_TEXT: Record<Exclude<PageProcessingCode, 'aborted'>, string>
 export const PDF_BUILD_ERROR_TEXT: Record<Exclude<PdfBuildErrorCode, 'aborted'>, string>
-export function notAddedText(names: readonly string[]): string       // nêu tên từng tệp chưa thêm và lý do "tối đa 5 trang"
-export function moveAnnouncement(position: number, total: number): string   // "Trang đã chuyển lên vị trí 1 trên 3"
-export const PREPARE_CANCELLED_TEXT: string      // "Đã dừng tạo PDF. Các trang vẫn được giữ."
-export const UPLOAD_AMBIGUITY_NOTE: string       // gợi ý kiểm tra mục Hợp đồng trước khi thử lại; không tuyên bố đúng một lần
+export function notAddedText(names: readonly string[]): string      // nêu tên từng tệp chưa thêm và lý do "tối đa 5 trang"
+export const CAPACITY_FULL_TEXT: string                              // "Đã đủ 5 trang. Xóa một trang để thêm trang khác."
+export function moveAnnouncement(position: number, total: number): string
+export const PREPARE_SETTLING_TEXT: string                           // nhãn nút bắt đầu khi run đã hủy nhưng chưa dừng hẳn: "Đang dừng…"
+export const PREPARE_CANCELLED_TEXT: string                          // "Đã dừng tạo PDF. Các trang vẫn được giữ."
+export const UPLOAD_AMBIGUITY_NOTE: string                           // nhắc kiểm tra mục Hợp đồng trước khi thử lại; không tuyên bố đúng một lần
 ```
-- [ ] **Test (FAIL trước):** mọi khóa của `PageProblem` và `PdfBuildErrorCode` (trừ `aborted`) có chuỗi không rỗng; `notAddedText(['a.jpg','b.jpg'])` chứa cả hai tên; **không** chuỗi nào khớp `/đúng một lần|chắc chắn|đảm bảo|không bao giờ trùng|an toàn tuyệt đối/i`; `UPLOAD_AMBIGUITY_NOTE` chứa "Hợp đồng" và "kiểm tra"; `moveAnnouncement(1,3)` chứa "1" và "3".
+- [ ] **Test (FAIL trước):** mọi khóa của các `Record` (gồm `START_BLOCK_TEXT`) có chuỗi không rỗng; `notAddedText(['a.jpg','b.jpg'])` chứa cả hai tên; không chuỗi nào khớp `/đúng một lần|chắc chắn|đảm bảo|không bao giờ trùng|an toàn tuyệt đối/i`; `UPLOAD_AMBIGUITY_NOTE` chứa "Hợp đồng" và "kiểm tra"; `moveAnnouncement(1,3)` chứa "1" và "3"; `CAPACITY_FULL_TEXT` chứa "5".
 - [ ] Cài đặt; PASS; commit.
-**Chấp nhận:** không có tuyên bố exactly-once. **Rủi ro:** diễn đạt sai về upload mơ hồ.
+**Chấp nhận:** không có tuyên bố exactly-once.
 
 ### Task 16: `useContractPages.ts`, `PageList.tsx`, `pages.css`
-
-**Cần trước:** Task 9, 10, 11, 13, 15. **Files:** `…/pages/useContractPages.ts`, `…/pages/PageList.tsx`, `…/pages/pages.css`, thêm `MultiPageControls` vào `types.ts`.
-**Produces:**
+**Cần trước:** Task 9, 10, 11, 13, 15. **Files:** `…/pages/useContractPages.ts`, `…/pages/PageList.tsx`, `…/pages/pages.css`; thêm `MultiPageControls` vào `types.ts`. **Produces:**
 ```ts
-export interface MultiPageControls { pages: readonly ContractPage[]; notAdded: readonly NotAddedFile[]; thumbnails: ReadonlyMap<string, string>;
+export interface MultiPageControls { pages: readonly ContractPage[]; notAdded: readonly NotAddedFile[]; thumbnails: ReadonlyMap<string, string>; atCapacity: boolean;
   onAddFiles(files: File[]): void; onRemove(id: string): void; onMove(id: string, direction: 'up' | 'down'): void; onDismissNotAdded(): void; onClear(): void }
-export function useContractPages(): { controls: MultiPageControls; state: PagesState; cache: PreparedCache; signature: string }
+export function useContractPages(): { controls: MultiPageControls; state: PagesState; cache: PreparedCache; signature: string; pending: number }
 ```
-- [ ] **Bước 1 (test trước):** thêm vào `tests/lib/pages-state.test.ts` các ca còn thiếu của hook thuần (không cần React): mọi thay đổi (`add`/`remove`/`move`/`clear`) làm `pagesSignature` đổi; sau thay đổi `cache.get(oldSignature)` không còn được dùng (Flow so sánh chữ ký). Phần React kiểm bằng Task 19.
-- [ ] **Bước 2:** hook tạo thumbnail nhỏ (≈ 320 px, tuần tự, `Rasterizer.render` với `target` nhỏ) cho từng trang hợp lệ; gắn `size`, cờ `low-resolution` (`isLowResolution`), cờ trùng (Task 10); đặt `problem:'decode-failed'` khi `measure` lỗi; **thu hồi** URL khi xóa/clear/unmount; không ghi vào bất kỳ kho lưu trữ nào.
-- [ ] **Bước 3:** `PageList.tsx`: mỗi dòng có thumbnail (`alt` rỗng, nhãn "Trang k"), cờ cảnh báo bằng chữ (không chỉ màu), nút lên/xuống/xóa ≥ 44 px có `aria-label` ("Chuyển trang 2 lên trước"…), nút "Xem lớn" mở ảnh hiện tại trong tab như `previewFile` cũ; vùng `role="status"` luôn có mặt công bố `moveAnnouncement`; thông báo `notAdded` là `role="alert"`, **không tự biến mất**, có nút "Đã hiểu"; sau khi xóa, focus chuyển sang dòng kế (hoặc nút thêm khi hết); nút "Chọn nhiều ảnh" (`multiple`, `accept="image/jpeg,image/png"`) và "Chụp từng trang" (`capture="environment"`, mỗi lần một ảnh); khi chọn xong/hủy camera mà không có tệp ⇒ không thay đổi trạng thái.
+- [ ] **Bước 1 (test trước, thêm vào `pages-state.test.ts`):** mọi `add`/`remove`/`move`/`clear` làm `pagesSignature` đổi (kể cả chuỗi thao tác); `controls.atCapacity` lấy từ `isAtCapacity(state)` (Task 9). Phần React kiểm ở Task 19.
+- [ ] **Bước 2:** hook tạo thumbnail (cạnh dài ≈ 320 px) **tuần tự một hàng đợi**, mỗi lần qua `rasterizer.rasterize` (một lần giải mã), có `AbortController` hủy khi xóa/unmount; hook cung cấp `pending: number` (số thumbnail chưa xong). Khi dựng lại hàng đợi, `pending` được đặt lại đúng bằng số trang chưa có thumbnail, và mỗi kết quả chỉ được `patch` nếu `signal` của hàng đợi sinh ra nó chưa abort và trang còn tồn tại (kết quả của hàng đợi đã hủy bị bỏ). **Hiệu ứng phải idempotent dưới `React.StrictMode`** (`main.tsx` bọc cả app; dev server và mọi browser check chạy StrictMode): URL thumbnail do một `useRef<Map<id,string>>` sở hữu; cleanup thu hồi **và xóa** toàn bộ URL, hủy hàng đợi; phần thân effect **dựng lại** hàng đợi cho mọi trang chưa có thumbnail; state thumbnails được suy ra từ ref chứ không giữ URL đã thu hồi; gắn `sourceSize`, cờ `low-resolution` (`isLowResolution`); lỗi giải mã ⇒ `problem:'decode-failed'`; **thu hồi** URL khi xóa/clear/unmount; không ghi vào bất kỳ kho lưu trữ nào; cập nhật `resourceStats.liveObjectUrls`.
+- [ ] **Bước 3:** `PageList.tsx`: mỗi dòng có thumbnail (`alt` rỗng, nhãn "Trang k"), cờ cảnh báo bằng chữ; nút lên/xuống/xóa ≥ 44 px có `aria-label` ("Chuyển trang 2 lên trước"…); "Xem lớn" mở ảnh trong tab như `previewFile` cũ; vùng `role="status"` luôn có mặt công bố `moveAnnouncement`; thông báo `notAdded` là `role="alert"`, **không tự biến mất**, có nút "Đã hiểu"; sau khi xóa, focus sang dòng kế (hoặc nút thêm); "Chọn nhiều ảnh" (`multiple`, `accept="image/jpeg,image/png"`) và "Chụp từng trang" (`capture="environment"`); **khi `atCapacity` cả hai điều khiển thêm bị `disabled` kèm `CAPACITY_FULL_TEXT` hiển thị bên cạnh**; chọn xong/hủy camera mà không có tệp ⇒ không đổi trạng thái.
 - [ ] **Bước 4:** `npm run lint` + `npx tsc -b`; commit `feat(frontend): page list UI and hook`.
-**Chấp nhận:** biên dịch và lint sạch; hành vi UI kiểm ở Task 19. **Rủi ro:** rò URL, focus bị mất, kéo-thả không có (cố ý dùng nút), vùng bấm nhỏ.
+**Chấp nhận:** lint/tsc sạch; hành vi UI kiểm ở Task 19. **Rủi ro:** rò URL, mất focus, vùng bấm nhỏ, hàng đợi thumbnail làm nặng bộ nhớ.
 
-### Task 17: Tích hợp vào `ContractReview` và `ContractReviewFlow` (đường cũ giữ nguyên)
-
-**Cần trước:** Task 13, 14, 15, 16; D-1, D-2. **Files:** sửa `ContractReview.tsx`, `ContractReviewFlow.tsx`; tạo `…/pages/startGate.ts`, `tests/lib/start-gate.test.ts`.
-**Produces:**
+### Task 17: Tích hợp vào `ContractReview` và `ContractReviewFlow`
+**Cần trước:** Task 10, 13, 14, 15, 16; D-1, D-2. Người dùng ở bản xem trước phát triển không bị ảnh hưởng. **Files:** sửa `ContractReview.tsx`, `ContractReviewFlow.tsx`, `tests/browser/contract-review-flow.check.js` (+ check khác nếu `grep` thấy); tạo `…/pages/startGate.ts`, `tests/lib/start-gate.test.ts`. **Produces:**
 ```ts
-export type StartBlock = 'nothing-selected' | 'page-problem' | 'not-acknowledged'
-export function startGate(input: { mode: 'file' | 'pages'; hasFile: boolean; pages: readonly ContractPage[]; acknowledged: boolean }): { allowed: true } | { allowed: false; reason: StartBlock }
+// StartBlock được khai báo trong types.ts (Task 9)
+export function startGate(input: { mode: 'file' | 'pages'; hasFile: boolean; pages: readonly ContractPage[]; pending: number; acknowledged: boolean }): { allowed: true } | { allowed: false; reason: StartBlock }
 ```
-- [ ] **Test (FAIL trước):** `mode:'file'` có tệp + đã tích ⇒ allowed; chưa tích ⇒ `not-acknowledged`; không tệp ⇒ `nothing-selected`; `mode:'pages'` 0 trang ⇒ `nothing-selected`; có trang `problem` ⇒ `page-problem`; 1 trang hợp lệ + đã tích ⇒ allowed; chưa tích ⇒ `not-acknowledged`.
-- [ ] **Cài đặt:** (a) `ContractReview` giữ nguyên "Chọn tệp", kéo-thả, `validateFile`, thẻ "Tệp đã chọn" cho `selectedFile`; thêm prop tùy chọn `multi?: MultiPageControls`, `acknowledged`, `onAcknowledgedChange`, `preparing?: { done: number; total: number }`, `onCancelPrepare?`, `prepareMessage?`; hiển thị `PageList` và `DataNotice` (mode theo nguồn) khi ở luồng thật. (b) Nút "Chụp ảnh" cũ thành "Chụp từng trang" vào chế độ nhiều trang (D-1); 1 trang vẫn gửi **tệp gốc**. (c) Chọn tệp cũ khi đang có trang ⇒ `window.confirm("Thay thế các trang đã chọn?")`; thêm trang khi đang có `selectedFile` ⇒ hỏi tương tự; hai nguồn không bao giờ cùng tồn tại. (d) `ContractReviewFlow`: giữ `selectedFile`; thêm `useContractPages()`, `acknowledged`, `preparing`, `AbortController`; `onStart`: dùng `startGate`; nếu pages: `cache.get(signature)` hoặc `resolveUploadFile({kind:'pages', pages}, {rasterizer: createCanvasRasterizer(), signal, onProgress})` rồi `cache.set`; sau đó **như cũ** `live.start(file)`; lỗi chuẩn bị ⇒ thông điệp `PDF_BUILD_ERROR_TEXT`/`PAGE_PROBLEM_TEXT`, **không** gọi mạng, giữ danh sách; `busy` = đang chuẩn bị hoặc đang làm việc; khi đang chuẩn bị mọi điều khiển trang bị vô hiệu; sửa danh sách/đổi nguồn ⇒ hủy chuẩn bị và reset lỗi/`uploadStopped` như `onSelectedFileChange` hiện có; nút "Dừng tạo PDF" chỉ khi đang chuẩn bị, phân biệt rõ với "Hủy tải lên" (chỉ upload) và không có "Hủy review"; hiển thị `UPLOAD_AMBIGUITY_NOTE` dưới lỗi **chỉ ở chế độ nhiều trang**; reset `acknowledged` và `cache` khi rời màn hình/`live.reset()`.
-- [ ] **Chạy:** `node --test … tests/lib/start-gate.test.ts` (PASS); `npm run lint`; `npx tsc -b`; `npm run build`; mở thử bằng dev server.
+- [ ] **Test `startGate` (FAIL trước):** `mode:'file'` có tệp + đã tích ⇒ allowed; chưa tích ⇒ `not-acknowledged`; không tệp ⇒ `nothing-selected`; `mode:'pages'` 0 trang ⇒ `nothing-selected`; có trang `problem` ⇒ `page-problem`; `pending > 0` ⇒ `thumbnails-pending` (thumbnail còn chạy thì chưa được bắt đầu, để không giải mã chồng lên bước tạo PDF); 1 trang hợp lệ + đã tích ⇒ allowed; chưa tích ⇒ `not-acknowledged`.
+- [ ] **Cài đặt `ContractReview`:** giữ nguyên "Chọn tệp", kéo-thả, `validateFile`, thẻ "Tệp đã chọn"; thêm prop tùy chọn `multi?: MultiPageControls`, `acknowledged`, `onAcknowledgedChange`, `blockReason?: StartBlock`, `preparing?: { done: number; total: number }`, `onCancelPrepare?`, `prepareMessage?`; hiển thị `PageList` + `DataNotice`; lỗi "chưa xác nhận" là `role="alert"`. Nút "Chụp ảnh" cũ thành "Chụp từng trang" (D-1). Chọn tệp cũ khi đang có trang ⇒ `window.confirm('Thay thế các trang đã chọn?')`; thêm trang khi có `selectedFile` ⇒ hỏi tương tự; hai nguồn không bao giờ cùng tồn tại.
+- [ ] **Cài đặt `ContractReviewFlow` — quy trình chuẩn bị bất đồng bộ (bắt buộc đúng thứ tự):** `guard` tạo bằng `useRef` khởi tạo lười (không singleton mô-đun). (1) `onStart`: `startGate`; nếu `pages`: `const run = guard.begin(signature)`; `run === null` (đã có run, kể cả run vừa bị hủy chưa dừng hẳn) ⇒ **thoát**; `setPreparing({done:0,total:N})`; chuyển focus tới nút "Dừng tạo PDF". (2) `try { const found = cache.get(signature); const file = found ?? await resolveUploadFile(source, { rasterizer, signal: run.signal, onProgress: (d, t) => { if (!run.signal.aborted) setPreparing({ done: d, total: t }) } })`. (3) **Một điểm `claim` duy nhất, kể cả khi trúng cache (không có `await`):** `claimed = run.claim()` (biến cục bộ); `if (!claimed) return` (im lặng: run cũ không đụng tới state, cache hay mạng); `cache.set(signature, file)`; **`setPreparing(null)`**; rồi **`void live.start(file)` (KHÔNG `await`: `live.start` tự xử lý lỗi của nó; nếu `await`, `begin()` sẽ bị chặn suốt thời gian upload)**, nên `finally` chạy ngay và `guard.busy` về false. (4) `catch (e)`: `if (isAbortError(e) || (!claimed && !run.claim())) return` (lỗi ném **sau** `claim` vẫn được báo, không bị nuốt); `setPreparing(null)`; hiển thị `PROCESSING_ERROR_TEXT`/`PDF_BUILD_ERROR_TEXT`, **không gọi mạng**, giữ danh sách, focus về nút bắt đầu. (5) `finally { run.end() }` (đặt `settling` về false). **Mọi đường hủy chủ động** dùng một hàm `stopPreparing()`: `const wasBusy = guard.busy; guard.cancel(); setPreparing(null); if (wasBusy) setSettling(true)` (**chỉ** đặt `settling` khi thật sự có run đang chạy, nếu không `settling` kẹt true; `settling` chỉ được tắt trong `finally` của run) và `PREPARE_CANCELLED_TEXT` nếu do người dùng/ẩn trang: nút "Dừng tạo PDF", `onBack`/rời màn hình/`live.reset()` (kèm xóa `cache`, reset `acknowledged`), **cleanup unmount chỉ gọi `guard.cancel()`** (không setState; cũng an toàn với StrictMode mount→cleanup→mount), `pagehide`, và **`visibilitychange` sang hidden khi đang chuẩn bị** (iOS đưa app xuống nền ⇒ hủy; người dùng bấm bắt đầu lại; **sau khi đã `claim` và upload bắt đầu thì ẩn trang không hủy gì**, như hành vi hiện có). Trong lúc `settling` (run đã hủy nhưng công việc chưa dừng) nút bắt đầu bị vô hiệu với nhãn "Đang dừng…". Khi `preparing` hoặc `settling`, mọi điều khiển trang và nút bắt đầu bị vô hiệu. Bấm Quay lại khi còn trang ⇒ `window.confirm('Bỏ các trang đã chọn?')` (spec mục 8). Sửa danh sách/đổi nguồn ⇒ reset lỗi và `uploadStopped` như `onSelectedFileChange` hiện có (và `live.reset()` nếu đang ở trạng thái lỗi). `UPLOAD_AMBIGUITY_NOTE` dưới lỗi **chỉ ở chế độ nhiều trang**. "Dừng tạo PDF" chỉ khi `preparing`; "Hủy tải lên" chỉ khi upload; **không có "Hủy review"**; `DataNotice` và `startGate` chỉ áp dụng ở luồng thật (`liveStart` có mặt), không ở bản xem trước phát triển.
+- [ ] **Cập nhật các browser check hiện có chạm màn upload** (nếu không, "13/13 hiện có" không thể đạt vì D-2): `tests/browser/contract-review-flow.check.js` (và mọi check khác tìm thấy bằng `grep "Bắt đầu rà soát\|input\[type=file\]\|label:has"`) phải tích ô xác nhận trước khi bấm bắt đầu; **"Chọn tệp" phải vẫn là `input[type=file]` đầu tiên trong DOM** (check cũ dùng `.first()`); đo mục tiêu bấm 44 px trên các `label:has(input[type=file])` mới.
+- [ ] **Chạy:** unit `start-gate` PASS; `npm run lint`; `npx tsc -b`; `npm run build`; thử bằng dev server.
 - [ ] Commit `feat(frontend): multi-page contract input in the review flow`.
-**Chấp nhận:** `useLiveReview.ts`, `reviewApi.ts` không có thay đổi trong `git diff`; đường cũ chỉ thay đổi ở ô xác nhận (D-2). **Rủi ro:** double-start (ngăn bằng `busy`), mất focus, cạnh tranh sửa danh sách khi đang tạo, văn bản pháp lý.
+**Chấp nhận:** `git diff` không chạm `useLiveReview.ts`, `reviewApi.ts`; đường cũ chỉ đổi ở ô xác nhận (D-2). **Rủi ro:** kết quả cũ gọi upload (kiểm ở Task 19), mất focus, văn bản pháp lý.
 
 ---
 
 # PHASE 2 — Kiểm chứng
 
 ### Task 18: Tương thích backend bằng module thật (G-PDF)
-
-**Cần trước:** Task 12, 6 (probe). **Files:** `tests/compat/emit-sample-pdfs.test.ts`, `tests/compat/backend_pdf_probe.py`.
-- [ ] **Test:** `emit-sample-pdfs.test.ts` chỉ chạy khi có biến `PDF_COMPAT_OUT`: dùng `buildContractPdf` thật để ghi các ca của Task 2 (1/2/5 trang, biên 5,5 Mpx) bằng ảnh fixtures; khi không có biến ⇒ `skip` có thông báo.
-- [ ] **Chạy:** `PDF_COMPAT_OUT=<tmp> node --test --experimental-strip-types tests/compat/emit-sample-pdfs.test.ts` rồi `PDF_COMPAT_IN=<tmp> PYTHON_DOTENV_DISABLED=1 <backend .venv python> -I tests/compat/backend_pdf_probe.py` từ thư mục `backend`. **Kỳ vọng:** như Task 2; số trang = số ảnh; không đối tượng cấm.
-- [ ] Commit; ghi đầu ra vào PR. **Chấp nhận:** đủ bằng chứng để owner chuyển **G-PDF** sang PASSED (sau review độc lập).
+**Cần trước:** Task 3 (fixtures), 6, 12. **Files:** `tests/compat/emit-sample-pdfs.test.ts`, `tests/compat/backend_pdf_probe.py`.
+- [ ] **Test:** `emit-sample-pdfs.test.ts` chỉ chạy khi có `PDF_COMPAT_OUT`: dùng `buildContractPdf` thật và ảnh fixtures để ghi các ca **1, 2, 5 trang** và biên 5,5 Mpx (sản phẩm chỉ sinh PDF 1 trang cho ảnh đơn vượt giới hạn gốc, xem Task 13); không có biến ⇒ `skip` có thông báo.
+- [ ] **Chạy:** `PDF_COMPAT_OUT=<tmp> node --test --experimental-strip-types tests/compat/emit-sample-pdfs.test.ts`; rồi từ `backend`: `PDF_COMPAT_IN=<tmp> PYTHON_DOTENV_DISABLED=1 E:\project\safenest-ai\backend\.venv\Scripts\python.exe -I <đường dẫn tới frontend>/tests/compat/backend_pdf_probe.py`. **Kỳ vọng:** như Task 2 (gồm kiểm cấu trúc PyMuPDF: số trang = số ảnh, không đối tượng cấm, metadata trống).
+- [ ] Commit; ghi đầu ra vào PR. **Chấp nhận:** đủ bằng chứng để owner xem xét chuyển **G-PDF** sang PASSED (sau review độc lập).
 
 ### Task 19: Kiểm tra trình duyệt cho tính năng (Chromium, mock mọi request)
-
-**Cần trước:** Task 17, fixtures. **Files:** `tests/browser/multi-page-input.check.js` (sao chép phần mock đăng nhập/API từ `tests/browser/fullscreen.check.js`; request upload được **ghi lại**).
-- [ ] **Viết trước (FAIL):** kịch bản và khẳng định: (1) `setInputFiles` 3 ảnh vào "Chọn nhiều ảnh" ⇒ 3 dòng đúng thứ tự; (2) chụp liên tiếp (gọi lại input camera 5 lần) ⇒ 5 dòng, nút thêm bị vô hiệu, lần thứ 6 ⇒ thông báo `role="alert"` nêu **tên** tệp chưa thêm; (3) đổi chỗ/xóa ⇒ vùng `role="status"` công bố đúng, thứ tự cuối khớp; (4) trang có thể trùng ⇒ cờ, **không** bị xóa; hai tệp cùng tên/kích thước/ngày ⇒ **cả hai** có mặt; (5) `corrupt.jpg`, `fake.heic` ⇒ trang lỗi nêu tên, nút bắt đầu bị khóa tới khi xóa; (6) chưa tích ô xác nhận ⇒ không có request nào; tích ⇒ bắt đầu; (7) **request upload:** đúng 1 `POST /api/v1/contracts`, multipart có **một** phần `file`, `Content-Type: application/pdf`, tên khớp mẫu, số trang PDF = số ảnh (đếm `/Type /Page`), kích thước trang = px/2 theo thứ tự, không request thừa, **không** có request tới chunk `pdf-lib` trước khi bấm bắt đầu; (8) 1 trang ⇒ phần `file` là **tệp gốc** (SHA-256 bằng nhau); (9) hủy lúc đang chuẩn bị (làm chậm bằng ảnh `huge-6000x4000`) ⇒ 0 request, danh sách giữ nguyên, thông điệp `PREPARE_CANCELLED_TEXT`; bấm bắt đầu hai lần ⇒ chỉ một lần chuẩn bị/một upload; sửa danh sách trong lúc chuẩn bị bị vô hiệu; (10) thử lại sau lỗi mạng giả lập ⇒ **cùng SHA-256 và tên tệp** gửi lại, cùng `Idempotency-Key` ở bước tạo review nếu upload đã xong; sửa trang ⇒ tệp mới; (11) **không ghi lưu trữ:** sau toàn bộ kịch bản không có khóa nào chứa dữ liệu ảnh trong `localStorage`/`sessionStorage`/IndexedDB/`caches`; số object URL còn lại = 0 sau khi xóa/rời; (12) EXIF 1–8 và PNG trong suốt qua `import('/src/features/contract-review/pages/rasterizer.ts')`: chữ "TOP-LEFT" đúng chỗ, pixel (0,0) trắng; `huge` ⇒ ≤ 2600 px, canvas giải phóng; (13) 320/375/390/430 px và 200% zoom (160–215 px): không tràn ngang, mục tiêu bấm ≥ 44 px.
-- [ ] **Chạy** đến khi xanh; commit `test(frontend): multi-page input browser check`.
-**Chấp nhận:** 0 thất bại. **Giới hạn:** Chromium; WebKit nếu cài được (`playwright-cli install-browser webkit`), nếu không ghi "chưa kiểm chứng WebKit".
+**Cần trước:** Task 17, fixtures. **Files:** `tests/browser/multi-page-input.check.js` (sao chép phần mock đăng nhập/API từ `fullscreen.check.js`). **Cách thu thập (vì `run-code` không có `require`/`fs`/`crypto` của Node, nhưng có `Buffer` và `setInputFiles` nhận `{name, mimeType, buffer}`):** `page.addInitScript` bọc `fetch` ghi lại với mỗi `FormData` có `file`: `{url, method, fileName, fileType, fileSize, sha256}` (SHA-256 tính **trong trang** bằng `crypto.subtle`) vào `window.__uploads`, và lưu bản base64 của tệp PDF; `page.route` ghi `Content-Type` multipart, số phần `Content-Disposition`, tên trường. Phân tích PDF: `page.evaluate` nạp `loadPdfLib` từ `/src/features/contract-review/pages/pdfLib.ts` **sau** khi đã khẳng định chưa có request tới chunk `pdf-lib`, rồi dùng cùng bộ kiểm cấu trúc như Task 12(a)(c)(d) trên byte đã bắt.
+- [ ] **Viết trước (FAIL):** (1) `setInputFiles` 3 ảnh vào "Chọn nhiều ảnh" ⇒ 3 dòng đúng thứ tự; (2) **sức chứa:** chụp liên tiếp 5 lần ⇒ 5 dòng, **cả hai điều khiển thêm `disabled`** và hiện `CAPACITY_FULL_TEXT`; (3) **vượt chỗ:** có 3 trang rồi chọn 4 tệp ⇒ thêm 2, alert nêu **tên đúng 2 tệp** còn lại, không tự biến mất cho tới "Đã hiểu"; hai lần vượt liên tiếp ⇒ alert tích lũy cả hai; (4) đổi chỗ/xóa ⇒ vùng `role="status"` công bố đúng, thứ tự cuối khớp; hai tệp cùng tên/kích thước/ngày ⇒ **cả hai** có mặt; (5) `corrupt.jpg`, `fake.heic` ⇒ trang lỗi nêu tên, nút bắt đầu bị khóa tới khi xóa; (6) chưa tích ô xác nhận ⇒ 0 request; tích ⇒ chạy; (7) **upload:** đúng 1 `POST /api/v1/contracts`, multipart có **một** phần tên `file`, `application/pdf`, tên khớp mẫu; **phân tích cấu trúc** PDF bắt được: số trang = số ảnh, kích thước trang = px/2 theo thứ tự, không đối tượng cấm, metadata trống; không có request thừa; **chưa có request tới chunk `pdf-lib` trước khi bấm bắt đầu**; (8) 1 trang ⇒ tệp gửi có SHA-256 bằng tệp gốc; (9) **chặn đua:** (a) bấm bắt đầu hai lần liền ⇒ đúng một lần chuẩn bị/một upload; (b) hủy giữa chừng bằng "Dừng tạo PDF" (**xác định, không dựa vào độ chậm của ảnh:** init-script cung cấp `window.__hold` làm `toBlob` chờ một promise do test giải phóng) ⇒ 0 request, danh sách giữ nguyên, `PREPARE_CANCELLED_TEXT`; (c) **điều hướng/rời màn hình** (Quay lại; test phải chấp nhận hộp thoại `window.confirm` bằng `page.on('dialog', d => d.accept())`) trong lúc chuẩn bị, chờ cho chuẩn bị chạy xong ⇒ **vẫn 0 request upload**; (d) **unmount** (đổi tab ứng dụng) tương tự; (e) bắn `pagehide` rồi `pageshow` ⇒ chuẩn bị bị hủy, 0 upload, trang giữ nguyên; (f) bắn `visibilitychange` sang hidden khi đang chuẩn bị ⇒ chuẩn bị bị **hủy**, 0 upload, danh sách giữ nguyên, bấm bắt đầu lại thành công; bắn `visibilitychange` hidden **sau khi upload đã bắt đầu** ⇒ không hủy; (g) khi đang chuẩn bị, điều khiển trang bị vô hiệu; **sau khi chuẩn bị xong và upload bắt đầu, không còn nút "Dừng tạo PDF" và `preparing` đã tắt; khi review lỗi, điều khiển bật lại**; (h) **hủy rồi bấm bắt đầu ngay** ⇒ nút bắt đầu bị vô hiệu ("Đang dừng…") cho tới khi run cũ dừng hẳn, không có hai lần giải mã chồng nhau; (i) callback tiến độ muộn của run đã hủy không làm hiện lại "Đang tạo PDF…"; (10) **lỗi chèn bằng init-script** (`window.__fail`): `getContext` trả `null`/ném ⇒ thông điệp canvas, **0 upload**, danh sách giữ nguyên; `HTMLCanvasElement.prototype.toBlob` gọi callback `null` ⇒ thông điệp mã hóa; ném ⇒ tương tự; ảnh hỏng ⇒ thông điệp giải mã; sau mỗi lỗi nút bắt đầu bật lại và **gỡ lỗi rồi thử lại thành công**; `resourceStats` về giá trị ban đầu sau mỗi lỗi; (11) **retry:** lỗi mạng giả lập ở upload ⇒ thử lại gửi **cùng SHA-256 và tên tệp**; sửa danh sách ⇒ tệp mới; có hiển thị `UPLOAD_AMBIGUITY_NOTE`; (12) **không ghi lưu trữ:** `localStorage`/`sessionStorage`/IndexedDB/`caches` không chứa dữ liệu ảnh sau cả kịch bản; `resourceStats` = 0 sau khi xóa/rời; (13) rasterizer thật qua `import('/src/features/contract-review/pages/rasterizer.ts')`: EXIF 1–8 (chữ "TOP-LEFT" đúng chỗ), `transparent.png` pixel (0,0) trắng, `huge` ≤ 2600 px; (14) 320/375/390/430 px và 200% zoom (160–215 px): không tràn ngang, mục tiêu bấm ≥ 44 px; (15) **thumbnail hiển thị dưới StrictMode** (`img.complete && naturalWidth > 0`) ngay sau khi thêm và sau khi chuyển tab ứng dụng rồi quay lại; (16) `startGate`: nút bắt đầu bị khóa khi thumbnail còn chạy (`window.__hold` giữ hàng đợi); (17) 1 ảnh 24 MP chọn riêng ⇒ upload là PDF 1 trang (không phải tệp gốc), còn ảnh 12 MP chọn riêng ⇒ tệp gốc (SHA-256 bằng nhau).
+- [ ] Chạy đến xanh; commit `test(frontend): multi-page input browser check`.
+**Chấp nhận:** 0 thất bại. **Giới hạn:** Chromium; WebKit nếu cài được (`playwright-cli install-browser webkit`), nếu không ghi "chưa kiểm chứng WebKit". Sự kiện nền/trước chỉ được **giả lập**: hành vi thật trên iOS kiểm ở Task 22.
 
 ### Task 20: Tương thích đường cũ (G-REGRESSION)
-
-**Cần trước:** Task 17. **Files:** `tests/browser/legacy-upload.check.js`.
-- [ ] **Viết trước:** tải PDF, JPEG, PNG bằng "Chọn tệp" và kéo-thả; tích ô xác nhận; bắt request; khẳng định SHA-256 phần `file` = SHA-256 tệp gốc, `filename`, `Content-Type` giống hệt, **chỉ một** trường multipart, không tiêu đề thêm ngoài `Authorization`/thường lệ; không request tới chunk `pdf-lib`; luồng tạo review/poll như cũ (`Idempotency-Key` UUID v4).
+**Cần trước:** Task 17. **Files:** `tests/browser/legacy-upload.check.js` (cùng cách thu thập như Task 19).
+- [ ] **Viết trước:** tải PDF, JPEG, PNG bằng "Chọn tệp" và kéo-thả; tích ô xác nhận; khẳng định SHA-256 của `file` bắt được **bằng** SHA-256 tệp gốc (tính trong trang), `fileName`, `fileType` giống hệt, **một** phần multipart, không tiêu đề thêm ngoài `Authorization` thường lệ, **không có request tới chunk `pdf-lib`**, luồng tạo review/poll như cũ (`Idempotency-Key` UUID v4).
 - [ ] **Đối chứng:** chạy cùng kịch bản trên `f833501` (worktree riêng, lệnh git đơn giản) **trừ** bước tích ô xác nhận; so sánh cấu trúc request hai bên.
-- [ ] Commit. **Chấp nhận:** giống hệt 100%. G-REGRESSION chỉ PASS khi Task 21 cũng xanh.
+- [ ] Commit. **Chấp nhận:** giống hệt. G-REGRESSION chỉ PASS khi Task 21 cũng xanh.
 
 ### Task 21: Hồi quy đầy đủ, khả dụng và bundle
-
-**Cần trước:** Task 19, 20. 
-- [ ] Chạy toàn bộ: unit (`168` hiện có + mới), `npm run lint`, `npx tsc -b`, `npm run build`, **tất cả** `tests/browser/*.check.js` (13 hiện có + 2 mới; `saferoom.check.js` cần server 5181 với `VITE_ENABLE_FRONTEND_PREVIEW=true`). Ghi số liệu thật.
+**Cần trước:** Task 19, 20.
+- [ ] Chạy toàn bộ: unit (168 hiện có + mới), `npm run lint`, `npx tsc -b`, `npm run build`, **tất cả** `tests/browser/*.check.js` (13 hiện có + 2 mới; `saferoom.check.js` cần server 5181 với `VITE_ENABLE_FRONTEND_PREVIEW=true`). Ghi số liệu thật.
 - [ ] Bundle: chunk đầu so với đối chứng Task 1 **không tăng** (±1%); chunk `pdf-lib` tách riêng.
-- [ ] Khả dụng thủ công/tự động: thứ tự tab, nhãn, focus sau xóa/đổi chỗ, `role=status/alert`, 320–430 px và zoom 200%, giảm chuyển động; ảnh chụp màn hình trước/sau.
+- [ ] Khả dụng: thứ tự tab, nhãn, focus sau xóa/đổi chỗ, `role=status/alert`, 320–430 px, zoom 200%, giảm chuyển động; ảnh trước/sau.
 **Chấp nhận:** không thất bại mới; ghi rõ mọi mục chưa chạy.
 
-### Task 22: QA iPhone Safari thật (G-MEM — **chỉ owner**)
-
-**Cần trước:** Task 21; build chạy được trên thiết bị (staging/LAN HTTPS hoặc bản preview do owner chỉ định).
-- [ ] Checklist (owner ghi mẫu máy + iOS, đánh dấu từng mục đạt/trượt/không thử): chụp 5 trang bằng camera (mỗi lần một ảnh) → danh sách đủ 5 đúng thứ tự; chọn 5 ảnh thư viện (kể cả ảnh lớn); xem trước, xóa, đổi chỗ, thêm; EXIF dọc/ngang; tích xác nhận → tạo PDF → upload → một hợp đồng, một review (kiểm trong mục Hợp đồng); đưa app xuống nền giữa lúc tạo PDF rồi quay lại; tạo PDF 3 lần liên tiếp không tải lại tab; tắt mạng giữa upload rồi thử lại (kiểm số hợp đồng trong lịch sử; **ghi nhận nếu xuất hiện bản trùng** vì upload không idempotent); PDF đơn và ảnh đơn vẫn gửi bình thường; layout 200%/chữ lớn; Web Inspector Memory nếu có Mac.
-- [ ] Agent ghi kết quả vào PR/báo cáo; không tự đánh dấu PASS.
-**Chấp nhận:** owner ghi **PASS** hoặc **miễn trừ có chủ đích** từng mục (đặc biệt bộ nhớ nếu không có Mac). Không đạt ⇒ quay lại Task 11/16.
+### Task 22: QA iPhone Safari thật (G-MEM — **chỉ owner**, bắt buộc trước merge sản xuất)
+**Cần trước:** Task 21; bản chạy trên thiết bị (staging/HTTPS do owner chỉ định).
+- [ ] Checklist (owner ghi mẫu máy + iOS, đánh dấu đạt/trượt/không thử): chụp 5 trang bằng camera (mỗi lần một ảnh) ⇒ đủ 5 đúng thứ tự, điều khiển thêm bị khóa; chọn 5 ảnh thư viện (kể cả ảnh lớn); xem trước, xóa, đổi chỗ, thêm; chọn vượt chỗ ⇒ alert nêu tên tệp thừa; EXIF dọc/ngang; tích xác nhận ⇒ tạo PDF ⇒ upload ⇒ một hợp đồng, một review (kiểm trong mục Hợp đồng); **đưa app xuống nền giữa lúc tạo PDF rồi quay lại và khóa/mở màn hình** (ghi hành vi thật; không có upload ngoài ý muốn); tạo PDF 3 lần liên tiếp không tải lại tab; tắt mạng giữa upload rồi thử lại (**ghi nhận nếu có hợp đồng trùng**, vì upload không idempotent); PDF đơn và ảnh đơn vẫn gửi bình thường; layout 200%/chữ lớn; Web Inspector Memory **nếu có Mac** (D-5).
+- [ ] Agent chỉ ghi kết quả; không tự đánh dấu PASS. Bộ đếm = 0 và "không crash" **không** được trình bày như bằng chứng bộ nhớ đã thu hồi.
+**Chấp nhận:** owner ghi **PASS** từng mục trên thiết bị thật. Chỉ **phép đo bằng Mac** được phép bỏ (ghi giới hạn). Thiếu thiết bị ⇒ G-MEM giữ BLOCKED, không merge sản xuất. Trượt ⇒ quay lại Task 11/16/17.
 
 ### Task 23: Review độc lập và sửa
-
-- [ ] Dispatch reviewer độc lập (fresh agent, tiếng Việt) kiểm: bất biến đường cũ (`git diff` không chạm `useLiveReview.ts`, `reviewApi.ts`, `backend/**`, `docs/api/**`), rò dữ liệu/kho lưu trữ/URL, hủy/ngữ nghĩa retry, tuyên bố riêng tư không có căn cứ, PDF/metadata, tính đúng của test (không vô nghĩa), khả dụng. Sửa **mọi P0/P1** có test; ghi P2/P3 vào PR. Chạy lại Task 21 sau khi sửa.
+- [ ] Dispatch reviewer độc lập (fresh agent) kiểm: bất biến đường cũ (`git diff` không chạm `useLiveReview.ts`, `reviewApi.ts`, `backend/**`, `docs/api/**`); đường kết quả cũ không bao giờ tới `live.start`; rò dữ liệu/kho lưu trữ/URL; ngữ nghĩa hủy/retry; tuyên bố riêng tư không căn cứ; PDF/metadata; tính đúng của test (không vô nghĩa); khả dụng. Sửa **mọi P0/P1** có test; ghi P2/P3 vào PR. Chạy lại Task 21 sau khi sửa.
 **Chấp nhận:** "P0/P1 remaining: none".
 
 ### Task 24: Tài liệu và chuẩn bị Draft PR (không push khi chưa được phép)
-
-- [ ] Cập nhật `docs/frontend/FRONTEND_GUIDE.md` (mô tả luồng nhiều trang, giới hạn, ghi rõ **API không đổi**) và báo cáo Phase 0 với kết quả cuối; tạo `PR_BODY.md` theo `.github/pull_request_template.md`: bảng cổng với trạng thái thật (`G-PDF`, `G-MEM`, `G-PRIV`, `G-REGRESSION` PASSED hay BLOCKED), bằng chứng test, giới hạn WebKit/thiết bị, hạn chế upload không idempotent, thông tin chưa kiểm chứng.
-- [ ] Không merge Draft PR khi còn cổng BLOCKED. Push thường (không force) **chỉ** khi owner cho phép.
+- [ ] Cập nhật `docs/frontend/FRONTEND_GUIDE.md` (luồng nhiều trang, giới hạn, **API không đổi**) và báo cáo Phase 0 với kết quả cuối; nếu owner duyệt D-6, tạo **commit tài liệu riêng** sửa spec 5.D/tiêu chí 6; tạo `PR_BODY.md` theo `.github/pull_request_template.md`: bảng cổng với trạng thái thật, bằng chứng test, giới hạn WebKit/thiết bị, hạn chế upload không idempotent, mục chưa kiểm chứng.
+- [ ] **Kiểm tra cổng phát hành:** chạy `RELEASE_GATE=1 node --test --experimental-strip-types tests/lib/data-notice.test.ts`; **FAIL ⇒ G-PRIV còn BLOCKED ⇒ PR giữ Draft, không merge sản xuất**. Ghi kết quả vào PR.
+- [ ] Không merge khi còn cổng BLOCKED. Push thường (không force) **chỉ** khi owner cho phép.
 
 ---
 
-## Tự rà soát (đã thực hiện khi viết kế hoạch)
+## Tự rà soát
 
-- **Phủ spec:** thông số 5 trang/20 MiB/giả thuyết Q2 (Task 8, 12); chọn nhiều ảnh, chụp tuần tự, xem trước/xóa/đổi chỗ (Task 16, 19); chuẩn hóa EXIF/nền/ảnh lớn (Task 3, 11, 19); PDF một hợp đồng một review qua `POST /contracts` (Task 12, 13, 17, 19); đường cũ byte-for-byte (Task 13, 20); không loại trang âm thầm (Task 9, 10, 19); hủy ba giai đoạn (Task 17, 19; không có nút hủy review); xác nhận dữ liệu không bịa (Task 14, 15); bộ nhớ/Safari/iPhone (Task 5, 22); phụ thuộc (Task 1, 7, 21); CER bị loại, chỉ smoke (Task 4).
-- **Nhất quán kiểu:** `Size`, `ContractPage`, `Rasterizer`, `NormalizedPage`, `PdfBuildError`, `PageProcessingError`, `UploadSource`, `PreparedCache`, `MultiPageControls`, `startGate` được định nghĩa một lần ở task tạo ra chúng và dùng đúng tên ở task sau.
-- **Giới hạn của kế hoạch:** chưa chạy `pdf-lib` hay OCR; số liệu `limits` là giả thuyết tới Task 6; nội dung/URL thông báo dữ liệu chưa có; Task 5/22 cần thiết bị và người thật. Trong mã mẫu chỉ có chữ ký và giá trị cố định, phần thân do người thực thi viết.
+- **Phủ spec và góp ý:** bảng "Những thay đổi so với bản trước" ánh xạ 10 góp ý và D-4 sang task; thông số (Task 8, 12); chọn/chụp/xem trước/xóa/đổi chỗ (16, 19); EXIF/nền/ảnh lớn (3, 11, 19); một hợp đồng một review (13, 17, 19); đường cũ (13, 20); không loại tệp âm thầm (9, 16, 19); hủy ba giai đoạn (17, 19; không có nút hủy review); chống đua (10, 17, 19); lỗi canvas/giải mã/`toBlob` (11, 19); thông báo dữ liệu (14, 24); iPhone thật (5, 22); phụ thuộc (1, 7, 21).
+- **Nhất quán kiểu:** `Size`, `ContractPage`, `Rasterizer`/`RasterResult` (một lần giải mã, thay cho `measure`+`render`), `PdfPageInput`, `PdfBuildError`, `PageProcessingError`, `UploadSource`, `PreparedCache`, `PreparationGuard`, `MultiPageControls`, `startGate` được định nghĩa một lần và dùng đúng tên ở task sau; `normalizePage`, `contentHash`, `possible-duplicate`, `too-few-pages` đã bị loại.
+- **Điểm lệch so với spec, cần owner duyệt:** D-6 (bỏ phát hiện trùng); ngoại lệ D-1: ảnh đơn vượt giới hạn gốc của backend (> 20 MiB hoặc > 20 Mpx, vốn sẽ bị từ chối bằng 415) được ghép thành PDF 1 trang thay vì gửi nguyên bản; thông báo dữ liệu dùng nhãn thử nghiệm cho tới khi có văn bản duyệt (spec 5.G vẫn đúng cho bản phát hành).
+- **Giới hạn:** chưa chạy `pdf-lib`; giá trị `limits` là giả thuyết tới Task 6; nội dung/URL thông báo dữ liệu chưa có; Task 5/22 cần thiết bị và người thật; tên API của `pdf-lib` cần đối chiếu typings khi cài đặt.
