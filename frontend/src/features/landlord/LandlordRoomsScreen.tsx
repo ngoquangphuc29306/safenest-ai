@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import SafeNestBrand from '../../components/SafeNestBrand'
+import StatusState from '../../components/ui/StatusState'
 import LandlordNavigation from './LandlordNavigation'
 import type { LandlordDashboardPreviewData, LandlordNavigationDestination, LandlordListingPreview } from './types'
+import '../../components/ui/ui.css'
+import './landlord.css'
 import './landlord-rooms.css'
 
 type RoomsTab = 'published' | 'pending_review' | 'approved' | 'rejected'
@@ -30,6 +33,8 @@ const emptyMessages: Record<RoomsTab, string> = {
 export default function LandlordRoomsScreen({ data, activeDestination, onNavigate, preview = false }: LandlordRoomsScreenProps) {
   const [selectedTab, setSelectedTab] = useState<RoomsTab>('published')
   const visibleListings = data.listings.filter((listing) => matchesTab(listing, selectedTab))
+  // Only the development preview has listings; a real landlord's list is not read by this app yet, so there is nothing to filter.
+  const fixtures = import.meta.env.DEV && preview
 
   return (
     <main className="safe-room landlord-rooms" aria-label="Danh sách phòng">
@@ -41,33 +46,46 @@ export default function LandlordRoomsScreen({ data, activeDestination, onNavigat
         </div>
       </header>
 
-      <div className="landlord-rooms__tabs" role="group" aria-label="Lọc phòng theo trạng thái">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            className={`landlord-rooms__tab${selectedTab === tab.id ? ' is-active' : ''}`}
-            type="button"
-            aria-pressed={selectedTab === tab.id}
-            onClick={() => setSelectedTab(tab.id)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
+      {fixtures ? (
+        <>
+          <div className="landlord-rooms__tabs" role="group" aria-label="Lọc phòng theo trạng thái">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                className={`landlord-rooms__tab${selectedTab === tab.id ? ' is-active' : ''}`}
+                type="button"
+                aria-pressed={selectedTab === tab.id}
+                onClick={() => setSelectedTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
 
-      <section className="landlord-rooms__content" aria-label={`${tabs.find((tab) => tab.id === selectedTab)?.label} phòng`}>
-        {import.meta.env.DEV && preview && <p className="landlord-rooms__preview-note">Dữ liệu xem trước trong môi trường phát triển</p>}
-        {visibleListings.length ? (
-          <div className="landlord-rooms__list" aria-live="polite">
-            {visibleListings.map((listing) => <LandlordRoomCard key={listing.id} listing={listing} selectedTab={selectedTab} />)}
+          <section className="landlord-rooms__content" aria-label={`Phòng ${tabs.find((tab) => tab.id === selectedTab)?.label.toLowerCase()}`}>
+            <p className="landlord-dashboard__preview-note" role="note">Bản xem trước phát triển · Dữ liệu minh họa</p>
+            <p className="sn-visually-hidden" role="status">{visibleListings.length} phòng</p>
+            {visibleListings.length ? (
+              <ul className="landlord-rooms__list">
+                {visibleListings.map((listing) => <li key={listing.id}><LandlordRoomCard listing={listing} /></li>)}
+              </ul>
+            ) : (
+              <p className="landlord-dashboard__empty">{emptyMessages[selectedTab]}</p>
+            )}
+          </section>
+        </>
+      ) : (
+        <section className="landlord-rooms__content">
+          <div className="landlord-dashboard__panel">
+            <StatusState
+              kind="empty"
+              title="Danh sách phòng chưa được kết nối"
+              message="Ứng dụng chưa đọc danh sách phòng và trạng thái duyệt của bạn từ máy chủ, nên không có gì để lọc ở đây."
+              action={{ label: 'Tạo tin đăng', onClick: () => onNavigate('create-listing') }}
+            />
           </div>
-        ) : (
-          <div className="landlord-rooms__empty" role="status">
-            <BuildingIcon />
-            <p>{emptyMessages[selectedTab]}</p>
-          </div>
-        )}
-      </section>
+        </section>
+      )}
 
       <LandlordNavigation activeDestination={activeDestination} onNavigate={onNavigate} />
     </main>
@@ -81,25 +99,27 @@ function matchesTab(listing: LandlordListingPreview, tab: RoomsTab) {
   return listing.moderationStatus === 'rejected'
 }
 
-function LandlordRoomCard({ listing, selectedTab }: { listing: LandlordListingPreview; selectedTab: RoomsTab }) {
-  const location = [listing.district, listing.province].filter(Boolean).join(' - ') || 'Địa điểm chưa cập nhật'
-  const area = listing.areaM2 === null ? 'Chưa cập nhật diện tích' : `${formatNumber(listing.areaM2)}m²`
+const moderationLabel: Record<LandlordListingPreview['moderationStatus'], string> = {
+  pending_review: 'Chờ duyệt', approved: 'Đã duyệt', rejected: 'Bị từ chối',
+}
+
+function LandlordRoomCard({ listing }: { listing: LandlordListingPreview }) {
+  const location = [listing.district, listing.province].filter(Boolean).join(' – ') || 'Địa điểm chưa cập nhật'
+  const area = listing.areaM2 === null ? 'Chưa cập nhật diện tích' : `${formatNumber(listing.areaM2)} m²`
   return (
     <article className="landlord-room-card">
-      <div className="landlord-room-card__heading">
-        <h2 title={listing.title}>{listing.title}</h2>
-        <span className={`landlord-room-card__status is-${selectedTab}`}>{tabs.find((tab) => tab.id === selectedTab)?.label}</span>
-      </div>
+      <h2>{listing.title}</h2>
       <p className="landlord-room-card__location">{location} · {area}</p>
       <p className="landlord-room-card__price">{formatNumber(listing.rentVnd)}đ / tháng</p>
+      {/* The listing's own states, not the tab it was found under. */}
+      <p className="landlord-room-card__states">
+        <span className={`landlord-status is-${listing.moderationStatus}`}>{moderationLabel[listing.moderationStatus]}</span>
+        <span className="landlord-status is-visibility">{listing.publicationState === 'published' ? 'Đang hiển thị' : 'Chưa hiển thị'}</span>
+      </p>
     </article>
   )
 }
 
 function formatNumber(value: number) {
   return new Intl.NumberFormat('vi-VN').format(value)
-}
-
-function BuildingIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4v18M12 10l8-3v14H4M2 21h20M7 10v1m0 3v1m0 3v1m9-7v1m0 3v1m0 3v1" /></svg>
 }
