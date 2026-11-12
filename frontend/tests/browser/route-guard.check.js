@@ -31,7 +31,9 @@ async page => {
     if (path === '/api/v1/contracts') return json(route, 200, { items: [], has_more: false })
     return json(route, 404, { error: { code: 'NOT_FOUND', message: 'x' } })
   })
-  const signedOut = async () => { await page.goto(`${LIVE}/`); await page.evaluate(() => localStorage.clear()) }
+  // The first load may still read a stored session (left by another check) and request the profile: clear it, leave the page and let
+  // anything in flight finish BEFORE the calls are counted.
+  const signedOut = async () => { await page.goto(`${LIVE}/`); await page.evaluate(() => localStorage.clear()); await page.goto('about:blank'); await page.waitForTimeout(600) }
   const signedIn = async () => { await page.goto(`${LIVE}/`); await page.evaluate((s) => { localStorage.clear(); localStorage.setItem('sb-sbmock-auth-token', JSON.stringify(s)) }, session) }
   // Lands on a path and reports where the app ended up (path + the screen's own label), after the guard has settled.
   const landing = async (path) => {

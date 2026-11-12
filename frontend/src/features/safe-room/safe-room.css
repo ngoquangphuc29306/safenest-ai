@@ -117,12 +117,14 @@
 
 /* 200% zoom (a 320-430 px phone shows 160-215 CSS px): five columns are only 32 px wide. Labels are real text, 10 px, wrapping at
    spaces (and at Safe|Room) inside their own column; the fixed 132 px AI label image is replaced by text; the bar is a little
-   taller so three lines fit and nothing overlaps its neighbour. */
+   taller (92 px, under the 96 px content padding) so three lines fit and nothing overlaps its neighbour. */
 @media (max-width: 300px) {
-  .safe-room__navigation { height: calc(96px + env(safe-area-inset-bottom)); padding-inline: 0; }
+  .safe-room__navigation { height: calc(92px + env(safe-area-inset-bottom)); padding-inline: 0; }
   .safe-room .safe-room__navigation-item { padding: 0 1px 14px; }
   .safe-room .safe-room__navigation-item > span:last-child { max-width: 100%; font-size: 10px; line-height: 11px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .safe-room__ai-label-image { display: none; }
+  /* Five 32 px columns: lift the AI disc so it clears the neighbouring items' icons instead of sitting on them. */
+  .safe-room__ai-button { top: calc(var(--ai-button-size) * -0.85); }
   .safe-room button.safe-room__navigation-item--ai > .safe-room__ai-label-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; max-width: 100%; font-size: 10px; line-height: 11px; text-align: center; overflow-wrap: anywhere; }
 }
 

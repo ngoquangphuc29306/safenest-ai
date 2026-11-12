@@ -29,7 +29,8 @@ async page => {
   const SIZES = [[160, 600], [195, 600], [215, 600], [320, 400], [320, 780], [390, 780], [430, 780]]
 
   // Measures every item's visible label (text span or, for the AI item, whichever label is displayed) from the live DOM.
-  const measure = (navSelector) => page.evaluate((sel) => {
+  const measure = (navSelector) => page.evaluate(async (sel) => {
+    await Promise.all([...document.querySelectorAll(`${sel} img`)].map((img) => img.decode?.().catch(() => {}))) // alpha measurement needs decoded pixels
     const nav = document.querySelector(sel)
     const navRect = nav.getBoundingClientRect()
     const items = [...nav.querySelectorAll(':scope > button')].map((button) => {
@@ -68,7 +69,12 @@ async page => {
         button: { l: rect.left, r: rect.right, t: rect.top, b: rect.bottom, w: rect.width, h: rect.height },
         label: labelRect ? { l: labelRect.left, r: labelRect.right, t: labelRect.top, b: labelRect.bottom, isImage: label.tagName === 'IMG' } : null, fits, size, text, cursor: cs.cursor }
     })
-    return { nav: { l: navRect.left, r: navRect.right, t: navRect.top, b: navRect.bottom }, items, vw: innerWidth }
+    // The raised AI disc must not sit on a neighbouring item's icon.
+    const disc = nav.querySelector('.safe-room__ai-disc')?.getBoundingClientRect()
+    const discOverlaps = disc ? [...nav.querySelectorAll(':scope > button:not(.safe-room__navigation-item--ai) .safe-room__nav-icon')].filter((icon) => {
+      const r = icon.getBoundingClientRect(); return Math.min(disc.right, r.right) - Math.max(disc.left, r.left) > 1 && Math.min(disc.bottom, r.bottom) - Math.max(disc.top, r.top) > 1
+    }).length : 0
+    return { nav: { l: navRect.left, r: navRect.right, t: navRect.top, b: navRect.bottom }, items, vw: innerWidth, discOverlaps }
   }, navSelector)
 
   const verify = async (tag, navSelector, expectedCount) => {
@@ -87,6 +93,7 @@ async page => {
       const overlap = Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0.5 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0.5
       expect(!overlap, `${tag}: label "${m.items[i].name}" overlaps "${m.items[j].name}"`)
     }
+    expect(m.discOverlaps === 0, `${tag}: the AI button covers ${m.discOverlaps} neighbouring icon(s)`)
     expect(m.items.filter((item) => item.current === 'page').length === 1, `${tag}: aria-current must be on exactly one item`)
     return m
   }
