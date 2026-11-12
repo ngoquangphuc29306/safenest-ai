@@ -65,9 +65,14 @@ function SavedContractCard({ record, onView, onRemove, preview, live }: {
         <div className="saved-contract-card__file-copy">
           <h2 title={record.fileName}>{record.fileName}</h2>
           <p>
-            <time dateTime={record.savedAtIso}>{record.savedAt}</time>
-            {record.fileSizeLabel && <><span aria-hidden="true">·</span><span>{record.fileSizeLabel}</span></>}
-            {record.pageCount !== undefined && <><span aria-hidden="true">·</span><span>{record.pageCount} trang scan</span></>}
+            {/* Only the parts that exist, separated by dots; a <time> only with a machine-readable timestamp (dev records have none). */}
+            {[
+              record.savedAt && (record.savedAtIso
+                ? <time key="at" dateTime={record.savedAtIso}>{record.savedAt}</time>
+                : <span key="at">{record.savedAt}</span>),
+              record.fileSizeLabel && <span key="size">{record.fileSizeLabel}</span>,
+              record.pageCount !== undefined && <span key="pages">{record.pageCount} trang scan</span>,
+            ].filter(Boolean).flatMap((part, index) => index === 0 ? [part] : [<span key={`dot-${index}`} aria-hidden="true">·</span>, part])}
           </p>
         </div>
       </div>

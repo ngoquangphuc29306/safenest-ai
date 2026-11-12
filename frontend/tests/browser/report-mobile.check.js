@@ -13,7 +13,7 @@ async page => {
   const user = { id: '00000000-0000-4000-8000-0000000000aa', aud: 'authenticated', role: 'authenticated', email: 'tenant@example.invalid', user_metadata: {}, app_metadata: {}, created_at: '2026-01-01T00:00:00Z' }
   const session = { access_token: 'mock.token.value', token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, refresh_token: 'mock-refresh', user }
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' }
-  const CID = '11111111-1111-4111-8111-111111111111', CID2 = '33333333-3333-4333-8333-333333333333', RID = '22222222-2222-4222-8222-222222222222'
+  const CID = '11111111-1111-4111-8111-111111111111', CID2 = '33333333-3333-4333-8333-333333333333', CID3 = '44444444-4444-4444-8444-444444444444', RID = '22222222-2222-4222-8222-222222222222'
   const RAW_CODE = /\b[A-Z][A-Z0-9]*_[A-Z0-9_]+\b/
   const mock = { review: null, contracts: 'list', listReview: null }
   const calls = { contracts: 0 }
@@ -34,8 +34,11 @@ async page => {
       return json(route, 200, { has_more: false, items: [
         { contract_id: CID, original_filename: 'Hợp đồng thuê phòng trọ số 12 đường Nguyễn Văn Cừ quận 5 bản scan có chữ ký hai bên.pdf', size_bytes: 1834000, created_at: '2026-11-10T08:30:00Z' },
         { contract_id: CID2, original_filename: 'hop-dong-ky-tuc-xa.jpg', size_bytes: 412000, created_at: '2026-11-09T14:05:00Z' },
+        // A timestamp the app cannot read: the card must show no date rather than an empty or bogus <time>.
+        { contract_id: CID3, original_filename: 'hop-dong-ngay-loi.pdf', size_bytes: 1000, created_at: 'not-a-date' },
       ] })
     }
+    if (path === `/api/v1/contracts/${CID3}/reviews`) return json(route, 200, { items: [], has_more: false })
     if (path === `/api/v1/contracts/${CID}/reviews`) return json(route, 200, { items: [mock.listReview], has_more: false })
     if (path === `/api/v1/contracts/${CID2}/reviews`) return json(route, 200, { items: [], has_more: false })
     return json(route, 404, { error: { code: 'NOT_FOUND', message: 'x' } })
@@ -148,7 +151,13 @@ async page => {
     const cards = page.locator('.saved-contract-card')
     expect(await cards.nth(0).getByRole('button', { name: /Xem kết quả/ }).count() === 1, `${width}px: reviewed contract has no open action`)
     expect(await cards.nth(1).getByRole('button').count() === 0 && /Chưa có lần rà soát/.test(await cards.nth(1).textContent()), `${width}px: unreviewed contract offers a dead action`)
-    expect(await cards.nth(0).locator('time').count() === 1, `${width}px: timestamp is not a <time>`)
+    expect(await cards.nth(0).locator('time').evaluate((t) => !Number.isNaN(Date.parse(t.getAttribute('datetime'))) && t.textContent.trim() !== ''),
+      `${width}px: timestamp is not a readable <time datetime>`)
+    const badDate = await cards.nth(2).evaluate((card) => ({
+      times: [...card.querySelectorAll('time')].map((t) => `${t.getAttribute('datetime')}|${t.textContent}`),
+      meta: card.querySelector('.saved-contract-card__file-copy p').textContent.trim(),
+    }))
+    expect(badDate.times.length === 0 && !badDate.meta.startsWith('·'), `${width}px: unreadable date rendered as ${JSON.stringify(badDate)}`)
     expect(await cards.nth(0).locator('h2').evaluate((el) => el.scrollHeight <= el.clientHeight + 1 && getComputedStyle(el).webkitLineClamp === 'none'),
       `${width}px: contract file name is cut`)
     await cards.nth(0).getByRole('button', { name: /Xem kết quả/ }).click()
