@@ -64,6 +64,20 @@ async page => {
     await signedOut()
     await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 })
     await layoutOk(width, 'onboarding')
+    if (width === 390) {
+      // The slide illustration reserves its space: delaying the image must not shift the title and description when it arrives.
+      await page.route('**/onboarding-*.svg*', async (route) => { await new Promise((resolve) => setTimeout(resolve, 900)); await route.continue().catch(() => {}) })
+      await page.addInitScript(() => {
+        window.__cls = 0
+        new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value }).observe({ type: 'layout-shift', buffered: true })
+      })
+      await signedOut()
+      await page.getByRole('button', { name: /Đăng nhập/ }).first().waitFor({ timeout: 6000 })
+      await page.waitForTimeout(1600)
+      const shift = await page.evaluate(() => window.__cls)
+      await page.unroute('**/onboarding-*.svg*')
+      expect(shift < 0.01, `${width}px: onboarding shifts by ${shift.toFixed(3)} when its illustration loads (image space not reserved)`)
+    }
 
     // 2. Sign in: no dead "Google" control; empty submit and a wrong password are alerts next to the form, tied to the fields.
     await page.getByRole('button', { name: /Đăng nhập/ }).first().click()
