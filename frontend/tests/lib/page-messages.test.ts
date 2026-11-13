@@ -18,6 +18,7 @@ const allStrings = (): string[] => [
   m.PREPARE_CANCELLED_TEXT,
   m.PREPARE_SETTLING_TEXT,
   m.UPLOAD_AMBIGUITY_NOTE,
+  m.ACKNOWLEDGEMENT_HINT,
 ]
 
 test('every record has exactly the expected keys with non-empty text', () => {
@@ -53,4 +54,7 @@ test('specific message contents', () => {
   const notAdded = m.notAddedText(['a.jpg', 'b.jpg'])
   assert.ok(notAdded.includes('a.jpg') && notAdded.includes('b.jpg') && notAdded.includes('5'))
   assert.equal(m.PREPARE_SETTLING_TEXT, 'Đang dừng…')
+  // Explains why Start is disabled; it must not read as an approval or a privacy promise.
+  assert.match(m.ACKNOWLEDGEMENT_HINT, /xác nhận/)
+  assert.doesNotMatch(m.ACKNOWLEDGEMENT_HINT, /duyệt|đồng ý|bảo mật|cam kết/i)
 })

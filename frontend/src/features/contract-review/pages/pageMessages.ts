@@ -51,6 +51,8 @@ export function moveAnnouncement(position: number, total: number): string {
 
 export const PREPARE_SETTLING_TEXT = 'Đang dừng…'
 
+export const ACKNOWLEDGEMENT_HINT = 'Tích ô xác nhận để bắt đầu.'
+
 export const PREPARE_CANCELLED_TEXT = 'Đã dừng tạo PDF. Các trang vẫn được giữ.'
 
 export const UPLOAD_AMBIGUITY_NOTE =

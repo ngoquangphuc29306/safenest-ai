@@ -102,13 +102,16 @@ async page => {
     expect(await page.getByRole('button', { name: 'Xóa tệp đã chọn' }).count() === 1, `${width}px: remove control not named`)
     expect(/tải lên bảo mật/.test(await page.locator('main').textContent()), `${width}px: upload consent copy missing`)
 
-    // 3b. Without the acknowledgement nothing is uploaded: the start explains why, as an alert.
+    // 3b. Without the acknowledgement Start is disabled (spec 5.G) and a hint next to the checkbox says why; ticking enables it.
     const uploadsBefore = calls.upload
-    await start().click()
-    await page.getByRole('alert').filter({ hasText: 'xác nhận thông báo' }).waitFor()
+    expect(await start().isDisabled(), `${width}px: start enabled before the acknowledgement`)
+    expect(await page.locator('.data-notice').getByText('Tích ô xác nhận để bắt đầu.').count() === 1, `${width}px: no hint for the disabled start`)
+    await start().click({ force: true }).catch(() => {})
+    await page.waitForTimeout(100)
     expect(calls.upload === uploadsBefore, `${width}px: uploaded without the acknowledgement`)
     await acknowledge()
-    expect(await page.getByRole('alert').filter({ hasText: 'xác nhận thông báo' }).count() === 0, `${width}px: acknowledgement alert stays after ticking`)
+    expect(!(await start().isDisabled()), `${width}px: start still disabled after ticking`)
+    expect(await page.locator('.data-notice').getByText('Tích ô xác nhận để bắt đầu.').count() === 0, `${width}px: hint stays after ticking`)
 
     // 4. Cancel during upload: aborts before a review is created; the file stays selected, start works again.
     mock.hold = true

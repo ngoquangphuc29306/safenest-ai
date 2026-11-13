@@ -221,7 +221,9 @@ export default function ContractReview({
         {liveStart?.isError && <p className="contract-review__notice contract-review__notice--error" role="alert">{liveStart.message}</p>}
         {liveStart?.isError && liveStart.errorNote && <p className="contract-review__notice">{liveStart.errorNote}</p>}
         {blockText && <p className="contract-review__notice contract-review__notice--error" role="alert">{blockText}</p>}
-        <button ref={startRef} className="contract-review__start" type="button" disabled={liveStart ? !selectedFile && !hasPages : true}
+        {/* `disabled` only for the missing source or acknowledgement; busy keeps aria-disabled so focus is not lost. */}
+        <button ref={startRef} className="contract-review__start" type="button"
+          disabled={liveStart ? (!selectedFile && !hasPages) || !liveStart.acknowledged : true}
           aria-disabled={locked || undefined} aria-busy={locked}
           onClick={() => { if (locked) return; focusCancelNext.current = true; liveStart?.onStart() }}>
           {liveStart?.settling ? PREPARE_SETTLING_TEXT : busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
