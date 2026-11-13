@@ -51,7 +51,7 @@ def structure(path):
     return bad, pages, rects, imgs
 
 
-def probe(pdf, work):
+def probe(pdf, work, declared=None):
     """Prints one table row; returns (overall verdict, structure problems)."""
     size = pdf.stat().st_size
     try:
@@ -67,15 +67,31 @@ def probe(pdf, work):
         rendered = extractor.render_pages(pdf, out)
         dims = [Image.open(p).size for p in rendered]
         budget = "ACCEPT"
-        have = [(d, r, im) for d, r, im in zip(dims, rects, imgs) if im]
-        ok_dims = all(abs(d[0] - im[0]) <= 1 and abs(d[1] - im[1]) <= 1 for d, _, im in have)
-        rect_ok = all(abs(r[0] * 2 - im[0]) <= 1 and abs(r[1] * 2 - im[1]) <= 1 for _, r, im in have)
-        detail = f"render={dims[0]}{'' if len(dims) == 1 else f'x{len(dims)}'} img={imgs[0][:2] if imgs[0] else None} render==img±1:{ok_dims} rect*2==img:{rect_ok}"
     except DocumentExtractionError as exc:
+        dims = None
         budget = f"REJECT({exc})"
-        detail = f"rect={tuple(round(x, 1) for x in rects[0])} pages={pages} px={rects[0][0] * 2 * rects[0][1] * 2:.0f}" if rects else "no pages"
-    print(f"| {pdf.name} | {size / 1048576:.2f} MiB | {pages} | {valid} | {route} | {budget} | {detail} | {'OK' if not bad else 'PROBLEMS: ' + '; '.join(bad)} |")
-    return ("ACCEPT" if valid == "ACCEPT" and budget == "ACCEPT" and not bad else "REJECT"), bad
+    # Declared px (the Size given to buildContractPdf) vs PDF rect*2 vs backend render
+    decl = (declared or {}).get("pages_px")
+    dprob = dims_problems(rects, dims, decl) if decl else ["no declared size"] if declared is not None else []
+    r2 = [(round(w * 2, 1), round(h * 2, 1)) for w, h in rects]
+    detail = f"declared={decl and [tuple(x) for x in decl]} rect*2={r2} render={dims}"
+    if valid != "ACCEPT" or bad: verdict = "REJECT:other"
+    elif budget != "ACCEPT": verdict = "REJECT:budget" if "document_exceeds_review_limits" in budget else "REJECT:other"
+    else: verdict = "ACCEPT"
+    if dprob: verdict += " DIMS-MISMATCH"
+    print(f"| {pdf.name} | {size / 1048576:.2f} MiB | {pages} | {valid} | {route} | {budget} | {detail} | {'OK' if not bad else 'PROBLEMS: ' + '; '.join(bad)} | {'; '.join(dprob) or 'OK'} |")
+    return verdict, bad + dprob
+
+
+def dims_problems(rects, dims, declared):
+    """Per page: rect*2 == declared px (±1), and (when rendered) render == rect*2 (±1)."""
+    if len(rects) != len(declared): return [f"page count {len(rects)} != declared {len(declared)}"]
+    out = []
+    for i, ((w, h), (dw, dh)) in enumerate(zip(rects, declared), 1):
+        if abs(w * 2 - dw) > 1 or abs(h * 2 - dh) > 1: out.append(f"p{i} rect*2=({w * 2:.1f},{h * 2:.1f}) != declared ({dw},{dh})")
+        if dims is not None and (abs(dims[i - 1][0] - w * 2) > 1 or abs(dims[i - 1][1] - h * 2) > 1):
+            out.append(f"p{i} render={dims[i - 1]} != rect*2 ({w * 2:.1f},{h * 2:.1f})")
+    return out
 
 
 def _jpeg(color="white"):
@@ -101,12 +117,21 @@ def self_check(work):
     }
     print("| negative control | verdict | structure problems |"); print("|---|---|---|")
     failed = 0
+    # dims check can fail: real 595x842 pt page (rect*2 = 1190x1684) against a wrong declared size, and a correct one
+    dp = make("dims")
+    rects = structure(dp)[2]
+    rendered = extractor.render_pages(dp, work)
+    rdims = [Image.open(p).size for p in rendered]
+    wrong = dims_problems(rects, rdims, [[1000, 1000]]); right = dims_problems(rects, rdims, [[1190, 1684]])
+    ok = bool(wrong) and not right and bool(dims_problems(rects, [(1, 1)], [[1190, 1684]]))
+    failed += not ok
+    print(f"| declared-size mismatch / render != rect*2 | {'FLAGGED' if ok else 'NOT FLAGGED'} | {'; '.join(wrong)} |")
     for name, (path, needle) in cases.items():
         bad = structure(path)[0]
         hit = any(needle in b for b in bad)
         failed += not hit
         print(f"| {name} | {'FLAGGED' if hit else 'NOT FLAGGED'} | {'; '.join(bad)} |")
-    print(f"SELF-CHECK: {'PASS' if not failed else 'FAIL'} {len(cases) - failed}/{len(cases)}")
+    print(f"SELF-CHECK: {'PASS' if not failed else 'FAIL'} {len(cases) + 1 - failed}/{len(cases) + 1}")
     return failed
 
 
@@ -114,8 +139,8 @@ with tempfile.TemporaryDirectory() as tmp:
     work = Path(tmp)
     if "--self-check" in sys.argv or os.environ.get("PDF_PROBE_MODE") == "self-check":
         sys.exit(1 if self_check(work) else 0)
-    print("| file | size | pages | validate_file (pypdf strict) | route | review budget | detail | structure |")
-    print("|---|---|---|---|---|---|---|---|")
+    print("| file | size | pages | validate_file (pypdf strict) | route | review budget | declared px / rect*2 / render | structure | dims |")
+    print("|---|---|---|---|---|---|---|---|---|")
     ctl = work / "CONTROL_pymupdf.pdf"
     d = fitz.open(); pg = d.new_page(width=595, height=842)
     pg.insert_image(pg.rect, stream=_jpeg())
@@ -124,10 +149,11 @@ with tempfile.TemporaryDirectory() as tmp:
     indir = Path(os.environ["PDF_COMPAT_IN"])
     mf = indir / "manifest.json"
     manifest = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else None
-    results = {pdf.name: probe(pdf, work)[0] for pdf in sorted(indir.glob("*.pdf"))}
+    results = {pdf.name: probe(pdf, work, (manifest or {}).get(pdf.name, None) if manifest is not None else None)[0] for pdf in sorted(indir.glob("*.pdf"))}
     if manifest is not None:
         miss = [n for n in manifest if n not in results]
-        diff = [f"{n}: got {results[n]}, expected {m['expect']} ({m['reason']})" for n, m in manifest.items() if n in results and results[n] != m["expect"]]
+        want = {"ACCEPT": "ACCEPT", "REJECT": "REJECT:budget"}  # a REJECT must be the review-budget rejection, nothing else
+        diff = [f"{n}: got {results[n]}, expected {want[m['expect']]} ({m['reason']})" for n, m in manifest.items() if n in results and results[n] != want[m["expect"]]]
         for line in [f"{n}: missing PDF" for n in miss] + diff: print("MISMATCH", line)
         ok = len(manifest) - len(miss) - len(diff)
         print(f"RESULT: {'PASS' if ok == len(manifest) else 'FAIL'} {ok}/{len(manifest)}")

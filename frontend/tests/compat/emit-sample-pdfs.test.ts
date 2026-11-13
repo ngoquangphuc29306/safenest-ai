@@ -26,12 +26,13 @@ const cases: Case[] = [
 test('emit sample PDFs from the production builder', { skip: process.env.PDF_COMPAT_OUT ? false : 'set PDF_COMPAT_OUT=<dir> to emit PDFs for backend_pdf_probe.py' }, async () => {
   const dir = process.env.PDF_COMPAT_OUT as string
   mkdirSync(dir, { recursive: true })
-  const manifest: Record<string, { pages: number; expect: string; reason: string }> = {}
+  const manifest: Record<string, object> = {}
   for (const c of cases) {
     const file = await buildContractPdf(c.sizes.map(([w, h]) => page(w, h)), { today })
     const name = `${c.name}.pdf`
     writeFileSync(join(dir, name), new Uint8Array(await file.arrayBuffer()))
-    manifest[name] = { pages: c.sizes.length, expect: c.expect, reason: c.reason }
+    // width_px/height_px = first page; pages_px = every page (the Size passed to the builder)
+    manifest[name] = { pages: c.sizes.length, expect: c.expect, reason: c.reason, width_px: c.sizes[0][0], height_px: c.sizes[0][1], pages_px: c.sizes }
   }
   writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2))
 })
