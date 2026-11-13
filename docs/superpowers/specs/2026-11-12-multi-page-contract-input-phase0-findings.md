@@ -90,7 +90,7 @@ Lượt chạy máy thật đầu tiên: owner, 2026-11-13, iPhone 12 Pro Max, i
 
 | Nền tảng | Trạng thái |
 |---|---|
-| Android Chrome (bắt buộc) | **UNVERIFIED** |
+| Android Chrome (bắt buộc) | **UNVERIFIED — owner quyết định bỏ qua thử Android ở Phase 0** (2026-11-13). Chưa có tệp/bằng chứng nào từ Android. Theo D-5 (chưa được owner đổi), Android Chrome thật vẫn **bắt buộc trước bản phát hành sản xuất** (Task 22, G-MOBILE) |
 | iOS Safari (bắt buộc) | **PASS theo xác nhận của owner** (2026-11-13: "đã thử hết"). Agent chỉ kiểm được bằng chứng bên dưới; các hạng mục còn lại (chọn nhiều ảnh từ thư viện, HEIC, ảnh 48/108 MP trên máy, nền↔trước, mất mạng) dựa trên lời owner, agent không có tệp/nhật ký. M5, M9, M10 cần giao diện thật nên phải được kiểm lại ở Task 22 |
 | Samsung Internet (tùy chọn) | **UNVERIFIED** |
 | iOS Chrome (tùy chọn) | **UNVERIFIED** |
