@@ -1,6 +1,10 @@
 import { useEffect, useRef, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Camera, Eye, FileText, Image as ImageIcon, Info, Upload, X } from 'lucide-react'
 import safeNestLogo from '../../assets/Container.svg'
+import { DataNotice } from './pages/DataNotice.tsx'
+import { PageList } from './pages/PageList.tsx'
+import { START_BLOCK_TEXT, PREPARE_SETTLING_TEXT, UNSUPPORTED_MULTI_PAGE_TEXT } from './pages/pageMessages'
+import type { MultiPageControls, StartBlock } from './pages/types'
 import './contract-review.css'
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024
@@ -33,7 +37,28 @@ interface ContractReviewProps {
    * Present only in the real (signed-in, non-preview) flow: enables the start button and reports progress/errors.
    * `onCancel` is set only while the network upload can still be stopped (before a review is requested).
    */
-  liveStart?: { busy: boolean; message: string; isError: boolean; onStart: () => void; onCancel?: () => void }
+  liveStart?: LiveStart
+  /** Real flow only: the multi-page photo input. Absent in the dev preview, which keeps the single camera button. */
+  multi?: MultiPageControls
+}
+
+interface LiveStart {
+  busy: boolean
+  message: string
+  isError: boolean
+  onStart: () => void
+  onCancel?: () => void
+  /** Shown under the error (multi-page uploads only). */
+  errorNote?: string
+  /** Data-processing acknowledgement required before every upload (D-2). */
+  acknowledged: boolean
+  onAcknowledgedChange: (value: boolean) => void
+  /** Why the last start attempt was refused, while it still applies. */
+  blockReason?: StartBlock
+  /** A cancelled PDF preparation is still winding down: nothing can be started or edited yet. */
+  settling: boolean
+  /** Set only while the multi-page PDF is being prepared (before any upload). */
+  onCancelPrepare?: () => void
 }
 
 export default function ContractReview({
@@ -44,14 +69,19 @@ export default function ContractReview({
   onValidationMessageChange,
   devPreviewControls,
   liveStart,
+  multi,
 }: ContractReviewProps) {
   const busy = liveStart?.busy ?? false
+  const locked = busy || (liveStart?.settling ?? false)
   const cancellable = liveStart?.onCancel !== undefined
+  const preparing = liveStart?.onCancelPrepare !== undefined
+  const hasPages = (multi?.pages.length ?? 0) > 0
   // Keyboard focus must not fall back to the page while the controls change under it. The start button stays focusable while
   // busy (aria-disabled, clicks ignored); "Hủy tải lên" takes focus when it appears after a start, and when it unmounts while
   // focused (tapped, or the upload finished and the review is being created) focus returns to the start button.
   const startRef = useRef<HTMLButtonElement>(null)
   const cancelRef = useRef<HTMLButtonElement>(null)
+  const stopRef = useRef<HTMLButtonElement>(null)
   const focusCancelNext = useRef(false)
   const wasCancellable = useRef(cancellable)
   useEffect(() => {
@@ -60,6 +90,13 @@ export default function ContractReview({
     if (wasCancellable.current && !cancellable && focusLost) startRef.current?.focus()
     wasCancellable.current = cancellable
   }, [cancellable])
+  // "Dừng tạo PDF" takes focus while the PDF is prepared; if no upload follows (stopped or failed) focus returns to start.
+  const wasPreparing = useRef(preparing)
+  useEffect(() => {
+    if (preparing && !wasPreparing.current) stopRef.current?.focus()
+    else if (!preparing && wasPreparing.current && !cancellable) startRef.current?.focus()
+    wasPreparing.current = preparing
+  }, [preparing, cancellable])
 
   // The object URL exists only while the preview tab opens: nothing to keep in state or to reset in an effect.
   function previewFile() {
@@ -100,11 +137,12 @@ export default function ContractReview({
   }
 
   const status = liveStart
-    ? (liveStart.isError ? '' : liveStart.message || (selectedFile ? 'Tệp sẽ được tải lên bảo mật khi bạn bắt đầu rà soát.' : 'Chọn một tệp hợp đồng để bắt đầu.'))
+    ? (liveStart.isError ? '' : liveStart.message || (selectedFile || hasPages ? 'Tệp sẽ được tải lên bảo mật khi bạn bắt đầu rà soát.' : 'Chọn một tệp hợp đồng để bắt đầu.'))
     : selectedFile
       ? 'Tệp hiện chỉ được chọn trên thiết bị. Upload và rà soát thật chưa khả dụng trong bản xem trước này.'
       : 'Cần tích hợp đăng nhập và dịch vụ upload/rà soát trước khi có thể bắt đầu.'
-  const retry = liveStart?.isError === true && selectedFile !== null
+  const retry = liveStart?.isError === true && (selectedFile !== null || hasPages)
+  const blockText = liveStart?.blockReason && liveStart.blockReason !== 'nothing-selected' ? START_BLOCK_TEXT[liveStart.blockReason] : ''
 
   return (
     <main className="contract-review" aria-label="Rà soát hợp đồng bằng AI">
@@ -144,11 +182,15 @@ export default function ContractReview({
             <input type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" onChange={selectFile} disabled={busy} />
             <FileText aria-hidden="true" /> {selectedFile ? 'Chọn tệp khác' : 'Chọn tệp'}
           </label>
-          <label className="contract-review__scan-file" aria-disabled={busy || undefined}>
-            <input type="file" accept="image/jpeg,image/png" capture="environment" onChange={selectFile} disabled={busy} />
-            <Camera aria-hidden="true" /> Chụp ảnh
-          </label>
+          {/* D-1: with multi-page support the camera entry is "Chụp từng trang" in the page list below. */}
+          {!multi?.supported && (
+            <label className="contract-review__scan-file" aria-disabled={busy || undefined}>
+              <input type="file" accept="image/jpeg,image/png" capture="environment" onChange={selectFile} disabled={busy} />
+              <Camera aria-hidden="true" /> Chụp ảnh
+            </label>
+          )}
         </div>
+        {multi && !multi.supported && <p>{UNSUPPORTED_MULTI_PAGE_TEXT}</p>}
         {validationMessage && <p className="contract-review__validation" role="alert">{validationMessage}</p>}
       </section>
 
@@ -170,16 +212,24 @@ export default function ContractReview({
         </section>
       )}
 
+      {multi?.supported && <PageList controls={multi} disabled={locked} />}
+      {liveStart && <DataNotice checked={liveStart.acknowledged} onChange={liveStart.onAcknowledgedChange} disabled={locked} />}
+
       <div className="contract-review__bottom">
         {/* Always mounted, so a changed message is announced (a region inserted together with its text often is not). */}
         <p className="contract-review__notice" role="status" hidden={!status}>{status}</p>
         {liveStart?.isError && <p className="contract-review__notice contract-review__notice--error" role="alert">{liveStart.message}</p>}
-        <button ref={startRef} className="contract-review__start" type="button" disabled={liveStart ? !selectedFile : true}
-          aria-disabled={busy || undefined} aria-busy={busy}
-          onClick={() => { if (busy) return; focusCancelNext.current = true; liveStart?.onStart() }}>
-          {busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
-          {!busy && <ArrowRight aria-hidden="true" />}
+        {liveStart?.isError && liveStart.errorNote && <p className="contract-review__notice">{liveStart.errorNote}</p>}
+        {blockText && <p className="contract-review__notice contract-review__notice--error" role="alert">{blockText}</p>}
+        <button ref={startRef} className="contract-review__start" type="button" disabled={liveStart ? !selectedFile && !hasPages : true}
+          aria-disabled={locked || undefined} aria-busy={locked}
+          onClick={() => { if (locked) return; focusCancelNext.current = true; liveStart?.onStart() }}>
+          {liveStart?.settling ? PREPARE_SETTLING_TEXT : busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
+          {!locked && <ArrowRight aria-hidden="true" />}
         </button>
+        {liveStart?.onCancelPrepare && (
+          <button ref={stopRef} className="contract-review__cancel" type="button" onClick={liveStart.onCancelPrepare}>Dừng tạo PDF</button>
+        )}
         {liveStart?.onCancel && (
           <button ref={cancelRef} className="contract-review__cancel" type="button" onClick={liveStart.onCancel}>Hủy tải lên</button>
         )}

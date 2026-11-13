@@ -52,6 +52,9 @@
 .contract-review__upload-actions label[aria-disabled] { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
 .contract-review__validation { margin: var(--sn-space-1) 0 0; color: var(--sn-color-danger); font-size: var(--sn-font-size-small); font-weight: 600; }
 
+/* Multi-page list and data notice (pages/pages.css) sit in the scrolling column: never squeezed by it. */
+.contract-review > .page-list, .contract-review > .data-notice { flex: none; }
+
 .contract-review__selected { display: grid; flex: none; grid-template-columns: 40px minmax(0, 1fr) var(--sn-touch-target); align-items: start; gap: var(--sn-space-1) var(--sn-space-3); padding: var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); }
 .contract-review__file-icon { display: grid; width: 40px; height: 40px; place-items: center; border-radius: var(--sn-radius-sm); background: var(--sn-color-primary-light); color: var(--sn-color-primary); }
 .contract-review__file-details { display: grid; min-width: 0; gap: 2px; padding-top: 2px; }
