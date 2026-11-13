@@ -4,23 +4,43 @@
 // (memory limits, decode speed and EXIF handling on phones are Task 22).
 // The worst-case set is NOT committed; generate it outside the repo first and pass its folder (default below):
 //   PYTHON_DOTENV_DISABLED=1 <backend .venv python> -I tests/fixtures/make_page_fixtures.py --worst-case %TEMP%/t19-worst
-//   globalThis.WORST_DIR = 'C:/.../t19-worst/'  (optional; a missing folder reports O as N/A)
-// Same dev server/mocks as multi-page-input.check.js:  playwright-cli run-code --filename=tests/browser/multi-page-rasterizer.check.js
+//   then set CONFIG.worstDir in the prelude to that folder (a missing folder reports O as N/A). run-code sees no earlier
+//   globalThis and no environment variables, so the CONFIG block at the top of the prelude is the only override for paths.
+// Same dev server/mocks as multi-page-input.check.js:
+//   cd frontend && VITE_ENABLE_FRONTEND_PREVIEW=false VITE_SUPABASE_URL=http://sbmock.localhost:54321 VITE_SUPABASE_ANON_KEY=sb_publishable_mock \n//     VITE_API_BASE_URL=http://apimock.localhost:8000 npx vite --port 5182 --strictPort
+//   playwright-cli open --browser=chrome   (or: playwright-cli close-all && playwright-cli open --browser=webkit)
+//   playwright-cli run-code --filename=tests/browser/multi-page-rasterizer.check.js
+// Returns JSON with summaryLine / summary { pass, fail, knownFail, na } first, then results and notes.
 async page => {
   // ---------- shared prelude (keep identical across the three multi-page checks) ----------
-  const APP = globalThis.FLOW_URL || 'http://localhost:5182'
+  // CONFIG: the only way to override paths. `playwright-cli run-code` evaluates each script in a fresh scope: neither a
+  // `globalThis.*` set by an earlier run-code call nor a shell environment variable is visible here (both verified), so edit
+  // these values (or run an edited copy) on another machine. Paths are absolute because setInputFiles has no project root.
+  const CONFIG = {
+    app: 'http://localhost:5182', // the dev server above
+    fixtureDir: 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/', // committed fixtures, for setInputFiles(path)
+    worstDir: 'C:/Users/quang/AppData/Local/Temp/t19-worst/', // make_page_fixtures.py --worst-case output (never committed)
+    knownFail: {}, // name -> reason: an assertion listed here still runs; while it fails it is reported KNOWN-FAIL, not FAIL
+  }
+  const APP = CONFIG.app
   const SB = 'http://sbmock.localhost:54321', API = 'http://apimock.localhost:8000'
   const PAGES = '/tests/fixtures/pages/' // served by the dev server (fixtures are read in the page: run-code has no fs)
-  const FIX_DIR = globalThis.FIXTURE_DIR || 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/' // for setInputFiles(path)
+  const FIX_DIR = CONFIG.fixtureDir
   const browser = page.context().browser()
   const engine = browser?.browserType().name() ?? 'unknown'
   const results = {}, notes = {}
-  // name -> reason: product deviations already reported; still asserted (so a fix turns them PASS), reported KNOWN-FAIL while failing.
-  const KNOWN = { 'D.error-row-names-the-file': 'spec §8: error row should name the file; rows show only "Trang N" (Task 19 report)', ...globalThis.KNOWN_FAIL }
+  const KNOWN = CONFIG.knownFail
   const expect = (ok, message) => { if (!ok) throw new Error(message) }
   const check = async (name, fn) => {
     try { await fn(); results[name] = KNOWN[name] ? `PASS (listed as known-fail: ${KNOWN[name]})` : 'PASS' }
     catch (error) { results[name] = `${KNOWN[name] ? 'KNOWN-FAIL' : 'FAIL'}: ${String(error?.message ?? error).slice(0, 400)}` }
+  }
+  // One line for the reader: counts per outcome over every named assertion.
+  const summarize = () => {
+    const values = Object.values(results)
+    const summary = { pass: values.filter((v) => v.startsWith('PASS')).length, fail: values.filter((v) => v.startsWith('FAIL')).length,
+      knownFail: values.filter((v) => v.startsWith('KNOWN-FAIL')).length, na: values.filter((v) => v.startsWith('N/A')).length }
+    return { summary, summaryLine: `${engine} ${browser?.version()}: ${summary.pass} PASS, ${summary.fail} FAIL, ${summary.knownFail} KNOWN-FAIL, ${summary.na} N/A of ${values.length}` }
   }
   const now = Math.floor(Date.now() / 1000)
   const user = { id: '00000000-0000-4000-8000-0000000000aa', aud: 'authenticated', role: 'authenticated', email: 'tenant@example.invalid', user_metadata: {}, app_metadata: {}, created_at: '2026-01-01T00:00:00Z' }
@@ -246,7 +266,7 @@ async page => {
   // ---------- end of shared prelude ----------
 
   await p.setViewportSize({ width: 390, height: 844 })
-  const WORST = globalThis.WORST_DIR || 'C:/Users/quang/AppData/Local/Temp/t19-worst/'
+  const WORST = CONFIG.worstDir
 
   // L. The production rasterizer (rasterizer.ts, createCanvasRasterizer) on real fixtures and in-page images.
   await openReview()
@@ -359,10 +379,12 @@ async page => {
     const up = calls.upload
     const t1 = Date.now()
     await start().click()
+    // The losing branches keep waiting (up to 300 s) after the race settles: each swallows its own late rejection so nothing
+    // surfaces as an unhandled rejection after p.close(); a race where every branch times out resolves to 'timeout'.
     const outcome = await Promise.race([
-      reviewScreen().then(() => 'uploaded'),
-      p.locator('[role=alert]', { hasText: T.pdfTooLarge }).waitFor({ timeout: 300_000 }).then(() => 'too-large'),
-      p.locator('.contract-review__bottom [role=alert]').waitFor({ timeout: 300_000 }).then(async () => `error: ${await alerts()}`),
+      reviewScreen().then(() => 'uploaded', () => 'timeout'),
+      p.locator('[role=alert]', { hasText: T.pdfTooLarge }).waitFor({ timeout: 300_000 }).then(() => 'too-large', () => 'timeout'),
+      p.locator('.contract-review__bottom [role=alert]').waitFor({ timeout: 300_000 }).then(async () => `error: ${await alerts().catch(() => '?')}`, () => 'timeout'),
     ])
     notes.worstCase = { outcome, prepareMs: Date.now() - t1 }
     if (outcome === 'uploaded') {
@@ -387,7 +409,7 @@ async page => {
     const t0 = Date.now()
     await settle(2, 300_000)
     notes.huge108 = { thumbnailsMs: Date.now() - t0, problem: await rows().first().locator('.page-list__problem').count() > 0 }
-    if (notes.huge108.problem) { notes.huge108.note = 'the engine could not decode the 108 MP page (error row)'; return }
+    if (notes.huge108.problem) throw new Error('HUGE108-UNDECODED')
     await ack().check()
     const up = calls.upload
     await start().click()
@@ -400,9 +422,11 @@ async page => {
     await p.waitForTimeout(300)
     expect(calls.upload === up && (await stats()).liveCanvases === 0, `uploads ${calls.upload - up}, ${JSON.stringify(await stats())}`)
   })
+  // Nothing to measure when the engine cannot decode the 108 MP page (it becomes an error row): reported, not passed.
+  if (results['O.measure-stop-with-108mpx-page'].includes('HUGE108-UNDECODED')) results['O.measure-stop-with-108mpx-page'] = 'N/A (the engine could not decode the 108 MP page: error row, no preparation to stop)'
 
   notes.unexpectedRequests = calls.unexpected
   notes.consoleErrors = consoleErrors.slice(0, 10)
   await p.close()
-  return JSON.stringify({ check: 'multi-page-rasterizer', engine, version, strictMode: 'dev server renders <StrictMode> (src/main.tsx)', results, notes }, null, 1)
+  return JSON.stringify({ check: 'multi-page-rasterizer', ...summarize(), engine, version, strictMode: 'dev server renders <StrictMode> (src/main.tsx)', results, notes }, null, 1)
 }

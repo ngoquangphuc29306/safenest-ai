@@ -6,23 +6,41 @@
 //     VITE_API_BASE_URL=http://apimock.localhost:8000 npx vite --port 5182 --strictPort
 //   playwright-cli open --browser=chrome   (or: playwright-cli close-all && playwright-cli open --browser=webkit)
 //   playwright-cli run-code --filename=tests/browser/multi-page-input.check.js
-// Returns JSON: { engine, version, results: { name: PASS | FAIL: why | KNOWN-FAIL: why | N/A (why) }, notes }.
+// Returns JSON: { summaryLine, summary: { pass, fail, knownFail, na }, engine, version,
+//   results: { name: PASS | FAIL: why | KNOWN-FAIL: why | N/A (why) }, notes }.
+// Paths (dev-server URL, fixture folder, worst-case folder) are overridden only in the CONFIG block at the top of the prelude.
 // The prelude (mocks, capture, fault injection) is copied in multi-page-lifecycle/-rasterizer.check.js: run-code scripts are standalone.
+// After editing it here, copy the text between the two "shared prelude" markers into the other two files.
 async page => {
   // ---------- shared prelude (keep identical across the three multi-page checks) ----------
-  const APP = globalThis.FLOW_URL || 'http://localhost:5182'
+  // CONFIG: the only way to override paths. `playwright-cli run-code` evaluates each script in a fresh scope: neither a
+  // `globalThis.*` set by an earlier run-code call nor a shell environment variable is visible here (both verified), so edit
+  // these values (or run an edited copy) on another machine. Paths are absolute because setInputFiles has no project root.
+  const CONFIG = {
+    app: 'http://localhost:5182', // the dev server above
+    fixtureDir: 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/', // committed fixtures, for setInputFiles(path)
+    worstDir: 'C:/Users/quang/AppData/Local/Temp/t19-worst/', // make_page_fixtures.py --worst-case output (never committed)
+    knownFail: {}, // name -> reason: an assertion listed here still runs; while it fails it is reported KNOWN-FAIL, not FAIL
+  }
+  const APP = CONFIG.app
   const SB = 'http://sbmock.localhost:54321', API = 'http://apimock.localhost:8000'
   const PAGES = '/tests/fixtures/pages/' // served by the dev server (fixtures are read in the page: run-code has no fs)
-  const FIX_DIR = globalThis.FIXTURE_DIR || 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/' // for setInputFiles(path)
+  const FIX_DIR = CONFIG.fixtureDir
   const browser = page.context().browser()
   const engine = browser?.browserType().name() ?? 'unknown'
   const results = {}, notes = {}
-  // name -> reason: product deviations already reported; still asserted (so a fix turns them PASS), reported KNOWN-FAIL while failing.
-  const KNOWN = { 'D.error-row-names-the-file': 'spec §8: error row should name the file; rows show only "Trang N" (Task 19 report)', ...globalThis.KNOWN_FAIL }
+  const KNOWN = CONFIG.knownFail
   const expect = (ok, message) => { if (!ok) throw new Error(message) }
   const check = async (name, fn) => {
     try { await fn(); results[name] = KNOWN[name] ? `PASS (listed as known-fail: ${KNOWN[name]})` : 'PASS' }
     catch (error) { results[name] = `${KNOWN[name] ? 'KNOWN-FAIL' : 'FAIL'}: ${String(error?.message ?? error).slice(0, 400)}` }
+  }
+  // One line for the reader: counts per outcome over every named assertion.
+  const summarize = () => {
+    const values = Object.values(results)
+    const summary = { pass: values.filter((v) => v.startsWith('PASS')).length, fail: values.filter((v) => v.startsWith('FAIL')).length,
+      knownFail: values.filter((v) => v.startsWith('KNOWN-FAIL')).length, na: values.filter((v) => v.startsWith('N/A')).length }
+    return { summary, summaryLine: `${engine} ${browser?.version()}: ${summary.pass} PASS, ${summary.fail} FAIL, ${summary.knownFail} KNOWN-FAIL, ${summary.na} N/A of ${values.length}` }
   }
   const now = Math.floor(Date.now() / 1000)
   const user = { id: '00000000-0000-4000-8000-0000000000aa', aud: 'authenticated', role: 'authenticated', email: 'tenant@example.invalid', user_metadata: {}, app_metadata: {}, created_at: '2026-01-01T00:00:00Z' }
@@ -364,12 +382,18 @@ async page => {
     const s = await stats()
     expect(s.liveObjectUrls === base.liveObjectUrls + 1 && s.liveCanvases === 0, `resourceStats after failures ${JSON.stringify(s)}`)
   })
-  // Spec §8 ("Hiện thành trang lỗi nêu tên tệp"): the error row should name the file. Rows show only "Trang N".
+  // Spec §8 ("Hiện thành trang lỗi nêu tên tệp"): an error row names the file (unsupported type and decode failure); a long
+  // name wraps inside the row at 320 px.
   await check('D.error-row-names-the-file', async () => {
+    await p.setViewportSize({ width: 320, height: 780 })
     await openReview()
-    await gallery().setInputFiles([await fixture('fake.heic', { name: 'scan-trang-2.heic', mimeType: 'image/heic' })])
-    await settle(1)
-    expect((await rows().first().textContent()).includes('scan-trang-2.heic'), `row text: ${await rows().first().textContent()}`)
+    const long = 'anh-chup-hop-dong-thue-phong-tro-trang-thu-hai-ban-goc-khong-chinh-sua-rat-dai.heic'
+    await gallery().setInputFiles([await fixture('fake.heic', { name: long, mimeType: 'image/heic' }), await fixture('corrupt.jpg', { name: 'scan-trang-3.jpg' })])
+    await settle(2)
+    const problems = await p.locator('.page-list__problem').allTextContents()
+    expect(problems.length === 2 && problems[0].includes(long) && problems[1].includes('scan-trang-3.jpg'), `problem rows: ${JSON.stringify(problems)}`)
+    expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0, 'a long file name overflows at 320 px')
+    await p.setViewportSize({ width: 390, height: 844 })
   })
   await check('D.truncated-jpeg-ui-usable', async () => {
     await openReview()
@@ -538,5 +562,5 @@ async page => {
   notes.unexpectedRequests = calls.unexpected
   notes.dialogs = dialogs
   await p.close()
-  return JSON.stringify({ check: 'multi-page-input', engine, version, strictMode: 'dev server renders <StrictMode> (src/main.tsx)', results, notes }, null, 1)
+  return JSON.stringify({ check: 'multi-page-input', ...summarize(), engine, version, strictMode: 'dev server renders <StrictMode> (src/main.tsx)', results, notes }, null, 1)
 }

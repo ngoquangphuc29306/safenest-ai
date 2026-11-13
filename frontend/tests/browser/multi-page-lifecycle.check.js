@@ -2,22 +2,43 @@
 // DESKTOP ENGINE EMULATION ONLY (Chromium / WebKit via Playwright): never evidence for a physical Android or iOS device.
 // Background/foreground and Back are SIMULATED (dispatched events, history.back); real iOS/Android behaviour is Task 22.
 // Every request is mocked in the browser; the dev server renders React in StrictMode (src/main.tsx). Same setup as
-// multi-page-input.check.js:  playwright-cli run-code --filename=tests/browser/multi-page-lifecycle.check.js
+// multi-page-input.check.js:
+//   cd frontend && VITE_ENABLE_FRONTEND_PREVIEW=false VITE_SUPABASE_URL=http://sbmock.localhost:54321 VITE_SUPABASE_ANON_KEY=sb_publishable_mock \
+//     VITE_API_BASE_URL=http://apimock.localhost:8000 npx vite --port 5182 --strictPort
+//   playwright-cli open --browser=chrome   (or: playwright-cli close-all && playwright-cli open --browser=webkit)
+//   playwright-cli run-code --filename=tests/browser/multi-page-lifecycle.check.js
+// Paths are overridden only in the CONFIG block at the top of the prelude (run-code sees no earlier globalThis, no env).
+// Returns JSON with summaryLine / summary { pass, fail, knownFail, na } first, then results and notes.
 async page => {
   // ---------- shared prelude (keep identical across the three multi-page checks) ----------
-  const APP = globalThis.FLOW_URL || 'http://localhost:5182'
+  // CONFIG: the only way to override paths. `playwright-cli run-code` evaluates each script in a fresh scope: neither a
+  // `globalThis.*` set by an earlier run-code call nor a shell environment variable is visible here (both verified), so edit
+  // these values (or run an edited copy) on another machine. Paths are absolute because setInputFiles has no project root.
+  const CONFIG = {
+    app: 'http://localhost:5182', // the dev server above
+    fixtureDir: 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/', // committed fixtures, for setInputFiles(path)
+    worstDir: 'C:/Users/quang/AppData/Local/Temp/t19-worst/', // make_page_fixtures.py --worst-case output (never committed)
+    knownFail: {}, // name -> reason: an assertion listed here still runs; while it fails it is reported KNOWN-FAIL, not FAIL
+  }
+  const APP = CONFIG.app
   const SB = 'http://sbmock.localhost:54321', API = 'http://apimock.localhost:8000'
   const PAGES = '/tests/fixtures/pages/' // served by the dev server (fixtures are read in the page: run-code has no fs)
-  const FIX_DIR = globalThis.FIXTURE_DIR || 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/' // for setInputFiles(path)
+  const FIX_DIR = CONFIG.fixtureDir
   const browser = page.context().browser()
   const engine = browser?.browserType().name() ?? 'unknown'
   const results = {}, notes = {}
-  // name -> reason: product deviations already reported; still asserted (so a fix turns them PASS), reported KNOWN-FAIL while failing.
-  const KNOWN = { 'D.error-row-names-the-file': 'spec §8: error row should name the file; rows show only "Trang N" (Task 19 report)', ...globalThis.KNOWN_FAIL }
+  const KNOWN = CONFIG.knownFail
   const expect = (ok, message) => { if (!ok) throw new Error(message) }
   const check = async (name, fn) => {
     try { await fn(); results[name] = KNOWN[name] ? `PASS (listed as known-fail: ${KNOWN[name]})` : 'PASS' }
     catch (error) { results[name] = `${KNOWN[name] ? 'KNOWN-FAIL' : 'FAIL'}: ${String(error?.message ?? error).slice(0, 400)}` }
+  }
+  // One line for the reader: counts per outcome over every named assertion.
+  const summarize = () => {
+    const values = Object.values(results)
+    const summary = { pass: values.filter((v) => v.startsWith('PASS')).length, fail: values.filter((v) => v.startsWith('FAIL')).length,
+      knownFail: values.filter((v) => v.startsWith('KNOWN-FAIL')).length, na: values.filter((v) => v.startsWith('N/A')).length }
+    return { summary, summaryLine: `${engine} ${browser?.version()}: ${summary.pass} PASS, ${summary.fail} FAIL, ${summary.knownFail} KNOWN-FAIL, ${summary.na} N/A of ${values.length}` }
   }
   const now = Math.floor(Date.now() / 1000)
   const user = { id: '00000000-0000-4000-8000-0000000000aa', aud: 'authenticated', role: 'authenticated', email: 'tenant@example.invalid', user_metadata: {}, app_metadata: {}, created_at: '2026-01-01T00:00:00Z' }
@@ -333,6 +354,8 @@ async page => {
     expect((await statusText()) === T.cancelled, `status ${await statusText()}`)
     expect(sameStats(await stats(), base), `resourceStats ${JSON.stringify(await stats())} vs ${JSON.stringify(base)}`)
   })
+  // CHAINED: G.h reads the status observer installed by G.b, and G.i starts from the state G.b left (stopped, pages kept).
+  // If G.b fails they fail too; read G.b first.
   await check('G.h-no-late-progress-after-cancel', async () => {
     const seen = await statusSeen()
     expect(Array.isArray(seen), 'status observer not installed')
@@ -438,8 +461,9 @@ async page => {
     await hold()
     await start().click()
     await stop().waitFor()
-    const locked = await p.evaluate(() => [...document.querySelectorAll('.page-list__icon-button, .page-list input, .data-notice input')].every((el) => el.disabled))
-    expect(locked, 'page controls enabled while preparing')
+    const controls = await p.evaluate(() => [...document.querySelectorAll('.page-list__icon-button, .page-list input, .data-notice input')].map((el) => el.disabled))
+    // 2 rows x 3 buttons + 2 add inputs + the checkbox; an empty selection must not pass.
+    expect(controls.length === 9 && controls.every(Boolean), `page controls while preparing: ${JSON.stringify(controls)}`)
     await p.setViewportSize({ width: 844, height: 390 })
     await p.waitForTimeout(300)
     await p.setViewportSize({ width: 390, height: 844 })
@@ -491,10 +515,14 @@ async page => {
     await start().click()
     await p.locator('[role=alert]', { hasText: T2.network }).waitFor()
     expect(await p.getByText(T.ambiguity).isVisible(), 'ambiguity note missing after a network error')
+    const encodes = await prepEncodes()
+    expect(encodes === 2, `first preparation encoded ${encodes} pages`)
     await start().click()
     await reviewScreen()
     const [first, second] = await uploads()
     expect(first && second && first.sha256 === second.sha256 && first.fileName === second.fileName, `retry sent another file: ${JSON.stringify([first, second])}`)
+    // No page was encoded again: the retry reused the cached prepared File (same object, so the same contract attempt).
+    expect(await prepEncodes() === encodes, `retry re-encoded pages (${encodes} -> ${await prepEncodes()})`)
   })
   for (const [status, note] of [[415, false], [413, false], [503, true]]) {
     await check(`I.upload-${status}-note-${note ? 'shown' : 'absent'}`, async () => {
@@ -538,6 +566,7 @@ async page => {
     const keys = calls.keys.slice(-2)
     expect(calls.upload === up + 1 && calls.create === created + 2 && keys[0] && keys[0] === keys[1], `upload ${calls.upload - up}, create ${calls.create - created}, keys ${keys}`)
   })
+  // CHAINED: continues the review opened by I.polling-failure-retry-same-file (its status screen); fails if that one failed.
   await check('I.terminal-review-releases-sources', async () => {
     mock.review = 'failed-pipeline' // continue the review above to a terminal status (next poll, about 3 s)
     await p.getByRole('heading', { name: 'Không thể hoàn tất' }).waitFor({ timeout: 20_000 })
@@ -561,15 +590,22 @@ async page => {
           out.push(`${name}:${key}${bad.test(key + value) ? ' (file data)' : ''}`)
         }
       }
-      if (indexedDB.databases) for (const db of await indexedDB.databases()) out.push(`indexedDB:${db.name}`)
+      const unchecked = []
+      if (typeof indexedDB.databases === 'function') for (const db of await indexedDB.databases()) out.push(`indexedDB:${db.name}`)
+      else unchecked.push('IndexedDB (indexedDB.databases() not available in this engine)')
       if (self.caches) for (const key of await caches.keys()) out.push(`caches:${key}`)
-      return out
+      else unchecked.push('Cache API (caches not exposed)')
+      return { out, unchecked }
     })
-    expect(found.length === 0, `storage: ${found.join(', ')}`)
+    notes.storageUnchecked = found.unchecked
+    expect(found.out.length === 0, `storage: ${found.out.join(', ')}`)
   })
+  // Parts of J the engine could not enumerate are reported, not passed silently.
+  if (notes.storageUnchecked?.length) results['J.storage-enumeration-complete'] = `N/A (${notes.storageUnchecked.join('; ')})`
+  else await check('J.storage-enumeration-complete', async () => expect(Array.isArray(notes.storageUnchecked), 'storage check did not run'))
 
   notes.unexpectedRequests = calls.unexpected
   notes.consoleErrors = consoleErrors.slice(0, 10)
   await p.close()
-  return JSON.stringify({ check: 'multi-page-lifecycle', engine, version, strictMode: 'dev server renders <StrictMode> (src/main.tsx)', results, notes }, null, 1)
+  return JSON.stringify({ check: 'multi-page-lifecycle', ...summarize(), engine, version, strictMode: 'dev server renders <StrictMode> (src/main.tsx)', results, notes }, null, 1)
 }
