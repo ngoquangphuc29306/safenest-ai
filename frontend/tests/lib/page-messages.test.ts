@@ -49,6 +49,9 @@ test('specific message contents', () => {
   assert.match(m.CAPACITY_FULL_TEXT, /5/)
   assert.match(m.UPLOAD_AMBIGUITY_NOTE, /Hợp đồng/)
   assert.match(m.UPLOAD_AMBIGUITY_NOTE, /kiểm tra/)
+  // Also shown for 502/503/504 answers, so it must not blame the connection.
+  assert.match(m.UPLOAD_AMBIGUITY_NOTE, /Chưa xác nhận được kết quả tải lên/)
+  assert.doesNotMatch(m.UPLOAD_AMBIGUITY_NOTE, /Kết nối|gián đoạn/i)
   const moved = m.moveAnnouncement(1, 3)
   assert.ok(moved.includes('1') && moved.includes('3'))
   const notAdded = m.notAddedText(['a.jpg', 'b.jpg'])

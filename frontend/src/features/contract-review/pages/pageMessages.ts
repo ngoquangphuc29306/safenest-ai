@@ -56,4 +56,4 @@ export const ACKNOWLEDGEMENT_HINT = 'Tích ô xác nhận để bắt đầu.'
 export const PREPARE_CANCELLED_TEXT = 'Đã dừng tạo PDF. Các trang vẫn được giữ.'
 
 export const UPLOAD_AMBIGUITY_NOTE =
-  'Kết nối bị gián đoạn khi tải lên. Hợp đồng có thể đã được tạo, hãy kiểm tra mục Hợp đồng trước khi thử lại.'
+  'Chưa xác nhận được kết quả tải lên. Hợp đồng có thể đã được tạo, hãy kiểm tra mục Hợp đồng trước khi thử lại.'
