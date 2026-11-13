@@ -212,7 +212,8 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
       ? (working.step === 'upload' ? 'Đang tải hợp đồng lên bảo mật…' : working.step === 'open' ? 'Đang mở báo cáo…' : 'Đang tạo yêu cầu rà soát. Vui lòng chờ trong giây lát…')
       : liveError || (uploadStopped ? 'Đã dừng tải lên. Tệp vẫn được chọn, bạn có thể bắt đầu lại.' : prepareNote?.text ?? '')),
     isError: !preparing && !working && liveError !== '',
-    errorNote: mode === 'pages' && live.state.phase === 'error' ? UPLOAD_AMBIGUITY_NOTE : undefined,
+    // Only when the upload may have stored the contract without telling us (lost answer, gateway status), never for a refusal.
+    errorNote: mode === 'pages' && live.state.phase === 'error' && live.state.uploadOutcomeUnknown ? UPLOAD_AMBIGUITY_NOTE : undefined,
     onStart: () => {
       if (working || preparing || settling) return
       if (!gate.allowed) { setTriedStart(true); return }

@@ -6,6 +6,7 @@ import { isApiError } from '../../lib/api/client'
 import { createReviewApi, newIdempotencyKey } from '../../lib/api/reviewApi'
 import { PollTimeoutError, pollReview } from '../../lib/api/pollReview'
 import { getAccessToken } from '../../lib/auth/session'
+import { isUploadOutcomeUnknown } from './pages/uploadOutcome'
 import type { ReviewResponse } from './types'
 
 const reviewApi = createReviewApi(getAccessToken)
@@ -14,7 +15,8 @@ export type LiveReviewState =
   | { phase: 'idle' }
   | { phase: 'working'; step: 'upload' | 'create' | 'open'; fileName: string }
   | { phase: 'review'; review: ReviewResponse; fileName: string }
-  | { phase: 'error'; message: string }
+  /** `uploadOutcomeUnknown`: the upload step failed in a way that may still have stored the contract (see isUploadOutcomeUnknown). */
+  | { phase: 'error'; message: string; uploadOutcomeUnknown?: boolean }
 
 /** Fixed, user-safe wording per failure; server messages and codes are never shown. */
 export function describeFailure(error: unknown): string {
@@ -72,6 +74,7 @@ export function useLiveReview() {
     // The same file keeps its contract and key (retry-safe); a different file starts a fresh attempt.
     if (attempt.current?.file !== file) attempt.current = { file, contractId: null, key: newIdempotencyKey() }
     const current = attempt.current
+    let failedStep: 'upload' | 'later' = 'upload'
     try {
       if (!current.contractId) {
         publish({ phase: 'working', step: 'upload', fileName: file.name })
@@ -82,6 +85,7 @@ export function useLiveReview() {
           if (uploading.current === mine) uploading.current = null
         }
       }
+      failedStep = 'later'
       publish({ phase: 'working', step: 'create', fileName: file.name })
       const accepted = await reviewApi.createReview(current.contractId, current.key, mine.signal)
       await pollReview({
@@ -91,7 +95,9 @@ export function useLiveReview() {
       })
     } catch (error) {
       if (mine.signal.aborted) return
-      publish({ phase: 'error', message: describeFailure(error) })
+      publish(failedStep === 'upload'
+        ? { phase: 'error', message: describeFailure(error), uploadOutcomeUnknown: isUploadOutcomeUnknown(error) }
+        : { phase: 'error', message: describeFailure(error) })
     }
   }, [])
 
