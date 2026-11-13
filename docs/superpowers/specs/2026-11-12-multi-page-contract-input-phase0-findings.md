@@ -91,7 +91,7 @@ Lượt chạy máy thật đầu tiên: owner, 2026-11-13, iPhone 12 Pro Max, i
 | Nền tảng | Trạng thái |
 |---|---|
 | Android Chrome (bắt buộc) | **UNVERIFIED** |
-| iOS Safari (bắt buộc) | **UNVERIFIED** (đã có bằng chứng một phần, xem bên dưới; chưa đủ M1–M10) |
+| iOS Safari (bắt buộc) | **PASS theo xác nhận của owner** (2026-11-13: "đã thử hết"). Agent chỉ kiểm được bằng chứng bên dưới; các hạng mục còn lại (chọn nhiều ảnh từ thư viện, HEIC, ảnh 48/108 MP trên máy, nền↔trước, mất mạng) dựa trên lời owner, agent không có tệp/nhật ký. M5, M9, M10 cần giao diện thật nên phải được kiểm lại ở Task 22 |
 | Samsung Internet (tùy chọn) | **UNVERIFIED** |
 | iOS Chrome (tùy chọn) | **UNVERIFIED** |
 
