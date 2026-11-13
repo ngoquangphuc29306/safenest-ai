@@ -28,6 +28,7 @@ async page => {
     if (path === '/api/v1/me') return json(route, 200, { user_id: user.id, full_name: 'Người thuê mẫu', phone: null, phone_sharing_consent_at: null, roles: ['tenant'] })
     if (path === '/api/v1/contracts' && req.method() === 'POST') {
       calls.upload += 1
+      if (mock.delay) await new Promise((resolve) => setTimeout(resolve, mock.delay))
       if (mock.hold) await new Promise((resolve) => { release = resolve })
       if (mock.upload === 'error') return json(route, 503, { error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } })
       return json(route, 201, { contract_id: CID, original_filename: 'hop-dong.pdf', detected_content_type: 'application/pdf', size_bytes: 2048 })
@@ -122,6 +123,7 @@ async page => {
     expect(await cancel.evaluate((el) => el.getBoundingClientRect().height >= 44), `${width}px: cancel under 44px`)
     expect(await page.getByRole('status').filter({ hasText: 'Đang tải hợp đồng lên' }).count() === 1, `${width}px: upload step not announced`)
     expect(await cancel.evaluate((el) => el === document.activeElement), `${width}px: focus did not move to cancel after start`)
+    await page.waitForTimeout(650) // taps within 600 ms of the button appearing are ignored (double-tap guard)
     await cancel.click()
     await page.getByRole('status').filter({ hasText: 'Đã dừng tải lên' }).waitFor()
     expect(await start().evaluate((el) => el === document.activeElement), `${width}px: focus did not return to start after cancel`)
@@ -194,6 +196,8 @@ async page => {
     await acknowledge()
   }
   mock.upload = 'ok'; mock.create = 'ok'; mock.hold = false; mock.review = dto('processing')
+  // The upload answers after the 600 ms early-tap window, so the taps below test the upload race, not the double-tap guard.
+  mock.delay = 800
 
   // A tap as the response lands: the upload is stopped, nothing is created and nothing stale is published.
   await freshUpload()
@@ -217,6 +221,7 @@ async page => {
   expect(await page.getByText('Đã dừng tải lên').count() === 0, 'rapid: a late cancel claimed the upload was stopped while the review went ahead')
 
   // Focus when "Hủy tải lên" unmounts on its own (upload done, review being created) and when the status screen opens.
+  mock.delay = 0
   await freshUpload()
   mock.hold = true; mock.holdCreate = true
   await start().click()

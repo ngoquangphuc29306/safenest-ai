@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Camera, Eye, FileText, Image as ImageIcon, Info, Upload, X } from 'lucide-react'
 import safeNestLogo from '../../assets/Container.svg'
 import { DataNotice } from './pages/DataNotice.tsx'
@@ -10,6 +10,8 @@ import './contract-review.css'
 const MAX_FILE_SIZE = 20 * 1024 * 1024
 const ACCEPTED_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png'])
 const ACCEPTED_EXTENSIONS = /\.(pdf|jpe?g|png)$/i
+/** Taps on Stop/Cancel within this time after the button appeared are ignored (see unlessJustShown). */
+const EARLY_TAP_MS = 600
 
 function formatFileSize(size: number): string {
   return size < 1024 * 1024
@@ -97,6 +99,12 @@ export default function ContractReview({
     else if (!preparing && wasPreparing.current && !cancellable) startRef.current?.focus()
     wasPreparing.current = preparing
   }, [preparing, cancellable])
+  // A tap that lands on Stop/Cancel right after it appeared was meant for what was there before (a double tap on Start, a layout
+  // shift). Stamped in a layout effect, i.e. before the browser can deliver any event to the new button.
+  const stopShownAt = useRef(0)
+  const stopKind = preparing ? 'prepare' : cancellable ? 'upload' : ''
+  useLayoutEffect(() => { if (stopKind) stopShownAt.current = performance.now() }, [stopKind])
+  const unlessJustShown = (action: () => void) => () => { if (performance.now() - stopShownAt.current >= EARLY_TAP_MS) action() }
 
   // The object URL exists only while the preview tab opens: nothing to keep in state or to reset in an effect.
   function previewFile() {
@@ -221,6 +229,18 @@ export default function ContractReview({
         {liveStart?.isError && <p className="contract-review__notice contract-review__notice--error" role="alert">{liveStart.message}</p>}
         {liveStart?.isError && liveStart.errorNote && <p className="contract-review__notice">{liveStart.errorNote}</p>}
         {blockText && <p className="contract-review__notice contract-review__notice--error" role="alert">{blockText}</p>}
+        {/* Above Start, never in its place: the bar is anchored to the bottom, so a row below Start would push Start up and put
+            Stop/Cancel exactly where a quick second tap on Start lands. */}
+        {(liveStart?.onCancelPrepare || liveStart?.onCancel) && (
+          <div className="contract-review__stop-row">
+            {liveStart.onCancelPrepare && (
+              <button ref={stopRef} className="contract-review__cancel" type="button" onClick={unlessJustShown(liveStart.onCancelPrepare)}>Dừng tạo PDF</button>
+            )}
+            {liveStart.onCancel && (
+              <button ref={cancelRef} className="contract-review__cancel" type="button" onClick={unlessJustShown(liveStart.onCancel)}>Hủy tải lên</button>
+            )}
+          </div>
+        )}
         {/* `disabled` only for the missing source or acknowledgement; busy keeps aria-disabled so focus is not lost. */}
         <button ref={startRef} className="contract-review__start" type="button"
           disabled={liveStart ? (!selectedFile && !hasPages) || !liveStart.acknowledged : true}
@@ -229,12 +249,6 @@ export default function ContractReview({
           {liveStart?.settling ? PREPARE_SETTLING_TEXT : busy ? 'Đang xử lý…' : retry ? 'Thử lại' : 'Bắt đầu rà soát'}
           {!locked && <ArrowRight aria-hidden="true" />}
         </button>
-        {liveStart?.onCancelPrepare && (
-          <button ref={stopRef} className="contract-review__cancel" type="button" onClick={liveStart.onCancelPrepare}>Dừng tạo PDF</button>
-        )}
-        {liveStart?.onCancel && (
-          <button ref={cancelRef} className="contract-review__cancel" type="button" onClick={liveStart.onCancel}>Hủy tải lên</button>
-        )}
       </div>
     </main>
   )

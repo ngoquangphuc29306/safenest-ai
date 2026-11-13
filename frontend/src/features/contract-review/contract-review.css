@@ -74,6 +74,7 @@
 .contract-review__start:hover:not(:disabled, [aria-disabled="true"]) { background: var(--sn-color-primary-strong); }
 .contract-review__start:disabled, .contract-review__start[aria-disabled="true"] { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
 .contract-review__cancel { border-color: var(--sn-color-border); background: var(--sn-color-surface); color: var(--sn-color-text); }
+.contract-review__stop-row { display: grid; margin-bottom: var(--sn-space-2); }
 
 /* Development-only navigation keeps its own (non-production) look; it only needs to fit the fluid screen. */
 .contract-review .review-dev-nav { margin: 0 calc(var(--sn-space-4) * -1); }
