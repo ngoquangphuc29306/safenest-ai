@@ -15,7 +15,7 @@
 .page-list__details { display: grid; min-width: 0; gap: var(--sn-space-1); }
 .page-list__label { font-weight: 700; }
 .page-list__problem, .page-list__warning { margin: 0; font-size: var(--sn-font-size-small); }
-.page-list__problem { color: var(--sn-color-danger); font-weight: 600; }
+.page-list__problem { color: var(--sn-color-danger); font-weight: 600; overflow-wrap: anywhere; }
 .page-list__warning { padding: var(--sn-space-1) var(--sn-space-2); border-radius: var(--sn-radius-sm); background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); }
 .page-list__view { display: inline-flex; min-height: var(--sn-touch-target); justify-self: start; align-items: center; gap: var(--sn-space-2); margin-left: calc(var(--sn-space-2) * -1); padding: 0 var(--sn-space-2); border: 0; border-radius: var(--sn-radius-sm); background: transparent; color: var(--sn-color-primary-strong); font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
 .page-list__view svg, .page-list__icon-button svg { width: 20px; height: 20px; }

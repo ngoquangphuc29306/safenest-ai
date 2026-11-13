@@ -84,7 +84,7 @@ export function PageList({ controls, disabled }: PageListProps) {
                   : <span className="page-list__thumb page-list__thumb--placeholder" aria-hidden="true" />}
                 <div className="page-list__details">
                   <span className="page-list__label">Trang {number}</span>
-                  {page.problem && <p className="page-list__problem">{PAGE_PROBLEM_TEXT[page.problem]}</p>}
+                  {page.problem && <p className="page-list__problem">{`${PAGE_PROBLEM_TEXT[page.problem]} (${page.file.name})`}</p>}
                   {page.warnings.some((warning) => warning.kind === 'low-resolution') && (
                     <p className="page-list__warning">{LOW_RESOLUTION_TEXT}</p>
                   )}
