@@ -18,7 +18,7 @@ export interface PrepareDeps {
 export async function resolveUploadFile(source: UploadSource, { rasterizer, signal, onProgress }: PrepareDeps): Promise<File> {
   if (source.kind === 'file') return source.file
   const { pages } = source
-  // Oversized single images are rejected by startGate, never converted here.
+  // Policy: one page is returned as-is even if it has a `problem` or is oversized; startGate blocks those earlier.
   if (pages.length === 1) return pages[0].file
   if (pages.length === 0) throw new PdfBuildError('no-pages')
   if (pages.some((page) => page.problem)) throw new PdfBuildError('failed')
@@ -34,7 +34,7 @@ export async function resolveUploadFile(source: UploadSource, { rasterizer, sign
         signal,
       })
       rasterized.push({ jpeg, size })
-      onProgress?.(rasterized.length, pages.length)
+      if (!signal?.aborted) onProgress?.(rasterized.length, pages.length)
     }
     return await buildContractPdf(rasterized, { signal })
   } catch (error) {
