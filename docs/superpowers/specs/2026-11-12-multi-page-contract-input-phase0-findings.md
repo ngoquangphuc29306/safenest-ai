@@ -86,14 +86,25 @@ Cả hai engine tự áp EXIF orientation khi `drawImage` từ `<img>`. Không c
 
 ## 5. Ma trận thiết bị
 
-Chưa có lượt chạy máy thật nào. Quy trình dành cho owner: `docs/superpowers/specs/2026-11-12-multi-page-contract-input-device-qa.md` (sao chép từ `DEVICE_QA.md` của spike; mã spike nằm trên nhánh `spike/multipage-pdf-feasibility`).
+Lượt chạy máy thật đầu tiên: owner, 2026-11-13, iPhone 12 Pro Max, iOS 27, Safari, qua LAN HTTP tới spike `3ab7d52` (sau 2 sửa lỗi trang thử: `52209b9` tự điền URL receiver, `3ab7d52` cộng dồn ảnh qua mỗi lần chụp). Quy trình dành cho owner: `docs/superpowers/specs/2026-11-12-multi-page-contract-input-device-qa.md` (sao chép từ `DEVICE_QA.md` của spike; mã spike nằm trên nhánh `spike/multipage-pdf-feasibility`).
 
 | Nền tảng | Trạng thái |
 |---|---|
 | Android Chrome (bắt buộc) | **UNVERIFIED** |
-| iOS Safari (bắt buộc) | **UNVERIFIED** |
+| iOS Safari (bắt buộc) | **UNVERIFIED** (đã có bằng chứng một phần, xem bên dưới; chưa đủ M1–M10) |
 | Samsung Internet (tùy chọn) | **UNVERIFIED** |
 | iOS Chrome (tùy chọn) | **UNVERIFIED** |
+
+**Bằng chứng iPhone 12 Pro Max / iOS 27 / Safari (owner, 2026-11-13), PDF kiểm bằng `frontend/tests/compat/backend_pdf_probe.py`:**
+
+| Lượt | Đầu vào | PDF | Kết quả backend |
+|---|---|---|---|
+| 1 (11:30) | 5 ảnh dọc tỷ lệ màn hình (có thể là ảnh chụp màn hình, owner chưa xác nhận) | 1,21 MiB, 5 trang 1201×2600 | `validate_file` nhận; OCR cả file; trong ngân sách; cấu trúc OK |
+| 2 (11:37) | **4 ảnh camera chụp liên tiếp** (`capture`, mỗi lần một ảnh, cộng dồn) — 3 dọc, 1 ngang | 3,60 MiB, 4 trang (3 × 975×1300 pt, 1 × 1300×975 pt) | nhận; OCR; trong ngân sách; cấu trúc OK; render đúng pixel. Ảnh thu nhỏ từng trang được xem bằng mắt: **cả 4 trang đứng đúng chiều (EXIF dọc và ngang)** |
+| 3–5 (11:40, 3 lần liên tiếp) | cùng 5 ảnh | 3 PDF 2,07 MiB, 5 trang 1201×2600, **SHA-256 giống hệt nhau** (cùng đầu vào cho cùng đầu ra) | cả 3 nhận; OCR; trong ngân sách; cấu trúc OK; không có báo cáo tab bị tải lại |
+
+Đã chứng minh một phần trên iOS Safari: M2 (chụp tuần tự, quay lại trang, ảnh được giữ), M3 (EXIF dọc/ngang, giải mã ảnh camera 12 MP và hạ về 1950×2600), M6 một phần (tạo PDF 3 lần liên tiếp, không thấy tab tải lại; **bộ đếm LIVE chưa được owner báo**, không đo bộ nhớ), M8 một phần (gửi thành công; chưa thử hủy/mất mạng/thử lại). **Chưa thử:** M1 xác nhận chọn nhiều ảnh từ thư viện, M4 HEIC/HEIF, ảnh 48/108 MP, M5 (giao diện thật chưa có — thuộc Phase 1), M7 nền↔trước khi đang tạo PDF, M9, M10. Ảnh thật của owner có thể chứa người/dữ liệu cá nhân: các bản sao tạm của agent đã xóa; bản trong thư mục `spike-pdf-*` của receiver cần owner xóa.
+
 
 ## 6. Bộ nhớ và ảnh lớn
 
