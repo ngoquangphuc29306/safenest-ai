@@ -89,6 +89,30 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
   // Unmount (App's popstate screen change, StrictMode's mount -> cleanup -> mount): only abort, no setState.
   useEffect(() => () => guard.cancel(), [guard])
 
+  /**
+   * Drops everything that holds the contract on this device: pages (their thumbnail URLs are revoked by the queue on removal),
+   * the chosen file, the prepared PDF, the acknowledgement and every note about the old attempt. Never while 'working' or
+   * 'error': a retry needs the very same File object (retry identity, see useLiveReview).
+   */
+  function releaseSources() {
+    controls.onClear()
+    setSelectedFile(null)
+    setAcknowledged(false)
+    setPrepareNote(null)
+    setUploadStopped(false)
+    setTriedStart(false)
+    setValidationMessage('')
+  }
+  // The server has the review (it reopens by id), so the sources are no longer needed. Adjusted during render when the phase
+  // changes (react.dev "adjusting state when a prop changes"), not in an effect: no extra render with the old sources.
+  const [seenPhase, setSeenPhase] = useState(phase)
+  if (phase !== seenPhase) {
+    setSeenPhase(phase)
+    if (phase === 'review') releaseSources()
+  }
+  // A prepared PDF belongs to one exact page list: after an edit the slot is stale (up to 20 MiB) and is dropped at once.
+  useEffect(() => cache.clear(), [cache, signature])
+
   /** Every deliberate stop of a preparation. `settling` is set only for a real run, whose `finally` clears it. */
   function stopPreparing() {
     const wasBusy = guard.busy
@@ -158,7 +182,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
         review={review}
         fileName={fileName}
         onViewReport={review.report ? () => setShowLiveReport(true) : undefined}
-        onBack={() => { setShowLiveReport(false); setReviewParam(null); live.reset(); cache.clear(); setAcknowledged(false) }}
+        onBack={() => { setShowLiveReport(false); setReviewParam(null); live.reset(); releaseSources() }}
       />
     )
   }
