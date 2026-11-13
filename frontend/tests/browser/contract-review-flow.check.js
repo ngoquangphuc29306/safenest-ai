@@ -52,12 +52,14 @@ async page => {
   const pdf = { name: 'Hợp đồng thuê phòng trọ số 12 đường Nguyễn Văn Cừ quận 5 có chữ ký hai bên.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 mock') }
   const pick = (file) => page.locator('input[type=file]').first().setInputFiles(file)
   const start = () => page.getByRole('button', { name: 'Bắt đầu rà soát' })
+  // D-2: every upload in the real flow needs the data acknowledgement; choosing a new file clears it.
+  const acknowledge = () => page.locator('.data-notice input[type=checkbox]').check()
 
   // Layout facts of the visible screen: overflow, the screen's width, undersized controls and text, glyphs used as icons.
   const measure = () => page.evaluate(() => {
     const main = document.querySelector('main')
     const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' }
-    const controls = [...main.querySelectorAll('button, a[href], label:has(input[type=file])')].filter(visible)
+    const controls = [...main.querySelectorAll('button, a[href], label:has(input[type=file]), label:has(input[type=checkbox])')].filter(visible)
     const small = controls.map((el) => ({ el, r: el.getBoundingClientRect() })).filter(({ r }) => r.width < 44 || r.height < 44)
       .map(({ el, r }) => `${(el.getAttribute('aria-label') || el.textContent).trim().slice(0, 30)} ${Math.round(r.width)}x${Math.round(r.height)}`)
     const texts = [...main.querySelectorAll('p, li, h2, span, strong, label, button, a')].filter((el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
@@ -99,6 +101,14 @@ async page => {
     expect(await name.evaluate((el) => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().height > 22), `${width}px: file name is cut to one line`)
     expect(await page.getByRole('button', { name: 'Xóa tệp đã chọn' }).count() === 1, `${width}px: remove control not named`)
     expect(/tải lên bảo mật/.test(await page.locator('main').textContent()), `${width}px: upload consent copy missing`)
+
+    // 3b. Without the acknowledgement nothing is uploaded: the start explains why, as an alert.
+    const uploadsBefore = calls.upload
+    await start().click()
+    await page.getByRole('alert').filter({ hasText: 'xác nhận thông báo' }).waitFor()
+    expect(calls.upload === uploadsBefore, `${width}px: uploaded without the acknowledgement`)
+    await acknowledge()
+    expect(await page.getByRole('alert').filter({ hasText: 'xác nhận thông báo' }).count() === 0, `${width}px: acknowledgement alert stays after ticking`)
 
     // 4. Cancel during upload: aborts before a review is created; the file stays selected, start works again.
     mock.hold = true
@@ -178,6 +188,7 @@ async page => {
     await page.goto(`${APP}/ai-review`)
     await page.getByRole('heading', { level: 1, name: 'Rà soát hợp đồng bằng AI' }).waitFor()
     await pick(pdf)
+    await acknowledge()
   }
   mock.upload = 'ok'; mock.create = 'ok'; mock.hold = false; mock.review = dto('processing')
 
