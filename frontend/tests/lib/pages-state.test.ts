@@ -91,3 +91,37 @@ test('pagesSignature changes on reorder/remove; state is not mutated', () => {
   assert.notEqual(pagesSignature(removed.pages), sig)
   assert.equal(JSON.stringify(s), before)
 })
+
+test('pagesSignature changes on every add/remove/move/clear, including a chain of operations', () => {
+  const ids = counter()
+  const steps: [string, (s: ReturnType<typeof stateOf>) => ReturnType<typeof stateOf>][] = [
+    ['add', (s) => pagesReducer(s, { type: 'add', ...planAddition(s.pages.length, [file('a.jpg'), file('b.jpg'), file('c.jpg')], ids) })],
+    ['move down', (s) => pagesReducer(s, { type: 'move', id: s.pages[0].id, direction: 'down' })],
+    ['move up', (s) => pagesReducer(s, { type: 'move', id: s.pages[2].id, direction: 'up' })],
+    ['remove', (s) => pagesReducer(s, { type: 'remove', id: s.pages[1].id })],
+    ['add same file again', (s) => pagesReducer(s, { type: 'add', ...planAddition(s.pages.length, [file('a.jpg')], ids) })],
+    ['clear', (s) => pagesReducer(s, { type: 'clear' })],
+    ['add after clear', (s) => pagesReducer(s, { type: 'add', ...planAddition(s.pages.length, [file('a.jpg')], ids) })],
+  ]
+  let s = stateOf(0)
+  const seen = new Set([pagesSignature(s.pages)])
+  for (const [name, step] of steps) {
+    const before = pagesSignature(s.pages)
+    s = step(s)
+    const after = pagesSignature(s.pages)
+    assert.notEqual(after, before, name)
+    // Ids are never reused, so no later state can collide with an earlier prepared PDF (except the empty list).
+    if (after !== '') assert.equal(seen.has(after), false, name)
+    seen.add(after)
+  }
+})
+
+test('isAtCapacity follows the reducer: add to full, remove frees a slot, clear empties', () => {
+  let s = pagesReducer(emptyPages, { type: 'add', ...planAddition(0, Array.from({ length: MAX_PAGES + 1 }, (_, i) => file(`${i}.jpg`)), counter()) })
+  assert.equal(isAtCapacity(s), true)
+  s = pagesReducer(s, { type: 'remove', id: s.pages[0].id })
+  assert.equal(isAtCapacity(s), false)
+  s = pagesReducer(s, { type: 'add', pages: [page('again')], notAdded: [] })
+  assert.equal(isAtCapacity(s), true)
+  assert.equal(isAtCapacity(pagesReducer(s, { type: 'clear' })), false)
+})
