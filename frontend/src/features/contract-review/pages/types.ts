@@ -23,6 +23,19 @@ export interface PagesState {
   notAdded: NotAddedFile[]
 }
 
+export interface MultiPageControls {
+  supported: boolean
+  pages: readonly ContractPage[]
+  notAdded: readonly NotAddedFile[]
+  thumbnails: ReadonlyMap<string, string>
+  atCapacity: boolean
+  onAddFiles(files: File[]): void
+  onRemove(id: string): void
+  onMove(id: string, direction: 'up' | 'down'): void
+  onDismissNotAdded(): void
+  onClear(): void
+}
+
 export type PagesAction =
   | { type: 'add'; pages: ContractPage[]; notAdded: NotAddedFile[] }
   | { type: 'patch'; id: string; patch: Partial<Pick<ContractPage, 'problem' | 'warnings' | 'sourceSize'>> }

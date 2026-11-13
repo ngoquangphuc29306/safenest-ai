@@ -5,3 +5,30 @@
 .data-notice__link { display: inline-flex; min-height: var(--sn-touch-target); align-items: center; color: var(--sn-color-primary-strong); font-weight: 600; }
 .data-notice__ack { display: flex; min-height: var(--sn-touch-target); align-items: center; gap: var(--sn-space-2); cursor: pointer; }
 .data-notice__ack input { width: 24px; height: 24px; flex: none; margin: 0; }
+
+.page-list { display: grid; gap: var(--sn-space-3); }
+.page-list button:focus-visible,
+.page-list__add label:focus-within { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.page-list__rows { display: grid; gap: var(--sn-space-2); margin: 0; padding: 0; list-style: none; }
+.page-list__row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: start; gap: var(--sn-space-3); padding: var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); }
+.page-list__thumb { display: block; width: 64px; height: 84px; object-fit: cover; border-radius: var(--sn-radius-sm); background: var(--sn-color-surface-muted); }
+.page-list__details { display: grid; min-width: 0; gap: var(--sn-space-1); }
+.page-list__label { font-weight: 700; }
+.page-list__problem, .page-list__warning { margin: 0; font-size: var(--sn-font-size-small); }
+.page-list__problem { color: var(--sn-color-danger); font-weight: 600; }
+.page-list__warning { padding: var(--sn-space-1) var(--sn-space-2); border-radius: var(--sn-radius-sm); background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); }
+.page-list__view { display: inline-flex; min-height: var(--sn-touch-target); justify-self: start; align-items: center; gap: var(--sn-space-2); margin-left: calc(var(--sn-space-2) * -1); padding: 0 var(--sn-space-2); border: 0; border-radius: var(--sn-radius-sm); background: transparent; color: var(--sn-color-primary-strong); font-size: var(--sn-font-size-small); font-weight: 600; cursor: pointer; }
+.page-list__view svg, .page-list__icon-button svg { width: 20px; height: 20px; }
+.page-list__actions { display: grid; gap: var(--sn-space-1); }
+.page-list__icon-button { display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-text); cursor: pointer; }
+.page-list__icon-button:disabled { opacity: 0.45; cursor: not-allowed; }
+.page-list__not-added { display: grid; gap: var(--sn-space-2); padding: var(--sn-space-3); border: 1px solid var(--sn-color-danger); border-radius: var(--sn-radius-md); color: var(--sn-color-danger); font-weight: 600; }
+.page-list__not-added p { margin: 0; }
+.page-list__dismiss { min-height: var(--sn-touch-target); justify-self: start; padding: 0 var(--sn-space-4); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-primary-strong); font-weight: 600; cursor: pointer; }
+.page-list__add { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: var(--sn-space-2); }
+.page-list__add label { position: relative; display: flex; min-width: 0; min-height: var(--sn-touch-target); align-items: center; justify-content: center; gap: var(--sn-space-2); padding: var(--sn-space-2) var(--sn-space-3); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); font-weight: 600; cursor: pointer; }
+.page-list__add input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.page-list__pick { background: var(--sn-color-primary); color: var(--sn-color-on-primary); }
+.page-list__capture { background: var(--sn-color-surface); color: var(--sn-color-primary-strong); }
+.page-list__add label[aria-disabled] { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
+.page-list__capacity { grid-column: 1 / -1; margin: 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }

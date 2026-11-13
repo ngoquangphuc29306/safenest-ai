@@ -40,6 +40,8 @@ export function notAddedText(names: readonly string[]): string {
 export const UNSUPPORTED_MULTI_PAGE_TEXT =
   'Trình duyệt này chưa hỗ trợ ghép nhiều trang. Bạn vẫn có thể tải lên một tệp PDF hoặc một ảnh.'
 
+export const LOW_RESOLUTION_TEXT = 'Ảnh có độ phân giải thấp, chữ có thể khó đọc. Nên chụp lại gần và rõ hơn.'
+
 export const CAPACITY_FULL_TEXT = `Đã đủ ${MAX_PAGES} trang. Xóa một trang để thêm trang khác.`
 
 export function moveAnnouncement(position: number, total: number): string {
