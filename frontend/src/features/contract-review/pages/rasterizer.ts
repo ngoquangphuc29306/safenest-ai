@@ -6,7 +6,10 @@ import { resourceStats } from './resourceStats.ts'
 export interface RasterCanvas {
   /** Fills white, then draws `source` scaled to `size`; throws if allocation or drawing fails. */
   draw(source: unknown, size: Size): void
-  /** True when a ~32x32 downscale has every sample identical (assumed symptom of a lost/empty canvas). */
+  /**
+   * True when a ~32x32 downscale of the canvas is fully transparent (every RGBA channel 0).
+   * `draw` fills opaque white first, so only a lost/cleared canvas reads back as all zero.
+   */
   looksBlank(): boolean
   toJpeg(quality: number): Promise<Blob | null>
   release(): void
@@ -33,6 +36,11 @@ export interface Rasterizer {
 }
 
 const BLANK_SAMPLE_PX = 32
+
+/** RGBA bytes (getImageData order) with every channel 0: the canvas never received the white fill. */
+export function isBlankSample(rgba: Uint8ClampedArray): boolean {
+  return rgba.every((channel) => channel === 0)
+}
 
 function throwIfAborted(signal?: AbortSignal): void {
   if (signal?.aborted) throw new PageProcessingError('aborted')
@@ -141,10 +149,8 @@ function createBrowserCanvas({ width, height }: Size): RasterCanvas {
       sample.height = BLANK_SAMPLE_PX
       try {
         const sampleContext = context2d(sample)
-        sampleContext.imageSmoothingQuality = 'high'
         sampleContext.drawImage(canvas, 0, 0, BLANK_SAMPLE_PX, BLANK_SAMPLE_PX)
-        const pixels = new Uint32Array(sampleContext.getImageData(0, 0, BLANK_SAMPLE_PX, BLANK_SAMPLE_PX).data.buffer)
-        return pixels.every((pixel) => pixel === pixels[0])
+        return isBlankSample(sampleContext.getImageData(0, 0, BLANK_SAMPLE_PX, BLANK_SAMPLE_PX).data)
       } finally {
         freeCanvas(sample)
       }

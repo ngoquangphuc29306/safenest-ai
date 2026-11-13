@@ -4,7 +4,7 @@ import { PageProcessingError } from '../../src/features/contract-review/pages/er
 import type { Size } from '../../src/features/contract-review/pages/limits.ts'
 import { MAX_LONG_EDGE_PX, MAX_PIXELS, JPEG_QUALITY } from '../../src/features/contract-review/pages/limits.ts'
 import { resourceStats } from '../../src/features/contract-review/pages/resourceStats.ts'
-import { createCanvasRasterizer } from '../../src/features/contract-review/pages/rasterizer.ts'
+import { createCanvasRasterizer, isBlankSample } from '../../src/features/contract-review/pages/rasterizer.ts'
 import type { RasterCanvas, RasterEnv } from '../../src/features/contract-review/pages/rasterizer.ts'
 
 interface FakeOptions {
@@ -187,4 +187,27 @@ test('resourceStats counts the live canvas while toJpeg is pending', async () =>
   resolveJpeg(new Blob([new Uint8Array([1])]))
   await pending
   assert.deepEqual(resourceStats, before)
+})
+
+// 32x32 RGBA samples, as getImageData returns them.
+const sample = (fill: number) => new Uint8ClampedArray(32 * 32 * 4).fill(fill)
+
+test('isBlankSample: opaque white (healthy canvas after the white fill) is not blank', () => {
+  assert.equal(isBlankSample(sample(255)), false)
+})
+
+test('isBlankSample: all-zero (lost or cleared canvas) is blank', () => {
+  assert.equal(isBlankSample(sample(0)), true)
+})
+
+test('isBlankSample: mostly white page with one dark pixel is not blank', () => {
+  const pixels = sample(255)
+  pixels.set([0, 0, 0, 255], 4 * 500)
+  assert.equal(isBlankSample(pixels), false)
+})
+
+test('isBlankSample: uniform opaque black is not blank (something was drawn)', () => {
+  const pixels = new Uint8ClampedArray(32 * 32 * 4)
+  for (let i = 3; i < pixels.length; i += 4) pixels[i] = 255
+  assert.equal(isBlankSample(pixels), false)
 })

@@ -34,6 +34,12 @@ test('no message makes an exactly-once or guarantee claim', () => {
 test('specific message contents', () => {
   assert.match(m.PAGE_PROBLEM_TEXT['unsupported-type'], /HEIC/)
   assert.match(m.PAGE_PROBLEM_TEXT['unsupported-type'], /JPG/)
+  // Covers every thumbnail failure (decode, canvas, encode timeout), so it must not claim the image is unreadable.
+  assert.match(m.PAGE_PROBLEM_TEXT['decode-failed'], /Không xử lý được ảnh này trên thiết bị này/)
+  assert.match(m.PAGE_PROBLEM_TEXT['decode-failed'], /bộ nhớ/)
+  assert.match(m.PAGE_PROBLEM_TEXT['decode-failed'], /thêm lại/)
+  assert.match(m.PAGE_PROBLEM_TEXT['decode-failed'], /chọn ảnh khác/)
+  assert.doesNotMatch(m.PAGE_PROBLEM_TEXT['decode-failed'], /Không đọc được/)
   assert.match(m.START_BLOCK_TEXT['single-image-too-large'], /20 MiB/)
   assert.match(m.START_BLOCK_TEXT['single-image-too-large'], /20 Mpx/)
   assert.match(m.PDF_BUILD_ERROR_TEXT['too-large'], /20 MiB/)

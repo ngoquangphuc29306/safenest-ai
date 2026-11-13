@@ -9,7 +9,8 @@ export const PAGE_PROBLEM_TEXT: Record<PageProblem, string> = {
   'unsupported-type':
     'Định dạng ảnh này chưa được hỗ trợ (ví dụ HEIC). Hãy chọn ảnh JPG hoặc PNG, hoặc đổi cài đặt máy ảnh sang định dạng tương thích nhất rồi chụp lại.',
   'empty-file': 'Tệp này trống. Hãy xóa trang này và chọn lại.',
-  'decode-failed': 'Không đọc được ảnh này. Hãy xóa trang này và chọn lại ảnh khác.',
+  'decode-failed':
+    'Không xử lý được ảnh này trên thiết bị này (ảnh có thể bị hỏng, chưa được hỗ trợ hoặc quá lớn so với bộ nhớ của thiết bị). Hãy thử xóa rồi thêm lại ảnh, hoặc chọn ảnh khác.',
 }
 
 export const START_BLOCK_TEXT: Record<StartBlock, string> = {
