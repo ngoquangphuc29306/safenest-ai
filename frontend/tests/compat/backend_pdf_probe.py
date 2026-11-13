@@ -16,7 +16,7 @@ from app.services.extractions import (DigitalPdfExtractor, DocumentExtractionErr
 from app.integrations.contract_files import validate_file, inspect_file
 
 print("limits:", REVIEW_MAX_OCR_PAGES, "pages;", REVIEW_MAX_PAGE_PIXELS, "px/page; scale", RENDER_SCALE, "; PyMuPDF", fitz.VersionBind)
-FORBIDDEN = ("OpenAction", "AA", "Names", "AcroForm", "JavaScript")
+FORBIDDEN = ("OpenAction", "AA", "Names", "AcroForm", "JavaScript", "Metadata", "Outlines")
 extractor = DigitalPdfExtractor(40)
 
 

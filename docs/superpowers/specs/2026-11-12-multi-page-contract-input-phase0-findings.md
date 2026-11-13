@@ -15,6 +15,7 @@ Ngày: 2026-11-13. Báo cáo này chỉ trình bày bằng chứng quan sát đ�
 | 2 | G-PDF: PDF của pdf-lib so với backend thật | `135feac` |
 | 4 | Độ nét cục bộ | `1408ed7` |
 | 5 | Chạy giả lập ảnh lớn, worst-case, quy trình thiết bị | `13f6a89` |
+| 6 | Báo cáo này, sao chép sang nhánh tính năng; vòng sửa sau review cuối | spike `c663285` + vòng sửa review cuối (commit ngay sau); tính năng `c9c1bd1` + vòng sửa review cuối |
 
 Thứ tự thực hiện 1, 3, 2, 4, 5, 6. Task 6 sao chép tài liệu này, fixtures + generator, `backend_pdf_probe.py` (tại `frontend/tests/compat/`) và quy trình thiết bị sang nhánh `feat/mobile-multi-page-contract-input` trong một commit chỉ gồm tài liệu và tài sản kiểm thử.
 
@@ -51,9 +52,11 @@ Cách chạy: `node frontend/spike/make-pdfs.mjs <tmp>` rồi `backend_pdf_probe
 | 09_5 trang | 13,06 MiB | 5 | ACCEPT | OCR | ACCEPT | render=(1950,2600) x5 | OK |
 | 10_6 trang (reject) | 15,67 MiB | 6 | ACCEPT | OCR | REJECT `document_exceeds_review_limits` | 6 trang, px=5.070.000 | OK |
 
-"render=img" nghĩa là kích thước render bằng kích thước ảnh nhúng (sai số ±1 px, đã kiểm tra True). Biên 6.000.000 px **gồm cả** giá trị bằng (06 được chấp nhận); chỉ > 6.000.000 bị từ chối (04, 05, 07). 6 trang bị từ chối (10). Mọi PDF qua `validate_file`, đi vào đường OCR toàn tài liệu; không có khóa catalog bị cấm (Encrypt/JavaScript/AcroForm/EmbeddedFile/OpenAction/AA/Names/Metadata/Outlines), không văn bản, 1 ảnh DCT mỗi trang, rotation 0, metadata rỗng.
+"render=img" nghĩa là kích thước render bằng kích thước ảnh nhúng (sai số ±1 px, đã kiểm tra True). Biên 6.000.000 px **gồm cả** giá trị bằng (06 được chấp nhận); chỉ > 6.000.000 bị từ chối (04, 05, 07). 6 trang bị từ chối (10). Mọi PDF qua `validate_file`, đi vào đường OCR toàn tài liệu; kiểm tra cấu trúc (PyMuPDF + pypdf) xác nhận: không mã hóa (`is_encrypted`), không tệp nhúng, không form, các khóa catalog `OpenAction`, `AA`, `Names`, `AcroForm`, `JavaScript`, `Metadata` (luồng XMP) và `Outlines` đều vắng (đã thêm `Metadata`/`Outlines` vào danh sách cấm ở vòng sửa review cuối và chạy lại cả 10 PDF, bảng kết quả không đổi), không văn bản, 1 ảnh DCT mỗi trang, rotation 0, `doc.metadata` (Info) rỗng và pypdf không thấy Info dict.
 
-**Worst-case 5 trang x 12 MP khó nén** (nhiễu, chuẩn hóa về 2600x1950, JPEG 0,85):
+Lưu ý chế độ lưu: `make-pdfs.mjs` dùng `save()` mặc định (có object stream), còn `feasibility.ts` dùng `useObjectStreams: false`; cả hai đều được backend chấp nhận. Phase 1 `buildContractPdf` phải chọn đúng một chế độ và Task 18 phải kiểm thử chính chế độ đó.
+
+**Worst-case 5 trang x 12 MP khó nén** (nhiễu, chuẩn hóa về 2600x1950 = 5,07 Mpx/trang, **không phải** đúng ngưỡng 5,5 Mpx; JPEG 0,85; chỉ đo bộ mã hóa JPEG của desktop: Pillow, Chromium, WebKit, chưa có bộ mã hóa điện thoại). Ngoại suy tuyến tính lên 5,5 Mpx/trang cho khoảng 15,1 MiB:
 
 | Nguồn | PDF | Kết quả backend probe |
 |---|---|---|
@@ -115,7 +118,7 @@ Tệp crop trong `frontend/spike/legibility/` của nhánh spike (không sao ch�
 
 Lý do từ số liệu:
 - 2600 px / 5,5 Mpx cho PDF render 1:1 qua backend (scale 2, pt = px/2), nằm trong ngưỡng 6.000.000 px/trang với biên an toàn (2600x2600 = 6,76 Mpx bị từ chối; 2500x2200 = 5,5 Mpx được chấp nhận).
-- JPEG 0,85 giữ 5 trang hợp lệ trong 20 MiB ngay cả với ảnh nhiễu khó nén (13,68 đến 13,93 MiB), còn dư khoảng 30 phần trăm.
+- JPEG 0,85 giữ 5 trang hợp lệ trong 20 MiB ngay cả với ảnh nhiễu khó nén (13,68 đến 13,93 MiB đo ở 2600x1950; ngoại suy khoảng 15,1 MiB ở ngưỡng 5,5 Mpx), còn dư khoảng 25 phần trăm so với 20 MiB; mới đo bộ mã hóa JPEG desktop.
 - Độ nét: chữ 10 pt cho chữ hoa cao 22-24 px sau render, em 33 px, trên trang A4 mô phỏng.
 - Cảnh báo < 1200 px: chưa có bằng chứng nào để đổi, giữ làm mặc định; ngưỡng này chưa được thử với OCR.
 
@@ -132,6 +135,8 @@ Chưa nhánh dự phòng nào được kích hoạt, vì chưa có dữ liệu t
 | (c) | Tần suất tab bị hủy khi mở camera trên Android; cần thông báo "hãy chọn lại ảnh"? | Không giả lập được | **PENDING** (DEVICE_QA bước 7, 9) |
 | (d) | Mỗi nền tảng trả HEIC/HEIF và `type` rỗng ra sao? | Desktop: `fake.heic/heif` và `corrupt.jpg` báo lỗi decode rõ ràng, bộ đếm 0 | **PENDING** (DEVICE_QA bước 8) |
 
+**Hệ quả của việc (a) và (b) còn PENDING:** kế hoạch (Task 5, 6) yêu cầu chốt (a) và (b) tại Phase 0, trước Phase 1, nhưng chưa có lượt chạy máy thật nào; kiểm tra độ nét bằng mắt của owner cũng còn PENDING. Duyệt Phase 1 ngay bây giờ nghĩa là xây bộ rasterizer (Task 11) trên một giả định chưa được kiểm chứng. Do đó cần MỘT trong hai: (1) owner chạy spike trên Android Chrome và iOS Safari trước (`device-qa.md`), hoặc (2) owner ghi một **văn bản miễn trừ** giới hạn Phase 1 ở các task không phụ thuộc việc decode ảnh (Task 7-10, 14, 15), còn Task 11-13 và các task sau chờ kết quả thiết bị.
+
 Nếu (a) hoặc (b) xảy ra trên máy thật, kế hoạch hiện chưa gán task cho nhánh dự phòng (cố ý): cần dừng và xin bản sửa kế hoạch riêng (thêm `MAX_SOURCE_PIXELS` + đọc kích thước header, hoặc đọc EXIF) trước Phase 1. Phương án chỉnh hướng ảnh hiện tại: dựa vào việc trình duyệt tự áp EXIF khi vẽ `<img>` lên canvas, chưa có mã đọc EXIF riêng.
 
 ## 10. Bảng cổng (trạng thái thật)
@@ -146,7 +151,7 @@ Nếu (a) hoặc (b) xảy ra trên máy thật, kế hoạch hiện chưa gán 
 
 ## 11. Phát hiện nhỏ còn tồn đọng (từ sổ theo dõi)
 
-- `receiver.mjs`: trước đây không giới hạn body/không xử lý lỗi/trùng tên tệp (đã thêm giới hạn kích thước ở vòng sửa; các mục còn lại chưa).
+- `receiver.mjs`: đã có giới hạn 50 MiB/body, `req.on('error')`, tên tệp ngẫu nhiên, handler `error` của server, và phản hồi chỉ trả tên tệp (không trả đường dẫn tuyệt đối). Còn lại: lắng nghe `0.0.0.0`, không xác thực, CORS `*`, số request không giới hạn (có thể đầy đĩa), PDF nhận được ở lại trong `%TEMP%/spike-pdf-*` đến khi xóa thủ công; `vite --host` cũng mở dev server ra LAN. Giảm thiểu bằng ghi chú an toàn ở mục 1 của device-qa (Wi-Fi riêng tin cậy, chỉ chụp trang in giả, tắt cả hai server ngay sau phiên, xóa thư mục `spike-pdf-*`).
 - `exif-check.js`: đường dẫn tuyệt đối và cổng cứng; kiểm tra EXIF dựa vào góc phần tư, không so văn bản.
 - Probe lỗi chỉ phủ decode; nhánh `drawImage`/`toBlob` ném lỗi chỉ xác minh bằng đọc code.
 - PDF đối chứng chỉ vi phạm kiểm tra metadata.
@@ -155,7 +160,15 @@ Nếu (a) hoặc (b) xảy ra trên máy thật, kế hoạch hiện chưa gán 
 - Worst-case 5x12 MP chạy bằng số liệu và lệnh ghi lại, probe chạy mỗi PDF một thư mục.
 - `PHASE0_NOTES.md` gốc có ký tự "±" bị mã hóa sai và ghi "owner đã chấp nhận" rủi ro bảo trì; cả hai đã sửa trong báo cáo này.
 
+**Ghi chú cho Phase 1:**
+
+- Task 11 nên thêm fixture JPEG thật bị cắt cụt (`corrupt.jpg` hiện là byte ngẫu nhiên) và lưu ý `fake.heic`/`fake.heif` không phải HEIC thật.
+- Spike dùng `accept="image/*"` cho ô chọn ảnh; Phase 1 phải ghi rõ dùng `accept` nào vì phát hiện (d) về HEIC/HEIF phụ thuộc vào giá trị này.
+- Giữ nhánh spike cho đến khi owner xem các crop độ nét (mục 7).
+
 ## 12. Phát hiện riêng cho owner và câu hỏi mở
+
+**Cổng trước Phase 1:** (a), (b) và kiểm tra độ nét bằng mắt đều PENDING (mục 9). Duyệt Phase 1 bây giờ nghĩa là xây rasterizer (Task 11) trên giả định chưa kiểm chứng. Owner cần chọn: chạy spike Android Chrome + iOS Safari trước, HOẶC ghi văn bản miễn trừ giới hạn Phase 1 ở Task 7-10, 14, 15 (không phụ thuộc decode ảnh), với Task 11-13 và các task sau chờ kết quả thiết bị.
 
 1. **10 advisory moderate `npm audit` có sẵn** trong chuỗi eslint/typescript-eslint/minimatch (không do pdf-lib). Có muốn xử lý toolchain trước Phase 1 không?
 2. Chấp nhận pdf-lib không còn bảo trì (đang pin 1.17.1) hay yêu cầu phương án thay thế/kế hoạch rút lui?

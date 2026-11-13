@@ -14,6 +14,7 @@ Dùng dữ liệu giả, không dùng hợp đồng thật.
 4. Windows Firewall có thể chặn: cho phép `node.exe` trên mạng Private (cổng 5190 và 8787).
 5. Trên điện thoại mở `http://<IP LAN>:5190/spike/feasibility.html`; ô receiver điền `http://<IP LAN>:8787/pdf`.
 6. Lưu ý: HTTP trên LAN **không phải secure context** (không có `crypto.subtle`, một số API có thể khác HTTPS); receiver là **khác origin** nên đã trả CORS `*` và xử lý `OPTIONS`. Kết quả cuối vẫn phải xác nhận trên bản HTTPS ở Task 22.
+7. **An toàn:** receiver và `vite --host` mở cổng ra LAN, không xác thực, CORS `*`, không giới hạn số request. Chỉ dùng trên Wi-Fi riêng tin cậy, chỉ chụp trang in giả (không hợp đồng thật), tắt cả hai server ngay sau phiên, rồi xóa các thư mục `spike-pdf-*` trong thư mục tạm của OS.
 
 ## 2. Chép fixture vào điện thoại
 
