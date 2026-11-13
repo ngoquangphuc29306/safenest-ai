@@ -16,14 +16,18 @@ export interface PdfBuildOptions {
   load?: typeof loadPdfLib
 }
 
-const isoToday = () => new Date().toISOString().slice(0, 10)
+/** YYYY-MM-DD on the device's own calendar (toISOString is UTC: a Vietnamese user before 07:00 would get yesterday). */
+export function localDateString(now: Date = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, '0')
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+}
 
 function throwIfAborted(signal?: AbortSignal): void {
   if (signal?.aborted) throw new PdfBuildError('aborted')
 }
 
 export async function buildContractPdf(pages: readonly PdfPageInput[], options: PdfBuildOptions = {}): Promise<File> {
-  const { signal, onProgress, today = isoToday, maxBytes = MAX_PDF_BYTES, load = loadPdfLib } = options
+  const { signal, onProgress, today = localDateString, maxBytes = MAX_PDF_BYTES, load = loadPdfLib } = options
   if (pages.length === 0) throw new PdfBuildError('no-pages')
   if (pages.length > MAX_PAGES) throw new PdfBuildError('too-many-pages')
   throwIfAborted(signal)

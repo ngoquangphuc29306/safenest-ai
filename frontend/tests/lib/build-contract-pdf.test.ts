@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream } from 'pdf-lib'
 import type { PDFObject } from 'pdf-lib'
-import { buildContractPdf } from '../../src/features/contract-review/pages/buildContractPdf.ts'
+import { buildContractPdf, localDateString } from '../../src/features/contract-review/pages/buildContractPdf.ts'
 import { PdfBuildError } from '../../src/features/contract-review/pages/errors.ts'
 
 const jpegBytes = readFileSync(new URL('../fixtures/pages/tiny-300x200.jpg', import.meta.url))
@@ -71,6 +71,18 @@ test('file name', async () => {
   const file = await buildContractPdf(two(), { today })
   assert.match(file.name, /^hop-dong-\d{4}-\d{2}-\d{2}-2-trang\.pdf$/)
   assert.equal(file.name, 'hop-dong-2026-11-12-2-trang.pdf')
+})
+
+// Built with the local-time constructor, so the expected date holds in every machine timezone (UTC would shift it).
+test('localDateString uses the device date, not UTC', () => {
+  assert.equal(localDateString(new Date(2026, 10, 12, 0, 30)), '2026-11-12')
+  assert.equal(localDateString(new Date(2026, 10, 12, 23, 45)), '2026-11-12')
+  assert.equal(localDateString(new Date(2027, 0, 5, 6, 0)), '2027-01-05')
+})
+
+test('the default file name carries the local date', async () => {
+  const file = await buildContractPdf([page(300, 200)])
+  assert.equal(file.name, `hop-dong-${localDateString()}-1-trang.pdf`)
 })
 
 test('page count bounds', async () => {
