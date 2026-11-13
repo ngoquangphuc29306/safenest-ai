@@ -56,6 +56,9 @@ def make_rest():
         flat(w, h).save(OUT / f"{name}.jpg", quality=85)
     for junk in ("corrupt.jpg", "fake.heic", "fake.heif"):
         (OUT / junk).write_bytes(os.urandom(2048))
+    # Real JPEG cut in half: browsers may still partially decode it (checked in the browser task).
+    whole = (OUT / "orientation-1.jpg").read_bytes()
+    (OUT / "truncated.jpg").write_bytes(whole[: len(whole) // 2])
 
 
 def worst_case(folder):
