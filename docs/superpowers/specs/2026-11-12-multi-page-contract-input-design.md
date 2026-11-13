@@ -3,7 +3,7 @@
 **Trạng thái:** bản sửa sau phản hồi của owner. **Duyệt có điều kiện hướng A**; chưa được triển khai. Chưa cài dependency, chưa có code production, không đổi backend/API/DB.
 **Nhánh:** `feat/mobile-multi-page-contract-input`, tạo từ `origin/dev` @ `f833501` (đã gồm PR #24, hotfix iPhone).
 **Nền tảng:** trình duyệt web di động **Android và iOS** (không chỉ iPhone). Chính: Android Chrome, iOS Safari; phụ: Samsung Internet, iOS Chrome; hồi quy: Desktop Chrome/Edge. Cổng tương thích di động là **G-MOBILE** (thay `G-MEM` chỉ-iPhone). Nền tảng chưa thử trên thiết bị thật là **UNVERIFIED**; không tuyên bố tương thích đảm bảo khi chưa có bằng chứng.
-**Hiệu lực:** khi mâu thuẫn, `docs/superpowers/plans/2026-11-12-multi-page-contract-input.md` là bản mới nhất. Các điểm kế hoạch đã thay đổi so với tài liệu này và đang chờ owner duyệt (D-6 bỏ phát hiện trùng; ngoại lệ ảnh đơn quá giới hạn gốc; D-7) sẽ được hợp nhất vào đây bằng một commit tài liệu riêng ở Task 24.
+**Hiệu lực:** khi mâu thuẫn, `docs/superpowers/plans/2026-11-12-multi-page-contract-input.md` là bản mới nhất. Quyết định D-1…D-8 được owner duyệt ngày 2026-11-13 và đã hợp nhất vào đây (D-6: không phát hiện trùng; D-7: PR giữ Draft tới khi G-PRIV PASS; ảnh đơn quá giới hạn hiện lỗi kiểm tra, không tự sang PDF; trường hợp xấu nhất được phép thất bại an toàn).
 **Phạm vi:** chỉ frontend. Báo cáo audit chức năng là tài liệu riêng (`FUNCTIONAL_GAP_AUDIT.md`), không nằm trong tài liệu này.
 
 ## 0. Quyết định đã được duyệt (nguyên văn tinh thần của owner)
@@ -77,21 +77,21 @@ pages/
  └─ PageList.tsx         thumbnail, số trang, lên/xuống, xóa, xem lớn, cờ "có thể trùng"
 ```
 
-Chuyển nguồn: chọn PDF/tệp đơn bằng "Chọn tệp" luôn thay thế chế độ nhiều trang (có hỏi xác nhận nếu đang có trang). Chế độ nhiều trang cần **≥ 2 trang** để ghép PDF; nếu chỉ có **1 trang**, nút bắt đầu gửi **ảnh gốc nguyên vẹn** (như luồng ảnh đơn) và nêu rõ điều đó.
+Chuyển nguồn: chọn PDF/tệp đơn bằng "Chọn tệp" luôn thay thế chế độ nhiều trang (có hỏi xác nhận nếu đang có trang). Chế độ nhiều trang cần **≥ 2 trang** để ghép PDF; nếu chỉ có **1 trang**, nút bắt đầu gửi **ảnh gốc nguyên vẹn** (như luồng ảnh đơn). Ảnh đơn vượt giới hạn (> 20 MiB hoặc > 20 Mpx) hiện **lỗi kiểm tra** và **không** tự chuyển thành PDF (D-1).
 
 ## 5. Xử lý bảy vấn đề owner nêu
 
 ### 5.A Kích thước trang PDF so với render 2x thật của backend và trần 6 Mpx
 - **Quy tắc:** với ảnh sau chuẩn hóa `W×H` px: `trang_pt = (W/2) × (H/2)`; backend render ×2 ⇒ lấy lại đúng `W×H`.
-- **Trần client** (nhỏ hơn trần backend để chừa biên): cạnh dài ≤ 2600 px **và** `W×H ≤ 5 500 000`. Khi vượt, hạ cỡ giữ tỷ lệ về trần; **không phóng to** ảnh nhỏ.
+- **Trần client** (nhỏ hơn trần backend để chừa biên): cạnh dài ≤ 2600 px **và** `W×H ≤ 5 500 000`. Backend nhận đến **đúng 6 000 000 px** và chỉ từ chối **> 6,0 Mpx**. Khi vượt, hạ cỡ giữ tỷ lệ về trần; **không phóng to** ảnh nhỏ.
 - Chỉ `MediaBox`; không `/Rotate`, không `CropBox`, không `UserUnit` (backend đo `page.rect` sau xoay).
-- **Đã chứng minh** bằng probe ở 2.1 trên PDF PyMuPDF. **Chưa chứng minh** trên PDF `pdf-lib`: bắt buộc ở P0-1 (đo `rect`, kích thước render, chấp nhận/từ chối ở biên 5,5/6,0 Mpx, `validate_file` strict).
+- **Đã chứng minh** bằng probe ở 2.1 trên PDF PyMuPDF. **Chưa chứng minh** trên PDF `pdf-lib`: bắt buộc ở P0-1 (đo `rect`, kích thước render, nhận ≤ 6,0 Mpx gồm đúng biên, từ chối > 6,0 Mpx, `validate_file` strict).
 - Test hồi quy cố định sau này: một test tương thích backend chạy trong `.venv` backend cho mọi thay đổi `limits`.
 
 ### 5.B Nén quá mức làm hại OCR tiếng Việt
 - Dấu thanh/dấu mũ nhỏ nên bị phá trước chữ cái nền khi mất nét; số, ngày, tiền đặt cọc đòi hỏi chính xác từng ký tự (xem `AI_INTERFACE_CONTRACT.md`: lỗi OCR ở số/ngày/tiền hạn chế kết luận).
 - **Bỏ cơ chế tự hạ chất lượng/độ phân giải khi PDF lớn** (đề xuất cũ). Số liệu 2.1 cho thấy 5 trang ở trần 5,5 Mpx vẫn ≈ 13–15 MB < 20 MiB, nên nén thêm là không cần thiết và gây hại.
-- Nếu PDF vẫn > 20 MiB: **báo lỗi rõ** (gợi ý bớt trang/chụp rõ hơn), **không nén thêm dưới "ngưỡng an toàn OCR"**. Ngưỡng này (cạnh dài tối thiểu, chất lượng tối thiểu) **không đoán trước**: lấy từ P0-2.
+- Nếu PDF vẫn > 20 MiB: **báo lỗi rõ** (gợi ý bớt trang/chụp rõ hơn), **không upload**, giữ danh sách trang, **không nén thêm dưới "ngưỡng an toàn OCR"**. Với 5 ảnh khó nén, một PDF hợp lệ trong giới hạn **hoặc** một thất bại an toàn như vậy đều là kết quả chấp nhận được. Ngưỡng này (cạnh dài tối thiểu, chất lượng tối thiểu) **không đoán trước**: lấy từ P0-2.
 - Cảnh báo (không chặn) khi cạnh dài < 1200 px; ngưỡng cuối được kiểm chứng ở P0-2.
 - Mọi ảnh luôn được vẽ lại qua canvas (bỏ EXIF/GPS và áp hướng), nên có một lần nén JPEG; chất lượng 0,85 (hoặc cao hơn nếu P0-2 cho thấy cần) là giả thuyết.
 
@@ -104,7 +104,7 @@ Chuyển nguồn: chọn PDF/tệp đơn bằng "Chọn tệp" luôn thay thế 
 
 ### 5.D Không loại trang âm thầm
 - **Bỏ** quy tắc "trùng tên + kích thước + lastModified thì bỏ qua". Thông tin đó không chứng minh hai ảnh giống nhau.
-- **Trùng nội dung:** chỉ **gắn cờ** "Có thể trùng với trang k" (so SHA-256 nội dung, tính một ảnh một lần), **không bao giờ tự xóa**; người dùng quyết định. Nếu không tính được hash thì không gắn cờ.
+- **Trùng nội dung (D-6):** MVP **không** phát hiện ảnh trùng (băm SHA-256 cả tệp tốn bộ nhớ trên thiết bị di động, `crypto.subtle` không có trên HTTP); người dùng tự thấy trùng qua thumbnail và số trang. Không có trang nào bị loại vì trùng.
 - **Vượt 5 trang** (quyết định của tôi, cần owner xác nhận): thêm đủ số trang còn chỗ theo đúng thứ tự chọn, và hiện **thông báo cố định** (`role="alert"`, không tự biến mất) **liệt kê tên các tệp chưa được thêm**; nút thêm bị vô hiệu ở 5 trang. Không có trang nào bị bỏ mà người dùng không được báo.
 - Tệp lỗi (không giải mã được, sai loại) **hiện thành trang lỗi** có nút xóa, không biến mất.
 
@@ -125,11 +125,11 @@ Thông điệp phải phân biệt rõ "Dừng tạo PDF", "Dừng tải lên", 
 
 ### 5.G Thông báo xử lý dữ liệu và ô xác nhận (Q3)
 - **Ô xác nhận không tích sẵn**; nút "Bắt đầu rà soát" **không bật** cho tới khi tích; trạng thái chỉ trong bộ nhớ (không lưu), áp dụng cho **mọi** đường upload (một quy tắc nhất quán; xác nhận với owner vì nó đổi giao diện đường cũ, không đổi byte). Nhãn dùng `<label>`, mục tiêu bấm ≥ 44 px, lỗi "chưa xác nhận" có `role="alert"`.
-- **Nội dung và liên kết: chưa thể hoàn tất.** Kho hiện chỉ có `DATA_RETENTION.md` v1.1 (ghi "cần rà soát pháp lý và vận hành") và ghi chú handoff nói cần duyệt privacy/provider/AI. **Không có văn bản hướng người dùng đã được duyệt.** Do đó đây là cổng **G-PRIV**: owner cung cấp (a) nội dung thông báo được duyệt, (b) URL/trang dẫn tới thông tin xử lý dữ liệu được duyệt. Trước đó, Phase 2 không được merge phần này.
+- **Nội dung và liên kết: chưa thể hoàn tất.** Kho hiện chỉ có `DATA_RETENTION.md` v1.1 (ghi "cần rà soát pháp lý và vận hành") và ghi chú handoff nói cần duyệt privacy/provider/AI. **Không có văn bản hướng người dùng đã được duyệt.** Do đó đây là cổng **G-PRIV**: owner cung cấp (a) nội dung thông báo được duyệt, (b) URL/trang dẫn tới thông tin xử lý dữ liệu được duyệt. Trước đó (D-7), phần này **không** được merge vào môi trường triển khai tự động; PR giữ Draft, trừ khi owner duyệt riêng một cờ tắt tính năng ở sản xuất đã được kiểm chứng.
 - **Được phép nêu ngay** (chỉ những điều kiểm chứng được từ code): ảnh được ghép thành một PDF **trên thiết bị này** trước khi tải lên; **chưa có gì được tải lên** cho tới khi bạn bắt đầu; kết quả AI có thể chưa chính xác (disclaimer hiện có). **Cấm tự thêm:** thời gian lưu, ai truy cập, việc chia sẻ với nhà cung cấp AI, cam kết xóa, mức bảo mật, hay bất kỳ tuyên bố pháp lý nào không có trong văn bản được duyệt.
 
 ### 5.H Kiểm chứng trên thiết bị di động (Android Chrome, iOS Safari; phụ: Samsung Internet, iOS Chrome)
-Chưa có thiết bị trong phiên này và WebKit chưa được cài, nên **mọi điều dưới đây chưa kiểm chứng**; xem P0-5 và cổng **G-MOBILE** (10 hạng mục) để biết quy trình, tiêu chí và cách ghi bằng chứng. Những hành vi thiết kế đang **giả định** và phải được kiểm tra trên **từng** nền tảng chính: (1) vẽ `<img>` lên canvas tự áp dụng EXIF orientation; (2) `<input type="file" multiple accept="image/jpeg,image/png">` cho chọn nhiều ảnh (bộ chọn Android và iOS khác nhau); (3) `capture="environment"` trả **một** ảnh mỗi lần mở camera; (4) sau camera, trang không bị hủy/tải lại (Android có thể hủy tab khi thiếu bộ nhớ: trang đã chọn mất, đó là hệ quả của việc cố ý không lưu ảnh); (5) HEIC/HEIF và `type` rỗng/`application/octet-stream` từ bộ chọn được xử lý nhẹ nhàng (chỉ nhận JPEG/PNG; `type` rỗng dùng đuôi tệp); (6) giải mã ảnh rất lớn (48/108 MP) không làm tab crash; (7) trình duyệt thiếu `canvas`/`toBlob`/`File`/`URL.createObjectURL` ⇒ chế độ nhiều trang tắt, đường PDF/ảnh đơn vẫn dùng được. Điểm nào không đúng trên một nền tảng chính ⇒ đổi thiết kế (ví dụ đọc EXIF thủ công, kiểm kích thước từ header trước khi giải mã) trước khi làm giao diện.
+Chưa có thiết bị trong phiên này và WebKit chưa được cài, nên **mọi điều dưới đây chưa kiểm chứng**; xem P0-5 và cổng **G-MOBILE** (10 hạng mục) để biết quy trình, tiêu chí và cách ghi bằng chứng. Những hành vi thiết kế đang **giả định** và phải được kiểm tra trên **từng** nền tảng chính: (1) vẽ `<img>` lên canvas tự áp dụng EXIF orientation; (2) `<input type="file" multiple accept="image/jpeg,image/png">` cho chọn nhiều ảnh (bộ chọn Android và iOS khác nhau); (3) `capture="environment"` trả **một** ảnh mỗi lần mở camera; (4) sau camera, trang không bị hủy/tải lại (Android có thể hủy tab khi thiếu bộ nhớ: trang đã chọn mất, đó là hệ quả của việc cố ý không lưu ảnh); (5) HEIC/HEIF và `type` rỗng/`application/octet-stream` từ bộ chọn được xử lý nhẹ nhàng (chỉ nhận JPEG/PNG; `type` rỗng dùng đuôi tệp); (6) ảnh rất lớn (48/108 MP) được **xử lý có giới hạn** (hạ cỡ) hoặc **thất bại nhẹ nhàng**; thành công không được bảo đảm trên máy ít bộ nhớ; (7) trình duyệt thiếu `canvas`/`toBlob`/`File`/`URL.createObjectURL` ⇒ chế độ nhiều trang tắt, đường PDF/ảnh đơn vẫn dùng được. Điểm nào không đúng trên một nền tảng chính ⇒ đổi thiết kế (ví dụ đọc EXIF thủ công, kiểm kích thước từ header trước khi giải mã) trước khi làm giao diện.
 
 ## 6. Đánh giá `pdf-lib` (điều kiện của Q4)
 
@@ -179,8 +179,8 @@ Phase 0 là **spike vứt bỏ** trên nhánh riêng (không merge); chỉ trên
 | **P0-2** | Độ nét cục bộ (không gọi OCR trả phí; **CER đã bị loại khỏi MVP**) | 1–2 trang hợp đồng **giả** tiếng Việt chạy qua chuẩn hóa mặc định và `render_pages` của backend ra PNG | Owner xem bằng mắt (dấu thanh còn tách bạch, chiều cao pixel chữ 10 pt); không có ngưỡng đạt/trượt tự chế; OCR thật chỉ làm sau ở staging theo quyết định riêng | (thông tin) |
 | **P0-3** | Byte-for-byte đường cũ | Browser mock: tải PDF/JPEG/PNG; băm phần `file` của multipart; so với SHA-256 tệp gốc, tên, `Content-Type`; đối chứng trên `origin/dev` | Giống hệt 100% và không request thừa | G-REGRESSION |
 | **P0-4** | Hủy | Chromium mock: hủy lúc chuẩn bị (0 request, giữ trang, không rò URL); hủy upload (fetch abort, giữ File); rời màn hình sau khi tạo review (dừng polling, không tạo review thứ hai) | Đúng bảng 5.E | G-CANCEL |
-| **P0-5a** | EXIF và giải mã trên thiết bị di động | Ảnh tổng hợp có dấu hiệu "TRÊN-TRÁI" với EXIF 1–8 + ảnh camera thật dọc/ngang trên **Android Chrome và iOS Safari** (và Samsung Internet/iOS Chrome nếu có); ghép PDF rồi render bằng PyMuPDF kiểm vị trí dấu hiệu; ảnh 48/108 MP | Đúng chiều trên mọi hướng ở **cả hai** nền tảng chính; ảnh quá lớn báo lỗi nhẹ nhàng, không crash tab; nếu `<img>`+canvas sai trên một nền tảng ⇒ đề xuất phương án khác trước khi làm UI | G-MOBILE |
-| **P0-5b** | Bộ nhớ và dọn tài nguyên trên thiết bị di động | 5 ảnh 12 MP (và 48 MP nếu máy hỗ trợ) từ thư viện, 5 ảnh camera; 3 lần liên tiếp tạo PDF; bộ đếm URL/canvas; nếu có công cụ: Safari Web Inspector (Mac) / Chrome remote debugging (USB); ghi rõ kiểu máy, OS, trình duyệt | Không tải lại/đóng tab; bộ đếm = 0 sau mỗi lần (chứng minh **nhả tham chiếu**, không chứng minh bộ nhớ đã thu hồi); nếu thiếu công cụ đo ⇒ ghi giới hạn, không tuyên bố bộ nhớ đã thu hồi. Thiết bị chính vẫn **bắt buộc** | G-MOBILE |
+| **P0-5a** | EXIF và giải mã trên thiết bị di động | Ảnh tổng hợp có dấu hiệu "TRÊN-TRÁI" với EXIF 1–8 + ảnh camera thật dọc/ngang trên **Android Chrome và iOS Safari** (và Samsung Internet/iOS Chrome nếu có); ghép PDF rồi render bằng PyMuPDF kiểm vị trí dấu hiệu; ảnh 48/108 MP | Đúng chiều trên mọi hướng ở **cả hai** nền tảng chính; ảnh 48/108 MP được hạ cỡ hoặc thất bại nhẹ nhàng (không bảo đảm thành công trên máy ít bộ nhớ), không crash tab không giải thích được; nếu `<img>`+canvas sai trên một nền tảng ⇒ đề xuất phương án khác trước khi làm UI | G-MOBILE |
+| **P0-5b** | Bộ nhớ và dọn tài nguyên trên thiết bị di động | 5 ảnh 12 MP (và 48 MP nếu máy hỗ trợ) từ thư viện, 5 ảnh camera; 3 lần liên tiếp tạo PDF; bộ đếm URL/canvas; nếu có công cụ: Safari Web Inspector (Mac) / Chrome remote debugging (USB); ghi rõ kiểu máy, OS, trình duyệt | **Hành vi an toàn quan sát được (bắt buộc):** không tải lại/đóng tab, giao diện còn dùng được, bộ đếm = 0 sau mỗi lần (chứng minh **nhả tham chiếu**, không chứng minh bộ nhớ đã thu hồi). **Đo bằng công cụ (tùy chọn):** nếu thiếu ⇒ ghi giới hạn, không tuyên bố bộ nhớ đã thu hồi. Thiết bị chính vẫn **bắt buộc** | G-MOBILE |
 | **P0-5c** | Danh tính retry và mất mạng | Chromium mock tự động + thiết bị thật (Android + iOS) với máy chủ giả/staging: tắt mạng giữa upload, bấm thử lại | Cùng SHA-256 và tên tệp, cùng hợp đồng nếu upload đã xong, cùng `Idempotency-Key`; sửa danh sách trang thì tạo file mới; ghi nhận nếu có hợp đồng trùng (upload không idempotent) | G-MOBILE |
 | **P0-6** | Phụ thuộc | Trên nhánh spike: ghim chính xác, `npm audit` trong repo, đo chunk đầu và chunk động, xem diff lockfile, giấy phép | Chunk đầu không tăng; chunk động tách riêng; audit 0; chỉ gói dự kiến | G-DEP |
 | **P0-7** | Hành vi input, nền/trước và khả năng trình duyệt | Kiểm `capture` (một ảnh mỗi lần) và **quay lại ứng dụng sau camera** (Android: tab có bị hủy?), `multiple` (bộ chọn có cho nhiều ảnh?), HEIC/HEIF và `type` rỗng, tên/kiểu tệp trả về; xuống nền/lên lại khi đang tạo PDF; trình duyệt thiếu canvas/`toBlob` (tắt qua init-script ở Chromium; thiết bị cũ nếu có) | Ghi lại thực tế từng nền tảng; điều chỉnh thiết kế nếu khác giả định | G-MOBILE |
@@ -198,7 +198,7 @@ Unit (`node:test`): reducer (trần 5, cờ trùng không xóa, tệp dư đư�
 3. Trang `pt = px/2`, ≤ 5,5 Mpx; PDF qua `validate_file`, ≤ 5 trang, ≤ 20 MiB; backend render ra đúng pixel ảnh; OCR đạt ngưỡng P0-2.
 4. Không nén dưới ngưỡng an toàn OCR; PDF quá lớn → lỗi rõ.
 5. Đường cũ (PDF/ảnh đơn): byte, tên, `Content-Type` giống hệt hiện tại.
-6. Không loại trang âm thầm: mọi tệp không thêm/không dùng được đều được liệt kê; trùng chỉ có cờ.
+6. Không loại trang âm thầm: mọi tệp không thêm/không dùng được đều được liệt kê; không có phát hiện trùng (D-6).
 7. Hủy đúng ngữ nghĩa 5.E; không có nút "Hủy review" giả.
 8. Một `POST /contracts` multipart một PDF, một contract ID, một review; retry dùng lại cùng File/hợp đồng/`Idempotency-Key`.
 9. Ô xác nhận không tích sẵn, chặn bắt đầu; nội dung và liên kết là bản **đã duyệt** (G-PRIV); không có tuyên bố tự bịa.
