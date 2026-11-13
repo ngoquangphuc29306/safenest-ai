@@ -4,6 +4,7 @@ import { isAbortError, PageProcessingError, PdfBuildError } from './pages/errors
 import { PDF_BUILD_ERROR_TEXT, PREPARE_CANCELLED_TEXT, PROCESSING_ERROR_TEXT, UPLOAD_AMBIGUITY_NOTE } from './pages/pageMessages'
 import { createPreparationGuard } from './pages/preparationGuard'
 import { createCanvasRasterizer } from './pages/rasterizer'
+import { shouldReleaseSources } from './pages/releaseSources'
 import { resolveUploadFile } from './pages/resolveUploadFile'
 import { startGate } from './pages/startGate'
 import type { MultiPageControls } from './pages/types'
@@ -91,8 +92,8 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
 
   /**
    * Drops everything that holds the contract on this device: pages (their thumbnail URLs are revoked by the queue on removal),
-   * the chosen file, the prepared PDF, the acknowledgement and every note about the old attempt. Never while 'working' or
-   * 'error': a retry needs the very same File object (retry identity, see useLiveReview).
+   * the chosen file, the prepared PDF, the acknowledgement and every note about the old attempt. Never while a retry may
+   * still need the very same File object (retry identity, see useLiveReview and shouldReleaseSources).
    */
   function releaseSources() {
     controls.onClear()
@@ -103,12 +104,13 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
     setTriedStart(false)
     setValidationMessage('')
   }
-  // The server has the review (it reopens by id), so the sources are no longer needed. Adjusted during render when the phase
-  // changes (react.dev "adjusting state when a prop changes"), not in an effect: no extra render with the old sources.
-  const [seenPhase, setSeenPhase] = useState(phase)
-  if (phase !== seenPhase) {
-    setSeenPhase(phase)
-    if (phase === 'review') releaseSources()
+  // Once the review is terminal nothing can retry with the sources any more. Released once per transition into that state,
+  // adjusted during render (react.dev "adjusting state when a prop changes"); the effect form fails set-state-in-effect.
+  const releasable = shouldReleaseSources(phase, live.state.phase === 'review' ? live.state.review.status : undefined)
+  const [released, setReleased] = useState(releasable)
+  if (releasable !== released) {
+    setReleased(releasable)
+    if (releasable) releaseSources()
   }
   // A prepared PDF belongs to one exact page list: after an edit the slot is stale (up to 20 MiB) and is dropped at once.
   useEffect(() => cache.clear(), [cache, signature])
