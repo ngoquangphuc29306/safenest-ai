@@ -9,6 +9,16 @@ async page => {
   const APP = globalThis.FLOW_URL || 'http://localhost:5182'
   const SB = 'http://sbmock.localhost:54321', API = 'http://apimock.localhost:8000'
   const expect = (ok, message) => { if (!ok) throw new Error(`contract-review-flow: ${message}`) }
+  // Focus moves in React effects after the DOM change a locator waits for (and WebKit does not focus a clicked button), so a
+  // single activeElement read can run too early: poll until the condition holds or the time limit passes.
+  // kind 'is': the focused element's text or aria-label equals value; kind 'not-body': focus is on some element.
+  const focusSettles = (kind, value) => page.waitForFunction(([k, v]) => {
+    const el = document.activeElement
+    if (!el) return false
+    return k === 'is' ? el.textContent?.trim() === v || el.getAttribute('aria-label') === v : el.tagName !== 'BODY'
+  }, [kind, value], { timeout: 3000, polling: 50 }).then(() => true, () => false)
+  const focusedText = (text) => focusSettles('is', text)
+  const describeFocus = () => page.evaluate(() => ({ tag: document.activeElement?.tagName, text: document.activeElement?.textContent?.trim().slice(0, 30) }))
   const now = Math.floor(Date.now() / 1000)
   const user = { id: '00000000-0000-4000-8000-0000000000aa', aud: 'authenticated', role: 'authenticated', email: 'tenant@example.invalid', user_metadata: {}, app_metadata: {}, created_at: '2026-01-01T00:00:00Z' }
   const session = { access_token: 'mock.token.value', token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, refresh_token: 'mock-refresh', user }
@@ -122,11 +132,11 @@ async page => {
     await cancel.waitFor()
     expect(await cancel.evaluate((el) => el.getBoundingClientRect().height >= 44), `${width}px: cancel under 44px`)
     expect(await page.getByRole('status').filter({ hasText: 'Đang tải hợp đồng lên' }).count() === 1, `${width}px: upload step not announced`)
-    expect(await cancel.evaluate((el) => el === document.activeElement), `${width}px: focus did not move to cancel after start`)
+    expect(await focusedText('Hủy tải lên'), `${width}px: focus did not move to cancel after start (${JSON.stringify(await describeFocus())})`)
     await page.waitForTimeout(650) // taps within 600 ms of the button appearing are ignored (double-tap guard)
     await cancel.click()
     await page.getByRole('status').filter({ hasText: 'Đã dừng tải lên' }).waitFor()
-    expect(await start().evaluate((el) => el === document.activeElement), `${width}px: focus did not return to start after cancel`)
+    expect(await focusedText('Bắt đầu rà soát'), `${width}px: focus did not return to start after cancel (${JSON.stringify(await describeFocus())})`)
     mock.hold = false; release()
     await page.waitForTimeout(300)
     expect(calls.create === created, `${width}px: a review was created after cancelling`)
@@ -141,11 +151,16 @@ async page => {
     expect(await retry.count() === 1, `${width}px: no "Thử lại" after a failed upload`)
     const uploads = calls.upload
     mock.upload = 'ok'; mock.create = 'error'; mock.review = dto('processing')
+    const createsBefore = calls.create
     await retry.click()
     // 5b. The upload succeeds but creating the review fails: retry must not upload again and must resend the same key.
     await page.getByRole('alert').filter({ hasText: 'không khả dụng' }).waitFor()
     // Retry -> upload (cancel appears, takes focus, then unmounts) -> create fails: focus ends on the retry button, not <body>.
-    expect(await page.evaluate(() => document.activeElement?.textContent?.trim()) === 'Thử lại', `${width}px: focus lost after retry (${await page.evaluate(() => document.activeElement?.tagName)})`)
+    // The alert above may still be the previous attempt's: wait for THIS attempt's failed review request, then for focus to settle.
+    for (let i = 0; i < 100 && calls.create === createsBefore; i += 1) await page.waitForTimeout(50) // the mock sees requests in this process
+    await page.waitForFunction(() => document.querySelector('[aria-busy="true"]') === null)
+    expect(calls.create === createsBefore + 1, `${width}px: retry made ${calls.create - createsBefore} review requests`)
+    expect(await focusedText('Thử lại'), `${width}px: focus lost after retry (${JSON.stringify(await describeFocus())})`)
     mock.create = 'ok'
     await page.getByRole('button', { name: 'Thử lại' }).click()
 
@@ -226,15 +241,18 @@ async page => {
   mock.hold = true; mock.holdCreate = true
   await start().click()
   await page.getByRole('button', { name: 'Hủy tải lên' }).waitFor()
-  expect(await page.evaluate(() => document.activeElement?.textContent?.trim()) === 'Hủy tải lên', 'rapid: focus not on cancel during upload')
+  expect(await focusedText('Hủy tải lên'), `rapid: focus not on cancel during upload (${JSON.stringify(await describeFocus())})`)
   mock.hold = false; release()
   await page.getByRole('status').filter({ hasText: 'Đang tạo yêu cầu rà soát' }).waitFor()
-  const duringCreate = await page.evaluate(() => ({ tag: document.activeElement?.tagName, text: document.activeElement?.textContent?.trim().slice(0, 30) }))
-  expect(duringCreate.tag !== 'BODY' && duringCreate.tag !== undefined, `rapid: focus fell to <body> when cancel unmounted (${JSON.stringify(duringCreate)})`)
+  // The review request is held, so this state is stable: polling only waits for the focus effect, it cannot skip past a bug.
+  const createFocused = await focusSettles('not-body')
+  const duringCreate = await describeFocus()
+  expect(createFocused, `rapid: focus fell to <body> when cancel unmounted (${JSON.stringify(duringCreate)})`)
   mock.holdCreate = false; releaseCreate()
   await page.getByRole('heading', { name: 'Đang xử lý' }).waitFor()
-  const onStatus = await page.evaluate(() => ({ tag: document.activeElement?.tagName, text: document.activeElement?.textContent?.trim().slice(0, 30) }))
-  expect(onStatus.tag !== 'BODY', `rapid: focus fell to <body> when the status screen opened (${JSON.stringify(onStatus)})`)
+  const statusFocused = await focusSettles('not-body')
+  const onStatus = await describeFocus()
+  expect(statusFocused, `rapid: focus fell to <body> when the status screen opened (${JSON.stringify(onStatus)})`)
   results.push({ rapid: 'ok', duringCreate: duringCreate.text, onStatus: onStatus.text })
 
   // 8. 200% zoom on 320-430 px phones (160-215 CSS px): no sideways scroll, the start action stays reachable.
