@@ -87,6 +87,10 @@ test('faults: each once-mode fires once and auto-clears', async () => {
   const up = () => fetch(`${base}/api/v1/contracts`, { method: 'POST', headers: auth, body: form('file', 'p.pdf', pdf(1)) })
   assert.equal((await setFault('bogus')).status, 400)
   await setFault('upload-503-once')
+  // A rejected upload (415, malformed multipart) must not consume the fault.
+  assert.equal((await fetch(`${base}/api/v1/contracts`, { method: 'POST', headers: auth, body: form('file', 'a.txt', Buffer.from('hello'), 'text/plain') })).status, 415)
+  assert.equal((await raw(token, '--b\r\nbroken', 'multipart/form-data; boundary=b')).status, 400)
+  assert.equal((await (await fetch(`${base}/__qa/log`)).json()).fault, 'upload-503-once')
   assert.equal((await up()).status, 503)
   assert.equal((await up()).status, 201)
   await setFault('upload-timeout-once')

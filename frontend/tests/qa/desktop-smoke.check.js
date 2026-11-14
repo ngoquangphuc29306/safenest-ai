@@ -7,6 +7,7 @@
 async page => {
   const CONFIG = {
     app: 'https://192.168.1.215:5443', // the origin start-qa.mjs printed (the bundle's API/Auth origin must match it)
+    mock: 'http://127.0.0.1:8788', // QA controls, PC only (page.request runs in the Playwright process, not in the page)
     fixtureDir: 'E:/project/safenest-ai-mobile-iphone/frontend/tests/fixtures/pages/',
     faults: ['upload-503-once', 'review-create-500-once', 'drop-connection-once'], // add 'upload-timeout-once' (~3 min)
   }
@@ -20,7 +21,7 @@ async page => {
   const check = async (name, fn) => {
     try { await fn(); results[name] = 'PASS' } catch (error) { results[name] = `FAIL: ${String(error?.message ?? error).slice(0, 400)}` }
   }
-  const qa = async (path, method = 'GET') => (await (method === 'POST' ? page.request.post(`${APP}${path}`) : page.request.get(`${APP}${path}`))).json()
+  const qa = async (path, method = 'GET') => (await (method === 'POST' ? page.request.post(`${CONFIG.mock}${path}`) : page.request.get(`${CONFIG.mock}${path}`))).json()
   const log = async () => (await qa('/__qa/log')).entries
   const uploads = (entries) => entries.filter((e) => e.path === '/api/v1/contracts' && e.method === 'POST')
   const creates = (entries) => entries.filter((e) => /\/reviews$/.test(e.path) && e.method === 'POST')

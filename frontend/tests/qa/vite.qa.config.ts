@@ -1,5 +1,5 @@
 // Physical-device QA kit (Task 22): HTTPS dev server for phones on the LAN. NOT the production config (vite.config.ts).
-// Same origin for everything: the app, and a proxy for /auth/v1, /api/v1 and /__qa to the loopback-only mock backend,
+// Same origin for everything: the app, and a proxy for /auth/v1, /api/v1 and /__qa/cert.crt to the loopback-only mock backend,
 // so phones need one certificate exception and no CORS. Started by tests/qa/start-qa.mjs, which sets the env below.
 //   QA_CERT_KEY / QA_CERT_CRT  PEM paths (self-signed, in the OS temp folder, never in the repo)
 //   QA_HOST (empty = all interfaces), QA_PORT (default 5443), QA_MOCK_PORT (default 8788), VITE_* public placeholders (no real .env is read: envDir false)
@@ -26,7 +26,8 @@ export default defineConfig({
     proxy: {
       '/auth/v1': { target: mock },
       '/api/v1': { target: mock },
-      '/__qa': { target: mock },
+      // Only the public certificate: the QA control routes (log, faults, reset, uploads) stay reachable from the PC only.
+      '/__qa/cert.crt': { target: mock },
     },
   },
 })

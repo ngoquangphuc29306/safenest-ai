@@ -25,8 +25,12 @@ if (args.includes('--cleanup')) {
   process.exit(0)
 }
 
-const port = Number(option('--port', 5443))
-const mockPort = Number(option('--mock-port', 8788))
+const portOption = (name, fallback) => {
+  const value = Number(option(name, fallback))
+  return Number.isInteger(value) && value >= 1 && value <= 65535 ? value : die(`${name} must be an integer from 1 to 65535`)
+}
+const port = portOption('--port', 5443)
+const mockPort = portOption('--mock-port', 8788)
 
 // ---- LAN address ----
 const candidates = Object.entries(networkInterfaces()).flatMap(([name, list]) =>
@@ -53,7 +57,7 @@ const reusable = () => {
   if (!existsSync(KEY) || !existsSync(CRT)) return false
   try {
     const cert = new X509Certificate(readFileSync(CRT))
-    return (cert.subjectAltName ?? '').includes(`IP Address:${ip}`) && new Date(cert.validTo).getTime() - Date.now() > 86_400_000
+    return (cert.subjectAltName ?? '').split(', ').includes(`IP Address:${ip}`) && new Date(cert.validTo).getTime() - Date.now() > 86_400_000
   } catch { return false }
 }
 if (!reusable()) {
@@ -98,6 +102,9 @@ console.log(`
  SafeNest physical-device QA kit (MOCK backend, test only)
  - ${localOnly ? `Local mode: app on 127.0.0.1:${port} only (use adb reverse tcp:${port} tcp:${port}).` : `Use ONLY on a trusted private Wi-Fi. The app port ${port} is open to the LAN
    (the dev server serves the frontend source); the mock is on 127.0.0.1 only.`}
+ - QA controls (log, faults, reset, uploads) are on this PC only: http://127.0.0.1:${mockPort}/__qa/...
+ - The certificate is a self-signed ROOT (CA:TRUE). If you trust it on an iPhone, remove the profile and
+   turn off full trust after testing. Its key sits unencrypted in the OS temp folder until --cleanup.
  - Fake documents only: never photograph real contracts, IDs or people.
  - Sign in with ANY email/password: it is a mock, not a real account.
  - Results from this kit are device evidence only when run on a physical phone.
@@ -106,7 +113,7 @@ console.log(`
  AI review:          ${origin}/ai-review
  Diagnostics:        ${origin}/tests/qa/qa-info.html
  Certificate (iOS):  ${origin}/__qa/cert.crt
- Request log (PC):   https://localhost:${port}/__qa/log   (or http://127.0.0.1:${mockPort}/__qa/log)
+ Request log (PC):   http://127.0.0.1:${mockPort}/__qa/log   (uploads: /__qa/uploads)
  Uploads stored in:  ${DEFAULT_UPLOAD_DIR}
  Certificate:        ${CRT} (valid to ${cert.validTo})
  SHA-256:            ${cert.fingerprint256}

@@ -125,8 +125,6 @@ export function createMockBackend({ uploadDir = DEFAULT_UPLOAD_DIR, timeoutHoldM
   }
 
   async function upload(req, res, entry) {
-    const fault = state.fault
-    if (fault === 'upload-503-once' || fault === 'upload-timeout-once' || fault === 'drop-connection-once') { state.fault = 'none'; entry.fault = fault }
     if (!(req.headers['content-type'] ?? '').toLowerCase().startsWith('multipart/form-data')) { req.resume(); return error(res, 400, 'INVALID_MULTIPART', 'Expected multipart/form-data.') }
     const body = await readBody(req, MAX_MULTIPART_BYTES)
     if (body === null) return error(res, 413, 'REQUEST_TOO_LARGE', 'Request too large.')
@@ -146,7 +144,9 @@ export function createMockBackend({ uploadDir = DEFAULT_UPLOAD_DIR, timeoutHoldM
     entry.upload.sha256 = createHash('sha256').update(part.content).digest('hex')
     if (!magic) return error(res, 415, 'UNSUPPORTED_MEDIA_TYPE', 'Unsupported file type.')
     if (magic.kind === 'pdf') { entry.upload.pdfPages = countPdfPages(part.content); entry.upload.pdfPagesMethod = 'count of /Type /Page dictionaries; null if object streams' }
-    // Faults act after the body was received and hashed, so the log shows whether a retry sent the same bytes.
+    // Faults act only on an upload that passed every check (a rejected upload does not consume them), after the body was
+    // received and hashed, so the log shows whether a retry sent the same bytes.
+    if (['upload-503-once', 'upload-timeout-once', 'drop-connection-once'].includes(state.fault)) { entry.fault = state.fault; state.fault = 'none' }
     if (entry.fault === 'upload-503-once') return error(res, 503, 'DEPENDENCY_UNAVAILABLE', 'QA fault: service unavailable (nothing stored).')
     if (entry.fault === 'upload-timeout-once') {
       // Never answers: the app's own 180 s limit fires first. Nothing is stored.
