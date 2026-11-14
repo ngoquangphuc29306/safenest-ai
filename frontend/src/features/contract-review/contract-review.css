@@ -8,6 +8,8 @@
   gap: var(--sn-space-4);
   overflow-x: hidden;
   overflow-y: auto;
+  /* Focused page-row controls must not land under the sticky bottom bar. Fixed: the bar measured 98-206 px (Start, error, note). */
+  scroll-padding-bottom: 14rem;
   padding: max(var(--sn-space-2), var(--sn-safe-top)) max(var(--sn-space-4), var(--sn-safe-right)) 0 max(var(--sn-space-4), var(--sn-safe-left));
   background: var(--sn-color-canvas);
   color: var(--sn-color-text);

@@ -49,6 +49,10 @@ export function moveAnnouncement(position: number, total: number): string {
   return `Trang đã chuyển đến vị trí ${position} trên ${total}.`
 }
 
+export function removeAnnouncement(position: number): string {
+  return `Đã xóa trang ${position}.`
+}
+
 export const PREPARE_SETTLING_TEXT = 'Đang dừng…'
 
 export const ACKNOWLEDGEMENT_HINT = 'Tích ô xác nhận để bắt đầu.'

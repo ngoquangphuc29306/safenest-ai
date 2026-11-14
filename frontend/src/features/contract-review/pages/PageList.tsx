@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { Camera, ChevronDown, ChevronUp, Eye, Images, Trash2 } from 'lucide-react'
-import { CAPACITY_FULL_TEXT, LOW_RESOLUTION_TEXT, PAGE_PROBLEM_TEXT, moveAnnouncement, notAddedText } from './pageMessages.ts'
+import { CAPACITY_FULL_TEXT, LOW_RESOLUTION_TEXT, PAGE_PROBLEM_TEXT, moveAnnouncement, notAddedText, removeAnnouncement } from './pageMessages.ts'
 import type { MultiPageControls } from './types.ts'
 import './pages.css'
 
@@ -10,7 +10,8 @@ interface PageListProps {
   disabled: boolean
 }
 
-type FocusTarget = { id: string; control: 'up' | 'down' | 'remove' } | 'add'
+type Control = 'up' | 'down' | 'remove' | 'view'
+type FocusTarget = { id: string; control: Control } | 'add'
 
 // Opens the original file; the URL lives only while the new tab loads it (same as ContractReview's previewFile).
 function openOriginal(file: File) {
@@ -42,7 +43,7 @@ export function PageList({ controls, disabled }: PageListProps) {
     ;(button && !button.disabled ? button : fallback)?.focus()
   }, [pages])
 
-  function buttonRef(id: string, control: 'up' | 'down' | 'remove') {
+  function buttonRef(id: string, control: Control) {
     const key = `${id}:${control}`
     return (element: HTMLButtonElement | null) => {
       if (element) buttons.current.set(key, element)
@@ -59,8 +60,10 @@ export function PageList({ controls, disabled }: PageListProps) {
 
   function remove(index: number) {
     const neighbour = pages[index + 1] ?? pages[index - 1]
-    focusAfterRender.current = neighbour ? { id: neighbour.id, control: 'remove' } : 'add'
+    // Not the neighbour's "Xóa": on touch, a double tap would then delete two pages.
+    focusAfterRender.current = neighbour ? { id: neighbour.id, control: 'view' } : 'add'
     controls.onRemove(pages[index].id)
+    setAnnouncement(removeAnnouncement(index + 1))
   }
 
   function addFiles(event: ChangeEvent<HTMLInputElement>) {
@@ -71,7 +74,9 @@ export function PageList({ controls, disabled }: PageListProps) {
   }
 
   return (
-    <section className="page-list" aria-label="Các trang hợp đồng">
+    // WebKit does not apply the scroller's scroll-padding when focus lands on a control already inside the scrollport (e.g.
+    // under the sticky bottom bar); scrollIntoView does honour it. No-op where the control is already clear of the bar.
+    <section className="page-list" aria-label="Các trang hợp đồng" onFocus={(event) => event.target.scrollIntoView?.({ block: 'nearest' })}>
       {pages.length > 0 && (
         <ol className="page-list__rows">
           {pages.map((page, index) => {
@@ -88,7 +93,7 @@ export function PageList({ controls, disabled }: PageListProps) {
                   {page.warnings.some((warning) => warning.kind === 'low-resolution') && (
                     <p className="page-list__warning">{LOW_RESOLUTION_TEXT}</p>
                   )}
-                  <button className="page-list__view" type="button" onClick={() => openOriginal(page.file)} aria-label={`Xem lớn trang ${number}`}>
+                  <button ref={buttonRef(page.id, 'view')} className="page-list__view" type="button" onClick={() => openOriginal(page.file)} aria-label={`Xem lớn trang ${number}`}>
                     <Eye aria-hidden="true" /> Xem lớn
                   </button>
                 </div>

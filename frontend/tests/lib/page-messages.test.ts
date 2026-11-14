@@ -13,6 +13,7 @@ const allStrings = (): string[] => [
   ...Object.values(records).flatMap(([r]) => Object.values(r)),
   m.notAddedText(['a.jpg']),
   m.moveAnnouncement(1, 3),
+  m.removeAnnouncement(1),
   m.UNSUPPORTED_MULTI_PAGE_TEXT,
   m.CAPACITY_FULL_TEXT,
   m.PREPARE_CANCELLED_TEXT,
@@ -54,6 +55,7 @@ test('specific message contents', () => {
   assert.doesNotMatch(m.UPLOAD_AMBIGUITY_NOTE, /Kết nối|gián đoạn/i)
   const moved = m.moveAnnouncement(1, 3)
   assert.ok(moved.includes('1') && moved.includes('3'))
+  assert.equal(m.removeAnnouncement(2), 'Đã xóa trang 2.')
   const notAdded = m.notAddedText(['a.jpg', 'b.jpg'])
   assert.ok(notAdded.includes('a.jpg') && notAdded.includes('b.jpg') && notAdded.includes('5'))
   assert.equal(m.PREPARE_SETTLING_TEXT, 'Đang dừng…')
