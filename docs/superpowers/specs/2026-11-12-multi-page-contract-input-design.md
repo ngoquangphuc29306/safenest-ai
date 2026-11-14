@@ -1,6 +1,7 @@
 # Thiết kế: nhập nhiều trang ảnh hợp đồng → một PDF (SafeNest AI, MVP)
 
-**Trạng thái:** bản sửa sau phản hồi của owner. **Duyệt có điều kiện hướng A**; chưa được triển khai. Chưa cài dependency, chưa có code production, không đổi backend/API/DB.
+**Trạng thái (cập nhật Task 24, 2026-11-14):** **đã triển khai** trên nhánh này (tới `3077bc6`), chỉ frontend, không đổi backend/API/DB; chờ Draft PR. Cổng **G-MOBILE** và **G-PRIV** vẫn **BLOCKED**, nên chưa được phát hành sản xuất. Phần văn bản bên dưới là thiết kế đã duyệt; chỗ hành vi thực tế khác nằm ở [bảng đối chiếu](2026-11-12-multi-page-contract-input-spec-reconciliation.md) (đặc biệt: một trang gửi ảnh gốc nên giữ EXIF/GPS, khác §5.B; PDF không có Info dictionary, khác §5.F). Bằng chứng: [báo cáo xác minh Phase 2](2026-11-12-multi-page-contract-input-phase2-verification.md).
+**Trạng thái gốc:** bản sửa sau phản hồi của owner. **Duyệt có điều kiện hướng A**.
 **Nhánh:** `feat/mobile-multi-page-contract-input`, tạo từ `origin/dev` @ `f833501` (đã gồm PR #24, hotfix iPhone).
 **Nền tảng:** trình duyệt web di động **Android và iOS** (không chỉ iPhone). Chính: Android Chrome, iOS Safari; phụ: Samsung Internet, iOS Chrome; hồi quy: Desktop Chrome/Edge. Cổng tương thích di động là **G-MOBILE** (thay `G-MEM` chỉ-iPhone). Nền tảng chưa thử trên thiết bị thật là **UNVERIFIED**; không tuyên bố tương thích đảm bảo khi chưa có bằng chứng.
 **Hiệu lực:** khi mâu thuẫn, `docs/superpowers/plans/2026-11-12-multi-page-contract-input.md` là bản mới nhất. Quyết định D-1…D-8 được owner duyệt ngày 2026-11-13 và đã hợp nhất vào đây (D-6: không phát hiện trùng; D-7: PR giữ Draft tới khi G-PRIV PASS; ảnh đơn quá giới hạn hiện lỗi kiểm tra, không tự sang PDF; trường hợp xấu nhất được phép thất bại an toàn).

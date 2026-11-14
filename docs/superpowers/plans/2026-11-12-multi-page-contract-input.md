@@ -8,6 +8,26 @@
 
 **Công nghệ:** React 19, TypeScript (`erasableSyntaxOnly`), Vite 8, `node:test` với `--experimental-strip-types`, `playwright-cli` (mock mọi request), `pdf-lib@1.17.1` (ghim chính xác, `import()` động), `.venv` backend + PyMuPDF chỉ để chạy probe đọc-chỉ.
 
+## Trạng thái thực thi (cập nhật Task 24, 2026-11-14, tại `3077bc6`)
+
+Chi tiết và bằng chứng: [báo cáo xác minh Phase 2](../specs/2026-11-12-multi-page-contract-input-phase2-verification.md); khác biệt với spec/plan: [bảng đối chiếu](../specs/2026-11-12-multi-page-contract-input-spec-reconciliation.md). Các checkbox `- [ ]` bên dưới là văn bản kế hoạch gốc, không được tích lại; trạng thái thật nằm ở bảng này.
+
+| Task | Trạng thái | Ghi chú |
+|---|---|---|
+| 1–4 (Phase 0: dependency, G-PDF spike, EXIF, độ nét) | Xong, có hạng mục còn treo | Báo cáo Phase 0: câu hỏi (a)/(b)/(c) về thiết bị còn PENDING; G-OCR bỏ theo D-4 |
+| 5 (thiết bị thật, spike) | Xong một phần | iOS Safari: owner xác nhận + bằng chứng một phần (iPhone 12 Pro Max, iOS 27); Android: owner bỏ qua ở Phase 0 |
+| 6 (báo cáo Phase 0) | Xong | Owner duyệt chuyển Phase 1 |
+| 7–17 (Phase 1) | Xong | Review độc lập từng task + review cuối Phase 1 (sửa `042c00b`) |
+| 18 (G-PDF bằng module thật) | Xong | Probe 7/7, tự kiểm 8/8 (chạy lại ở Task 24) |
+| 19 (kiểm tra trình duyệt) | Xong | Chromium + WebKit, giả lập desktop |
+| 20 (đường cũ, G-REGRESSION) | Xong | So với base `f833501`; khác biệt cần owner xác nhận: xem bảng đối chiếu #9, #14, #20 |
+| 21 (hồi quy, khả dụng, bundle) | **Xong, có ngoại lệ** | Chunk đầu +3.8% vượt ngưỡng ±1%; owner duyệt ngoại lệ 2026-11-14 |
+| 22 (QA thiết bị thật) | **BLOCKED** | Bộ QA và tài liệu đã giao; chưa có kết quả M1–M10 kèm thiết bị/bằng chứng; mọi ô UNVERIFIED |
+| 23 (review độc lập và sửa) | Xong (các sửa đã commit) | Sửa M1/M2/M3 và lỗi click do `b976a34` gây ra (sửa ở `088d989`); xem báo cáo xác minh |
+| 24 (tài liệu, Draft PR) | Xong (chưa tạo PR) | Nội dung Draft PR: [draft-pr](../specs/2026-11-12-multi-page-contract-input-draft-pr.md); không push, không tạo PR |
+
+Cổng: G-PDF và G-REGRESSION có bằng chứng desktop/probe nhưng chưa được owner ghi nhận PASS; **G-MOBILE BLOCKED**, **G-PRIV BLOCKED**, G-DEP chưa đạt `npm audit = 0`. Không merge sản xuất.
+
 **Phạm vi nền tảng:** tính năng chạy trên **trình duyệt web di động Android và iOS**, không chỉ iPhone (xem mục "Nền tảng mục tiêu").
 
 **Spec:** `docs/superpowers/specs/2026-11-12-multi-page-contract-input-design.md` (`bf29830`, đã cập nhật phạm vi đa nền tảng). Spec là thiết kế, **không chứng minh tính khả thi**; Phase 0 phải chứng minh. Kế hoạch này có **một điểm lệch so với spec** (bỏ phát hiện trùng bằng SHA-256, xem D-6); spec chỉ được sửa theo commit tài liệu riêng sau khi owner duyệt.
