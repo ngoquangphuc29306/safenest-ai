@@ -68,4 +68,6 @@ Kiểu máy; OS + phiên bản; trình duyệt + phiên bản; RAM (nếu biết
 | Samsung Internet (tùy chọn) | | | | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | | |
 | iOS Chrome (tùy chọn) | | | | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | UNVERIFIED | | |
 
+> Ghi chú (Task 24, 2026-11-14): bảng này chưa được điền. Lượt chạy iPhone 12 Pro Max / iOS 27 / Safari trên trang spike (2026-11-13) được ghi trong [báo cáo Phase 0](2026-11-12-multi-page-contract-input-phase0-findings.md), mục 5; đó là bằng chứng một phần, không phải giao diện đã giao. QA thiết bị cho giao diện thật theo [tài liệu QA di động](2026-11-12-multi-page-contract-input-mobile-qa.md) (Task 22); G-MOBILE vẫn BLOCKED.
+
 Tiêu chí chấp nhận (đề xuất) cho mỗi nền tảng chính: không crash/tải lại không giải thích được; bộ đếm = 0; EXIF 8/8 hoặc ghi hướng sai; PDF thật qua probe; hành vi HEIC/HEIF và `type` rỗng được ghi lại. **G-MOBILE không PASS nếu thiếu một trong hai nền tảng chính.**

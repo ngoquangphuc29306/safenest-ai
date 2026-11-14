@@ -190,3 +190,37 @@ Chấp nhận (Task 22): owner ghi **PASS** M1–M10 (không còn NOT-TESTED) tr
 ## 12. Desktop KHÔNG chứng minh được gì
 
 Agent đã chạy "desktop harness smoke" (Chromium và WebKit trên Windows, xem `task-22-report.md`): chỉ chứng minh bộ QA hoạt động (HTTPS, proxy, mock, lỗi giả lập, luồng 2 trang ⇒ 1 PDF). Desktop **không** chứng minh: bộ chọn ảnh/camera thật, tải lại tab Android sau camera, HEIC thật của iPhone, giới hạn bộ nhớ/giải mã của điện thoại, nền/khóa màn hình thật, mạng di động thật, trình đọc màn hình, cảm ứng, xoay máy, chấp nhận chứng chỉ trên điện thoại. Tất cả những mục đó là **UNVERIFIED** cho tới khi owner chạy trên thiết bị thật.
+
+## 13. Bản ghi báo cáo của owner (2026-11-14) và trạng thái G-MOBILE
+
+**Owner báo cáo (2026-11-14), ý nguyên văn:** các bài thử di động thật còn lại "đã hoàn thành thành công".
+
+**Phân loại:** báo cáo **của owner, chung chung, không có nhật ký hay tệp kèm theo để đối chiếu**. Agent không chuyển bất kỳ ô nào sang PASS dựa trên báo cáo này.
+
+| Nguồn bằng chứng | Quan sát của agent |
+|---|---|
+| Nhật ký mock `/__qa/log` (bản lưu, phụ lục A) | Chỉ **một** lần đăng nhập (2026-11-14T01:46:30Z), hai lần `GET /api/v1/me`, hai `GET /api/v1/rooms` trả 401 (mock không phục vụ danh sách phòng), một `GET /favicon.ico` 404. **Không có** `POST /api/v1/contracts` (không upload), không tạo review, không poll. |
+| Thư mục `<temp>/safenest-qa-uploads` | Rỗng: không có PDF hay ảnh nào được gửi tới mock (tệp chỉ bị xóa bởi `--cleanup`, nên thư mục rỗng nghĩa là không có upload từ lần dọn gần nhất). |
+| Thông tin thiết bị | Không có: kiểu máy, hệ điều hành, trình duyệt + phiên bản đều chưa được cung cấp. Nhật ký mock không ghi User-Agent nên không xác định được thiết bị nào đã gửi request. |
+| Kết quả từng mục M1–M10, ảnh chụp, PDF | Không nhận được. |
+
+`/favicon.ico` không thuộc route nào được proxy (`/auth/v1`, `/api/v1`, `/__qa/cert.crt`), nên request này nhiều khả năng đến từ một trình duyệt trên PC mở trực tiếp `http://127.0.0.1:8788/__qa/log`; không có cách nào biết lần đăng nhập đến từ điện thoại hay từ PC.
+
+Giới hạn của việc đối chiếu: nhật ký chỉ chứa các request từ lần khởi động/`reset` gần nhất của mock; nó không chứng minh điều gì về các phiên trước đó, nhưng cũng không có tệp upload nào còn lại.
+
+**Kết luận:** mọi ô của bảng mục 10 vẫn **UNVERIFIED**; **G-MOBILE vẫn BLOCKED**. Bằng chứng iPhone 12 Pro Max / iOS 27 / Safari ở Phase 0 (xem [báo cáo Phase 0](2026-11-12-multi-page-contract-input-phase0-findings.md), mục 5) là **một phần** và chạy trên **trang spike**, không phải giao diện đã giao; nó không thay được M1–M10.
+
+**Để đóng G-MOBILE, owner cần cung cấp** (cho ≥ 1 Android Chrome thật **và** ≥ 1 iOS Safari thật):
+1. Kiểu máy, phiên bản hệ điều hành, trình duyệt + phiên bản (RAM nếu biết), ngày thử, người thử.
+2. Kết quả **từng mục** M1–M10 (PASS / FAIL / NOT-TESTED) kèm ghi chú, theo bảng mục 10, và dòng gỡ hồ sơ chứng chỉ trên iOS (nếu đã cài).
+3. Đoạn "Copy results" của `qa-info` trên mỗi máy.
+4. Nhật ký `http://127.0.0.1:8788/__qa/log` và `/__qa/uploads` lưu sau phiên thử có upload, để agent chạy probe backend trên các PDF (mục 9).
+5. Tùy chọn: ảnh chụp/ghi màn hình không chứa dữ liệu thật, SHA-256 của các PDF đã gửi.
+
+### Phụ lục A. Nhật ký mock đã lưu (2026-11-14)
+
+Bản lưu `qa-log-final.json` (nhật ký không chứa token, mật khẩu hay nội dung tệp), sao nguyên văn:
+
+```json
+{"fault":"none","entries":[{"time":"2026-11-14T01:46:30.515Z","method":"POST","path":"/auth/v1/token","status":200,"grant":"password"},{"time":"2026-11-14T01:46:30.580Z","method":"GET","path":"/api/v1/me","status":200},{"time":"2026-11-14T01:46:30.611Z","method":"GET","path":"/api/v1/rooms","status":401},{"time":"2026-11-14T01:46:30.614Z","method":"GET","path":"/api/v1/rooms","status":401},{"time":"2026-11-14T01:46:51.137Z","method":"GET","path":"/favicon.ico","status":404},{"time":"2026-11-14T02:23:35.759Z","method":"GET","path":"/api/v1/me","status":200}]}
+```
