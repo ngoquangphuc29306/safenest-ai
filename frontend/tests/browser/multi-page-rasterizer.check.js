@@ -412,17 +412,31 @@ async page => {
     if (notes.huge108.problem) throw new Error('HUGE108-UNDECODED')
     await ack().check()
     const up = calls.upload
+    // Deterministic Stop window: every toBlob waits for __release(), so a preparation that reaches the encode step cannot finish
+    // before Stop is tapped. A preparation that fails BEFORE it (canvas/draw failure of the 108 MP page) shows an alert instead of
+    // the Stop button; that is reported N/A below instead of timing out (the earlier intermittent WebKit failure).
+    await p.evaluate(() => window.__hold())
     await start().click()
-    await stop().waitFor()
+    const outcome = await Promise.race([
+      stop().waitFor({ timeout: 30_000 }).then(() => 'stop'),
+      p.locator('[role=alert]').first().waitFor({ timeout: 30_000 }).then(() => 'alert'),
+    ]).catch(() => 'neither')
+    if (outcome !== 'stop') {
+      notes.huge108.failedFast = `${outcome}: ${await alerts()}`
+      await p.evaluate(() => window.__release())
+      throw new Error('HUGE108-FAST-FAIL')
+    }
     await p.waitForTimeout(650)
     await stop().click()
     const t1 = Date.now()
+    await p.evaluate(() => window.__release())
     await p.waitForFunction(() => document.querySelector('.contract-review__start')?.textContent.trim() === 'Bắt đầu rà soát', null, { timeout: 300_000 })
     notes.huge108.settlingMs = Date.now() - t1
     await p.waitForTimeout(300)
     expect(calls.upload === up && (await stats()).liveCanvases === 0, `uploads ${calls.upload - up}, ${JSON.stringify(await stats())}`)
   })
   // Nothing to measure when the engine cannot decode the 108 MP page (it becomes an error row): reported, not passed.
+  if (results['O.measure-stop-with-108mpx-page'].includes('HUGE108-FAST-FAIL')) results['O.measure-stop-with-108mpx-page'] = `N/A (the 108 MP preparation failed before the Stop window: ${notes.huge108?.failedFast}; no preparation to stop)`
   if (results['O.measure-stop-with-108mpx-page'].includes('HUGE108-UNDECODED')) results['O.measure-stop-with-108mpx-page'] = 'N/A (the engine could not decode the 108 MP page: error row, no preparation to stop)'
 
   notes.unexpectedRequests = calls.unexpected

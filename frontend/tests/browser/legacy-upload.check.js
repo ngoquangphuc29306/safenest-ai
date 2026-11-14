@@ -26,7 +26,7 @@ async page => {
     serviceError: 'Dịch vụ tạm thời không khả dụng. Vui lòng thử lại sau.',
     sizeLine: { pdf: '1 KB · Tải lên bảo mật khi bắt đầu', jpg: '4 KB · Tải lên bảo mật khi bắt đầu', png: '1 KB · Tải lên bảo mật khi bắt đầu' },
     statusSequence: ['Chọn một tệp hợp đồng để bắt đầu.', 'Tệp sẽ được tải lên bảo mật khi bạn bắt đầu rà soát.', 'Đang tải hợp đồng lên bảo mật…', 'Đang tạo yêu cầu rà soát. Vui lòng chờ trong giây lát…'],
-    sequence: ['POST /api/v1/contracts', 'POST /api/v1/contracts/:cid/reviews', 'GET /api/v1/reviews/:rid'],
+    sequence: ['POST /api/v1/contracts', 'POST /api/v1/contracts/:cid/reviews', 'GET /api/v1/reviews/:rid'], // exactly one poll within the capture window
     busyStart: { ariaBusy: 'true', ariaDisabled: 'true', text: 'Đang xử lý…' },
     idleStart: { ariaBusy: 'false', ariaDisabled: null, text: 'Bắt đầu rà soát' },
   }
@@ -162,6 +162,10 @@ async page => {
     return Object.fromEntries(module.devScenarios.map((scenario) => [scenario.id, scenario.review]))
   })
   await p.setViewportSize({ width: 390, height: 844 })
+  // The landing page (`/`) is SafeRoom, which fetches rooms once its modules have loaded: wait for that request here (cold servers
+  // load slowly) so it cannot land inside a later capture. Tolerant: a landing page that never asks is fine.
+  await p.reload().catch(() => {})
+  await p.waitForLoadState('networkidle').catch(() => {})
 
   const legacyInput = () => p.locator('input[type=file]').first()
   const cameraInput = () => p.locator(CONFIG.baseline ? '.contract-review__scan-file input[type=file]' : '.page-list__capture input[type=file]')
@@ -170,9 +174,12 @@ async page => {
   const alerts = async () => (await p.locator('[role=alert]').allTextContents()).join(' | ')
   const openReview = async () => {
     mock.uploads = []; mock.creates = []; mock.review = 'processing'; mock.holdUpload = false; mock.delay = 0
-    calls.upload = 0; calls.create = 0; calls.keys = []; calls.multipart = []; calls.uploadHeaders = []; calls.log = []
     await p.goto(`${APP}/ai-review`)
     await p.getByRole('heading', { level: 1, name: 'Rà soát hợp đồng bằng AI' }).waitFor()
+    await p.waitForLoadState('networkidle')
+    // Capture starts only now: anything still in flight from the previous page (on a cold server the landing page's SafeRoom
+    // `GET /api/v1/rooms`, issued by src/features/safe-room/SafeRoom.tsx, which is not part of the upload flow) is already logged and dropped.
+    calls.upload = 0; calls.create = 0; calls.keys = []; calls.multipart = []; calls.uploadHeaders = []; calls.log = []; calls.unexpected = []
     await p.evaluate(() => { window.__uploads.length = 0; window.__picked.length = 0; window.__watchStatus() })
   }
   const tick = async () => { if (!CONFIG.baseline) await ack().check() }
@@ -208,8 +215,7 @@ async page => {
   }
   const card = () => p.locator('section[aria-label="Tệp đã chọn"]')
   const UUID4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-  const collapse = (list) => list.filter((item, i) => item !== list[i - 1])
-  const NONSTANDARD_HEADER = /^(accept.*|connection|content-.*|host|origin|referer|user-agent|sec-.*|priority|cache-control|pragma|cookie|authorization)$/
+    const NONSTANDARD_HEADER = /^(accept.*|connection|content-.*|host|origin|referer|user-agent|sec-.*|priority|cache-control|pragma|cookie|authorization)$/
 
   // ---------- 1-3: PDF, JPEG, PNG through "Chọn tệp" and drag-and-drop ----------
   const runs = {}
@@ -247,18 +253,27 @@ async page => {
         expect(u.fileName === src.name && u.fileType === src.mimeType && u.fileSize === src.buffer.length, `uploaded ${JSON.stringify(u)}`)
         expect(u.sha256 === srcSha, `SHA-256 ${u.sha256} != source ${srcSha}`)
         expect(u.keys.length === 1 && u.keys[0] === 'file', `form fields ${JSON.stringify(u.keys)}`)
-        const mp = run.mp[0]
-        expect(/^multipart\/form-data; boundary=/.test(mp.type), `content type ${mp.type}`)
-        if (mp.parts === null) notes[`${key}.multipartBody`] = `${engine}: body not exposed to page.route; part checks use the in-page FormData capture`
-        else expect(mp.parts.length === 1 && mp.parts[0].name === 'file' && mp.parts[0].filename === src.name && mp.parts[0].type === src.mimeType, `parts ${JSON.stringify(mp.parts)}`)
+        expect(/^multipart\/form-data; boundary=/.test(run.mp[0].type), `content type ${run.mp[0].type}`)
         const extra = run.headers[0].filter((h) => !NONSTANDARD_HEADER.test(h))
         notes[`${key}.uploadHeaderNames`] = [...run.headers[0]].sort()
         expect(extra.length === 0 && run.headers[0].includes('authorization'), `non-standard request headers ${JSON.stringify(extra)}`)
         expect(!requests.some((url) => /pdf-lib/i.test(url)), `pdf-lib requested: ${requests.filter((url) => /pdf-lib/i.test(url))}`)
         expect(requests.some((url) => url.includes('apimock.localhost')), 'request recorder saw no API request (detector broken)')
         expect(run.keys.length === 1 && UUID4.test(run.keys[0]), `Idempotency-Key ${JSON.stringify(run.keys)}`)
-        expect(JSON.stringify(collapse(run.log)) === JSON.stringify(EXPECT.sequence), `request sequence ${JSON.stringify(collapse(run.log))}`)
+        // Exact, not collapsed: the first poll is immediate and the next one is 3 s later (pollReview intervalMs), while the capture
+        // ends ~300 ms after the review screen opens, so the count is 1 with the mocked backend (baseline observed: 1).
+        expect(JSON.stringify(run.log) === JSON.stringify(EXPECT.sequence), `request sequence ${JSON.stringify(run.log)}`)
       })
+      {
+        const name = `2.${key}.multipart-part-name-filename-type`
+        const mp = runs[key]?.mp?.[0]
+        if (mp && mp.parts === null) na(name, `${engine} does not expose the multipart body to page.route; the in-page FormData File name/type/SHA/keys assertions in 2.${key}.upload-flow-request-structure are the substitute`)
+        else await check(name, async () => {
+          expect(mp, 'no multipart captured')
+          const src2 = src
+          expect(mp.parts.length === 1 && mp.parts[0].name === 'file' && mp.parts[0].filename === src2.name && mp.parts[0].type === src2.mimeType, `parts ${JSON.stringify(mp.parts)}`)
+        })
+      }
       await check(`3.${key}.original-file-identity-proxy`, async () => {
         const run = runs[key]
         expect(run?.uploads?.length === 1 && run.picks.length === 1, `captures ${JSON.stringify({ u: run?.uploads?.length, p: run?.picks?.length })}`)
@@ -285,6 +300,8 @@ async page => {
     const accept = await legacyInput().getAttribute('accept')
     expect(accept === EXPECT.accept, `accept ${JSON.stringify(accept)}`)
     expect(await p.locator('input[type=file]').first().evaluate((el) => el.closest('label')?.classList.contains('contract-review__pick-file')), 'first file input is not the "Chọn tệp" label')
+    const label = (await p.locator('.contract-review__pick-file').textContent()).trim()
+    expect(label === 'Chọn tệp', `pick label ${JSON.stringify(label)}`)
   })
 
   // ---------- 4: validation parity ----------
@@ -350,7 +367,8 @@ async page => {
   await check('6.single-camera-shot-uploads-original-bytes', async () => {
     await openReview()
     expect(await cameraInput().count() === 1, `camera input count ${await cameraInput().count()}`)
-    expect(await cameraInput().getAttribute('capture') === 'environment' && (CONFIG.baseline ? await cameraInput().getAttribute('accept') === 'image/jpeg,image/png' : true), 'camera input attributes')
+    expect(await cameraInput().getAttribute('capture') === 'environment' && await cameraInput().getAttribute('accept') === 'image/jpeg,image/png', `camera input attributes ${await cameraInput().getAttribute('accept')}`)
+    expect(CONFIG.baseline ? (await p.locator('.contract-review__scan-file').textContent()).trim() === 'Chụp ảnh' : (await p.locator('.page-list__capture').textContent()).trim().length > 0, 'camera label')
     requests.length = 0
     await cameraInput().setInputFiles(sources.jpg)
     await tick()
@@ -372,6 +390,7 @@ async page => {
     mock.holdUpload = true
     await legacyInput().setInputFiles(pdf)
     await tick()
+    const idleTop = await start().evaluate((el) => Math.round(el.getBoundingClientRect().top))
     await start().click()
     await p.getByRole('button', { name: 'Hủy tải lên' }).waitFor()
     const busy = await state()
@@ -383,8 +402,27 @@ async page => {
       const c = document.querySelector('.contract-review__cancel').getBoundingClientRect(), s = document.querySelector('.contract-review__start').getBoundingClientRect()
       return { cancelTop: Math.round(c.top), cancelBottom: Math.round(c.bottom), startTop: Math.round(s.top), startBottom: Math.round(s.bottom), cancelHeight: Math.round(c.height) }
     })
+    // Classified difference (ii) as an assertion, so a layout change is deliberate. Baseline: Cancel sits BELOW Start and pushes it up by
+    // its own height + gap. Feature: Cancel sits in a row ABOVE Start and Start does not move (a quick second tap on Start never lands on Cancel).
+    const l = notes.cancelVsStart
+    notes.layout = { idleStartTop: idleTop, ...l }
+    if (CONFIG.baseline) expect(l.cancelTop >= l.startBottom && l.startTop < idleTop && idleTop - l.startTop >= l.cancelHeight, `baseline layout ${JSON.stringify(notes.layout)}`)
+    else expect(l.cancelBottom <= l.startTop && Math.abs(l.startTop - idleTop) <= 1, `feature layout ${JSON.stringify(notes.layout)}`)
     mock.holdUpload = false; releaseUpload()
     await p.getByRole('heading', { name: 'Đang xử lý' }).waitFor({ timeout: 20_000 })
+  })
+  // The poll cadence continues after the first poll (the exact first-window count is asserted in 2.*).
+  await check('2.polling-continues-with-same-request', async () => {
+    await openReview()
+    await legacyInput().setInputFiles(pdf)
+    await tick()
+    await start().click()
+    await p.getByRole('heading', { name: 'Đang xử lý' }).waitFor({ timeout: 20_000 })
+    const t0 = Date.now()
+    while (calls.log.filter((x) => x === 'GET /api/v1/reviews/:rid').length < 2 && Date.now() - t0 < 8000) await p.waitForTimeout(200)
+    const polls = calls.log.filter((x) => x.startsWith('GET'))
+    expect(polls.length >= 2 && polls.every((x) => x === 'GET /api/v1/reviews/:rid'), `polls ${JSON.stringify(calls.log)}`)
+    expect(calls.upload === 1 && calls.create === 1, `uploads ${calls.upload}, creates ${calls.create} while polling`)
   })
   await check('7.cancel-appears-takes-focus-and-cancels', async () => {
     await openReview()
