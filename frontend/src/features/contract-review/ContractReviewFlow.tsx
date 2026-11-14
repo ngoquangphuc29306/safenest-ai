@@ -310,6 +310,9 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
       }}
       selectedFile={selectedFile}
       onSelectedFileChange={(file) => {
+        // An invalid pick reports null while nothing was selected (null -> null): the source did not change, so a pending
+        // retry (its contract and Idempotency-Key) must survive; resetting here would cost a second review.
+        if (file === selectedFile) return
         if (file && pages.length > 0) {
           if (!window.confirm('Thay thế các trang đã chọn?')) return
           controls.onClear()

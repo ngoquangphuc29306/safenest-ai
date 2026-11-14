@@ -542,6 +542,90 @@ async page => {
     const enabled = await p.evaluate(() => !document.querySelector('.page-list__pick input').disabled && !document.querySelector('[aria-label="Xóa trang 1"]').disabled)
     expect(enabled, 'page controls still disabled after a failed review')
   })
+  // Review fix (Task 23 M1): an invalid single-file pick (.docx) after a create-review failure must not reset the pending retry:
+  // the retry keeps the contract (no second upload) and resends the same Idempotency-Key (no second paid review).
+  await check('I.invalid-file-after-create-failure-keeps-retry', async () => {
+    await twoPages()
+    const up = calls.upload, created = calls.create
+    mock.creates = [500]
+    await start().click()
+    await p.locator('[role=alert]', { hasText: T2.unavailable }).waitFor()
+    await p.locator('.contract-review__pick-file input[type=file]').setInputFiles({ name: 'hop-dong.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK fake docx') })
+    await p.locator('.contract-review__validation').waitFor()
+    expect((await start().textContent()).includes('Thử lại'), `retry lost after an invalid pick: start reads "${await start().textContent()}"`)
+    expect(await rows().count() === 2, 'pages lost after an invalid pick')
+    await start().click()
+    await reviewScreen()
+    const keys = calls.keys.slice(-2)
+    expect(calls.upload === up + 1 && calls.create === created + 2 && keys[0] && keys[0] === keys[1], `upload ${calls.upload - up}, create ${calls.create - created}, keys ${keys}`)
+  })
+  // Same, after an upload whose outcome is unknown (network error + ambiguity note): the invalid pick keeps "Thử lại" and the
+  // note; the retry sends the same prepared File (no page re-encoded, same bytes) and uses the Idempotency-Key minted at the
+  // first Start (crypto.randomUUID is wrapped in the page: in this flow it only mints review keys).
+  await check('I.invalid-file-after-ambiguous-upload-keeps-retry', async () => {
+    await twoPages()
+    await p.evaluate(() => {
+      window.__uuids = []
+      const original = crypto.randomUUID.bind(crypto)
+      crypto.randomUUID = () => { const value = original(); window.__uuids.push(value); return value }
+      window.__uploads.length = 0
+    })
+    const created = calls.create
+    mock.uploads = ['abort']
+    await start().click()
+    await p.locator('[role=alert]', { hasText: T2.network }).waitFor()
+    const encodes = await prepEncodes()
+    const minted = await p.evaluate(() => [...window.__uuids])
+    expect(minted.length === 1, `keys minted at the first Start: ${minted.length}`)
+    await p.locator('.contract-review__pick-file input[type=file]').setInputFiles({ name: 'hop-dong.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK fake docx') })
+    await p.locator('.contract-review__validation').waitFor()
+    expect((await start().textContent()).includes('Thử lại'), `retry lost after an invalid pick: start reads "${await start().textContent()}"`)
+    expect(await p.getByText(T.ambiguity).isVisible(), 'ambiguity note lost after an invalid pick')
+    await start().click()
+    await reviewScreen()
+    const [first, second] = await uploads()
+    expect(first && second && first.sha256 === second.sha256 && first.fileName === second.fileName, `retry sent another file: ${JSON.stringify([first, second])}`)
+    expect(await prepEncodes() === encodes, `retry re-encoded pages (${encodes} -> ${await prepEncodes()})`)
+    expect(calls.create === created + 1 && calls.keys.at(-1) === minted[0], `create ${calls.create - created}, key ${calls.keys.at(-1)} vs minted ${minted[0]}`)
+    expect(await p.evaluate(() => window.__uuids.length) === 1, 'a new Idempotency-Key was minted for the retry')
+  })
+  // Contrast: a VALID different file (single PDF) after a create failure replaces the pages and starts a fresh attempt.
+  await check('I.valid-file-after-create-failure-starts-fresh', async () => {
+    await twoPages()
+    const up = calls.upload, created = calls.create
+    mock.creates = [500]
+    await start().click()
+    await p.locator('[role=alert]', { hasText: T2.unavailable }).waitFor()
+    const oldKey = calls.keys.at(-1)
+    dialogs.length = 0
+    await p.locator('.contract-review__pick-file input[type=file]').setInputFiles({ name: 'hop-dong-khac.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 other') })
+    await p.locator('.contract-review__file-details strong').waitFor()
+    expect(dialogs.includes('Thay thế các trang đã chọn?'), `dialogs ${JSON.stringify(dialogs)}`)
+    expect(await rows().count() === 0, 'pages kept after replacing them with a file')
+    expect((await start().textContent()).includes('Bắt đầu rà soát') && await p.locator('[role=alert]', { hasText: T2.unavailable }).count() === 0, `old error kept: start reads "${await start().textContent()}"`)
+    expect(!(await ack().isChecked()) && await start().isDisabled(), 'acknowledgement not reset for the new file')
+    await ack().check()
+    await start().click()
+    await reviewScreen()
+    expect(calls.upload === up + 2 && calls.create === created + 2 && calls.keys.at(-1) !== oldKey, `upload ${calls.upload - up}, create ${calls.create - created}, same key ${calls.keys.at(-1) === oldKey}`)
+  })
+  // Review fix (Task 23 M3): with the sticky bar at its tallest (error + ambiguity note), a focused page-row control is
+  // scrolled clear of the bar, not left hidden under it.
+  await check('I.focused-row-control-clear-of-bottom-bar', async () => {
+    await twoPages()
+    mock.uploads = [503]
+    await start().click()
+    await p.getByText(T.ambiguity).waitFor()
+    const hidden = []
+    for (const name of ['Xem lớn trang 1', 'Xóa trang 1', 'Xem lớn trang 2', 'Xóa trang 2', 'Chuyển trang 2 lên trước']) {
+      await p.evaluate(() => { document.querySelector('.contract-review').scrollTop = 0 })
+      await p.getByRole('button', { name, exact: true }).focus()
+      const gap = await p.evaluate((n) => [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === n).getBoundingClientRect().bottom
+        - document.querySelector('.contract-review__bottom').getBoundingClientRect().top, name)
+      if (gap > 1) hidden.push(`${name} ${Math.round(gap)}px`)
+    }
+    expect(hidden.length === 0, `focused controls under the bottom bar: ${hidden.join('; ')}`)
+  })
   await check('I.edit-after-error-new-file', async () => {
     await twoPages()
     await p.evaluate(() => { window.__uploads.length = 0 })
