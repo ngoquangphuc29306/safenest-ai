@@ -16,6 +16,8 @@ const mock = `http://127.0.0.1:${process.env.QA_MOCK_PORT ?? 8788}`
 export default defineConfig({
   root: fileURLToPath(new URL('../..', import.meta.url)), // frontend/
   envDir: false, // never load frontend/.env*: the VITE_* placeholders come from start-qa.mjs
+  // Own dependency cache: a normal dev server running at the same time would otherwise re-optimize the shared node_modules/.vite.
+  cacheDir: 'node_modules/.vite-qa',
   plugins: [react()],
   server: {
     host: process.env.QA_HOST || true, // 127.0.0.1 in --localhost mode (adb reverse), else every interface
