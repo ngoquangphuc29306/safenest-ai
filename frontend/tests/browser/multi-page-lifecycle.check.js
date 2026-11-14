@@ -610,7 +610,8 @@ async page => {
     expect(calls.upload === up + 2 && calls.create === created + 2 && calls.keys.at(-1) !== oldKey, `upload ${calls.upload - up}, create ${calls.create - created}, same key ${calls.keys.at(-1) === oldKey}`)
   })
   // Review fix (Task 23 M3): with the sticky bar at its tallest (error + ambiguity note), a focused page-row control is
-  // scrolled clear of the bar, not left hidden under it.
+  // scrolled clear of the bar, not left hidden under it. KEYBOARD focus (Shift+Tab to the previous control, scroll back to the
+  // top, Tab): the scroll applies to keyboard focus only; pointer presses must not scroll (multi-page-pointer.check.js).
   await check('I.focused-row-control-clear-of-bottom-bar', async () => {
     await twoPages()
     mock.uploads = [503]
@@ -618,8 +619,12 @@ async page => {
     await p.getByText(T.ambiguity).waitFor()
     const hidden = []
     for (const name of ['Xem lớn trang 1', 'Xóa trang 1', 'Xem lớn trang 2', 'Xóa trang 2', 'Chuyển trang 2 lên trước']) {
-      await p.evaluate(() => { document.querySelector('.contract-review').scrollTop = 0 })
       await p.getByRole('button', { name, exact: true }).focus()
+      await p.keyboard.press('Shift+Tab')
+      await p.evaluate(() => { document.querySelector('.contract-review').scrollTop = 0 })
+      await p.keyboard.press('Tab')
+      const focused = await p.evaluate(() => document.activeElement?.getAttribute('aria-label'))
+      expect(focused === name, `Tab did not reach "${name}" (focus on "${focused}")`)
       const gap = await p.evaluate((n) => [...document.querySelectorAll('button')].find((b) => b.getAttribute('aria-label') === n).getBoundingClientRect().bottom
         - document.querySelector('.contract-review__bottom').getBoundingClientRect().top, name)
       if (gap > 1) hidden.push(`${name} ${Math.round(gap)}px`)

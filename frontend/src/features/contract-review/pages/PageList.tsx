@@ -60,7 +60,7 @@ export function PageList({ controls, disabled }: PageListProps) {
 
   function remove(index: number) {
     const neighbour = pages[index + 1] ?? pages[index - 1]
-    // Not the neighbour's "Xóa": on touch, a double tap would then delete two pages.
+    // Not the neighbour's "Xóa": a keyboard or switch user pressing Enter twice would delete two pages.
     focusAfterRender.current = neighbour ? { id: neighbour.id, control: 'view' } : 'add'
     controls.onRemove(pages[index].id)
     setAnnouncement(removeAnnouncement(index + 1))
@@ -74,9 +74,11 @@ export function PageList({ controls, disabled }: PageListProps) {
   }
 
   return (
-    // WebKit does not apply the scroller's scroll-padding when focus lands on a control already inside the scrollport (e.g.
-    // under the sticky bottom bar); scrollIntoView does honour it. No-op where the control is already clear of the bar.
-    <section className="page-list" aria-label="Các trang hợp đồng" onFocus={(event) => event.target.scrollIntoView?.({ block: 'nearest' })}>
+    // Keyboard focus only (:focus-visible): WebKit does not apply the scroller's scroll-padding when focus lands on a control
+    // already inside the scrollport (e.g. under the sticky bottom bar), scrollIntoView does. Pointer focus must never scroll:
+    // the list would move between press and release and the click/tap would be lost.
+    <section className="page-list" aria-label="Các trang hợp đồng"
+      onFocus={(event) => { if (event.target.matches(':focus-visible')) event.target.scrollIntoView?.({ block: 'nearest' }) }}>
       {pages.length > 0 && (
         <ol className="page-list__rows">
           {pages.map((page, index) => {

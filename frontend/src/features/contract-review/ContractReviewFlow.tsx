@@ -318,7 +318,7 @@ export default function ContractReviewFlow({ onBack, onSavePreviewReport, previe
           controls.onClear()
         }
         setSelectedFile(file)
-        if (file !== selectedFile) setAcknowledged(false)
+        setAcknowledged(false)
         sourceChanged()
       }}
       validationMessage={validationMessage}
