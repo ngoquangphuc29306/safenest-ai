@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SafeNest QA info</title>
+  <!-- Physical-device QA kit (Task 22). Network-free diagnostics: no request, no external resource, nothing stored. -->
+  <style>
+    body { font: 16px/1.45 system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #111; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p { margin: 0 0 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { border-bottom: 1px solid #ddd; padding: 6px 4px; text-align: left; vertical-align: top; word-break: break-word; }
+    th { width: 45%; font-weight: 600; }
+    .bad { color: #b00020; font-weight: 700; }
+    .ok { color: #046c2c; font-weight: 700; }
+    #verdict { padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+    button { min-height: 44px; min-width: 44px; padding: 8px 16px; font-size: 16px; margin: 12px 0; }
+    textarea { width: 100%; box-sizing: border-box; height: 160px; font: 12px/1.3 monospace; }
+  </style>
+</head>
+<body>
+  <h1>SafeNest QA info</h1>
+  <p>Trang chẩn đoán cho bộ QA thiết bị (không gửi dữ liệu đi đâu).</p>
+  <div id="verdict" role="status"></div>
+  <table><tbody id="rows"></tbody></table>
+  <button type="button" id="copy">Copy results</button>
+  <p id="copied" role="status"></p>
+  <textarea id="text" readonly aria-label="Kết quả dạng văn bản"></textarea>
+  <script>
+    (function () {
+      var c = window.crypto
+      var canvas = document.createElement('canvas')
+      var input = document.createElement('input')
+      var facts = [
+        ['isSecureContext', String(window.isSecureContext)],
+        ['typeof crypto.randomUUID', typeof (c && c.randomUUID)],
+        ['crypto.subtle', String(!!(c && c.subtle))],
+        ['canvas.toBlob', typeof canvas.toBlob],
+        ['createImageBitmap', typeof window.createImageBitmap],
+        ['File / Blob / FileReader / URL.createObjectURL', [typeof window.File, typeof window.Blob, typeof window.FileReader, typeof (window.URL && URL.createObjectURL)].join(' / ')],
+        ["'capture' in input", String('capture' in input)],
+        ['navigator.userAgent', navigator.userAgent],
+        ['navigator.deviceMemory', String(navigator.deviceMemory)],
+        ['navigator.hardwareConcurrency', String(navigator.hardwareConcurrency)],
+        ['devicePixelRatio', String(window.devicePixelRatio)],
+        ['screen (CSS px)', screen.width + 'x' + screen.height],
+        ['viewport (CSS px)', window.innerWidth + 'x' + window.innerHeight],
+        ['performance.memory', String(!!(window.performance && performance.memory))],
+        ['location.origin', location.origin],
+        ['time', new Date().toISOString()],
+      ]
+      var rows = document.getElementById('rows')
+      facts.forEach(function (f) {
+        var tr = document.createElement('tr')
+        var th = document.createElement('th'); th.textContent = f[0]
+        var td = document.createElement('td'); td.textContent = f[1]
+        tr.appendChild(th); tr.appendChild(td); rows.appendChild(tr)
+      })
+      var ready = window.isSecureContext === true && typeof (c && c.randomUUID) === 'function'
+      var verdict = document.getElementById('verdict')
+      verdict.className = ready ? 'ok' : 'bad'
+      verdict.textContent = ready
+        ? 'OK: isSecureContext = true và crypto.randomUUID có sẵn. Có thể bắt đầu thử.'
+        : 'DỪNG: không phải secure context hoặc thiếu crypto.randomUUID. Luồng thật sẽ hỏng sau upload; xem tài liệu QA (chứng chỉ / adb reverse).'
+      var text = 'SafeNest qa-info\nready: ' + ready + '\n' + facts.map(function (f) { return f[0] + ': ' + f[1] }).join('\n')
+      var area = document.getElementById('text')
+      area.value = text
+      document.getElementById('copy').addEventListener('click', function () {
+        var done = function (ok) { document.getElementById('copied').textContent = ok ? 'Đã chép.' : 'Không chép tự động được: chọn và chép ô bên dưới.' }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true) }, function () { area.select(); done(false) })
+        else { area.focus(); area.select(); try { done(document.execCommand('copy')) } catch (e) { done(false) } }
+      })
+    })()
+  </script>
+</body>
+</html>
