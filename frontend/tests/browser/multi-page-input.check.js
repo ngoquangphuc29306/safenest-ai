@@ -446,9 +446,11 @@ async page => {
     expect(!(await start().isDisabled()), 'start disabled after ticking')
     expect(await notice.getByText(T.hint).count() === 0, 'hint stays after ticking')
     const text = await notice.textContent()
-    expect(text.includes('[THỬ NGHIỆM'), 'test-only label missing')
-    expect(await notice.locator('a').count() === 0 && !/chính sách/i.test(text), 'policy link/wording shown')
-    expect(!/được duyệt|đã duyệt|approved/iu.test(text.replace(/chưa được duyệt/giu, '')), `approved wording: ${text}`)
+    expect(text.includes('SAFENEST AI sử dụng tài liệu bạn tải lên') && text.includes('Vui lòng không tải lên tài liệu chứa thông tin nhạy cảm không cần thiết.'), `demo notice text missing: ${text}`)
+    expect(text.includes('Tôi đã đọc và hiểu thông báo xử lý dữ liệu trên.'), 'acknowledgement label missing')
+    expect(!text.includes('THỬ NGHIỆM'), 'the old test-only label is still shown')
+    expect(await notice.locator('a').count() === 0 && !/chính sách/i.test(text), 'policy link/wording shown (there is no approved policy URL)')
+    expect(!/đã được duyệt|approved|tuân thủ|mã hóa/iu.test(text), `approval/compliance wording: ${text}`)
   })
 
   // F. Upload structure (with the C reorder), no pdf-lib before Start, local-date file name, structural PDF.

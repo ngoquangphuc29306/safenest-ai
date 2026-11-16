@@ -10,7 +10,7 @@ export function DataNotice({ checked, onChange, disabled }: DataNoticeProps) {
   const hintId = useId()
   return (
     <section className="data-notice" aria-label="Thông báo xử lý dữ liệu">
-      {status !== 'approved' && <p className="data-notice__badge">Nội dung thử nghiệm, chưa được duyệt</p>}
+      {status === 'test-placeholder' && <p className="data-notice__badge">Nội dung thử nghiệm, chưa được duyệt</p>}
       {paragraphs.map((text) => <p key={text} className="data-notice__text">{text}</p>)}
       {policyUrl && <a className="data-notice__link" href={policyUrl} target="_blank" rel="noopener noreferrer">Xem chính sách</a>}
       <label className="data-notice__ack">
