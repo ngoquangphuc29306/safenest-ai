@@ -47,6 +47,24 @@ export interface AuthControllerDeps {
   session: SessionApi
   actions: AuthActions
   account: AccountApi
+  /** Waits before each automatic `GET /me` retry; its length is the retry budget. Default 1.5 s then 3 s. */
+  retryDelaysMs?: readonly number[]
+  /** Waits `ms`; must resolve (never reject) when `signal` aborts. Injectable for tests. */
+  sleep?: (ms: number, signal: AbortSignal) => Promise<void>
+}
+
+// Hypothesis (not verified on a device): a cold Render instance takes 45-75 s to answer, and Safari may fail a request
+// that gets no bytes for ~60 s with a generic network error. By the time the user taps "Thử lại" the instance is warm,
+// so two short automatic retries absorb that first failure without a manual tap.
+const DEFAULT_RETRY_DELAYS_MS = [1500, 3000] as const
+
+function abortableSleep(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal.aborted) return resolve()
+    const done = () => { clearTimeout(timer); signal.removeEventListener('abort', done); resolve() }
+    const timer = setTimeout(done, ms)
+    signal.addEventListener('abort', done, { once: true })
+  })
 }
 
 const INITIAL: AuthState = { status: 'loading', missingConfig: [], user: null, account: null, recovery: false, notice: null }
@@ -54,6 +72,8 @@ const GENERIC_ERROR = 'Đã xảy ra lỗi. Vui lòng thử lại sau.'
 const STALE: OperationResult = { ok: false, message: GENERIC_ERROR, httpStatus: 0 }
 
 export function createAuthController(deps: AuthControllerDeps) {
+  const retryDelaysMs = deps.retryDelaysMs ?? DEFAULT_RETRY_DELAYS_MS
+  const sleep = deps.sleep ?? abortableSleep
   let state: AuthState = INITIAL
   let generation = 0
   let abort = new AbortController()
@@ -103,22 +123,39 @@ export function createAuthController(deps: AuthControllerDeps) {
     }
   }
 
+  /** `GET /me` is retried automatically only for failures that a cold or restarting backend can cause. */
+  function isTransient(error: unknown): boolean {
+    if (!isApiError(error)) return false
+    if (error.kind === 'network') return error.code !== 'REQUEST_TIMEOUT' // a timeout already cost the user the full wait
+    return error.kind === 'http' && (error.status === 502 || error.status === 503 || error.status === 504)
+  }
+
   async function loadAccount(hints: ProfileHints) {
     const mine = generation
-    try {
-      const profile = await deps.account.getMe(abort.signal)
-      if (mine !== generation) return
-      const filled = await fillEmptyProfile(profile, hints, mine)
-      if (mine !== generation) return
-      set({ account: { status: 'ready', profile: filled } })
-    } catch (error) {
-      if (mine !== generation) return
-      if (isApiError(error) && error.status === 401) {
-        expireSession()
+    const signal = abort.signal
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        const profile = await deps.account.getMe(signal)
+        if (mine !== generation) return
+        const filled = await fillEmptyProfile(profile, hints, mine)
+        if (mine !== generation) return
+        set({ account: { status: 'ready', profile: filled } })
+        return
+      } catch (error) {
+        if (mine !== generation) return
+        if (isApiError(error) && error.status === 401) {
+          expireSession()
+          return
+        }
+        if (attempt < retryDelaysMs.length && isTransient(error)) {
+          await sleep(retryDelaysMs[attempt], signal) // resolves early when a newer generation aborts it
+          if (mine !== generation) return
+          continue
+        }
+        const failed = failureOf(error)
+        set({ account: { status: 'error', httpStatus: failed.httpStatus, code: isApiError(error) ? error.code : 'UNKNOWN', message: failed.message } })
         return
       }
-      const failed = failureOf(error)
-      set({ account: { status: 'error', httpStatus: failed.httpStatus, code: isApiError(error) ? error.code : 'UNKNOWN', message: failed.message } })
     }
   }
 

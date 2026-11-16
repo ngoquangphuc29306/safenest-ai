@@ -94,6 +94,9 @@ async page => {
   mock.roles = ['tenant']; mock.me = 'error'
   await signedIn()
   const down = await landing('/safe-room')
+  // A 503 is retried automatically (1.5 s + 3 s) before the error screen appears: wait for it instead of reading the loading screen.
+  await page.getByRole('button', { name: /Thử lại/ }).waitFor({ timeout: 10000 }).catch(() => {})
+  down.screen = await page.evaluate(() => document.querySelector('main')?.getAttribute('aria-label') ?? '')
   expect(/Lỗi tải tài khoản/.test(down.screen) && await page.getByRole('button', { name: /Thử lại/ }).count() === 1, `account down: "${down.screen}"`)
   mock.me = 'ok'
   results.push('account-error ok')
