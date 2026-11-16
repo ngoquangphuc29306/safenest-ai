@@ -8,6 +8,7 @@ import ForgotPassword from './ForgotPassword'
 import ConfirmEmail from './ConfirmEmail'
 import ResetPassword from './ResetPassword'
 import AccountError from './AccountError'
+import SessionLoading from './SessionLoading'
 import HomePage from './HomePage'
 import SearchPage from './SearchPage'
 import SearchResultsPage from './SearchResultsPage'
@@ -341,11 +342,13 @@ function App() {
     goTo('contracts')
   }
 
-  if (screen === 'splash' || screen === 'session-loading') return <Splash />
+  if (screen === 'splash') return <Splash />
+  if (screen === 'session-loading') return <SessionLoading onSignOut={() => { void signOut() }} />
   if (screen === 'account-error') {
     return (
       <AccountError
         httpStatus={auth.account?.status === 'error' ? auth.account.httpStatus : 0}
+        code={auth.account?.status === 'error' ? auth.account.code : undefined}
         onRetry={() => { void controller.refreshAccount() }}
         onSignOut={() => { void signOut() }}
       />

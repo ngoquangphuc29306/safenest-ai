@@ -21,7 +21,7 @@ function deferred<T>() {
   return { promise, resolve, reject }
 }
 
-function harness(initial: AuthSnapshot = SIGNED_OUT) {
+function harness(initial: AuthSnapshot = SIGNED_OUT, retry: { retryDelaysMs?: number[]; sleep?: (ms: number, signal: AbortSignal) => Promise<void> } = {}) {
   let current = initial
   const listeners = new Set<(event: AuthEvent) => void>()
   const log = { signOut: 0, getMe: 0, patch: [] as unknown[], activate: [] as unknown[], signals: [] as AbortSignal[], signIn: [] as unknown[] }
@@ -37,6 +37,7 @@ function harness(initial: AuthSnapshot = SIGNED_OUT) {
   }
   const emit = (kind: AuthEventKind, snapshot: AuthSnapshot) => { current = snapshot; for (const listener of [...listeners]) listener({ kind, snapshot }) }
   const controller: AuthController = createAuthController({
+    ...retry,
     session: {
       async getAuthSnapshot() { if (behaviour.snapshotError) throw new AuthSessionError(); return current },
       onAuthChange(listener) { listeners.add(listener); return () => { listeners.delete(listener) } },
@@ -186,7 +187,7 @@ test('backend 401 on /me means an invalid session: signed out locally with a not
 
 for (const [status, code] of [[403, 'FORBIDDEN'], [422, 'VALIDATION_ERROR'], [503, 'DEPENDENCY_UNAVAILABLE']] as const) {
   test(`backend ${status} on /me keeps the session and exposes a safe account error (retry is possible)`, async () => {
-    const h = harness(signedIn('u1'))
+    const h = harness(signedIn('u1'), { sleep: async () => {} }) // 502/503/504 are retried automatically; skip the real waits
     h.behaviour.getMe = async () => { throw apiError(status, code) }
     h.controller.start()
     await flush()
@@ -361,4 +362,222 @@ test('subscribers are notified and can unsubscribe', async () => {
   unsubscribe()
   h.emit('signed_in', signedIn('u1'))
   assert.equal(notified, count)
+})
+
+// ---- transient account-load failures: bounded automatic retry of GET /me (hypothesis: a cold backend makes the first call fail) ----
+const networkError = (code = 'NETWORK_ERROR') => new ApiError({ kind: 'network', status: 0, code })
+
+/** Fake sleep: records the delays. `manual` keeps each wait pending until `release()` or until the controller aborts it. */
+function fakeSleep(manual = false) {
+  const delays: number[] = []
+  const waiting = new Set<() => void>()
+  const sleep = (ms: number, signal: AbortSignal) => {
+    delays.push(ms)
+    if (!manual) return Promise.resolve()
+    return new Promise<void>((resolve) => {
+      const done = () => { waiting.delete(done); signal.removeEventListener('abort', done); resolve() }
+      waiting.add(done)
+      if (signal.aborted) done()
+      else signal.addEventListener('abort', done, { once: true })
+    })
+  }
+  return { delays, sleep, pending: () => waiting.size, release: () => { for (const done of [...waiting]) done() } }
+}
+const failThenSucceed = (failures: unknown[]) => {
+  let call = 0
+  return async () => { const failure = failures[call++]; if (failure !== undefined) throw failure; return profile('u1', ['tenant']) }
+}
+
+test('retry: one network failure then success => ready without user action, session stays signed_in, delay is 1500 ms', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = failThenSucceed([networkError()])
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 2)
+  assert.equal(h.controller.getState().status, 'signed_in')
+  assert.equal(h.controller.getState().account?.status, 'ready')
+  assert.deepEqual(sleeper.delays, [1500])
+  assert.equal(h.log.signOut, 0)
+})
+
+test('retry: 503 then 503 then success => ready after 3 calls, delays 1500 then 3000', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = failThenSucceed([apiError(503, 'X'), apiError(503, 'X')])
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 3)
+  assert.equal(h.controller.getState().account?.status, 'ready')
+  assert.deepEqual(sleeper.delays, [1500, 3000])
+})
+
+test('retry: 502 and 504 are transient too', async () => {
+  for (const status of [502, 504]) {
+    const h = harness(signedIn('u1'), { sleep: fakeSleep().sleep })
+    h.behaviour.getMe = failThenSucceed([apiError(status, 'X')])
+    h.controller.start()
+    await flush()
+    assert.equal(h.log.getMe, 2, `status ${status}`)
+    assert.equal(h.controller.getState().account?.status, 'ready')
+  }
+})
+
+test('retry: three transient failures => error with the last status after exactly 3 calls; manual refresh then succeeds', async () => {
+  const h = harness(signedIn('u1'), { sleep: fakeSleep().sleep })
+  h.behaviour.getMe = failThenSucceed([apiError(503, 'A'), apiError(502, 'B'), apiError(504, 'C')])
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 3)
+  const account = h.controller.getState().account
+  assert.ok(account?.status === 'error' && account.httpStatus === 504 && account.code === 'C')
+  assert.equal(h.controller.getState().status, 'signed_in')
+  await h.controller.refreshAccount()
+  assert.equal(h.log.getMe, 4)
+  assert.equal(h.controller.getState().account?.status, 'ready')
+})
+
+test('no retry after REQUEST_TIMEOUT: exactly one call, then the error state', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = async () => { throw networkError('REQUEST_TIMEOUT') }
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 1)
+  assert.deepEqual(sleeper.delays, [])
+  assert.equal(h.controller.getState().account?.status, 'error')
+})
+
+test('no retry for 500, 403, 404 or an invalid response: exactly one call', async () => {
+  const cases = [apiError(500, 'X'), apiError(403, 'FORBIDDEN'), apiError(404, 'NOT_FOUND'), new ApiError({ kind: 'invalid_response', status: 200, code: 'INVALID_RESPONSE' })]
+  for (const failure of cases) {
+    const sleeper = fakeSleep()
+    const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+    h.behaviour.getMe = async () => { throw failure }
+    h.controller.start()
+    await flush()
+    assert.equal(h.log.getMe, 1)
+    assert.deepEqual(sleeper.delays, [])
+    assert.equal(h.controller.getState().account?.status, 'error')
+    assert.equal(h.controller.getState().status, 'signed_in')
+  }
+})
+
+test('401 still expires the session at once, with no retry', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = async () => { throw apiError(401, 'UNAUTHORIZED') }
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 1)
+  assert.deepEqual(sleeper.delays, [])
+  assert.equal(h.controller.getState().status, 'signed_out')
+  assert.equal(h.controller.getState().notice, 'session_expired')
+})
+
+test('a 401 on a retry attempt also expires the session', async () => {
+  const h = harness(signedIn('u1'), { sleep: fakeSleep().sleep })
+  h.behaviour.getMe = failThenSucceed([networkError(), apiError(401, 'UNAUTHORIZED')])
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 2)
+  assert.equal(h.controller.getState().status, 'signed_out')
+})
+
+test('sign-out during the retry wait: no further GET /me, no state overwrite, no pending wait', async () => {
+  const sleeper = fakeSleep(true)
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = async () => { throw networkError() }
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 1)
+  assert.equal(sleeper.pending(), 1)
+  await h.controller.signOut()
+  await flush()
+  assert.equal(sleeper.pending(), 0)
+  sleeper.release()
+  await flush()
+  assert.equal(h.log.getMe, 1)
+  assert.equal(h.controller.getState().status, 'signed_out')
+  assert.equal(h.controller.getState().account, null)
+})
+
+test('a different user arriving during the retry wait cancels the old chain', async () => {
+  const sleeper = fakeSleep(true)
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = async () => { throw networkError() }
+  h.controller.start()
+  await flush()
+  h.behaviour.getMe = async () => profile('u2', ['landlord'])
+  h.emit('signed_in', signedIn('u2'))
+  await flush()
+  sleeper.release()
+  await flush()
+  assert.equal(h.log.getMe, 2) // 1 for u1, 1 for u2; the u1 chain never made its second attempt
+  assert.deepEqual(h.controller.getState().account, { status: 'ready', profile: profile('u2', ['landlord']) })
+})
+
+test('stopping the controller during the wait cancels the chain', async () => {
+  const sleeper = fakeSleep(true)
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = async () => { throw networkError() }
+  const stop = h.controller.start()
+  await flush()
+  stop()
+  assert.equal(sleeper.pending(), 0)
+  sleeper.release()
+  await flush()
+  assert.equal(h.log.getMe, 1)
+})
+
+test('duplicate SIGNED_IN + INITIAL_SESSION for the same user: one chain, never two GET /me in flight', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  let inFlight = 0, maxInFlight = 0
+  const inner = failThenSucceed([networkError(), networkError()])
+  h.behaviour.getMe = async () => { inFlight += 1; maxInFlight = Math.max(maxInFlight, inFlight); try { await flush(); return await inner() } finally { inFlight -= 1 } }
+  h.controller.start()
+  h.emit('signed_in', signedIn('u1'))
+  h.emit('initial', signedIn('u1'))
+  await new Promise((resolve) => setTimeout(resolve, 100))
+  assert.equal(h.log.getMe, 3)
+  assert.equal(maxInFlight, 1)
+  assert.equal(h.controller.getState().account?.status, 'ready')
+})
+
+test('stale result: a manual refresh supersedes an older attempt that fails late', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  const first = deferred<BackendProfile>()
+  h.behaviour.getMe = () => first.promise
+  h.controller.start()
+  await flush()
+  h.behaviour.getMe = async () => profile('u1', ['landlord'])
+  await h.controller.refreshAccount()
+  first.reject(networkError()) // late failure of the old generation: must neither retry nor overwrite
+  await flush()
+  assert.equal(h.log.getMe, 2)
+  assert.deepEqual(sleeper.delays, [])
+  assert.deepEqual(h.controller.getState().account, { status: 'ready', profile: profile('u1', ['landlord']) })
+})
+
+test('manual refreshAccount after an error starts a fresh chain with the full retry budget', async () => {
+  const sleeper = fakeSleep()
+  const h = harness(signedIn('u1'), { sleep: sleeper.sleep })
+  h.behaviour.getMe = async () => { throw apiError(503, 'X') }
+  h.controller.start()
+  await flush()
+  assert.equal(h.log.getMe, 3)
+  await h.controller.refreshAccount()
+  assert.equal(h.log.getMe, 6)
+  assert.deepEqual(sleeper.delays, [1500, 3000, 1500, 3000])
+})
+
+test('the default sleep really waits for retryDelaysMs', async () => {
+  const h = harness(signedIn('u1'), { retryDelaysMs: [5] })
+  h.behaviour.getMe = failThenSucceed([networkError()])
+  h.controller.start()
+  await new Promise((resolve) => setTimeout(resolve, 60))
+  assert.equal(h.log.getMe, 2)
+  assert.equal(h.controller.getState().account?.status, 'ready')
 })
