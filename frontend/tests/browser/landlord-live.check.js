@@ -269,6 +269,8 @@ async page => {
   const submit = page.getByRole('button', { name: /^(Gửi duyệt|Đang gửi…)$/ })
   await submit.click()
   expect(count('POST /api/v1/landlord/listings/' + listingId + '/versions/') === 0, 'submitted without the declaration')
+  // The app moves focus in a timer after React marked the field: wait for it (bounded) instead of reading once.
+  await page.waitForFunction(() => document.activeElement?.id === 'listing-declaration', null, { timeout: 3000 }).catch(() => {})
   expect(await page.evaluate(() => document.activeElement?.id) === 'listing-declaration', 'focus did not move to the declaration')
   await page.getByRole('checkbox', { name: /xác nhận thông tin/ }).check()
   await submit.dblclick()
