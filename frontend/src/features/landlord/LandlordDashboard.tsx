@@ -3,6 +3,8 @@ import { Bell, Check, CircleAlert, Clock, FilePlus2, House, ChevronRight, X } fr
 import SafeNestBrand from '../../components/SafeNestBrand'
 import StatusState from '../../components/ui/StatusState'
 import LandlordNavigation from './LandlordNavigation'
+import { useLandlordListings } from './useLandlordListings'
+import { countByStatus } from './listingStatus'
 import type { AccountProfile } from '../account/types'
 import type { LandlordDashboardPreviewData, LandlordNavigationDestination, LandlordListingPreview } from './types'
 import '../../components/ui/ui.css'
@@ -19,6 +21,7 @@ interface LandlordDashboardProps {
   onOpenNotifications: () => void
   /** Development preview data only; false for a real signed-in landlord. */
   preview?: boolean
+  userId?: string | null
 }
 
 const listingStatusLabel = {
@@ -33,7 +36,7 @@ const verificationLabel = {
   verified: 'Đã xác minh',
 } as const
 
-export default function LandlordDashboard({ profile, data, activeDestination, onNavigate, notice, onDismissNotice, unreadNotificationCount, onOpenNotifications, preview = false }: LandlordDashboardProps) {
+export default function LandlordDashboard({ profile, data, activeDestination, onNavigate, notice, onDismissNotice, unreadNotificationCount, onOpenNotifications, preview = false, userId = null }: LandlordDashboardProps) {
   const displayName = profile?.fullName.trim() || 'Chủ trọ'
   // Only the development preview has listing data. A real landlord's listings, review states and verification are not read
   // by this app yet, so nothing below may look like real counts, a verification state or an empty inbox.
@@ -55,16 +58,7 @@ export default function LandlordDashboard({ profile, data, activeDestination, on
           <p>Quản lý phòng cho thuê của bạn</p>
         </section>
 
-        {fixtures ? <PreviewOverview data={data} onNavigate={onNavigate} /> : (
-          <div className="landlord-dashboard__panel">
-            <StatusState
-              kind="empty"
-              title="Quản lý tin đăng chưa được kết nối"
-              message="Ứng dụng chưa đọc tin đăng, trạng thái duyệt và xác minh của bạn từ máy chủ. Bạn vẫn có thể soạn và kiểm tra một tin đăng trên thiết bị này."
-              action={{ label: 'Tạo tin đăng', onClick: () => onNavigate('create-listing') }}
-            />
-          </div>
-        )}
+        {fixtures ? <PreviewOverview data={data} onNavigate={onNavigate} /> : <LiveOverview onNavigate={onNavigate} userId={userId} />}
 
         {/* The live region is always present (empty until there is a notice) so the text is announced when it arrives. */}
         <div role="status" className="landlord-dashboard__toast-region">
@@ -79,6 +73,32 @@ export default function LandlordDashboard({ profile, data, activeDestination, on
 
       <LandlordNavigation activeDestination={activeDestination} onNavigate={onNavigate} />
     </main>
+  )
+}
+
+/** Real mode (D11): counts by status from the first page (up to 100 listings). No analytics, no verification state. */
+function LiveOverview({ onNavigate, userId }: { onNavigate: (destination: LandlordNavigationDestination) => void; userId: string | null }) {
+  const listings = useLandlordListings(100, true, userId)
+  const counts = countByStatus(listings.items)
+  return (
+    <>
+      {listings.loading && <StatusState kind="loading" message="Đang tải tổng quan tin đăng…" />}
+      {listings.error && <StatusState kind="error" title="Không tải được tổng quan" message={listings.error} onRetry={() => void listings.reload()} />}
+      {!listings.loading && !listings.error && (
+        <section className="landlord-dashboard__section" aria-labelledby="landlord-stats-title">
+          <h2 id="landlord-stats-title">Tổng quan tin đăng</h2>
+          <dl className="landlord-dashboard__stat-grid">
+            <StatCard label="Nháp" count={counts.draft} tone="total" icon={<FilePlus2 />} />
+            <StatCard label="Chờ duyệt" count={counts.pending_review} tone="pending" icon={<Clock />} />
+            <StatCard label="Đã duyệt" count={counts.approved} tone="approved" icon={<Check />} />
+            <StatCard label="Bị từ chối" count={counts.rejected} tone="rejected" icon={<X />} />
+          </dl>
+          {listings.hasMore && <p className="landlord-dashboard__counts-note">Số liệu tính trong 100 tin gần nhất.</p>}
+        </section>
+      )}
+      <button className="sn-button sn-button--primary" type="button" onClick={() => onNavigate('create-listing')}><FilePlus2 aria-hidden="true" /> Tạo tin đăng</button>
+      <button className="sn-button sn-button--secondary" type="button" onClick={() => onNavigate('rooms')}>Xem danh sách tin đăng</button>
+    </>
   )
 }
 

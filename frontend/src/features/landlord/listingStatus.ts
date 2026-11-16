@@ -1,0 +1,55 @@
+// Labels and the public-visibility rule for landlord listings. A moderation status is NOT public visibility (D7, D10).
+import type { ListingSummary, VersionStatus } from '../../lib/api/landlordApi.ts'
+
+export type RoomsTab = 'all' | 'draft' | 'pending_review' | 'approved' | 'rejected'
+
+export const ROOMS_TABS: Array<{ id: RoomsTab; label: string }> = [
+  { id: 'all', label: 'Tất cả' }, { id: 'draft', label: 'Nháp' }, { id: 'pending_review', label: 'Chờ duyệt' },
+  { id: 'approved', label: 'Đã duyệt' }, { id: 'rejected', label: 'Bị từ chối' },
+]
+
+const LABELS: Record<VersionStatus, string> = {
+  draft: 'Nháp', pending_review: 'Chờ duyệt', approved: 'Đã duyệt', rejected: 'Bị từ chối', withdrawn: 'Đã rút',
+}
+
+export function statusLabel(status: VersionStatus | null): string {
+  return status === null ? 'Chưa có phiên bản' : LABELS[status]
+}
+
+type VisibilityFields = Pick<ListingSummary, 'current_public_version_id' | 'landlord_visibility' | 'admin_blocked'>
+
+/** Public only when a version is live AND the landlord shows it AND no admin block. Submitting never makes anything public. */
+export function isPubliclyVisible(listing: VisibilityFields): boolean {
+  return listing.current_public_version_id !== null && listing.landlord_visibility === 'visible' && !listing.admin_blocked
+}
+
+export function visibilityLabel(listing: VisibilityFields): string {
+  if (listing.admin_blocked) return 'Bị quản trị viên ẩn'
+  if (listing.landlord_visibility === 'hidden') return 'Đang ẩn'
+  return isPubliclyVisible(listing) ? 'Đang hiển thị công khai' : 'Chưa hiển thị công khai'
+}
+
+/** Withdrawn listings appear only under "Tất cả". */
+export function matchesTab(tab: RoomsTab, status: VersionStatus | null): boolean {
+  return tab === 'all' || status === tab
+}
+
+export interface StatusCounts { draft: number; pending_review: number; approved: number; rejected: number }
+export function countByStatus(items: Array<Pick<ListingSummary, 'latest_version_status'>>): StatusCounts {
+  const counts: StatusCounts = { draft: 0, pending_review: 0, approved: 0, rejected: 0 }
+  for (const item of items) {
+    const status = item.latest_version_status
+    if (status === 'draft' || status === 'pending_review' || status === 'approved' || status === 'rejected') counts[status] += 1
+  }
+  return counts
+}
+
+export function formatCreatedDate(iso: string): string {
+  const date = new Date(iso)
+  return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium' }).format(date)
+}
+
+/** The stored availability as text. A new listing is created as 'available'; any other stored value is shown as it is, never relabelled. */
+export function availabilityLabel(stored: string | undefined): string {
+  return stored === undefined || stored === 'available' ? 'Còn phòng' : stored
+}

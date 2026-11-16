@@ -85,6 +85,22 @@ const landlordScreenByDestination: Record<LandlordNavigationDestination, Screen>
   home: 'landlord-home', rooms: 'landlord-rooms', 'create-listing': 'landlord-create-listing', account: 'account',
 }
 
+const LISTING_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** `?listing=<uuid>` of the landlord editor; anything that is not a UUID is ignored. */
+function readListingParam(): string | null {
+  const value = new URLSearchParams(window.location.search).get('listing')
+  return value && LISTING_ID.test(value) ? value : null
+}
+
+/** The query string without `listing`, so the editor's identity never follows the person to another screen. */
+function searchWithoutListing(): string {
+  const params = new URLSearchParams(window.location.search)
+  params.delete('listing')
+  const text = params.toString()
+  return text ? `?${text}` : ''
+}
+
 type RoomOrigin = 'home' | 'search-results'
 
 function roomNavigationState(): { origin: RoomOrigin; scrollY: number } {
@@ -119,6 +135,7 @@ function App() {
   const [previewProfileLoading, setPreviewProfileLoading] = useState(frontendPreviewEnabled)
   const [landlordData, setLandlordData] = useState<LandlordDashboardPreviewData>({ listings: [], notices: [], verificationStatus: 'unverified' })
   const [landlordNotice, setLandlordNotice] = useState('')
+  const [editingListingId, setEditingListingId] = useState<string | null>(readListingParam)
   const [showNotifications, setShowNotifications] = useState(false)
   const [notificationsByRole, setNotificationsByRole] = useState<NotificationsByRole>({ tenant: [], landlord: [] })
   const [readNotificationIdsByContext, setReadNotificationIdsByContext] = useState<Record<string, string[]>>({})
@@ -172,7 +189,8 @@ function App() {
   // The guard decides what is actually shown for the screen asked for.
   function goTo(next: Screen) {
     const path = pathByScreen[next]
-    if (path && window.location.pathname !== path) window.history.pushState(null, '', `${path}${window.location.search}`)
+    if (path && (window.location.pathname !== path || readListingParam())) window.history.pushState(null, '', `${path}${searchWithoutListing()}`)
+    setEditingListingId(null)
     if (signedIn && userId) {
       const role = next.startsWith('landlord-') ? 'landlord' : TENANT_SCREENS.has(next) ? 'tenant' : next === 'account' ? viewRole : null
       if (role) setRoleChoice({ userId, role })
@@ -187,6 +205,21 @@ function App() {
   function openStoredReview(reviewId: string) {
     window.history.pushState(null, '', `/ai-review?review=${encodeURIComponent(reviewId)}`)
     goTo('ai-review')
+  }
+
+  // Opens a listing of the signed-in landlord in the editor: its id goes in the address bar, so refresh and back keep working.
+  function openListing(listingId: string) {
+    window.history.pushState(null, '', `${pathByScreen['landlord-create-listing']}?listing=${encodeURIComponent(listingId)}`)
+    setEditingListingId(listingId)
+    controller.dismissNotice()
+    setRequested('landlord-create-listing')
+    window.scrollTo(0, 0)
+  }
+
+  // The editor reports the listing it created (or cleared): keep the address bar equal to it without adding history entries.
+  function changeEditingListing(listingId: string | null) {
+    setEditingListingId(listingId)
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${listingId ? `?listing=${encodeURIComponent(listingId)}` : searchWithoutListing()}`)
   }
 
   // Pre-login screens have no URL of their own.
@@ -206,6 +239,7 @@ function App() {
   useEffect(() => {
     function handleHistoryChange() {
       setShowNotifications(false)
+      setEditingListingId(readListingParam())
       const next = screenForPath(window.location.pathname)
       // A path without a screen is the public entry; the guard sends signed-in users to their landing screen.
       setRequested((current) => next ?? (pathByScreen[current] || current === 'room-detail' ? 'onboarding' : current))
@@ -434,10 +468,11 @@ function App() {
         : <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} />
     }
     if (landlordDestination === 'rooms') {
-      return <LandlordRoomsScreen data={landlordData} activeDestination={landlordDestination} onNavigate={navigateLandlord} preview={previewActive} />
+      return <LandlordRoomsScreen data={landlordData} activeDestination={landlordDestination} onNavigate={navigateLandlord} preview={previewActive} userId={userId} onOpenListing={openListing} />
     }
     if (landlordDestination === 'create-listing') {
-      return <CreateListingScreen activeDestination={landlordDestination} onNavigate={navigateLandlord} />
+      // key: a different signed-in user gets a fresh editor (never the previous user's form, photos or listing id).
+      return <CreateListingScreen key={userId ?? 'signed-out'} activeDestination={landlordDestination} onNavigate={navigateLandlord} listingId={editingListingId} userId={userId} onListingIdChange={changeEditingListing} preview={previewActive} />
     }
     return (
       <LandlordDashboard
@@ -450,6 +485,7 @@ function App() {
         unreadNotificationCount={unreadNotificationCount}
         onOpenNotifications={openNotifications}
         preview={previewActive}
+        userId={userId}
       />
     )
   }
