@@ -22,6 +22,7 @@ async page => {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
     apiCalls.push(`${req.method()} ${path}`)
     if (path === '/api/v1/me') return json(route, 200, { user_id: user.id, full_name: 'Trần Văn Chủ Trọ Có Tên Rất Dài Để Kiểm Tra Xuống Dòng', phone: null, phone_sharing_consent_at: null, roles: ['landlord'] })
+    if (path === '/api/v1/landlord/listings') return json(route, 200, { items: [], limit: Number(new URL(req.url()).searchParams.get('limit')), offset: 0, has_more: false })
     return json(route, 404, { error: { code: 'NOT_FOUND', message: 'x' } })
   })
   await page.goto(`${LIVE}/`)
@@ -63,7 +64,7 @@ async page => {
     const dashboard = await text()
     expect(!/\b00\b/.test(dashboard) && !dashboard.includes('Chưa xác minh') && !dashboard.includes('Bạn chưa có thông báo mới'),
       `${width}px: real dashboard shows invented counts/verification/inbox`)
-    expect(/chưa được kết nối/.test(dashboard), `${width}px: real dashboard does not say listing management is not connected`)
+    expect(!/chưa được kết nối/.test(dashboard), `${width}px: real dashboard still says listing management is not connected`)
     expect(await page.getByRole('button', { name: /Tạo tin đăng|Đăng tin/ }).first().count() === 1, `${width}px: no way to the listing form`)
     expect(await page.locator('[aria-current="page"]').count() === 1, `${width}px: landlord navigation has no current item`)
     // The toast's live region must already be in the page, empty, BEFORE the toast text arrives (a region that appears
@@ -81,17 +82,14 @@ async page => {
     await page.getByRole('heading', { level: 1 }).first().waitFor()
     await layoutOk(width, 'rooms (real)')
     const rooms = await text()
-    expect(/chưa được kết nối/.test(rooms) && !/Chưa có phòng đang được đăng/.test(rooms), `${width}px: real rooms screen claims an empty list`)
-    expect(await page.getByRole('button', { name: 'Chờ duyệt' }).count() === 0, `${width}px: real rooms screen shows filter tabs over no data`)
+    expect(/Bạn chưa có tin đăng nào/.test(rooms) && !/chưa được kết nối/.test(rooms), `${width}px: real rooms screen does not show the empty state of the backend list`)
 
     // 3. Listing form: the action says what it does (checks the form on this device), errors are tied to their fields.
     await page.goto(`${LIVE}/landlord/create-listing`)
     await page.getByRole('heading', { level: 1 }).first().waitFor()
     await layoutOk(width, 'listing form')
     expect(await page.getByRole('button', { name: 'Gửi Admin duyệt' }).count() === 0, `${width}px: form promises sending to Admin`)
-    const check = page.getByRole('button', { name: 'Kiểm tra thông tin' })
-    expect(await check.count() === 1, `${width}px: no "Kiểm tra thông tin" action`)
-    await check.click()
+    await page.getByRole('button', { name: 'Lưu nháp' }).click()
     const invalid = await page.evaluate(() => [...document.querySelectorAll('[aria-invalid="true"]')].map((el) => {
       const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
       return { described: ids.some((id) => document.getElementById(id)?.textContent?.trim()), focused: el === document.activeElement }
@@ -103,12 +101,7 @@ async page => {
     await page.getByLabel(/Loại phòng/).selectOption('Phòng trọ')
     await page.getByLabel(/Diện tích/).fill('25')
     await page.getByLabel(/Giá thuê/).fill('2500000')
-    await page.getByRole('checkbox', { name: /xác nhận thông tin/ }).check()
-    const callsBefore = apiCalls.length
-    await check.click()
-    const done = page.getByRole('status').filter({ hasText: 'chưa có tin đăng nào được tạo' })
-    await done.waitFor()
-    expect(apiCalls.length === callsBefore, `${width}px: checking the form sent a request: ${apiCalls.slice(callsBefore).join(', ')}`)
+    // Nothing is saved here (the save/submit flow is covered by landlord-live.check.js): the form only holds unsaved changes.
     // Unsaved draft: leaving asks first, and staying keeps the draft.
     // window.confirm is stubbed in the page (answer: stay); playwright-cli keeps native dialogs for itself.
     await page.evaluate(() => { window.__asked = 0; window.confirm = () => { window.__asked += 1; return false } })

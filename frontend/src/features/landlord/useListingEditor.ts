@@ -274,8 +274,10 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
     }
   }
 
-  async function addPhotos(files: File[]) {
+  async function addPhotos(selected: File[]) {
     setImageMessages([])
+    // Read the bytes now: a picked File can be file-backed (iOS photo library) and the picker is cleared right after the change event.
+    const files = await Promise.all(selected.map(async (file) => new File([await file.arrayBuffer()], file.name, { type: file.type })))
     if (preview || mediaDisabled || mode === 'pending' || files.length === 0) return
     // Photos belong to a saved listing: save the draft first (D6).
     let id = listingRef.current?.id ?? null
