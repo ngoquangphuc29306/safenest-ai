@@ -36,7 +36,7 @@ export async function saveListing(api: WriteApi, listing: ManagedListing | null,
   const version = latestVersion(listing)
   if (mode === 'new') return api.createListing(toDraftBody(form, images), signal)
   if (listing && version && mode === 'draft') return api.patchVersion(listing.id, version.id, toPatchBody(form), signal)
-  if (listing && version && mode === 'reopen') return api.createVersion(listing.id, { ...toDraftBody(form, withAltText(images, version), version.costs), ...carriedFields(version) }, signal)
+  if (listing && version && mode === 'reopen') return api.createVersion(listing.id, { ...toDraftBody(form, withAltText(images, version), version.costs, version.availability), ...carriedFields(version) }, signal)
   throw new Error('A version waiting for review cannot be edited')
 }
 

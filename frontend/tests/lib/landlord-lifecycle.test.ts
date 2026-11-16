@@ -5,7 +5,7 @@ import { ApiError } from '../../src/lib/api/client.ts'
 import type { LandlordApi, ManagedListing, ManagedVersion } from '../../src/lib/api/landlordApi.ts'
 import { EMPTY_FORM, composeDescription, formFromVersion, isDirty, parseDescription, toPatchBody, type ListingFormValues } from '../../src/features/landlord/listingForm.ts'
 import { attachmentsMatch, createInFlightGuard, editorMode, saveImages, saveListing, submitListing } from '../../src/features/landlord/listingLifecycle.ts'
-import { countByStatus, isPubliclyVisible, matchesTab, statusLabel, visibilityLabel } from '../../src/features/landlord/listingStatus.ts'
+import { availabilityLabel, countByStatus, isPubliclyVisible, matchesTab, statusLabel, visibilityLabel } from '../../src/features/landlord/listingStatus.ts'
 import { describeLandlordError, isFeatureDisabled, uploadFailure } from '../../src/features/landlord/landlordErrors.ts'
 
 const L = '11111111-1111-4111-8111-111111111111'
@@ -214,4 +214,49 @@ test('numbers typed with leading zeros are not reported as unsaved changes', () 
   assert.equal(isDirty({ ...saved, area: '025.50' }, { ...saved, area: '25.5' }), false)
   assert.equal(isDirty({ ...saved, rent: '70' }, saved), true)
   assert.equal(toPatchBody({ ...saved, rent: '007', area: '025.50' }).area_m2, '25.5')
+})
+
+// availability has no form field (D2): only a brand-new listing gets the constant; an existing value is never overwritten.
+test('availability: a new listing is created with "available"', async () => {
+  let body: Record<string, unknown> = {}
+  const api = { createListing: async (b: Record<string, unknown>) => { body = b; return listing(ver()) } } as unknown as LandlordApi
+  await saveListing(api, null, form, [])
+  assert.equal(body.availability, 'available')
+})
+
+test('availability: saving an existing draft does not send it, so a stored value other than "available" is kept', async () => {
+  let body: Record<string, unknown> = {}
+  const api = { patchVersion: async (_l: string, _v: string, b: Record<string, unknown>) => { body = b; return listing(ver()) } } as unknown as LandlordApi
+  await saveListing(api, listing(ver({ availability: 'reserved' })), { ...form, title: 'Tên mới', rent: '9' }, [])
+  assert.equal('availability' in body, false)
+  assert.equal(body.title, 'Tên mới')
+  assert.equal(body.rent_vnd, 9)
+})
+
+test('availability: a new version keeps the value of the previous version', async () => {
+  let body: Record<string, unknown> = {}
+  const api = { createVersion: async (_id: string, b: Record<string, unknown>) => { body = b; return listing(ver()) } } as unknown as LandlordApi
+  await saveListing(api, listing(ver({ status: 'rejected', availability: 'reserved' })), form, [])
+  assert.equal(body.availability, 'reserved')
+  await saveListing(api, listing(ver({ status: 'approved' })), form, [])
+  assert.equal(body.availability, 'available')
+})
+
+test('availability: submitting a changed draft saves without availability and then submits', async () => {
+  const bodies: Record<string, unknown>[] = []
+  const calls: string[] = []
+  const api = {
+    patchVersion: async (_l: string, _v: string, b: Record<string, unknown>) => { calls.push('patch'); bodies.push(b); return listing(ver({ availability: 'reserved' })) },
+    submitVersion: async () => { calls.push('submit'); return listing(ver({ status: 'pending_review', availability: 'reserved' })) },
+  } as unknown as LandlordApi
+  const result = await submitListing(api, listing(ver({ availability: 'reserved' })), form, [], true, () => {})
+  assert.deepEqual(calls, ['patch', 'submit'])
+  assert.equal('availability' in bodies[0], false)
+  assert.equal(result.versions[0].availability, 'reserved')
+})
+
+test('availability label: "Còn phòng" only for a new listing or a stored "available"; any other stored value is shown as it is', () => {
+  assert.equal(availabilityLabel(undefined), 'Còn phòng')
+  assert.equal(availabilityLabel('available'), 'Còn phòng')
+  assert.equal(availabilityLabel('reserved'), 'reserved')
 })

@@ -6,7 +6,7 @@ import StatusState from '../../components/ui/StatusState'
 import LandlordNavigation from './LandlordNavigation'
 import { ROOM_TYPES, type FormErrors } from './listingForm'
 import { MAX_IMAGES } from './imageUploads'
-import { isPubliclyVisible, statusLabel, visibilityLabel } from './listingStatus'
+import { availabilityLabel, isPubliclyVisible, statusLabel, visibilityLabel } from './listingStatus'
 import { useListingEditor } from './useListingEditor'
 import type { LandlordNavigationDestination } from './types'
 import '../../components/ui/ui.css'
@@ -102,7 +102,7 @@ export default function CreateListingScreen({ activeDestination, onNavigate, lis
                 </Field>
               </div>
               <p className="landlord-create__hint">Loại phòng được lưu ở dòng đầu phần mô tả.</p>
-              <p className="landlord-create__availability">Tình trạng: Còn phòng</p>
+              <p className="landlord-create__availability">Tình trạng: {availabilityLabel(editor.version?.availability)}</p>
               <p className="landlord-create__hint">* Thông tin bắt buộc</p>
             </Section>
 

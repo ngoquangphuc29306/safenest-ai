@@ -48,3 +48,8 @@ export function formatCreatedDate(iso: string): string {
   const date = new Date(iso)
   return Number.isNaN(date.getTime()) ? '' : new Intl.DateTimeFormat('vi-VN', { dateStyle: 'medium' }).format(date)
 }
+
+/** The stored availability as text. A new listing is created as 'available'; any other stored value is shown as it is, never relabelled. */
+export function availabilityLabel(stored: string | undefined): string {
+  return stored === undefined || stored === 'available' ? 'Còn phòng' : stored
+}

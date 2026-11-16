@@ -1,7 +1,8 @@
 // Pure form <-> API mapping for the landlord listing editor (no React, testable with `node --test`).
 // Design decisions D1-D5 of MS-3 live here:
 //  D1 the backend has no room-type field, so it is the FIRST line of `description` ("Loại phòng: <value>", blank line, text).
-//  D2 `availability` is required by the backend and has no UI: the constant AVAILABILITY is sent.
+//  D2 `availability` is required by the backend and has no UI: a NEW listing gets the constant AVAILABILITY; a PATCH never sends it
+//     and a new version carries the previous version's value, so a stored availability is never overwritten.
 //  D3 province and address are required (backend requires them). D4 costs are never edited here.
 import type { ImageAttachment, ListingCost, ListingDraftBody, ListingPatchBody, ManagedVersion } from '../../lib/api/landlordApi.ts'
 
@@ -95,17 +96,18 @@ export function firstInvalidField(errors: FormErrors): FormField | null {
   return FIELD_ORDER.find((field) => errors[field]) ?? null
 }
 
-/** The editable content as the API takes it. Never contains costs, owner, role, district or coordinates. */
+/** The editable content as the API takes it. Never contains availability, costs, owner, role, district or coordinates. */
 export function toPatchBody(form: ListingFormValues): ListingPatchBody {
   const f = normalizeForm(form)
   return {
     title: f.title, description: composeDescription(f.roomType, f.description), address_line: f.address, province: f.province,
-    rent_vnd: Number(f.rent), deposit_vnd: f.deposit ? Number(f.deposit) : null, area_m2: f.area, availability: AVAILABILITY, amenities: f.amenities,
+    rent_vnd: Number(f.rent), deposit_vnd: f.deposit ? Number(f.deposit) : null, area_m2: f.area, amenities: f.amenities,
   }
 }
 
-export function toDraftBody(form: ListingFormValues, images: ImageAttachment[] = [], costs?: ListingCost[]): ListingDraftBody {
-  const body = { ...toPatchBody(form), images } as ListingDraftBody
+/** A full body for POST. `availability` defaults to the constant for a brand-new listing; a new version passes the previous value. */
+export function toDraftBody(form: ListingFormValues, images: ImageAttachment[] = [], costs?: ListingCost[], availability: string = AVAILABILITY): ListingDraftBody {
+  const body = { ...toPatchBody(form), availability, images } as ListingDraftBody
   if (costs) body.costs = costs
   return body
 }

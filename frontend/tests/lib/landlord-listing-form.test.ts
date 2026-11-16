@@ -41,9 +41,11 @@ test('form loaded from a version restores room type, trims the area and keeps un
   assert.equal(formFromVersion(version({ area_m2: '100.00' })).area, '100')
 })
 
-test('D2/D4 the body carries the availability constant and never costs, owner or role', () => {
+test('D2/D4 a PATCH body never carries availability, costs, owner or role; a new-listing body carries the availability constant', () => {
   const body = toPatchBody(valid)
-  assert.equal(body.availability, AVAILABILITY)
+  assert.ok(!('availability' in body), 'a PATCH must not overwrite the stored availability: this form has no field for it')
+  assert.equal(toDraftBody(valid).availability, AVAILABILITY)
+  assert.equal(toDraftBody(valid, [], undefined, 'reserved').availability, 'reserved', 'a new version keeps the previous availability')
   assert.equal(body.title, 'Phòng A')
   assert.equal(body.description, 'Loại phòng: Phòng trọ\n\nGần trường')
   assert.equal(body.rent_vnd, 2500000)
