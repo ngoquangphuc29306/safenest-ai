@@ -17,7 +17,7 @@ function SessionLoading({ onSignOut }: SessionLoadingProps) {
     return () => { clearTimeout(slow); clearTimeout(escape) }
   }, [])
   return (
-    <main className="forgot-password" aria-label="Đang tải tài khoản SafeNest" aria-busy="true">
+    <main className="forgot-password" aria-label="Đang tải tài khoản SafeNest">
       <header className="auth-header"><SmallBrandLogo className="small-brand-logo--flow" /></header>
       <div className="forgot-password__heading" role="status" aria-live="polite">
         <h1>Đang tải tài khoản…</h1>
