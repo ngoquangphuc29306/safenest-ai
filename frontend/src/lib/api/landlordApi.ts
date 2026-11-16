@@ -27,6 +27,7 @@ export interface ListingSummary {
 }
 export interface ListingPageResult { items: ListingSummary[]; hasMore: boolean }
 
+export interface ListingCost { cost_type: string; disclosure_status: 'specified' | 'unknown' | 'not_applicable'; amount_vnd: number | null; billing_period: string | null; notes: string | null }
 export interface ManagedImage { id: string; media_id: string | null; display_order: number; alt_text: string | null }
 export interface ManagedVersion {
   id: string
@@ -47,6 +48,8 @@ export interface ManagedVersion {
   amenities: string[]
   rejection_reason: string | null
   images: ManagedImage[]
+  /** Read only: this app never edits costs, it only carries them into a new draft version so they are not lost. */
+  costs: ListingCost[]
 }
 export interface ManagedListing {
   id: string
@@ -70,7 +73,7 @@ export interface UploadedFile {
 export interface OwnerMediaPageResult { listing_id: string; items: UploadedFile[]; hasMore: boolean }
 
 export interface ImageAttachment { media_id: string; display_order: number; alt_text: string | null }
-/** Request body of POST listing / POST version. Costs are never sent by this app. */
+/** Request body of POST listing / POST version. Costs are sent only to carry an existing version's costs into a new version. */
 export interface ListingDraftBody {
   title: string
   description?: string
@@ -85,6 +88,7 @@ export interface ListingDraftBody {
   available_from?: string | null
   amenities?: string[]
   images?: ImageAttachment[]
+  costs?: ListingCost[]
 }
 /** Request body of PATCH version: only the fields that are sent change. */
 export type ListingPatchBody = Partial<ListingDraftBody>
@@ -117,6 +121,12 @@ function parseImage(raw: unknown): ManagedImage {
   return { id: uuid(r.id), media_id: nullableUuid(r.media_id), display_order: int(r.display_order), alt_text: nullableText(r.alt_text) }
 }
 
+function parseCost(raw: unknown): ListingCost {
+  const r = record(raw)
+  if (r.disclosure_status !== 'specified' && r.disclosure_status !== 'unknown' && r.disclosure_status !== 'not_applicable') throw invalid()
+  return { cost_type: text(r.cost_type), disclosure_status: r.disclosure_status, amount_vnd: nullableInt(r.amount_vnd), billing_period: nullableText(r.billing_period), notes: nullableText(r.notes) }
+}
+
 function parseVersion(raw: unknown): ManagedVersion {
   const r = record(raw)
   return {
@@ -124,7 +134,7 @@ function parseVersion(raw: unknown): ManagedVersion {
     address_line: text(r.address_line), province: text(r.province), district: nullableText(r.district), ward: nullableText(r.ward),
     rent_vnd: int(r.rent_vnd), deposit_vnd: nullableInt(r.deposit_vnd), area_m2: decimalText(r.area_m2), availability: text(r.availability),
     available_from: nullableText(r.available_from), amenities: array(r.amenities).map(text), rejection_reason: nullableText(r.rejection_reason),
-    images: array(r.images).map(parseImage),
+    images: array(r.images).map(parseImage), costs: array(r.costs).map(parseCost),
   }
 }
 
