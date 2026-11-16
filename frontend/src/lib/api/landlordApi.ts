@@ -39,6 +39,9 @@ export interface ManagedVersion {
   province: string
   district: string | null
   ward: string | null
+  /** Decimal strings; this app never edits them, it only carries them into a new draft version. */
+  latitude: string | null
+  longitude: string | null
   rent_vnd: number
   deposit_vnd: number | null
   /** Decimal string as the backend serialises it ("25.00"). */
@@ -81,6 +84,8 @@ export interface ListingDraftBody {
   province: string
   district?: string | null
   ward?: string | null
+  latitude?: string | null
+  longitude?: string | null
   rent_vnd: number
   deposit_vnd?: number | null
   area_m2: string
@@ -114,6 +119,12 @@ function decimalText(v: unknown): string {
   if (typeof v === 'string' && /^\d+(\.\d+)?$/.test(v)) return v
   throw invalid()
 }
+function nullableCoordinate(v: unknown): string | null {
+  if (v === null || v === undefined) return null
+  if (typeof v === 'number' && Number.isFinite(v)) return String(v)
+  if (typeof v === 'string' && /^-?\d+(\.\d+)?$/.test(v)) return v
+  throw invalid()
+}
 function array(v: unknown): unknown[] { if (!Array.isArray(v)) throw invalid(); return v }
 
 function parseImage(raw: unknown): ManagedImage {
@@ -132,6 +143,7 @@ function parseVersion(raw: unknown): ManagedVersion {
   return {
     id: uuid(r.id), version_number: int(r.version_number), status: status(r.status), title: text(r.title), description: text(r.description),
     address_line: text(r.address_line), province: text(r.province), district: nullableText(r.district), ward: nullableText(r.ward),
+    latitude: nullableCoordinate(r.latitude), longitude: nullableCoordinate(r.longitude),
     rent_vnd: int(r.rent_vnd), deposit_vnd: nullableInt(r.deposit_vnd), area_m2: decimalText(r.area_m2), availability: text(r.availability),
     available_from: nullableText(r.available_from), amenities: array(r.amenities).map(text), rejection_reason: nullableText(r.rejection_reason),
     images: array(r.images).map(parseImage), costs: array(r.costs).map(parseCost),

@@ -56,11 +56,14 @@ export function formFromVersion(version: ManagedVersion): ListingFormValues {
   }
 }
 
+/** "007" -> "7", "025.5" -> "25.5": the number the server stores, so a typed leading zero is not an unsaved change. */
+const withoutLeadingZeros = (value: string): string => value.replace(/^0+(?=\d)/, '')
+
 /** Trims what the server would trim, so "dirty" never reports a difference the person cannot see. */
 export function normalizeForm(form: ListingFormValues): ListingFormValues {
   return {
-    title: form.title.trim(), roomType: form.roomType, area: areaForInput(form.area.trim()), province: form.province.trim(), address: form.address.trim(),
-    rent: form.rent.trim(), deposit: form.deposit.trim(), description: form.description.trim(), amenities: [...form.amenities].sort(),
+    title: form.title.trim(), roomType: form.roomType, area: withoutLeadingZeros(areaForInput(form.area.trim())), province: form.province.trim(), address: form.address.trim(),
+    rent: withoutLeadingZeros(form.rent.trim()), deposit: withoutLeadingZeros(form.deposit.trim()), description: form.description.trim(), amenities: [...form.amenities].sort(),
   }
 }
 

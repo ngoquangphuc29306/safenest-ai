@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ApiError } from '../../src/lib/api/client.ts'
 import type { LandlordApi, ManagedListing, ManagedVersion } from '../../src/lib/api/landlordApi.ts'
-import { EMPTY_FORM, composeDescription, formFromVersion, parseDescription, toPatchBody, type ListingFormValues } from '../../src/features/landlord/listingForm.ts'
+import { EMPTY_FORM, composeDescription, formFromVersion, isDirty, parseDescription, toPatchBody, type ListingFormValues } from '../../src/features/landlord/listingForm.ts'
 import { attachmentsMatch, createInFlightGuard, editorMode, saveImages, saveListing, submitListing } from '../../src/features/landlord/listingLifecycle.ts'
 import { countByStatus, isPubliclyVisible, matchesTab, statusLabel, visibilityLabel } from '../../src/features/landlord/listingStatus.ts'
 import { describeLandlordError, isFeatureDisabled, uploadFailure } from '../../src/features/landlord/landlordErrors.ts'
@@ -12,7 +12,7 @@ const L = '11111111-1111-4111-8111-111111111111'
 const form: ListingFormValues = { ...EMPTY_FORM, title: 'A', roomType: 'Phòng trọ', area: '25', province: 'HN', address: 'x', rent: '1', description: 'mô tả' }
 const ver = (over: Partial<ManagedVersion> = {}): ManagedVersion => ({
   id: 'v1', version_number: 1, status: 'draft', title: 'A', description: 'd', address_line: 'x', province: 'HN', district: null, ward: null, rent_vnd: 1, deposit_vnd: null,
-  area_m2: '25.00', availability: 'available', available_from: null, amenities: [], rejection_reason: null, images: [], costs: [], ...over,
+  latitude: null, longitude: null, area_m2: '25.00', availability: 'available', available_from: null, amenities: [], rejection_reason: null, images: [], costs: [], ...over,
 })
 const listing = (...versions: ManagedVersion[]): ManagedListing => ({ id: L, landlord_visibility: 'visible', current_public_version_id: null, admin_blocked: false, created_at: 'x', versions, versions_has_more: false })
 
@@ -174,4 +174,44 @@ test('upload failures: busy/auth/network/feature stop the queue; a bad file does
   assert.equal(uploadFailure(new ApiError({ kind: 'network', status: 0, code: 'NETWORK_ERROR' })).stop, true)
   const disabled = uploadFailure(http(503, 'FEATURE_NOT_ENABLED'))
   assert.deepEqual([disabled.stop, disabled.featureDisabled], [true, true])
+})
+
+test('a new version carries the fields this form does not edit (district, ward, coordinates, date, alt text)', async () => {
+  let body: Record<string, unknown> = {}
+  const api = { createVersion: async (_id: string, b: Record<string, unknown>) => { body = b; return listing(ver()) } } as unknown as LandlordApi
+  const M = '22222222-2222-4222-8222-222222222222'
+  const old = ver({ status: 'rejected', district: 'Quận 1', ward: 'Phường 2', latitude: '10.776900', longitude: '106.700900', available_from: '2026-12-01',
+    images: [{ id: 'i1', media_id: M, display_order: 0, alt_text: 'Cửa sổ' }] })
+  await saveListing(api, listing(old), form, [{ media_id: M, display_order: 0, alt_text: null }])
+  assert.equal(body.district, 'Quận 1')
+  assert.equal(body.ward, 'Phường 2')
+  assert.equal(body.latitude, '10.776900')
+  assert.equal(body.longitude, '106.700900')
+  assert.equal(body.available_from, '2026-12-01')
+  assert.deepEqual(body.images, [{ media_id: M, display_order: 0, alt_text: 'Cửa sổ' }])
+})
+
+test('a new version sends no coordinates when the old one has none (they must come as a pair)', async () => {
+  let body: Record<string, unknown> = {}
+  const api = { createVersion: async (_id: string, b: Record<string, unknown>) => { body = b; return listing(ver()) } } as unknown as LandlordApi
+  await saveListing(api, listing(ver({ status: 'approved' })), form, [])
+  assert.equal('latitude' in body, false)
+  assert.equal('longitude' in body, false)
+})
+
+test('attaching images to a draft keeps the alt text the version already has', async () => {
+  let body: Record<string, unknown> = {}
+  const api = { patchVersion: async (_l: string, _v: string, b: Record<string, unknown>) => { body = b; return listing(ver()) } } as unknown as LandlordApi
+  const M = '22222222-2222-4222-8222-222222222222', N = '33333333-3333-4333-8333-333333333333'
+  const draft = ver({ images: [{ id: 'i1', media_id: M, display_order: 0, alt_text: 'Cửa sổ' }] })
+  await saveImages(api, listing(draft), [{ media_id: N, display_order: 0, alt_text: null }, { media_id: M, display_order: 1, alt_text: null }])
+  assert.deepEqual(body.images, [{ media_id: N, display_order: 0, alt_text: null }, { media_id: M, display_order: 1, alt_text: 'Cửa sổ' }])
+})
+
+test('numbers typed with leading zeros are not reported as unsaved changes', () => {
+  const saved: ListingFormValues = { ...form, rent: '7', deposit: '0', area: '25' }
+  assert.equal(isDirty({ ...saved, rent: '007', deposit: '00', area: '025' }, saved), false)
+  assert.equal(isDirty({ ...saved, area: '025.50' }, { ...saved, area: '25.5' }), false)
+  assert.equal(isDirty({ ...saved, rent: '70' }, saved), true)
+  assert.equal(toPatchBody({ ...saved, rent: '007', area: '025.50' }).area_m2, '25.5')
 })

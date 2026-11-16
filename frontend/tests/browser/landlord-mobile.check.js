@@ -80,6 +80,8 @@ async page => {
     // 2. Real rooms: the same honesty; no status tabs that filter data that does not exist.
     await page.goto(`${LIVE}/landlord/rooms`)
     await page.getByRole('heading', { level: 1 }).first().waitFor()
+    // The list is read from the (mocked) backend: wait for the request to settle instead of reading the loading text.
+    await page.getByText('Bạn chưa có tin đăng nào').first().waitFor({ timeout: 10000 })
     await layoutOk(width, 'rooms (real)')
     const rooms = await text()
     expect(/Bạn chưa có tin đăng nào/.test(rooms) && !/chưa được kết nối/.test(rooms), `${width}px: real rooms screen does not show the empty state of the backend list`)

@@ -7,10 +7,6 @@ export function isFeatureDisabled(error: unknown): boolean {
   return isApiError(error) && error.status === 503 && error.code === 'FEATURE_NOT_ENABLED'
 }
 
-export function isSessionExpired(error: unknown): boolean {
-  return isApiError(error) && error.status === 401
-}
-
 export function retryText(seconds: number | null): string {
   return seconds ? `${seconds} giây` : 'ít phút'
 }
@@ -19,7 +15,7 @@ export function describeLandlordError(error: unknown): string {
   if (!isApiError(error)) return 'Đã xảy ra lỗi. Vui lòng thử lại sau.'
   if (error.kind === 'network') return error.code === 'REQUEST_TIMEOUT' ? 'Máy chủ phản hồi quá chậm. Vui lòng thử lại.' : 'Không kết nối được tới máy chủ. Hãy kiểm tra mạng rồi thử lại.'
   if (error.kind === 'invalid_response') return 'Máy chủ trả về dữ liệu không hợp lệ. Vui lòng thử lại sau.'
-  if (error.status === 401) return 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.'
+  if (error.status === 401) return 'Phiên đăng nhập đã hết hạn. Vui lòng tải lại trang và đăng nhập lại; nội dung chưa lưu sẽ cần nhập lại.'
   if (error.status === 403) return 'Tài khoản chưa có quyền Chủ trọ.'
   if (error.status === 404) return 'Không tìm thấy tin đăng.'
   if (error.status === 409) return 'Tin đăng đã thay đổi trạng thái, vui lòng tải lại.'

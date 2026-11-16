@@ -471,7 +471,8 @@ function App() {
       return <LandlordRoomsScreen data={landlordData} activeDestination={landlordDestination} onNavigate={navigateLandlord} preview={previewActive} userId={userId} onOpenListing={openListing} />
     }
     if (landlordDestination === 'create-listing') {
-      return <CreateListingScreen activeDestination={landlordDestination} onNavigate={navigateLandlord} listingId={editingListingId} userId={userId} onListingIdChange={changeEditingListing} preview={previewActive} />
+      // key: a different signed-in user gets a fresh editor (never the previous user's form, photos or listing id).
+      return <CreateListingScreen key={userId ?? 'signed-out'} activeDestination={landlordDestination} onNavigate={navigateLandlord} listingId={editingListingId} userId={userId} onListingIdChange={changeEditingListing} preview={previewActive} />
     }
     return (
       <LandlordDashboard

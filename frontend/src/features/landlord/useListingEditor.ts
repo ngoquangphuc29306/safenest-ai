@@ -175,9 +175,14 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
 
   /** Save without the single-flight wrapper (the caller owns it). Throws on API failure. */
   async function persist(): Promise<ManagedListing> {
+    const mine = generation.current
     const before = listingRef.current
-    let next = await saveListing(landlordApi, before, form, attachments, abort.current.signal)
-    if (editorMode(before) === 'draft' && !attachmentsMatch(attachments, latestVersion(next))) next = await saveImages(landlordApi, next, attachments, abort.current.signal)
+    // The live queue, not the list captured at render time: an upload or a removal may finish while the save is in flight.
+    let next = await saveListing(landlordApi, before, form, attachmentsOf(queueRef.current), abort.current.signal)
+    if (mine !== generation.current) return next // the editor moved to another listing or user: never apply this result
+    const live = attachmentsOf(queueRef.current)
+    if (editorMode(before) === 'draft' && !attachmentsMatch(live, latestVersion(next))) next = await saveImages(landlordApi, next, live, abort.current.signal)
+    if (mine !== generation.current) return next
     apply(next)
     if (!before) onListingIdChange(next.id)
     return next
@@ -212,6 +217,11 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
     const found = validateForm(form, 'submit', declaration)
     if (firstInvalidField(found)) { showInvalid(found, 'Vui lòng kiểm tra các mục được đánh dấu.'); return }
     if (isBusy(queue) || uploading) { setNotice({ tone: 'error', text: 'Ảnh đang được tải lên. Vui lòng đợi hoàn tất rồi gửi duyệt.' }); return }
+    // A failed or waiting photo would silently be left out of the submitted version.
+    if (queueRef.current.some((item) => item.status === 'failed' || item.status === 'pending')) {
+      setNotice({ tone: 'error', text: 'Có ảnh chưa tải lên xong. Hãy thử lại hoặc xóa ảnh lỗi trước khi gửi duyệt.' })
+      return
+    }
     setErrors({})
     const mine = generation.current
     await guard.current.run(async () => {
@@ -219,13 +229,19 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
       try {
         const before = listingRef.current
         // Images of a draft are attached by their own PATCH; make sure the server has the current set before submitting.
-        if (editorMode(before) === 'draft' && before && !attachmentsMatch(attachments, latestVersion(before))) apply(await saveImages(landlordApi, before, attachments, abort.current.signal))
-        const result = await submitListing(landlordApi, listingRef.current, form, attachments, isDirty(form, saved), (savedListing) => {
+        const live = attachmentsOf(queueRef.current)
+        if (editorMode(before) === 'draft' && before && !attachmentsMatch(live, latestVersion(before))) {
+          const attached = await saveImages(landlordApi, before, live, abort.current.signal)
+          if (mine !== generation.current) return
+          apply(attached)
+        }
+        const result = await submitListing(landlordApi, listingRef.current, form, live, isDirty(form, saved), (savedListing) => {
+          if (mine !== generation.current) return
           apply(savedListing)
           if (!before) onListingIdChange(savedListing.id)
         }, abort.current.signal)
-        apply(result)
         if (mine === generation.current) {
+          apply(result)
           setDeclaration(false)
           setNotice({ tone: 'ok', text: 'Đã gửi tin để chờ duyệt. Tin chưa hiển thị công khai cho đến khi được duyệt.' })
         }
@@ -281,6 +297,7 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
     if (preview || mediaDisabled || mode === 'pending' || files.length === 0) return
     // Photos belong to a saved listing: save the draft first (D6).
     let id = listingRef.current?.id ?? null
+    if (guard.current.busy) { setNotice({ tone: 'error', text: 'Đang lưu tin. Vui lòng chọn lại ảnh sau khi lưu xong.' }); return }
     if (editorMode(listingRef.current) !== 'draft') {
       const found = validateForm(form, 'draft', false)
       if (firstInvalidField(found)) { showInvalid(found, 'Cần lưu nháp trước khi thêm ảnh. Vui lòng điền các mục được đánh dấu.'); return }

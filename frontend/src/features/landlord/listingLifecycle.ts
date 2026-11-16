@@ -16,6 +16,18 @@ export function editorMode(listing: ManagedListing | null): EditorMode {
   return version.status === 'pending_review' ? 'pending' : 'reopen'
 }
 
+/** Keeps the alt text a version already stores for a media id (this form has no alt-text field, so it must not erase it). */
+export function withAltText(images: ImageAttachment[], version: ManagedVersion | null): ImageAttachment[] {
+  const known = new Map((version?.images ?? []).filter((image) => image.media_id !== null).map((image) => [image.media_id, image.alt_text]))
+  return images.map((image) => ({ ...image, alt_text: image.alt_text ?? known.get(image.media_id) ?? null }))
+}
+
+/** Fields of a version that this form does not edit: a new version must carry them or the backend stores NULL. */
+function carriedFields(version: ManagedVersion) {
+  const coordinates = version.latitude !== null && version.longitude !== null ? { latitude: version.latitude, longitude: version.longitude } : {}
+  return { district: version.district, ward: version.ward, available_from: version.available_from, ...coordinates }
+}
+
 type WriteApi = Pick<LandlordApi, 'createListing' | 'patchVersion' | 'createVersion' | 'submitVersion'>
 
 /** Saves the form. Images are only part of a create/new-version body; for a draft they are attached by their own PATCH. */
@@ -24,7 +36,7 @@ export async function saveListing(api: WriteApi, listing: ManagedListing | null,
   const version = latestVersion(listing)
   if (mode === 'new') return api.createListing(toDraftBody(form, images), signal)
   if (listing && version && mode === 'draft') return api.patchVersion(listing.id, version.id, toPatchBody(form), signal)
-  if (listing && version && mode === 'reopen') return api.createVersion(listing.id, toDraftBody(form, images, version.costs), signal)
+  if (listing && version && mode === 'reopen') return api.createVersion(listing.id, { ...toDraftBody(form, withAltText(images, version), version.costs), ...carriedFields(version) }, signal)
   throw new Error('A version waiting for review cannot be edited')
 }
 
@@ -32,7 +44,7 @@ export async function saveListing(api: WriteApi, listing: ManagedListing | null,
 export async function saveImages(api: WriteApi, listing: ManagedListing, images: ImageAttachment[], signal?: AbortSignal): Promise<ManagedListing> {
   const version = latestVersion(listing)
   if (!version || version.status !== 'draft') throw new Error('Images can only be attached to a draft version')
-  return api.patchVersion(listing.id, version.id, { images }, signal)
+  return api.patchVersion(listing.id, version.id, { images: withAltText(images, version) }, signal)
 }
 
 /**

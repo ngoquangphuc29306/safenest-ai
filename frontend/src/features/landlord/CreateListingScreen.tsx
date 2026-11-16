@@ -138,7 +138,7 @@ export default function CreateListingScreen({ activeDestination, onNavigate, lis
                 <figure className={`landlord-create__image-preview is-${item.status}`} key={item.id}>
                   {previews[item.id] ? <img src={previews[item.id]} alt={`Ảnh phòng ${index + 1}`} /> : <span className="landlord-create__image-placeholder" aria-hidden="true" />}
                   <figcaption>{{ pending: 'Đang chờ', uploading: 'Đang tải lên…', uploaded: 'Đã tải lên', failed: 'Lỗi' }[item.status]}</figcaption>
-                  {!readOnly && item.status !== 'uploading' && <button type="button" onClick={() => editor.removeImage(item.id)} aria-label={`Xóa ảnh ${index + 1}`}><X aria-hidden="true" /></button>}
+                  {!readOnly && !working && item.status !== 'uploading' && <button type="button" onClick={() => editor.removeImage(item.id)} aria-label={`Xóa ảnh ${index + 1}`}><X aria-hidden="true" /></button>}
                 </figure>
               ))}
             </div>
