@@ -97,6 +97,8 @@ export interface ApiRequestOptions {
   signal?: AbortSignal
   /** Per-request time limit in ms (headers AND body). Default 120 s; a timeout is a `network` ApiError with code REQUEST_TIMEOUT. */
   timeoutMs?: number
+  /** 'blob' reads a successful body as bytes (private images); errors are still read as the JSON envelope. Default 'json'. */
+  responseType?: 'json' | 'blob'
 }
 
 // 120 s, not 30: an idle free Render instance (0.1 CPU) needs about 80 s to wake and import the app (measured 76 s); the first request waits.
@@ -106,6 +108,8 @@ export interface ApiResponse {
   status: number
   /** Parsed JSON, or null for an empty body (204 and other empty responses). Call sites validate the shape. */
   data: unknown
+  /** The body bytes; only set for `responseType: 'blob'`. */
+  blob?: Blob
   headers: Headers
   /** `Location` header, e.g. the status URL of a 202 response. */
   location: string | null
@@ -168,7 +172,8 @@ export function createApiClient(options: ApiClientOptions = {}) {
     if (init.json !== undefined && init.form !== undefined) throw new TypeError('Use either json or form, not both')
     if (method === 'GET' && (init.json !== undefined || init.form !== undefined)) throw new TypeError('A GET request has no body')
 
-    const headers = new Headers({ Accept: 'application/json' })
+    const wantsBlob = init.responseType === 'blob'
+    const headers = new Headers({ Accept: wantsBlob ? 'image/jpeg, image/png, application/json' : 'application/json' })
     for (const [name, value] of Object.entries(init.headers ?? {})) {
       if (name.toLowerCase() === 'authorization') throw new TypeError('Pass the access token through the token option')
       headers.set(name, value)
@@ -212,9 +217,11 @@ export function createApiClient(options: ApiClientOptions = {}) {
 
     const location = response.headers.get('Location')
     const retryAfterSeconds = positiveInteger(response.headers.get('Retry-After'))
-    let text: string
+    let text = ''
+    let blob: Blob | undefined
     try {
-      text = await response.text()
+      if (wantsBlob && response.ok) blob = await response.blob()
+      else text = await response.text()
     } catch (error) {
       cleanup()
       throw failure(error, response.status, { location, retryAfterSeconds })
@@ -243,7 +250,7 @@ export function createApiClient(options: ApiClientOptions = {}) {
       })
     }
     if (malformed) throw new ApiError({ kind: 'invalid_response', status: response.status, code: 'INVALID_RESPONSE', location, retryAfterSeconds })
-    return { status: response.status, data, headers: response.headers, location, retryAfterSeconds }
+    return { status: response.status, data, ...(blob ? { blob } : {}), headers: response.headers, location, retryAfterSeconds }
   }
 
   return {
