@@ -60,6 +60,8 @@ async page => {
     //    or an empty inbox; it says so and offers the form that does exist.
     await page.goto(`${LIVE}/landlord`)
     await page.getByRole('heading', { level: 1 }).first().waitFor()
+    // The dashboard reads the (mocked) listing list first: wait until it has settled before reading the screen.
+    await page.getByRole('button', { name: /Tạo tin đăng|Đăng tin/ }).first().waitFor({ timeout: 10000 })
     await layoutOk(width, 'dashboard (real)')
     const dashboard = await text()
     expect(!/\b00\b/.test(dashboard) && !dashboard.includes('Chưa xác minh') && !dashboard.includes('Bạn chưa có thông báo mới'),
@@ -92,6 +94,8 @@ async page => {
     await layoutOk(width, 'listing form')
     expect(await page.getByRole('button', { name: 'Gửi Admin duyệt' }).count() === 0, `${width}px: form promises sending to Admin`)
     await page.getByRole('button', { name: 'Lưu nháp' }).click()
+    // The app moves focus in a timer after React marked the fields (WebKit reads earlier than that): wait for it, bounded.
+    await page.waitForFunction(() => document.activeElement?.getAttribute('aria-invalid') === 'true', null, { timeout: 3000 }).catch(() => {})
     const invalid = await page.evaluate(() => [...document.querySelectorAll('[aria-invalid="true"]')].map((el) => {
       const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean)
       return { described: ids.some((id) => document.getElementById(id)?.textContent?.trim()), focused: el === document.activeElement }

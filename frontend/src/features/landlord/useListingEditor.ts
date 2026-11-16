@@ -199,7 +199,8 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
       setBusy('save')
       try {
         await persist()
-        if (mine === generation.current) setNotice({ tone: 'ok', text: mode === 'reopen' ? 'Đã tạo phiên bản nháp mới.' : 'Đã lưu nháp.' })
+        if (mine !== generation.current) return false // the editor moved on: callers (e.g. adding photos) must not continue on another listing
+        setNotice({ tone: 'ok', text: mode === 'reopen' ? 'Đã tạo phiên bản nháp mới.' : 'Đã lưu nháp.' })
         return true
       } catch (error) {
         if (mine === generation.current) setNotice({ tone: 'error', text: describeLandlordError(error) })
