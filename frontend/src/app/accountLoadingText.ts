@@ -11,8 +11,15 @@ export function loadingHint(elapsedMs: number): LoadingHint {
   return elapsedMs >= SLOW_HINT_MS ? 'slow' : 'none'
 }
 
-export function accountErrorMessage(httpStatus: number): string {
+/** Shown after SLOW_HINT_MS. States only what is observed (no answer yet), never a cause. */
+export const SLOW_HINT_TEXT = 'Máy chủ đang phản hồi chậm. Có thể mất thêm một lúc, đôi khi tới 1–2 phút. Vui lòng không đóng ứng dụng.'
+
+/** `code` is the ApiError code (e.g. REQUEST_TIMEOUT): a slow server is not the same as a lost connection. */
+export function accountErrorMessage(httpStatus: number, code?: string): string {
   if (httpStatus === 403) return 'Tài khoản của bạn chưa được phép dùng chức năng này.'
-  if (httpStatus === 0 || httpStatus >= 500) return 'Máy chủ chưa phản hồi (có thể đang khởi động). Vui lòng thử lại.'
+  if (code === 'REQUEST_TIMEOUT') return 'Máy chủ phản hồi quá chậm. Vui lòng thử lại.'
+  if (httpStatus === 0) return 'Không kết nối được tới máy chủ. Hãy kiểm tra mạng rồi thử lại.'
+  if (httpStatus === 502 || httpStatus === 503 || httpStatus === 504) return 'Máy chủ tạm thời không khả dụng. Vui lòng thử lại sau ít phút.'
+  if (httpStatus >= 500) return 'Máy chủ gặp lỗi. Vui lòng thử lại.'
   return 'Không thể tải thông tin tài khoản. Vui lòng thử lại.'
 }

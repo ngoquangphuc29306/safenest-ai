@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import '../ForgotPassword.css'
 import SmallBrandLogo from './SmallBrandLogo'
-import { ESCAPE_HINT_MS, loadingHint, SLOW_HINT_MS, type LoadingHint } from './accountLoadingText'
+import { ESCAPE_HINT_MS, loadingHint, SLOW_HINT_MS, SLOW_HINT_TEXT, type LoadingHint } from './accountLoadingText'
 
 type SessionLoadingProps = {
   onSignOut: () => void
@@ -21,7 +21,7 @@ function SessionLoading({ onSignOut }: SessionLoadingProps) {
       <header className="auth-header"><SmallBrandLogo className="small-brand-logo--flow" /></header>
       <div className="forgot-password__heading" role="status" aria-live="polite">
         <h1>Đang tải tài khoản…</h1>
-        {hint !== 'none' && <p>Máy chủ đang khởi động, việc này có thể mất tới 1–2 phút. Vui lòng không đóng ứng dụng.</p>}
+        {hint !== 'none' && <p>{SLOW_HINT_TEXT}</p>}
       </div>
       {hint === 'escape' && <footer className="forgot-password__footer"><button type="button" onClick={onSignOut}>Đăng xuất</button></footer>}
     </main>

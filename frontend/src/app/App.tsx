@@ -348,6 +348,7 @@ function App() {
     return (
       <AccountError
         httpStatus={auth.account?.status === 'error' ? auth.account.httpStatus : 0}
+        code={auth.account?.status === 'error' ? auth.account.code : undefined}
         onRetry={() => { void controller.refreshAccount() }}
         onSignOut={() => { void signOut() }}
       />
