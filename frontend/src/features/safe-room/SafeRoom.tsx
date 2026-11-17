@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 're
 import './safe-room.css'
 import { fetchRoomPage } from './roomApi'
 import { describeRoomError } from './roomErrors'
+import { describeFilters } from './homeQueries'
 import RoomThumb from './RoomThumb'
 import { cancelRoomImageRequests } from './useRoomImages'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
@@ -224,15 +225,17 @@ export function BottomNavigation({ activeDestination, onNavigate, enabledDestina
   )
 }
 
-export default function SafeRoom({ activeDestination, onNavigate, enabledDestinations, onOpenRoom }: {
+export default function SafeRoom({ activeDestination, onNavigate, enabledDestinations, onOpenRoom, initialFilters }: {
   activeDestination: SafeRoomNavigationDestination
   onNavigate?: (destination: SafeRoomNavigationDestination) => void
   enabledDestinations?: SafeRoomNavigationDestination[]
   /** Opens the real room page; absent in the signed-out preview, where cards are not links. */
   onOpenRoom?: (listingId: string) => void
+  /** The filter the screen starts with (chosen on Home); afterwards the screen's own filter state is the only one. */
+  initialFilters?: RoomFilters
 }) {
   const [restored] = useState(() => savedList)
-  const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: DEFAULT_FILTERS })
+  const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: initialFilters ?? DEFAULT_FILTERS })
   const { sort, filters } = query
   const [filterOpen, setFilterOpen] = useState(false)
   const [rooms, setRooms] = useState<PublicRoom[]>(() => restored?.rooms ?? [])
@@ -248,7 +251,8 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   const generationRef = useRef<AbortController | null>(null)
   // Set when the pressed control disappears with the state it belongs to ("Xóa bộ lọc", "Thử lại"): focus then goes to the results.
   const focusResultsWhenSettled = useRef(false)
-  const hasActiveFilters = Object.values(filters).some((value) => value !== undefined)
+  const activeFilters = describeFilters(filters)
+  const hasActiveFilters = activeFilters.length > 0
 
   useLayoutEffect(() => {
     if (restored && listingRef.current) listingRef.current.scrollTop = restored.scrollTop
@@ -374,6 +378,13 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
 
       {/* Not a live region: the cards are not read out. State changes are announced by StatusState and the result count below. */}
       <section ref={listingRef} className="safe-room__listing" aria-label="Danh sách phòng" tabIndex={-1}>
+        {/* An applied filter is always visible here (also one that came from Home), with a way to remove it. */}
+        {hasActiveFilters && (
+          <p className="safe-room__active-filters">
+            <span>Đang lọc: {activeFilters.join(' · ')}</span>
+            <button type="button" onClick={clearFilters}>Bỏ lọc</button>
+          </p>
+        )}
         {/* The API gives no total: the line says how many rooms are on screen. */}
         <p className="safe-room__count" role="status">{requestState === 'success' ? `Đang hiển thị ${rooms.length} phòng${hasMore ? ' · còn nữa' : ''}` : ''}</p>
         {requestState === 'loading' && (

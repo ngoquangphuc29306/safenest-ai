@@ -56,19 +56,27 @@ async page => {
   expect(apiCalls.slice(callsBefore).filter((c) => c.startsWith('GET /api/v1/me')).length === 0, `signed out: profile requested without a session (${apiCalls.slice(callsBefore).join(', ')})`)
   results.push('signed-out ok')
 
-  // 2. Tenant only: landlord screens and preview routes land on SafeRoom; the landlord API surface is never shown.
+  // 2. Tenant only: landlord screens and preview-only routes land on SafeRoom; the landlord API surface is never shown.
   mock.roles = ['tenant']
   await signedIn()
-  for (const path of ['/', '/landlord', '/landlord/rooms', '/landlord/create-listing', '/home', '/search', '/rooms/abc']) {
+  for (const path of ['/', '/landlord', '/landlord/rooms', '/landlord/create-listing', '/search', '/search/results']) {
     const at = await landing(path)
     expect(at.screen === 'SafeRoom' && at.path === '/safe-room', `tenant ${path}: ended on "${at.screen}" ${at.path} (expected SafeRoom)`)
   }
+  // MS-2: /home and /rooms/<id> are real tenant screens now (API data), never the preview fixtures.
+  const home = await landing('/home')
+  expect(home.screen === 'Trang chủ' && home.path === '/home', `tenant /home: ended on "${home.screen}" ${home.path}`)
+  const room = await landing('/rooms/abc')
+  const roomText = await page.locator('body').textContent()
+  expect(room.screen === 'Chi tiết phòng' && roomText.includes('Phòng không còn được đăng công khai'), `tenant /rooms/abc: ended on "${room.screen}" ${room.path}`)
+  expect(!/Dữ liệu minh họa|\(mẫu\)|Phòng mẫu này|Phòng trọ nổi bật/.test(roomText + (await (await landing('/home'), page.locator('body').textContent()))), 'tenant: preview fixture wording is visible')
+  expect(!apiCalls.some((call) => call.includes('/rooms/abc')), 'a malformed room id reached the API')
   results.push('tenant ok')
 
   // 3. Landlord only: tenant screens land on the landlord home.
   mock.roles = ['landlord']
   await signedIn()
-  for (const path of ['/safe-room', '/ai-review', '/contracts', '/home']) {
+  for (const path of ['/safe-room', '/ai-review', '/contracts', '/home', '/rooms/abc']) {
     const at = await landing(path)
     expect(at.path === '/landlord' && /Chủ trọ/.test(at.screen), `landlord ${path}: ended on "${at.screen}" ${at.path} (expected the landlord home)`)
   }

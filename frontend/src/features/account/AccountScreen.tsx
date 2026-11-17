@@ -149,7 +149,7 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
       </section>
       {landlordMode && onLandlordNavigate
         ? <LandlordNavigation activeDestination="account" onNavigate={onLandlordNavigate} />
-        : <BottomNavigation activeDestination="account" enabledDestinations={['safe-room', 'contracts', 'account']} onNavigate={onNavigate} />}
+        : <BottomNavigation activeDestination="account" enabledDestinations={['home', 'safe-room', 'contracts', 'account']} onNavigate={onNavigate} />}
     </main>
   )
 }

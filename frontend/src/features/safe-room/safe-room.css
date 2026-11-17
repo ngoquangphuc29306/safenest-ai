@@ -64,6 +64,9 @@
 .safe-room__listing { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sn-space-4) var(--sn-space-4) calc(96px + var(--sn-safe-bottom)); scrollbar-width: thin; }
 .safe-room__listing:focus { outline: none; }
 .safe-room__listing:focus-visible { outline: var(--sn-focus-ring); outline-offset: -3px; }
+.safe-room__active-filters { display: flex; align-items: center; justify-content: space-between; gap: var(--sn-space-2); margin: 0 0 var(--sn-space-2); color: var(--sn-color-text); font-size: var(--sn-font-size-small); }
+.safe-room__active-filters span { min-width: 0; overflow-wrap: anywhere; }
+.safe-room__active-filters button { flex: none; min-width: var(--sn-touch-target); min-height: var(--sn-touch-target); padding: 0 var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-primary); font-weight: 600; }
 .safe-room__count { margin: 0 0 var(--sn-space-3); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
 .safe-room__count:empty { margin: 0; }
 .safe-room__more { display: grid; gap: var(--sn-space-2); }
@@ -163,7 +166,7 @@
   .safe-room { width: min(100vw, 780px); height: min(var(--sn-vh), 844px); border: 1px solid #edf0ec; border-radius: 24px; }
   .safe-room__listing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 12px; }
   .room-card { margin: 0; }
-  .safe-room__count, .safe-room__more { grid-column: 1 / -1; }
+  .safe-room__count, .safe-room__more, .safe-room__active-filters { grid-column: 1 / -1; }
 }
 
 @media (max-height: 650px) {

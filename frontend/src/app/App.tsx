@@ -9,7 +9,7 @@ import ConfirmEmail from './ConfirmEmail'
 import ResetPassword from './ResetPassword'
 import AccountError from './AccountError'
 import SessionLoading from './SessionLoading'
-import HomePage from './HomePage'
+import PreviewHomePage from './PreviewHomePage'
 import SearchPage from './SearchPage'
 import SearchResultsPage from './SearchResultsPage'
 import RoomDetailPage from './RoomDetailPage'
@@ -18,6 +18,8 @@ import { clearPreviewRole, frontendPreviewEnabled, getPreviewRole, savePreviewRo
 import { useAuth } from '../lib/auth/useAuth'
 import SafeRoom, { type SafeRoomNavigationDestination } from '../features/safe-room/SafeRoom'
 import LiveRoomDetail from '../features/safe-room/LiveRoomDetail'
+import LiveHome from '../features/safe-room/LiveHome'
+import type { RoomFilters } from '../features/safe-room/types'
 import ContractReviewFlow from '../features/contract-review/ContractReviewFlow'
 import type { ReportPreviewData } from '../features/contract-review/types'
 import SavedContractsScreen from '../features/contracts/SavedContractsScreen'
@@ -66,7 +68,7 @@ function Splash() {
   )
 }
 
-const TENANT_SCREENS = new Set<Screen>(['safe-room', 'ai-review', 'contracts', 'room-detail'])
+const TENANT_SCREENS = new Set<Screen>(['home', 'safe-room', 'ai-review', 'contracts', 'room-detail'])
 
 /** Supabase reports a bad/expired email link in the URL fragment. Only a fixed message is shown; the fragment is never echoed. */
 function readLinkError(): string {
@@ -150,6 +152,8 @@ function App() {
   const [landlordData, setLandlordData] = useState<LandlordDashboardPreviewData>({ listings: [], notices: [], verificationStatus: 'unverified' })
   const [landlordNotice, setLandlordNotice] = useState('')
   const [editingListingId, setEditingListingId] = useState<string | null>(readListingParam)
+  // The filter chosen on Home (search box or quick category) that SafeRoom starts with; dropped when another screen is opened.
+  const [homeFilters, setHomeFilters] = useState<RoomFilters | null>(null)
   const [showNotifications, setShowNotifications] = useState(false)
   const [notificationsByRole, setNotificationsByRole] = useState<NotificationsByRole>({ tenant: [], landlord: [] })
   const [readNotificationIdsByContext, setReadNotificationIdsByContext] = useState<Record<string, string[]>>({})
@@ -199,6 +203,12 @@ function App() {
     window.scrollTo(0, 0)
   }
 
+  // Home's search box and quick categories: SafeRoom opens with that filter in its own filter state (no second search system).
+  function searchFromHome(filters: RoomFilters) {
+    goTo('safe-room')
+    setHomeFilters(filters)
+  }
+
   function returnFromLiveRoom() {
     if (openedFromList()) window.history.back() // the list is still the previous entry (also after a refresh)
     else goTo('safe-room')
@@ -218,6 +228,7 @@ function App() {
     const path = pathByScreen[next]
     if (path && (window.location.pathname !== path || readListingParam())) window.history.pushState(null, '', `${path}${searchWithoutListing()}`)
     setEditingListingId(null)
+    if (next !== 'safe-room') setHomeFilters(null)
     if (signedIn && userId) {
       const role = next.startsWith('landlord-') ? 'landlord' : TENANT_SCREENS.has(next) ? 'tenant' : next === 'account' ? viewRole : null
       if (role) setRoleChoice({ userId, role })
@@ -432,8 +443,10 @@ function App() {
   }
   // Fixture-backed screens (home/search/rooms) exist only in the signed-out development preview.
   const previewNavigate = previewActive ? navigateFromBottom : undefined
-  const tenantNavigation: SafeRoomNavigationDestination[] = previewActive ? ['home', 'contracts', 'account'] : ['contracts', 'account']
-  if (screen === 'home') return <HomePage onNavigate={previewNavigate} onOpenNotifications={previewActive ? openNotifications : undefined} onOpenRoom={(roomId) => openRoom(roomId, 'home')} onOpenSearch={() => {
+  const tenantNavigation: SafeRoomNavigationDestination[] = ['home', 'contracts', 'account']
+  // A real session gets the Home with backend rooms; the fixture Home is the signed-out preview's.
+  if (screen === 'home' && !previewActive) return <LiveHome onNavigate={navigateFromBottom} onOpenRoom={openLiveRoom} onSearch={searchFromHome} />
+  if (screen === 'home') return <PreviewHomePage onNavigate={previewNavigate} onOpenNotifications={previewActive ? openNotifications : undefined} onOpenRoom={(roomId) => openRoom(roomId, 'home')} onOpenSearch={() => {
     window.history.pushState(null, '', `/search${window.location.search}`)
     setRequested('search')
   }} onShowResults={() => {
@@ -458,7 +471,7 @@ function App() {
   if (screen === 'room-detail' && previewActive) return <RoomDetailPage roomId={currentRoomId()} backDestination={roomNavigationState().origin} onBack={returnFromRoom} />
   if (screen === 'room-detail') return <LiveRoomDetail listingId={liveRoomId()} userId={userId} onBack={returnFromLiveRoom} onOpenList={() => goTo('safe-room')} />
   if (screen === 'safe-room') {
-    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} onOpenRoom={previewActive ? undefined : openLiveRoom} />
+    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} onOpenRoom={previewActive ? undefined : openLiveRoom} initialFilters={homeFilters ?? undefined} />
   }
   if (screen === 'ai-review') return <ContractReviewFlow preview={previewActive} onBack={() => goTo('safe-room')} onSavePreviewReport={saveDevPreviewReport} />
   if (screen === 'contracts' && !previewActive) {

@@ -171,7 +171,7 @@ export default function LiveRoomDetail({ listingId, userId, onBack, onOpenList }
   }, [listingId, requestKey, valid])
 
   return (
-    <main className="room-detail live-room">
+    <main className="room-detail live-room" aria-label="Chi tiết phòng">
       <header className="room-detail__header">
         <button type="button" aria-label="Quay lại" onClick={onBack}><ArrowLeft size={24} aria-hidden="true" /></button>
         <h1>Chi tiết phòng</h1>

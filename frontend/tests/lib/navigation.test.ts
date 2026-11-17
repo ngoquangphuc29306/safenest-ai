@@ -23,7 +23,7 @@ test('preview only opens screens when explicitly enabled and not signed in', () 
   assert.equal(screenOf({ previewEnabled: true, requested: 'home' }), 'home')
   assert.equal(screenOf({ previewEnabled: true, requested: 'landlord-home' }), 'landlord-home')
   const real = { status: 'signed_in' as const, account: ready('tenant'), previewEnabled: true }
-  assert.equal(screenOf({ ...real, requested: 'home' }), 'safe-room', 'a real session never sees fixture screens')
+  assert.equal(screenOf({ ...real, requested: 'search' }), 'safe-room', 'a real session never sees fixture screens')
 })
 
 test('loading: public screens render, everything else waits (no flash of protected content)', () => {
@@ -89,17 +89,32 @@ test('deep links map only known paths', () => {
 })
 
 test('signed in: no fixture preview route renders for any role, preview flag on or off (Review Focus 1)', () => {
-  const previewOnly = ['home', 'search', 'search-results'] as const
+  const previewOnly = ['search', 'search-results'] as const
   const accounts = [[ready('tenant'), 'safe-room'], [ready('landlord'), 'landlord-home'], [ready('tenant', 'landlord'), 'safe-room']] as const
   for (const [account, landing] of accounts)
     for (const previewEnabled of [false, true])
       for (const requested of previewOnly)
         assert.equal(screenOf({ status: 'signed_in', account, previewEnabled, requested }), landing, `${account.roles.join('+')} preview=${previewEnabled} ${requested}`)
-  for (const path of ['/home', '/search', '/search/results']) {
+  for (const path of ['/search', '/search/results']) {
     const requested = screenForPath(path)
     assert.ok(requested, path)
     assert.equal(resolveScreen({ ...base, status: 'signed_in', account: ready('tenant'), previewEnabled: true, requested }).path, '/safe-room', path)
   }
+})
+
+test('home: a signed-in tenant may open /home; SafeRoom stays the landing screen; landlord-only accounts cannot', () => {
+  assert.equal(screenForPath('/home'), 'home')
+  for (const previewEnabled of [false, true]) {
+    for (const account of [ready('tenant'), ready('tenant', 'landlord')])
+      assert.deepEqual(resolveScreen({ ...base, status: 'signed_in', account, previewEnabled, requested: 'home' }), { screen: 'home', path: '/home' })
+    assert.deepEqual(resolveScreen({ ...base, status: 'signed_in', account: ready('landlord'), previewEnabled, requested: 'home' }), { screen: 'landlord-home', path: '/landlord' })
+    assert.equal(screenOf({ status: 'signed_in', account: ready(), previewEnabled, requested: 'home' }), 'role-selection')
+  }
+  assert.equal(landingFor(['tenant'], null), 'safe-room', 'the landing screen after sign-in is unchanged')
+  assert.equal(screenOf({ status: 'signed_in', account: ready('tenant'), requested: 'login' }), 'safe-room')
+  assert.deepEqual(resolveScreen({ ...base, status: 'loading', requested: 'home' }), { screen: 'session-loading', path: null }, 'refresh on /home waits for the session')
+  assert.equal(screenOf({ requested: 'home' }), 'onboarding', 'signed out in production')
+  assert.equal(screenOf({ requested: 'home', previewEnabled: true }), 'home', 'signed-out preview keeps its fixture home')
 })
 
 test('room detail: a real tenant session may open it; the URL is left alone so the id survives', () => {

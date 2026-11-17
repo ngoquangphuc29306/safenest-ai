@@ -39,10 +39,10 @@ export function screenForPath(path: string): Screen | null {
 }
 
 const PUBLIC_AUTH = new Set<Screen>(['onboarding', 'login', 'register', 'forgot-password', 'confirm-email', 'reset-password'])
-/** Home/search still run on fixtures: they exist only in the development preview. */
-const PREVIEW_ONLY = new Set<Screen>(['home', 'search', 'search-results'])
-/** `room-detail` is the real room page for a signed-in tenant (the fixture page is shown by the signed-out preview only). */
-const TENANT_SHELL = new Set<Screen>(['safe-room', 'ai-review', 'contracts', 'room-detail'])
+/** The fixture search flow exists only in the development preview. */
+const PREVIEW_ONLY = new Set<Screen>(['search', 'search-results'])
+/** `home` and `room-detail` show real data to a signed-in tenant (their fixture versions belong to the signed-out preview only). */
+const TENANT_SHELL = new Set<Screen>(['home', 'safe-room', 'ai-review', 'contracts', 'room-detail'])
 const LANDLORD_SHELL = new Set<Screen>(['landlord-home', 'landlord-rooms', 'landlord-create-listing'])
 
 export type GuardAccount =

@@ -6,7 +6,7 @@ import { areaText, availabilityText, costText, dateText, depositText, locationTe
 import { describeContactError } from '../../src/features/safe-room/roomErrors.ts'
 
 const cost = (over: object) => ({ cost_type: 'Điện', disclosure_status: 'specified' as const, amount_vnd: 3500, billing_period: 'kWh', notes: null, ...over })
-const nbsp = (text: string) => text.replace(/ /g, ' ')
+const nbsp = (text: string) => text.replace(new RegExp(String.fromCharCode(160), 'g'), ' ')
 
 test('money: rent per month; an unknown deposit is never shown as 0', () => {
   assert.equal(nbsp(rentText(2_500_000)), '2.500.000 đ / tháng')
