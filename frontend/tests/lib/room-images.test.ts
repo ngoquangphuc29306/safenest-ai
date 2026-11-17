@@ -106,3 +106,24 @@ test('imageNote: one honest text per state', () => {
   assert.equal(imageNote(2, { status: 'ready', listed: 1, images: [] }), 'Không tải được ảnh', 'listed but no acceptable URL')
   assert.equal(imageNote(2, { status: 'ready', listed: 1, images: [{ id: I1, url: path(L, I1), alt: null }] }), null)
 })
+
+test('loader: a cached list is dropped when the room now has a different number of photos, or after the time limit', async () => {
+  let photos = 2
+  let calls = 0
+  let clock = 1_000
+  const loader = createImageLoader(async (id) => {
+    calls += 1
+    return Array.from({ length: photos }, (_, n) => ({ image_id: `00000000-0000-4000-8000-00000000000${n + 1}`, display_order: n, alt_text: null, content_url: `/api/v1/rooms/${id}/images/00000000-0000-4000-8000-00000000000${n + 1}/content` }))
+  }, '', 3, () => clock, 60_000)
+  assert.equal((await loader.load(L, 2) as { listed: number }).listed, 2)
+  assert.equal((await loader.load(L, 2) as { listed: number }).listed, 2)
+  assert.equal(calls, 1, 'same photo count and fresh: served from the cache')
+  photos = 3 // the landlord added a photo; the room detail now reports 3
+  assert.equal((await loader.load(L, 3) as { listed: number }).listed, 3)
+  assert.equal(calls, 2, 'a different photo count asks again')
+  clock += 61_000 // a replaced photo keeps the count: the time limit covers it
+  await loader.load(L, 3)
+  assert.equal(calls, 3, 'an old list is asked again')
+  await loader.load(L)
+  assert.equal(calls, 3, 'no expected count: the fresh cached list is used')
+})

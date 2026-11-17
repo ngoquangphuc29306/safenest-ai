@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import type { AccountProfile, ProfileField } from './types'
 import { normalizePhone, type ProfilePatch } from '../../lib/api/accountApi'
-import { buildProfilePatch, canSharePhone } from './profilePatch'
+import { buildProfilePatch, canSharePhone, phoneClearBlocked } from './profilePatch'
 
 interface EditProfileScreenProps {
   profile: AccountProfile
@@ -103,11 +103,16 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
     reader.readAsDataURL(file)
   }
 
+  function savedEdit() {
+    return { fullName: profile.fullName, phone: profile.phone, sharePhone: profile.sharePhone === true }
+  }
+
   function validateReal(): FieldErrors {
     const next: FieldErrors = {}
     const name = draft.fullName.trim()
     if (name.length < 2 || name.length > 200) next.fullName = 'Nhập họ và tên hợp lệ.'
     if (draft.phone.trim() && !normalizePhone(draft.phone)) next.phone = 'Nhập số điện thoại hợp lệ.'
+    if (real && phoneClearBlocked(savedEdit(), { fullName: draft.fullName, phone: draft.phone, sharePhone: draft.sharePhone === true }, real.landlord)) next.phone = 'Không thể xóa số điện thoại đã lưu. Hãy nhập số mới.'
     return next
   }
 
@@ -120,7 +125,7 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
     const name = draft.fullName.trim()
     const phone = draft.phone.trim() ? normalizePhone(draft.phone) : null
     const patch = buildProfilePatch(
-      { fullName: profile.fullName, phone: profile.phone, sharePhone: profile.sharePhone === true },
+      savedEdit(),
       { fullName: draft.fullName, phone: draft.phone, sharePhone: draft.sharePhone === true },
       real.landlord,
     )

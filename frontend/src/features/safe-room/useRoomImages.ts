@@ -16,7 +16,7 @@ export function useRoomImages(listingId: string, metadataCount: number): RoomIma
   useEffect(() => {
     if (metadataCount === 0) return
     let alive = true
-    const request = () => void loader.load(listingId).then((result) => {
+    const request = () => void loader.load(listingId, metadataCount).then((result) => {
       if (!alive) return
       // Cancelled by another screen while this one still shows the room: ask again.
       if (result.status === 'aborted') request()

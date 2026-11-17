@@ -29,12 +29,14 @@ export function usableImages(listingId: string, items: readonly PublicImageItem[
 }
 
 /**
- * Loads image lists with at most `maxConcurrent` requests at a time and one request per listing. Successful lists are kept
- * in memory until the page is reloaded; failures are not, so the next card that needs them asks again.
+ * Loads image lists with at most `maxConcurrent` requests at a time and one request per listing. Successful lists are kept in
+ * memory for `ttlMs`, and are dropped earlier when the caller knows the room now has a different number of photos (a landlord
+ * replaced or deleted one); failures are not kept, so the next card that needs them asks again.
  */
-export function createImageLoader(fetchList: (listingId: string, signal: AbortSignal) => Promise<PublicImageItem[]>, apiBase: string, maxConcurrent = 3) {
+export function createImageLoader(fetchList: (listingId: string, signal: AbortSignal) => Promise<PublicImageItem[]>, apiBase: string, maxConcurrent = 3, now: () => number = Date.now, ttlMs = 60_000) {
   const cache = new Map<string, Promise<RoomImagesResult>>()
   const loaded = new Set<string>()
+  const loadedAt = new Map<string, number>()
   const waiting: Array<() => void> = []
   let active = 0
   let controller = new AbortController()
@@ -56,6 +58,7 @@ export function createImageLoader(fetchList: (listingId: string, signal: AbortSi
       if (disabled) return { status: 'disabled' }
       const items = await fetchList(listingId, signal)
       loaded.add(listingId)
+      loadedAt.set(listingId, now())
       return { status: 'ready', listed: items.length, images: usableImages(listingId, items, apiBase) }
     } catch (error) {
       if (signal.aborted) return { status: 'aborted' }
@@ -67,18 +70,38 @@ export function createImageLoader(fetchList: (listingId: string, signal: AbortSi
     }
   }
 
+  function evict(listingId: string, entry: Promise<RoomImagesResult>) {
+    if (cache.get(listingId) !== entry) return
+    cache.delete(listingId)
+    loaded.delete(listingId)
+    loadedAt.delete(listingId)
+  }
+
+  function load(listingId: string, expectedCount?: number): Promise<RoomImagesResult> {
+    const cached = cache.get(listingId)
+    if (cached) {
+      const at = loadedAt.get(listingId)
+      if (at !== undefined && now() - at > ttlMs) evict(listingId, cached)
+      else if (expectedCount === undefined) return cached
+      else {
+        return cached.then((result) => {
+          if (result.status === 'ready' && result.listed !== expectedCount) { evict(listingId, cached); return load(listingId) }
+          return result
+        })
+      }
+    }
+    if (disabled) return Promise.resolve({ status: 'disabled' })
+    const promise: Promise<RoomImagesResult> = run(listingId, controller.signal).then((result) => {
+      if (result.status !== 'ready' && cache.get(listingId) === promise) cache.delete(listingId)
+      return result
+    })
+    cache.set(listingId, promise)
+    return promise
+  }
+
   return {
-    load(listingId: string): Promise<RoomImagesResult> {
-      const cached = cache.get(listingId)
-      if (cached) return cached
-      if (disabled) return Promise.resolve({ status: 'disabled' })
-      const promise: Promise<RoomImagesResult> = run(listingId, controller.signal).then((result) => {
-        if (result.status !== 'ready' && cache.get(listingId) === promise) cache.delete(listingId)
-        return result
-      })
-      cache.set(listingId, promise)
-      return promise
-    },
+    /** `expectedCount`: how many photos the room says it has (Room.images.length); a cached list of another size is not trusted. */
+    load,
     /** Aborts every request that is in flight or queued (they resolve as `aborted`); finished lists stay cached. */
     cancelPending() {
       controller.abort()

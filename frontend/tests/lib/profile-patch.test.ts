@@ -1,7 +1,7 @@
 // Pure rules of the real profile editor's PATCH /me body, including the landlord's phone-sharing consent.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buildProfilePatch, canSharePhone } from '../../src/features/account/profilePatch.ts'
+import { buildProfilePatch, canSharePhone, phoneClearBlocked } from '../../src/features/account/profilePatch.ts'
 
 const saved = { fullName: 'Chủ Trọ', phone: '0901234567', sharePhone: false }
 
@@ -31,4 +31,13 @@ test('consent needs a valid phone', () => {
   assert.equal(canSharePhone(''), false)
   assert.equal(canSharePhone('abc'), false)
   assert.deepEqual(buildProfilePatch({ ...saved, phone: '' }, { fullName: saved.fullName, phone: '', sharePhone: true }, true), {}, 'no phone: consent is not sent')
+})
+
+test('a landlord cannot clear a saved phone (the backend cannot remove it), so consent is not revoked by a blank field', () => {
+  const sharing = { ...saved, sharePhone: true }
+  assert.equal(phoneClearBlocked(sharing, { ...sharing, phone: '' }, true), true)
+  assert.equal(phoneClearBlocked(sharing, { ...sharing, phone: '  ' }, true), true)
+  assert.equal(phoneClearBlocked(sharing, { ...sharing, phone: '' }, false), false, 'tenant-only accounts keep the old behaviour')
+  assert.equal(phoneClearBlocked({ ...sharing, phone: '' }, { ...sharing, phone: '' }, true), false, 'no saved phone: nothing to clear')
+  assert.equal(phoneClearBlocked(sharing, { ...sharing, phone: '0909888777' }, true), false)
 })

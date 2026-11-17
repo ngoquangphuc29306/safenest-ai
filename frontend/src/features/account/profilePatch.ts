@@ -29,3 +29,8 @@ export function buildProfilePatch(saved: ProfileEdit, draft: ProfileEdit, landlo
   }
   return patch
 }
+
+/** The backend cannot remove a phone, and a blank field would silently turn the sharing consent off: a landlord must enter a new number instead. */
+export function phoneClearBlocked(saved: ProfileEdit, draft: ProfileEdit, landlord: boolean): boolean {
+  return landlord && saved.phone.trim() !== '' && draft.phone.trim() === ''
+}

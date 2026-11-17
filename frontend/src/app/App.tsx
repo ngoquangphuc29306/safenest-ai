@@ -17,6 +17,7 @@ import { activeRoleOf, isRoomPath, landingFor, pathByScreen, resolveScreen, scre
 import { clearPreviewRole, frontendPreviewEnabled, getPreviewRole, savePreviewRole } from './frontendPreview'
 import { useAuth } from '../lib/auth/useAuth'
 import SafeRoom, { type SafeRoomNavigationDestination } from '../features/safe-room/SafeRoom'
+import { forgetSavedRoomList } from '../features/safe-room/roomListMemory'
 import LiveRoomDetail from '../features/safe-room/LiveRoomDetail'
 import LiveHome from '../features/safe-room/LiveHome'
 import type { RoomFilters } from '../features/safe-room/types'
@@ -153,7 +154,7 @@ function App() {
   const [landlordNotice, setLandlordNotice] = useState('')
   const [editingListingId, setEditingListingId] = useState<string | null>(readListingParam)
   // The filter chosen on Home (search box or quick category) that SafeRoom starts with; dropped when another screen is opened.
-  const [homeFilters, setHomeFilters] = useState<RoomFilters | null>(null)
+  const [homeFilters, setHomeFilters] = useState<{ userId: string | null; filters: RoomFilters } | null>(null)
   const [showNotifications, setShowNotifications] = useState(false)
   const [notificationsByRole, setNotificationsByRole] = useState<NotificationsByRole>({ tenant: [], landlord: [] })
   const [readNotificationIdsByContext, setReadNotificationIdsByContext] = useState<Record<string, string[]>>({})
@@ -164,11 +165,14 @@ function App() {
   const userId = auth.user?.id ?? null
   const backendProfile = auth.account?.status === 'ready' ? auth.account.profile : null
   const roles = backendProfile?.roles ?? []
+  useEffect(() => { forgetSavedRoomList() }, [userId])
   const preferredRole = roleChoice !== null && roleChoice.userId === userId ? roleChoice.role : null
   const guardAccount: GuardAccount = auth.account === null ? null
     : auth.account.status === 'ready' ? { status: 'ready', roles }
       : { status: auth.account.status }
-  const resolved = resolveScreen({ requested, status: auth.status, recovery: auth.recovery, account: guardAccount, preferredRole, previewEnabled: frontendPreviewEnabled })
+  // `requested` can outlive its address: a lost session rewrites /rooms/<id> to '/', and a room page without an id would only say "not found".
+  const askedFor: Screen = requested === 'room-detail' && !isRoomPath(window.location.pathname) ? 'onboarding' : requested
+  const resolved = resolveScreen({ requested: askedFor, status: auth.status, recovery: auth.recovery, account: guardAccount, preferredRole, previewEnabled: frontendPreviewEnabled })
   // After an involuntary sign-out the person lands on the login screen, which says why.
   const screen = auth.notice && resolved.screen === 'onboarding' ? 'login' : resolved.screen
 
@@ -207,7 +211,7 @@ function App() {
   // Home's search box and quick categories: SafeRoom opens with that filter in its own filter state (no second search system).
   function searchFromHome(filters: RoomFilters) {
     goTo('safe-room')
-    setHomeFilters(filters)
+    setHomeFilters({ userId: userId ?? null, filters })
   }
 
   function returnFromLiveRoom() {
@@ -229,7 +233,7 @@ function App() {
     const path = pathByScreen[next]
     if (path && (window.location.pathname !== path || readListingParam())) window.history.pushState(null, '', `${path}${searchWithoutListing()}`)
     setEditingListingId(null)
-    if (next !== 'safe-room') setHomeFilters(null)
+    setHomeFilters(null) // searchFromHome sets it again right after (the two updates batch)
     if (signedIn && userId) {
       const role = next.startsWith('landlord-') ? 'landlord' : TENANT_SCREENS.has(next) ? 'tenant' : next === 'account' ? viewRole : null
       if (role) setRoleChoice({ userId, role })
@@ -472,7 +476,7 @@ function App() {
   if (screen === 'room-detail' && previewActive) return <RoomDetailPage roomId={currentRoomId()} backDestination={roomNavigationState().origin} onBack={returnFromRoom} />
   if (screen === 'room-detail') return <LiveRoomDetail listingId={liveRoomId()} userId={userId} onBack={returnFromLiveRoom} onOpenList={() => goTo('safe-room')} />
   if (screen === 'safe-room') {
-    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} onOpenRoom={previewActive ? undefined : openLiveRoom} initialFilters={homeFilters ?? undefined} />
+    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} onOpenRoom={previewActive ? undefined : openLiveRoom} initialFilters={homeFilters && homeFilters.userId === (userId ?? null) ? homeFilters.filters : undefined} />
   }
   if (screen === 'ai-review') return <ContractReviewFlow preview={previewActive} onBack={() => goTo('safe-room')} onSavePreviewReport={saveDevPreviewReport} />
   if (screen === 'contracts' && !previewActive) {

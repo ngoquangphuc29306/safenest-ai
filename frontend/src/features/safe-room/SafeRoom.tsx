@@ -3,6 +3,7 @@ import './safe-room.css'
 import { fetchRoomPage } from './roomApi'
 import { describeRoomError } from './roomErrors'
 import { describeFilters } from './homeQueries'
+import { rememberRoomList, savedRoomList, type RoomQuery } from './roomListMemory'
 import { areaText } from './roomPresentation'
 import RoomThumb from './RoomThumb'
 import { cancelRoomImageRequests } from './useRoomImages'
@@ -26,13 +27,6 @@ export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' |
 const DEFAULT_FILTERS: RoomFilters = {}
 const PAGE_SIZE = 20
 
-/** One list request; its object identity is the key of the request generation. */
-interface RoomQuery { sort: RoomSort; filters: RoomFilters }
-interface SavedList { query: RoomQuery; rooms: PublicRoom[]; hasMore: boolean; nextOffset: number; scrollTop: number }
-// The list as it was when a room was opened, so coming back shows the same rooms at the same place. Public data, memory only,
-// used once: any other way of reaching the screen loads the first page again.
-let savedList: SavedList | null = null
-function rememberList(list: SavedList | null) { savedList = list }
 
 function Icon({ name }: { name: IconName }) {
   const svgProps = {
@@ -235,7 +229,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   /** The filter the screen starts with (chosen on Home); afterwards the screen's own filter state is the only one. */
   initialFilters?: RoomFilters
 }) {
-  const [restored] = useState(() => savedList)
+  const [restored] = useState(() => savedRoomList())
   const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: initialFilters ?? DEFAULT_FILTERS })
   const { sort, filters } = query
   const [filterOpen, setFilterOpen] = useState(false)
@@ -258,7 +252,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
 
   useLayoutEffect(() => {
     if (restored && listingRef.current) listingRef.current.scrollTop = restored.scrollTop
-    rememberList(null)
+    rememberRoomList(null)
   }, [restored])
 
   useEffect(() => {
@@ -317,7 +311,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   }
 
   function openRoom(listingId: string) {
-    rememberList({ query, rooms, hasMore, nextOffset, scrollTop: listingRef.current?.scrollTop ?? 0 })
+    rememberRoomList({ query, rooms, hasMore, nextOffset, scrollTop: listingRef.current?.scrollTop ?? 0 })
     onOpenRoom?.(listingId)
   }
 
