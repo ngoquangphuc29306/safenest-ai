@@ -92,3 +92,12 @@
   .home-bottom-nav__item { padding-bottom: 14px; font-size: 10px; line-height: 11px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .home-bottom-nav__item.is-ai .home-bottom-nav__icon { top: calc(var(--ai-button-size) * -0.85); }
 }
+
+/* Tenant Home uses the same icon artwork as SafeRoom, including its original AI disc. */
+.home-bottom-nav__icon .safe-room__nav-icon { display: block; width: 27px; height: 27px; object-fit: contain; }
+.home-bottom-nav__icon .safe-room__account-icon-slot { display: grid; width: 26px; height: 26px; place-items: center; }
+.home-bottom-nav__icon .safe-room__nav-icon--account { width: 24px; height: 24px; }
+.home-bottom-nav__icon .safe-room__nav-icon--account-active { width: 26px; height: 26px; }
+.home-bottom-nav__item.is-ai .home-bottom-nav__icon { position: relative; display: grid; place-items: center; background: #fff; border-color: #fff; box-shadow: none; }
+.home-bottom-nav__ai-glow { position: absolute; width: 150%; max-width: none; opacity: 0.22; pointer-events: none; }
+.home-bottom-nav__ai-disc { position: relative; z-index: 1; display: block; width: calc(100% + 0px); height: calc(100% + 0px); object-fit: contain; }
