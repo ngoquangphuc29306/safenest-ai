@@ -55,7 +55,7 @@ function Icon({ name }: { name: IconName }) {
   }
 }
 
-function NavigationIcon({ name, active }: { name: IconName; active: boolean }) {
+export function NavigationIcon({ name, active }: { name: IconName; active: boolean }) {
   if (name === 'bed') {
     return <img className="safe-room__nav-icon" src={active ? safeRoomBedActive : safeRoomBedInactive} alt="" />
   }
