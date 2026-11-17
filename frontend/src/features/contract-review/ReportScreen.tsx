@@ -5,7 +5,7 @@ import CoverageLedgerSection from './CoverageLedger'
 import { focusCoverageEntry, focusFinding } from './reportNavigation.ts'
 import ReferencePassages from './ReferencePassages'
 import type { ContractReviewReport, CoverageEntry, Finding, FindingSeverity, ReferencePassage, ReviewResponse } from './types'
-import { clauseLabel, userFacingLimitations } from './reportPresentation.ts'
+import { clauseLabel } from './reportPresentation.ts'
 import {
   AI_NOTICE,
   LEGACY_REPORT_NOTE,
@@ -86,7 +86,6 @@ function ReportFinding({ finding, passages, coverage }: { finding: Finding; pass
 
       <TextList title="Câu hỏi nên làm rõ" items={finding.recommended_questions} />
       <TextList title="Gợi ý hành động" items={finding.recommended_actions} />
-      <TextList title="Giới hạn của điểm này" items={userFacingLimitations(finding.limitations)} className="report-list--limits" />
 
       <section className="report-legal-basis">
         <h4>Văn bản pháp luật được dẫn kèm</h4>
@@ -141,7 +140,6 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
   const { overall_assessment: overall } = report
   const passages = report.schema_version === '1.1' ? report.reference_passages ?? [] : []
   const loose = unlinkedPassages(passages, report.findings.map((finding) => finding.finding_id))
-  const limitations = userFacingLimitations(overall.limitations)
   const coverageByFinding = new Map(report.schema_version === '1.1'
     ? report.coverage.items.filter((entry) => entry.finding_id).map((entry) => [entry.finding_id as string, entry] as const)
     : [])
@@ -153,12 +151,6 @@ function ReportBody({ report }: { report: ContractReviewReport }) {
         <p>{overall.summary}</p>
         <p className="report-summary__risk">{overallRiskText[overall.overall_risk_level]}</p>
         <p className="report-summary__quality">{inputQualityText[report.input_quality]}</p>
-        {limitations.length > 0 && (
-          <section className="report-list report-list--limits">
-            <h3>Giới hạn của báo cáo</h3>
-            <ul>{limitations.map((limitation, index) => <li key={`${index}-${limitation}`}>{limitation}</li>)}</ul>
-          </section>
-        )}
       </section>
 
       <section aria-labelledby="report-findings-title">
