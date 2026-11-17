@@ -179,6 +179,7 @@ function App() {
     ? backendProfile && {
       fullName: backendProfile.full_name ?? '', phone: backendProfile.phone ?? '', email: auth.user?.email ?? '',
       schoolOrArea: '', dateOfBirth: '', gender: 'other', avatarDataUrl: null, role: viewRole,
+      sharePhone: backendProfile.phone_sharing_consent_at !== null,
     }
     : previewProfile
   const profileLoading = signedIn ? false : previewProfileLoading

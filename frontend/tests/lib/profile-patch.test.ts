@@ -1,0 +1,32 @@
+// Pure rules of the real profile editor's PATCH /me body, including the landlord's phone-sharing consent.
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { buildProfilePatch, canSharePhone } from '../../src/features/account/profilePatch.ts'
+
+const saved = { fullName: 'Chủ Trọ', phone: '0901234567', sharePhone: false }
+
+test('only changed name and phone are sent; nothing changed sends nothing', () => {
+  assert.deepEqual(buildProfilePatch(saved, { ...saved }, true), {})
+  assert.deepEqual(buildProfilePatch(saved, { ...saved, fullName: ' Tên Mới ' }, false), { full_name: 'Tên Mới' })
+  assert.deepEqual(buildProfilePatch(saved, { ...saved, phone: '0909 888 777' }, false), { phone: '0909888777' })
+  assert.deepEqual(buildProfilePatch(saved, { ...saved, phone: '' }, false), {}, 'an emptied phone is not sent (the backend has no way to remove it)')
+})
+
+test('consent is sent only by landlord accounts and only when it changes', () => {
+  assert.deepEqual(buildProfilePatch(saved, { ...saved, sharePhone: true }, true), { phone_sharing_consent: true })
+  assert.deepEqual(buildProfilePatch({ ...saved, sharePhone: true }, { ...saved, sharePhone: false }, true), { phone_sharing_consent: false })
+  assert.deepEqual(buildProfilePatch(saved, { ...saved, sharePhone: true }, false), {}, 'a tenant-only account never sends consent')
+})
+
+test('a new phone clears consent on the backend, so a kept consent is sent again with it', () => {
+  const sharing = { ...saved, sharePhone: true }
+  assert.deepEqual(buildProfilePatch(sharing, { ...sharing, phone: '0909888777' }, true), { phone: '0909888777', phone_sharing_consent: true })
+  assert.deepEqual(buildProfilePatch(sharing, { ...sharing, phone: '0909888777', sharePhone: false }, true), { phone: '0909888777', phone_sharing_consent: false })
+})
+
+test('consent needs a valid phone', () => {
+  assert.equal(canSharePhone('0901234567'), true)
+  assert.equal(canSharePhone(''), false)
+  assert.equal(canSharePhone('abc'), false)
+  assert.deepEqual(buildProfilePatch({ ...saved, phone: '' }, { fullName: saved.fullName, phone: '', sharePhone: true }, true), {}, 'no phone: consent is not sent')
+})

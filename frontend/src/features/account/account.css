@@ -87,6 +87,14 @@ button.account-setting { cursor: pointer; }
 .edit-profile__identity-heading b { padding: 2px var(--sn-space-2); border-radius: var(--sn-radius-pill); background: var(--sn-color-surface-muted); font-size: var(--sn-font-size-caption); }
 .edit-profile__identity-card p { margin: var(--sn-space-2) 0 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
 .edit-profile__fields { display: grid; gap: var(--sn-space-4); }
+.edit-profile__consent label { display: flex; min-height: var(--sn-touch-target); align-items: center; gap: var(--sn-space-3); font-size: var(--sn-font-size-body); }
+/* A 44 px hit area around a 22 px drawn box (colours = --sn-color-text-muted / --sn-color-primary). */
+.edit-profile__consent input { width: var(--sn-touch-target); height: var(--sn-touch-target); flex: none; margin: 0 0 0 -11px; border: 0; border-radius: var(--sn-radius-sm); appearance: none; -webkit-appearance: none; background: center / 22px 22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='5' fill='white' stroke='%234b5b63' stroke-width='2'/%3E%3C/svg%3E"); cursor: pointer; }
+.edit-profile__consent input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='5' fill='%23147d64' stroke='%23147d64' stroke-width='2'/%3E%3Cpath d='M6 11.5l3.5 3.5L16 8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.edit-profile__consent input:disabled { opacity: 0.5; cursor: default; }
+.edit-profile__consent input:focus-visible { outline: var(--sn-focus-ring); outline-offset: -6px; }
+.edit-profile__consent label { gap: var(--sn-space-1); }
+.edit-profile__consent p { margin: var(--sn-space-1) 0 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
 .edit-profile__field-group { display: grid; min-width: 0; gap: var(--sn-space-1); }
 .edit-profile__field-label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sn-space-2); font-size: var(--sn-font-size-small); font-weight: 600; }
 .edit-profile__field-trailing { color: var(--sn-color-text-muted); font-weight: 400; }

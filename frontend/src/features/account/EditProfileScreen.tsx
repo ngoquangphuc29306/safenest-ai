@@ -1,11 +1,12 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import type { AccountProfile, ProfileField } from './types'
-import { normalizePhone } from '../../lib/api/accountApi'
+import { normalizePhone, type ProfilePatch } from '../../lib/api/accountApi'
+import { buildProfilePatch, canSharePhone } from './profilePatch'
 
 interface EditProfileScreenProps {
   profile: AccountProfile
   /** Real account: only name and phone are stored by the backend; the rest of the preview form is not shown. */
-  real?: { onSave: (patch: { full_name?: string; phone?: string }) => Promise<string | void> }
+  real?: { onSave: (patch: ProfilePatch) => Promise<string | void>; /** The account has the landlord role: it may share its phone with tenants. */ landlord: boolean }
   onSave: (profile: AccountProfile) => void
   onCancel: () => void
 }
@@ -116,18 +117,20 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
     const nextErrors = validateReal()
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) { setNotice('Vui lòng kiểm tra các trường được đánh dấu.'); focusFirstInvalid(); return }
-    const patch: { full_name?: string; phone?: string } = {}
     const name = draft.fullName.trim()
     const phone = draft.phone.trim() ? normalizePhone(draft.phone) : null
-    if (name !== profile.fullName) patch.full_name = name
-    if (phone && phone !== profile.phone) patch.phone = phone
+    const patch = buildProfilePatch(
+      { fullName: profile.fullName, phone: profile.phone, sharePhone: profile.sharePhone === true },
+      { fullName: draft.fullName, phone: draft.phone, sharePhone: draft.sharePhone === true },
+      real.landlord,
+    )
     if (Object.keys(patch).length === 0) return onCancel()
     setBusy(true)
     setNotice('')
     const failure = await real.onSave(patch)
     setBusy(false)
     if (failure) setNotice(failure)
-    else onSave({ ...profile, fullName: name, phone: phone ?? profile.phone })
+    else onSave({ ...profile, fullName: name, phone: phone ?? profile.phone, sharePhone: patch.phone_sharing_consent ?? profile.sharePhone })
   }
 
   function validate(): FieldErrors {
@@ -166,6 +169,21 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
           <Field label="Số điện thoại" name="phone" value={draft.phone} type="tel" onChange={updateField} error={errors.phone} />
           <Field label="Email" name="email" value={draft.email} type="email" trailing="Không thể thay đổi tại đây" onChange={updateField} readOnly />
         </div>
+        {real.landlord && (
+          <div className="edit-profile__consent">
+            <label>
+              <input
+                type="checkbox"
+                checked={draft.sharePhone === true && canSharePhone(draft.phone)}
+                disabled={!canSharePhone(draft.phone)}
+                aria-describedby="edit-profile-consent-hint"
+                onChange={(event) => setDraft((current) => ({ ...current, sharePhone: event.target.checked }))}
+              />
+              <span>Cho phép người thuê đã đăng nhập xem số điện thoại này ở tin đã đăng</span>
+            </label>
+            <p id="edit-profile-consent-hint">{canSharePhone(draft.phone) ? 'Nếu không chọn, người thuê sẽ không xem được số điện thoại của bạn. Đổi số điện thoại cần lưu lại lựa chọn này.' : 'Nhập số điện thoại hợp lệ trước khi cho phép chia sẻ.'}</p>
+          </div>
+        )}
         {notice && <p className="edit-profile__notice" role="alert">{notice}</p>}
         <div className="edit-profile__actions">
           <button className="sn-button sn-button--primary" type="submit" disabled={busy} aria-busy={busy}><SaveIcon /> {busy ? 'Đang lưu…' : 'Lưu thay đổi'}</button>

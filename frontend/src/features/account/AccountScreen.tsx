@@ -7,6 +7,7 @@ import type { AccountProfile, AccountRole } from './types'
 import EditProfileScreen from './EditProfileScreen'
 import LandlordNavigation from '../landlord/LandlordNavigation'
 import type { LandlordNavigationDestination } from '../landlord/types'
+import type { ProfilePatch } from '../../lib/api/accountApi'
 import '../../components/ui/ui.css'
 import './account.css'
 
@@ -16,7 +17,7 @@ export interface RealAccountActions {
   onSwitchRole: (role: AccountRole) => void
   /** Adds a role to the account via the backend; resolves with an error message, or nothing on success. */
   onActivateRole: (role: AccountRole) => Promise<string | void>
-  onSaveProfile: (patch: { full_name?: string; phone?: string }) => Promise<string | void>
+  onSaveProfile: (patch: ProfilePatch) => Promise<string | void>
   onSignOut: () => Promise<string | void>
 }
 
@@ -51,7 +52,7 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
   }
 
   if (editing && profile) {
-    return <EditProfileScreen profile={profile} real={real ? { onSave: real.onSaveProfile } : undefined} onSave={(updated) => { onProfileChange(updated); closeEditor(true) }} onCancel={() => closeEditor(false)} />
+    return <EditProfileScreen profile={profile} real={real ? { onSave: real.onSaveProfile, landlord: real.ownedRoles.includes('landlord') } : undefined} onSave={(updated) => { onProfileChange(updated); closeEditor(true) }} onCancel={() => closeEditor(false)} />
   }
 
   async function run(action: () => Promise<string | void>) {
