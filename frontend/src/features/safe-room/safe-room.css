@@ -70,7 +70,11 @@
 .safe-room__more p { margin: 0; color: var(--sn-color-danger); font-size: var(--sn-font-size-small); text-align: center; }
 .safe-room__more button { width: 100%; min-height: var(--sn-touch-target); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-primary); font-weight: 600; }
 .safe-room__more button:disabled { opacity: 0.6; cursor: default; }
-.room-card { overflow: hidden; margin: 0 0 var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); box-shadow: var(--sn-elevation-1); }
+.room-card__link { color: inherit; text-decoration: none; }
+.room-card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--sn-radius-lg); }
+.room-card__link:focus-visible { outline: none; }
+.room-card__link:focus-visible::after { outline: var(--sn-focus-ring); outline-offset: -3px; }
+.room-card { position: relative; overflow: hidden; margin: 0 0 var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); box-shadow: var(--sn-elevation-1); }
 /* Fixed aspect ratio: the photo, its loading placeholder and every fallback text use the same box (no layout shift). */
 .room-card__media { position: relative; display: grid; aspect-ratio: 3.2; place-items: center; overflow: hidden; background: var(--sn-color-surface-muted); }
 /* RoomThumb: fills its positioned parent box. */
@@ -81,7 +85,7 @@
 .room-thumb__skeleton { background: var(--sn-color-surface-muted); animation: sn-pulse 1.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .room-thumb__skeleton { animation: none; } }
 /* 44 px hit area around a 32 px visual disc. */
-.room-card__favorite { position: absolute; top: 2px; right: 2px; display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #ffffffe6 15.5px, transparent 16px); color: var(--sn-color-text-muted) !important; }
+.room-card__favorite { position: absolute; z-index: 2; top: 2px; right: 2px; display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #ffffffe6 15.5px, transparent 16px); color: var(--sn-color-text-muted) !important; }
 .room-card__favorite svg { width: 20px; height: 20px; }
 .room-card__favorite.is-favorite { color: #d43a5c !important; }
 .room-card__favorite.is-favorite svg { fill: currentColor; }

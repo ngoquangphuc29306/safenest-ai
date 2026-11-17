@@ -30,6 +30,7 @@ interface SavedList { query: RoomQuery; rooms: PublicRoom[]; hasMore: boolean; n
 // The list as it was when a room was opened, so coming back shows the same rooms at the same place. Public data, memory only,
 // used once: any other way of reaching the screen loads the first page again.
 let savedList: SavedList | null = null
+function rememberList(list: SavedList | null) { savedList = list }
 
 function Icon({ name }: { name: IconName }) {
   const svgProps = {
@@ -80,10 +81,11 @@ function NavigationIcon({ name, active }: { name: IconName; active: boolean }) {
   return <Icon name={name} />
 }
 
-function RoomCard({ room, isFavorite, onToggleFavorite }: {
+function RoomCard({ room, isFavorite, onToggleFavorite, onOpen }: {
   room: PublicRoom
   isFavorite: boolean
   onToggleFavorite: () => void
+  onOpen?: () => void
 }) {
   const location = [room.district, room.province].filter(Boolean).join(', ')
 
@@ -105,7 +107,16 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
         </button>
       </div>
       <div className="room-card__body">
-        <h2 className="room-card__title" id={titleId} title={room.title}>{room.title}</h2>
+        <h2 className="room-card__title" id={titleId} title={room.title}>
+          {/* A real link stretched over the card (CSS), so the favourite button is not nested inside another control. */}
+          {onOpen
+            ? <a className="room-card__link" href={`/rooms/${room.listing_id}`} onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return // new tab/window: the browser's own behaviour
+                event.preventDefault()
+                onOpen()
+              }}>{room.title}</a>
+            : room.title}
+        </h2>
         <p className="room-card__price"><strong>{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ</strong><span>/tháng</span></p>
         <p className="room-card__facts">
           <span className="room-card__area"><Icon name="area" />{room.area_m2} m²</span>
@@ -213,10 +224,12 @@ export function BottomNavigation({ activeDestination, onNavigate, enabledDestina
   )
 }
 
-export default function SafeRoom({ activeDestination, onNavigate, enabledDestinations }: {
+export default function SafeRoom({ activeDestination, onNavigate, enabledDestinations, onOpenRoom }: {
   activeDestination: SafeRoomNavigationDestination
   onNavigate?: (destination: SafeRoomNavigationDestination) => void
   enabledDestinations?: SafeRoomNavigationDestination[]
+  /** Opens the real room page; absent in the signed-out preview, where cards are not links. */
+  onOpenRoom?: (listingId: string) => void
 }) {
   const [restored] = useState(() => savedList)
   const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: DEFAULT_FILTERS })
@@ -239,7 +252,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
 
   useLayoutEffect(() => {
     if (restored && listingRef.current) listingRef.current.scrollTop = restored.scrollTop
-    savedList = null
+    rememberList(null)
   }, [restored])
 
   useEffect(() => {
@@ -295,6 +308,11 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         setMoreState('idle')
       })
       .catch(() => { if (!generation.signal.aborted) setMoreState('error') })
+  }
+
+  function openRoom(listingId: string) {
+    rememberList({ query, rooms, hasMore, nextOffset, scrollTop: listingRef.current?.scrollTop ?? 0 })
+    onOpenRoom?.(listingId)
   }
 
   function toggleFavorite(listingId: string) {
@@ -389,6 +407,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             room={room}
             isFavorite={favorites.has(room.listing_id)}
             onToggleFavorite={() => toggleFavorite(room.listing_id)}
+            onOpen={onOpenRoom ? () => openRoom(room.listing_id) : undefined}
           />
         ))}
         {requestState === 'success' && hasMore && (

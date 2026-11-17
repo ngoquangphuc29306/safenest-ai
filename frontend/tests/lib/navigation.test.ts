@@ -89,17 +89,36 @@ test('deep links map only known paths', () => {
 })
 
 test('signed in: no fixture preview route renders for any role, preview flag on or off (Review Focus 1)', () => {
-  const previewOnly = ['home', 'search', 'search-results', 'room-detail'] as const
+  const previewOnly = ['home', 'search', 'search-results'] as const
   const accounts = [[ready('tenant'), 'safe-room'], [ready('landlord'), 'landlord-home'], [ready('tenant', 'landlord'), 'safe-room']] as const
   for (const [account, landing] of accounts)
     for (const previewEnabled of [false, true])
       for (const requested of previewOnly)
         assert.equal(screenOf({ status: 'signed_in', account, previewEnabled, requested }), landing, `${account.roles.join('+')} preview=${previewEnabled} ${requested}`)
-  for (const path of ['/home', '/search', '/search/results', '/rooms/abc']) {
+  for (const path of ['/home', '/search', '/search/results']) {
     const requested = screenForPath(path)
     assert.ok(requested, path)
     assert.equal(resolveScreen({ ...base, status: 'signed_in', account: ready('tenant'), previewEnabled: true, requested }).path, '/safe-room', path)
   }
+})
+
+test('room detail: a real tenant session may open it; the URL is left alone so the id survives', () => {
+  const requested = screenForPath('/rooms/11111111-1111-4111-8111-111111111111')
+  assert.equal(requested, 'room-detail')
+  for (const previewEnabled of [false, true]) {
+    for (const account of [ready('tenant'), ready('tenant', 'landlord')])
+      assert.deepEqual(resolveScreen({ ...base, status: 'signed_in', account, previewEnabled, requested: 'room-detail' }), { screen: 'room-detail', path: null })
+    assert.deepEqual(resolveScreen({ ...base, status: 'signed_in', account: ready('tenant', 'landlord'), preferredRole: 'landlord', previewEnabled, requested: 'room-detail' }), { screen: 'room-detail', path: null })
+    // A landlord-only account has no tenant screens: it goes to its landing screen and the URL is corrected.
+    assert.deepEqual(resolveScreen({ ...base, status: 'signed_in', account: ready('landlord'), previewEnabled, requested: 'room-detail' }), { screen: 'landlord-home', path: '/landlord' })
+    assert.equal(screenOf({ status: 'signed_in', account: ready(), previewEnabled, requested: 'room-detail' }), 'role-selection')
+  }
+  // Session still being restored (refresh on /rooms/<id>): wait without touching the URL.
+  assert.deepEqual(resolveScreen({ ...base, status: 'loading', requested: 'room-detail' }), { screen: 'session-loading', path: null })
+  assert.deepEqual(resolveScreen({ ...base, status: 'signed_in', account: { status: 'loading' }, requested: 'room-detail' }), { screen: 'session-loading', path: null })
+  // Signed out in production: the public entry; in the development preview: the fixture page.
+  assert.equal(screenOf({ requested: 'room-detail' }), 'onboarding')
+  assert.equal(screenOf({ requested: 'room-detail', previewEnabled: true }), 'room-detail')
 })
 
 test('signed out in production: preview routes fall back to onboarding even by deep link', () => {

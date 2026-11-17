@@ -13,10 +13,11 @@ import HomePage from './HomePage'
 import SearchPage from './SearchPage'
 import SearchResultsPage from './SearchResultsPage'
 import RoomDetailPage from './RoomDetailPage'
-import { activeRoleOf, landingFor, pathByScreen, resolveScreen, screenForPath, type GuardAccount, type Screen, type ShellRole } from './navigation'
+import { activeRoleOf, isRoomPath, landingFor, pathByScreen, resolveScreen, screenForPath, type GuardAccount, type Screen, type ShellRole } from './navigation'
 import { clearPreviewRole, frontendPreviewEnabled, getPreviewRole, savePreviewRole } from './frontendPreview'
 import { useAuth } from '../lib/auth/useAuth'
 import SafeRoom, { type SafeRoomNavigationDestination } from '../features/safe-room/SafeRoom'
+import LiveRoomDetail from '../features/safe-room/LiveRoomDetail'
 import ContractReviewFlow from '../features/contract-review/ContractReviewFlow'
 import type { ReportPreviewData } from '../features/contract-review/types'
 import SavedContractsScreen from '../features/contracts/SavedContractsScreen'
@@ -65,7 +66,7 @@ function Splash() {
   )
 }
 
-const TENANT_SCREENS = new Set<Screen>(['safe-room', 'ai-review', 'contracts'])
+const TENANT_SCREENS = new Set<Screen>(['safe-room', 'ai-review', 'contracts', 'room-detail'])
 
 /** Supabase reports a bad/expired email link in the URL fragment. Only a fixed message is shown; the fragment is never echoed. */
 function readLinkError(): string {
@@ -117,8 +118,21 @@ function currentRoomId(): string {
   try { return decodeURIComponent(pathId) } catch { return pathId }
 }
 
+/** The listing id of a real `/rooms/<id>` address, lower case as the backend writes it; '' when the address is not a room. */
+function liveRoomId(): string {
+  return isRoomPath(window.location.pathname) ? currentRoomId().toLowerCase() : ''
+}
+
+/** True when the real room page was opened from a list in this tab, so "back" can be the browser's own back. */
+function openedFromList(): boolean {
+  const state: unknown = window.history.state
+  return typeof state === 'object' && state !== null && 'liveRoom' in state
+}
+
 function App() {
   const { state: auth, controller } = useAuth()
+  // Re-render on back/forward even when the screen stays the same (one room to another).
+  const [, setHistoryTick] = useState(0)
   const [linkError] = useState(readLinkError)
   // The screen the person asked for (button or URL). What is SHOWN is decided by `resolveScreen` below.
   const [requested, setRequested] = useState<Screen>(() => (linkError ? 'forgot-password' : screenForPath(window.location.pathname) ?? 'splash'))
@@ -175,6 +189,19 @@ function App() {
     window.history.pushState({ roomOrigin: origin, scrollY: window.scrollY }, '', `/rooms/${encodeURIComponent(roomId)}${window.location.search}`)
     setRequested('room-detail')
     window.scrollTo(0, 0)
+  }
+
+  // Real room page: its id goes in the address bar, so refresh, a shared link and the back button work.
+  function openLiveRoom(listingId: string) {
+    window.history.pushState({ liveRoom: true }, '', `/rooms/${encodeURIComponent(listingId)}`)
+    controller.dismissNotice()
+    setRequested('room-detail')
+    window.scrollTo(0, 0)
+  }
+
+  function returnFromLiveRoom() {
+    if (openedFromList()) window.history.back() // the list is still the previous entry (also after a refresh)
+    else goTo('safe-room')
   }
 
   function returnFromRoom() {
@@ -238,6 +265,7 @@ function App() {
 
   useEffect(() => {
     function handleHistoryChange() {
+      setHistoryTick((tick) => tick + 1)
       setShowNotifications(false)
       setEditingListingId(readListingParam())
       const next = screenForPath(window.location.pathname)
@@ -426,9 +454,11 @@ function App() {
     window.history.pushState(null, '', `/home${window.location.search}`)
     setRequested('home')
   }} onOpenRoom={(roomId) => openRoom(roomId, 'search-results')} />
-  if (screen === 'room-detail') return <RoomDetailPage roomId={currentRoomId()} backDestination={roomNavigationState().origin} onBack={returnFromRoom} />
+  // The fixture page exists only in the signed-out preview; a real session gets the room from the API.
+  if (screen === 'room-detail' && previewActive) return <RoomDetailPage roomId={currentRoomId()} backDestination={roomNavigationState().origin} onBack={returnFromRoom} />
+  if (screen === 'room-detail') return <LiveRoomDetail listingId={liveRoomId()} userId={userId} onBack={returnFromLiveRoom} onOpenList={() => goTo('safe-room')} />
   if (screen === 'safe-room') {
-    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} />
+    return <SafeRoom activeDestination="safe-room" enabledDestinations={tenantNavigation} onNavigate={navigateFromBottom} onOpenRoom={previewActive ? undefined : openLiveRoom} />
   }
   if (screen === 'ai-review') return <ContractReviewFlow preview={previewActive} onBack={() => goTo('safe-room')} onSavePreviewReport={saveDevPreviewReport} />
   if (screen === 'contracts' && !previewActive) {
