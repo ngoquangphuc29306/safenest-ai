@@ -71,3 +71,24 @@
 .home-page button:focus-visible { outline: 2px solid #079f77; outline-offset: 3px; }
 @media (max-width: 350px) { .home-page__content { padding-inline: 16px; } .home-categories { overflow-x: auto; justify-content: flex-start; gap: 14px; padding-bottom: 4px; } .home-featured__list { gap: 10px; } .home-room-card__details b { font-size: 12px; } .home-ai-banner__title { font-size: 20px; } .home-ai-banner > img { width: 125px; right: -4px; } }
 @media (min-width: 600px) { .home-page { min-height: min(844px, 100svh); margin-block: 18px; border-radius: 24px; box-shadow: 0 12px 35px #1b43321a; } .home-bottom-nav { bottom: max(0px, calc((100svh - 844px) / 2 - 18px)); border-radius: 0 0 24px 24px; } }
+/* Phones: Home fills the screen like SafeRoom, and its bottom bar has SafeRoom's measured geometry (safe-room.css: .safe-room__navigation).
+   The 390 px phone frame above stays for >= 600 px. This bar is a separate component shared with the preview pages, so these are matched values, not shared markup. */
+@media (max-width: 599px) {
+  .home-page { width: 100%; margin-inline: 0; border-radius: 0; }
+  .home-page__content { padding-bottom: calc(120px + var(--sn-safe-bottom)); }
+  .home-notice { bottom: calc(96px + var(--sn-safe-bottom)); }
+  .home-bottom-nav { --ai-button-size: clamp(48px, 13.33vw, 52px); left: 0; transform: none; align-items: stretch; width: 100%; height: calc(83px + var(--sn-safe-bottom)); padding: 8px 4px var(--sn-safe-bottom); border-top: 1px solid var(--sn-color-border); border-radius: 0; background: var(--sn-color-surface); box-shadow: none; }
+  .home-bottom-nav__item { position: relative; justify-content: flex-end; gap: 4px; padding: 0 1px 25px; color: var(--sn-color-text-muted); font: 500 12px/15px Inter, sans-serif; }
+  .home-bottom-nav__item.is-active { color: var(--sn-color-primary); font-weight: 700; }
+  .home-bottom-nav__item.is-ai, .home-bottom-nav__item.is-ai.is-active { gap: 4px; color: var(--sn-color-text); font-weight: 500; }
+  .home-bottom-nav__icon { height: auto; }
+  .home-bottom-nav__icon svg { width: 22px; height: 22px; }
+  .home-bottom-nav__item.is-ai .home-bottom-nav__icon { position: absolute; top: calc(var(--ai-button-size) * -0.64); left: 50%; width: calc(var(--ai-button-size) + 6px); height: calc(var(--ai-button-size) + 6px); margin-top: 0; transform: translateX(-50%); border-color: #fff; pointer-events: none; }
+  .home-bottom-nav__item.is-ai .home-bottom-nav__icon svg { width: 26px; height: 26px; }
+}
+/* 200% zoom: five 32 px columns, as in SafeRoom. */
+@media (max-width: 300px) {
+  .home-bottom-nav { height: calc(92px + var(--sn-safe-bottom)); padding-inline: 0; }
+  .home-bottom-nav__item { padding-bottom: 14px; font-size: 10px; line-height: 11px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .home-bottom-nav__item.is-ai .home-bottom-nav__icon { top: calc(var(--ai-button-size) * -0.85); }
+}
