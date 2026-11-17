@@ -1,6 +1,5 @@
 import { passageLocation, sourceHost } from '../../lib/api/referencePassages.ts'
 import {
-  REFERENCE_BADGE,
   REFERENCE_HEADING,
   REFERENCE_NOTE,
   REFERENCE_SOURCE_CHECKED,
@@ -28,7 +27,6 @@ function Passage({ passage, showClause }: { passage: ReferencePassage; showClaus
       </p>
       <blockquote className="report-reference__excerpt">{passage.excerpt}</blockquote>
       <div className="report-reference__meta">
-        <span className="report-chip report-chip--reference">{REFERENCE_BADGE}</span>
         <span className="report-chip">{REFERENCE_SOURCE_CHECKED}</span>
         {passage.structure_review_pending && <span className="report-chip report-chip--quote-uncertain">{REFERENCE_STRUCTURE_PENDING}</span>}
         {passage.excerpt_truncated && <span className="report-chip">{REFERENCE_TRUNCATED}</span>}

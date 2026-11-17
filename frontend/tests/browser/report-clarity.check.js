@@ -20,6 +20,9 @@ async page => {
     expect(!RAW_CODE.test(text), `${width}px: raw diagnostic code rendered: ${text.match(RAW_CODE)?.[0]}`)
     for (const caveat of ['chưa được sàng lọc đầy đủ', 'xác minh pháp lý', 'OCR', 'Chưa sàng lọc đầy đủ'])
       expect(text.includes(caveat), `${width}px: caveat missing: ${caveat}`)
+    // The canonical report has no legal_references: no section and no empty state for them; no reference badge wording; no removed limitation sections.
+    for (const gone of ['Không có văn bản pháp luật nào được dẫn kèm', 'Văn bản pháp luật được dẫn kèm', 'Chưa xác minh tính áp dụng', 'Giới hạn của điểm này', 'Giới hạn của báo cáo'])
+      expect(!text.includes(gone), `${width}px: "${gone}" is shown`)
 
     // 2. Coverage ledger: renamed, one collapsed row per extracted clause.
     await expect((await page.locator('#report-coverage-title').textContent()) === 'Tình trạng kiểm tra các điều khoản', `${width}px: coverage title`)

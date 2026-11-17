@@ -73,7 +73,6 @@
 .report-chip--quote-verified, .report-chip--risk_accepted { background: var(--sn-color-primary-light); color: var(--sn-color-primary-strong); }
 .report-chip--quote-uncertain, .report-chip--not_screened, .report-chip--mark { background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); }
 .report-chip--risk_rejected { background: #ffe9d6; color: #7a3500; }
-.report-chip--reference { background: #eef2fb; color: #2b3f78; }
 
 /* Reference-only legal passages (schema 1.1 `reference_passages`): visibly not a verified legal basis. */
 .report-references { display: grid; gap: var(--sn-space-2); padding-top: var(--sn-space-3); border-top: 1px dashed var(--sn-color-border); }

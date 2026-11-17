@@ -128,15 +128,37 @@ async page => {
     // 5. Incomplete and OCR-uncertain reports keep their caveats; reference passages stay reference-only.
     await openReport(dto('v11-ocr-uncertain'))
     expect(/OCR/.test(await page.locator('.review-flow-scroll').textContent()), `${width}px: OCR caveat missing`)
+    // Reference passages (schema 1.1): the section title is exactly "Tài liệu tham khảo"; no badge, no "chưa xác minh tính áp dụng" text anywhere;
+    // the one neutral note stays. A finding without legal_references shows no "Văn bản pháp luật được dẫn kèm" section, not even an empty state.
     await openReport(dto('v11-reference-passages'))
     const refs = await page.locator('.review-flow-scroll').textContent()
-    expect(refs.includes('Chưa xác minh tính áp dụng') && refs.includes('Chưa phải căn cứ pháp lý'), `${width}px: reference caveats missing`)
+    expect(refs.includes('Chưa phải căn cứ pháp lý'), `${width}px: reference note missing`)
+    expect(await page.getByRole('heading', { level: 4, name: 'Tài liệu tham khảo', exact: true }).count() >= 1, `${width}px: passages title is not exactly "Tài liệu tham khảo"`)
+    expect(!/xác minh tính áp dụng/i.test(refs), `${width}px: the "chưa xác minh tính áp dụng" wording is still shown`)
+    expect(!refs.includes('Văn bản pháp luật được dẫn kèm') && !refs.includes('Không có văn bản pháp luật nào được dẫn kèm') && await page.locator('.report-legal-basis').count() === 0, `${width}px: empty legal-reference section is shown`)
+    expect(!refs.includes('Giới hạn của điểm này') && !refs.includes('Giới hạn của báo cáo'), `${width}px: a removed limitation section is back`)
+    const split = await page.evaluate(() => { const all = [...document.querySelectorAll('article.report-finding')]; return { all: all.length, withPassages: all.filter((a) => a.querySelector('.report-references')).length, source: all.filter((a) => a.querySelector('.report-reference__source a')).length } })
+    expect(split.all >= 2 && split.withPassages >= 1 && split.withPassages < split.all && split.source >= 1, `${width}px: findings with/without passages ${JSON.stringify(split)}`)
     m = await measure()
     expect(m.overflow <= 0 && m.scrollerOverflow <= 0 && m.tiny.length === 0, `${width}px: references ${m.overflow}/${m.scrollerOverflow} ${m.tiny.join('; ')}`)
+    // Legal references supplied: the heading and the list render as before; findings without any still show nothing.
     await openReport(dto('v11-legal-reference-supplied'))
     const legal = await page.locator('.report-legal-basis').first().textContent()
-    expect(legal.includes('chưa được xác minh trong ứng dụng này'), `${width}px: legal reference caveat missing`)
+    expect(legal.includes('Văn bản pháp luật được dẫn kèm') && legal.includes('chưa được xác minh trong ứng dụng này'), `${width}px: legal reference heading/caveat missing`)
+    expect(await page.locator('.report-legal-basis').count() === 1 && !(await page.locator('.review-flow-scroll').textContent()).includes('Không có văn bản pháp luật nào được dẫn kèm'), `${width}px: legal section count or empty state`)
     expect(await page.locator('.report-quote .report-chip').first().textContent() !== '', `${width}px: quote status chip missing`)
+    // Both on one finding: the legal-reference section and the reference passages are separate, each with its own heading.
+    const both = dto('v11-reference-passages')
+    both.report.findings[0].legal_references = dto('v11-legal-reference-supplied').report.findings[0].legal_references
+    await openReport(both)
+    const bothText = await page.locator('.review-flow-scroll').textContent()
+    expect(bothText.includes('Văn bản pháp luật được dẫn kèm') && await page.getByRole('heading', { level: 4, name: 'Tài liệu tham khảo', exact: true }).count() >= 1, `${width}px: legal references + passages together`)
+    // Schema 1.0 report: no passages, no legal-reference section, no empty state, still renders.
+    const legacy = dto('v10-completed')
+    legacy.report.input_quality = 'acceptable' // the dev fixture says degraded, which the client rejects for a `completed` review
+    await openReport(legacy)
+    const v10 = await page.locator('.review-flow-scroll').textContent()
+    expect(await page.locator('.report-references').count() === 0 && !v10.includes('Văn bản pháp luật được dẫn kèm') && !v10.includes('Không có văn bản pháp luật nào được dẫn kèm') && !v10.includes('Giới hạn của'), `${width}px: v1.0 report`)
     await openReport(dto('v11-no-risk-selected'))
     expect(/không có nghĩa là hợp đồng an toàn/.test(await page.locator('.review-flow-scroll').textContent()), `${width}px: no-findings caveat missing`)
 

@@ -173,7 +173,7 @@ export const devScenarios: DevReviewScenario[] = [
   },
   {
     // Reference-only passages (schema 1.1 `reference_passages`): one linked to a finding, one for a clause without a finding.
-    id: 'v11-reference-passages', label: 'v1.1 · có tài liệu pháp luật tham khảo (chưa xác minh tính áp dụng)', fileName: FILE_NAME,
+    id: 'v11-reference-passages', label: 'v1.1 · có tài liệu pháp luật tham khảo', fileName: FILE_NAME,
     review: review('needs_attention', v11({ reference_passages: devReferencePassages })),
   },
   { id: 'queued', label: 'Trạng thái · queued (chưa có báo cáo)', fileName: FILE_NAME, review: lifecycle('queued') },

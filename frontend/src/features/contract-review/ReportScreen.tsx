@@ -10,7 +10,6 @@ import {
   AI_NOTICE,
   LEGACY_REPORT_NOTE,
   NO_FINDINGS_NOTE,
-  NO_LEGAL_REFERENCES,
   categoryLabel,
   findingDomId,
   formatDateTime,
@@ -87,11 +86,10 @@ function ReportFinding({ finding, passages, coverage }: { finding: Finding; pass
       <TextList title="Câu hỏi nên làm rõ" items={finding.recommended_questions} />
       <TextList title="Gợi ý hành động" items={finding.recommended_actions} />
 
-      <section className="report-legal-basis">
-        <h4>Văn bản pháp luật được dẫn kèm</h4>
-        {finding.legal_references.length === 0 ? (
-          <p>{NO_LEGAL_REFERENCES}</p>
-        ) : (
+      {/* No section at all (not even an empty state) when nothing was supplied: the passages below are a different thing. */}
+      {finding.legal_references.length > 0 && (
+        <section className="report-legal-basis">
+          <h4>Văn bản pháp luật được dẫn kèm</h4>
           <ul>
             {finding.legal_references.map((reference) => {
               const href = safeHttpUrl(reference.source_url)
@@ -104,8 +102,8 @@ function ReportFinding({ finding, passages, coverage }: { finding: Finding; pass
               )
             })}
           </ul>
-        )}
-      </section>
+        </section>
+      )}
 
       <ReferencePassages passages={passages} />
 
