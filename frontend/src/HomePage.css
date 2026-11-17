@@ -60,44 +60,14 @@
 .home-guide h2 { margin: 0 0 9px; font-size: 14px; line-height: 17px; font-weight: 500; }
 .home-guide p { margin: 0 0 8px; font-size: 10px; line-height: 12px; }
 .home-guide button { padding: 0; border: 0; background: none; color: var(--home-ink); font: 400 10px Inter, sans-serif; cursor: pointer; }
-.home-bottom-nav { position: fixed; z-index: 5; left: 50%; bottom: 0; transform: translateX(-50%); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; width: min(100%, 390px); height: calc(84px + env(safe-area-inset-bottom)); padding: 11px 9px env(safe-area-inset-bottom); border-radius: 18px 18px 0 0; background: #fff; box-shadow: 0 -3px 12px #1b433215; }
-.home-bottom-nav__item { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; color: var(--home-ink); font: 400 9px/12px Inter, sans-serif; white-space: nowrap; cursor: pointer; }
-.home-bottom-nav__item.is-active { color: #02c98c; }
-.home-bottom-nav__icon { display: grid; place-items: center; height: 28px; }
-.home-bottom-nav__item.is-ai .home-bottom-nav__icon { width: 64px; height: 64px; margin-top: -37px; border: 3px solid #eafff4; border-radius: 50%; background: linear-gradient(150deg, #0eecb1, #1b8b68); color: #fff; box-shadow: 0 0 12px #0eecb188; }
-.home-bottom-nav__item.is-ai { gap: 4px; }
 .home-notice { position: fixed; z-index: 8; left: 50%; bottom: 95px; transform: translateX(-50%); display: flex; align-items: flex-start; gap: 12px; width: min(calc(100% - 32px), 358px); padding: 12px 14px; border-radius: 12px; background: #1b4332; color: #fff; box-shadow: 0 6px 18px #0003; font-size: 12px; line-height: 17px; }
 .home-notice button { margin-left: auto; border: 0; background: none; color: #fff; font-size: 20px; cursor: pointer; }
 .home-page button:focus-visible { outline: 2px solid #079f77; outline-offset: 3px; }
 @media (max-width: 350px) { .home-page__content { padding-inline: 16px; } .home-categories { overflow-x: auto; justify-content: flex-start; gap: 14px; padding-bottom: 4px; } .home-featured__list { gap: 10px; } .home-room-card__details b { font-size: 12px; } .home-ai-banner__title { font-size: 20px; } .home-ai-banner > img { width: 125px; right: -4px; } }
-@media (min-width: 600px) { .home-page { min-height: min(844px, 100svh); margin-block: 18px; border-radius: 24px; box-shadow: 0 12px 35px #1b43321a; } .home-bottom-nav { bottom: max(0px, calc((100svh - 844px) / 2 - 18px)); border-radius: 0 0 24px 24px; } }
-/* Phones: Home fills the screen like SafeRoom, and its bottom bar has SafeRoom's measured geometry (safe-room.css: .safe-room__navigation).
-   The 390 px phone frame above stays for >= 600 px. This bar is a separate component shared with the preview pages, so these are matched values, not shared markup. */
+@media (min-width: 600px) { .home-page { min-height: min(844px, 100svh); margin-block: 18px; border-radius: 24px; box-shadow: 0 12px 35px #1b43321a; } }
+/* Phones: Home fills the screen like SafeRoom. Its bottom bar is the shared one (TenantBottomNavigation, fixed variant), so it has nothing of its own here. */
 @media (max-width: 599px) {
   .home-page { width: 100%; margin-inline: 0; border-radius: 0; }
   .home-page__content { padding-bottom: calc(120px + var(--sn-safe-bottom)); }
   .home-notice { bottom: calc(96px + var(--sn-safe-bottom)); }
-  .home-bottom-nav { --ai-button-size: clamp(48px, 13.33vw, 52px); left: 0; transform: none; align-items: stretch; width: 100%; height: calc(83px + var(--sn-safe-bottom)); padding: 8px 4px var(--sn-safe-bottom); border-top: 1px solid var(--sn-color-border); border-radius: 0; background: var(--sn-color-surface); box-shadow: none; }
-  .home-bottom-nav__item { position: relative; justify-content: flex-end; gap: 4px; padding: 0 1px 25px; color: var(--sn-color-text-muted); font: 500 12px/15px Inter, sans-serif; }
-  .home-bottom-nav__item.is-active { color: var(--sn-color-primary); font-weight: 700; }
-  .home-bottom-nav__item.is-ai, .home-bottom-nav__item.is-ai.is-active { gap: 4px; color: var(--sn-color-text); font-weight: 500; }
-  .home-bottom-nav__icon { height: auto; }
-  .home-bottom-nav__icon svg { width: 22px; height: 22px; }
-  .home-bottom-nav__item.is-ai .home-bottom-nav__icon { position: absolute; top: calc(var(--ai-button-size) * -0.64); left: 50%; width: calc(var(--ai-button-size) + 6px); height: calc(var(--ai-button-size) + 6px); margin-top: 0; transform: translateX(-50%); border-color: #fff; pointer-events: none; }
-  .home-bottom-nav__item.is-ai .home-bottom-nav__icon svg { width: 26px; height: 26px; }
 }
-/* 200% zoom: five 32 px columns, as in SafeRoom. */
-@media (max-width: 300px) {
-  .home-bottom-nav { height: calc(92px + var(--sn-safe-bottom)); padding-inline: 0; }
-  .home-bottom-nav__item { padding-bottom: 14px; font-size: 10px; line-height: 11px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
-  .home-bottom-nav__item.is-ai .home-bottom-nav__icon { top: calc(var(--ai-button-size) * -0.85); }
-}
-
-/* Tenant Home uses the same icon artwork as SafeRoom, including its original AI disc. */
-.home-bottom-nav__icon .safe-room__nav-icon { display: block; width: 27px; height: 27px; object-fit: contain; }
-.home-bottom-nav__icon .safe-room__account-icon-slot { display: grid; width: 26px; height: 26px; place-items: center; }
-.home-bottom-nav__icon .safe-room__nav-icon--account { width: 24px; height: 24px; }
-.home-bottom-nav__icon .safe-room__nav-icon--account-active { width: 26px; height: 26px; }
-.home-bottom-nav__item.is-ai .home-bottom-nav__icon { position: relative; display: grid; place-items: center; background: #fff; border-color: #fff; box-shadow: none; }
-.home-bottom-nav__ai-glow { position: absolute; width: 150%; max-width: none; opacity: 0.22; pointer-events: none; }
-.home-bottom-nav__ai-disc { position: relative; z-index: 1; display: block; width: calc(100% + 0px); height: calc(100% + 0px); object-fit: contain; }

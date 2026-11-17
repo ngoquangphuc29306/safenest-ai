@@ -1,0 +1,49 @@
+/* The tenant bottom bar, shared by SafeRoom, Contracts, Account and Home (TenantBottomNavigation.tsx). Class names keep their historical
+   safe-room__ prefix (the browser checks select on them). Safe area comes from --sn-safe-bottom (= env(safe-area-inset-bottom)). */
+.safe-room__navigation { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: grid; height: calc(83px + var(--sn-safe-bottom)); grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 8px 4px var(--sn-safe-bottom); border-radius: 0; background: var(--sn-color-surface); border-top: 1px solid var(--sn-color-border); box-shadow: none; }
+.safe-room__navigation .safe-room__navigation-item { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; overflow: visible; padding: 0 1px 25px; border: 0; background: transparent; color: var(--sn-color-text-muted); font-family: inherit; font-size: 12px; font-weight: 500; line-height: 15px; text-align: center; white-space: nowrap; }
+.safe-room__navigation-item:disabled { cursor: default; }
+.safe-room__navigation .safe-room__navigation-item > span:last-child { flex-shrink: 0; max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; }
+.safe-room__navigation-item .safe-room__nav-icon { display: block; width: 27px; height: 27px; flex: none; }
+.safe-room__account-icon-slot { display: grid; width: 26px; height: 26px; flex: none; place-items: center; }
+.safe-room__navigation-item .safe-room__nav-icon--account { width: 24px; height: 24px; object-fit: contain; }
+.safe-room__navigation-item .safe-room__nav-icon--account-active { width: 26px; height: 26px; }
+.safe-room__navigation-item:not(.is-active) .safe-room__nav-icon[src*="logo_saferoom_0"] { opacity: .82; }
+.safe-room__navigation-item.is-active:not(.safe-room__navigation-item--ai) { color: var(--sn-color-primary); font-weight: 700; }
+.safe-room__navigation .safe-room__navigation-item--account.is-active { color: var(--sn-color-primary); font-weight: 700; }
+.safe-room__navigation-item--ai { position: relative; justify-content: flex-end; color: var(--sn-color-text); font-weight: 500; }
+.safe-room__navigation-item--ai.is-active { color: var(--sn-color-text); font-weight: 500; }
+.safe-room__ai-button { position: absolute; top: calc(var(--ai-button-size) * -0.64); left: 50%; display: grid; width: calc(var(--ai-button-size) + 6px); height: calc(var(--ai-button-size) + 6px); place-items: center; box-sizing: border-box; transform: translateX(-50%); border-radius: 50%; background: #fff; pointer-events: none; }
+.safe-room__ai-glow { position: absolute; z-index: 0; width: calc((var(--ai-button-size) + 6px) * 1.5); height: auto; max-width: none; opacity: 0.22; }
+.safe-room__ai-disc { position: relative; z-index: 1; display: block; width: var(--ai-button-size); height: var(--ai-button-size); max-width: none; object-fit: contain; }
+.safe-room__ai-label-image { position: absolute; top: calc(var(--ai-button-size) * -0.11); left: 50%; display: block; width: 132px; height: auto; max-width: none; transform: translateX(-50%); pointer-events: none; }
+.safe-room__navigation-item--ai > span:last-child { position: relative; z-index: 1; flex-shrink: 0; }
+/* The AI item's text label exists for narrow screens only; elsewhere the label image is used and this text stays out of sight. */
+.safe-room__navigation button.safe-room__navigation-item--ai > .safe-room__ai-label-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.safe-room__navigation { --ai-button-size: clamp(48px, 13.33vw, 52px); }
+
+/* 200% zoom (a 320-430 px phone shows 160-215 CSS px): five columns are only 32 px wide. Labels are real text, 10 px, wrapping at
+   spaces (and at Safe|Room) inside their own column; the fixed 132 px AI label image is replaced by text; the bar is a little
+   taller (92 px, under the 96 px content padding) so three lines fit and nothing overlaps its neighbour. */
+@media (max-width: 300px) {
+  .safe-room__navigation { height: calc(92px + var(--sn-safe-bottom)); padding-inline: 0; }
+  .safe-room__navigation .safe-room__navigation-item { padding: 0 1px 14px; }
+  .safe-room__navigation .safe-room__navigation-item > span:last-child { max-width: 100%; font-size: 10px; line-height: 11px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .safe-room__ai-label-image { display: none; }
+  /* Five 32 px columns: lift the AI disc so it clears the neighbouring items' icons instead of sitting on them. */
+  .safe-room__ai-button { top: calc(var(--ai-button-size) * -0.85); }
+  .safe-room__navigation button.safe-room__navigation-item--ai > .safe-room__ai-label-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; max-width: 100%; font-size: 10px; line-height: 11px; text-align: center; overflow-wrap: anywhere; }
+}
+
+/* Positioning variant for Home, which scrolls the document instead of living in a fixed-height container: pinned to the viewport bottom
+   (SafeRoom's own bar is absolute inside .safe-room). Inside the 390 px phone frame (>= 600 px) it is a frame-wide bar with the frame's rounded bottom. */
+.safe-room__navigation--fixed { position: fixed; z-index: 5; }
+@media (min-width: 600px) {
+  .safe-room__navigation--fixed { right: auto; left: 50%; width: min(100%, 390px); transform: translateX(-50%); bottom: max(0px, calc((var(--sn-vh) - 844px) / 2 - 18px)); border-radius: 0 0 24px 24px; }
+}
+
+@media (max-width: 350px) {
+  .safe-room__navigation-item .safe-room__nav-icon { width: 26px; height: 26px; }
+  .safe-room__navigation-item .safe-room__nav-icon--account { width: 24px; height: 24px; }
+}
