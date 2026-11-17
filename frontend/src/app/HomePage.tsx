@@ -3,6 +3,9 @@
 // file never imports preview fixtures.
 import { useState, type FormEvent, type ReactNode } from 'react'
 import SmallBrandLogo from './SmallBrandLogo'
+import { NavigationIcon } from '../features/safe-room/SafeRoom'
+import aiButtonActive from '../assets/Rà soát AI-1.svg'
+import aiButtonGlow from '../assets/ai-review-glow-soft.svg'
 import contractImage from '../assets/home-figma-0.png'
 import '../HomePage.css'
 
@@ -69,12 +72,15 @@ function RentalGuideCard({ onNotice }: { onNotice: (message: string) => void }) 
 }
 
 export function BottomNavigation({ onNotice, activePage = 'home', onHome, onNavigate }: { onNotice: (message: string) => void; activePage?: 'home' | 'search'; onHome?: () => void; onNavigate?: (target: HomeNavigationTarget) => void }) {
-  const items: { label: string; icon: IconName; active?: boolean; ai?: boolean }[] = [
+  const items: { label: string; icon: 'home' | 'bed' | 'document' | 'user'; active?: boolean; ai?: boolean }[] = [
     { label: 'Trang chủ', icon: 'home', active: activePage === 'home' }, { label: 'SafeRoom', icon: 'bed', active: activePage === 'search' },
-    { label: 'Rà soát AI', icon: 'bolt', ai: true }, { label: 'Hợp đồng', icon: 'file' },
+    { label: 'Rà soát AI', icon: 'document', ai: true }, { label: 'Hợp đồng', icon: 'document' },
     { label: 'Tài khoản', icon: 'user' },
   ]
-  return <nav className="home-bottom-nav" aria-label="Điều hướng chính">{items.map(({ label, icon, active, ai }) => <button key={label} type="button" className={`home-bottom-nav__item${active ? ' is-active' : ''}${ai ? ' is-ai' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => { const target = navigationTargets[label]; if (label === 'Trang chủ' && onHome) onHome(); else if (!active && target && onNavigate) onNavigate(target); else if (!active) onNotice(`Màn hình ${label} đang được phát triển.`) }}><span className="home-bottom-nav__icon"><Icon name={icon} size={ai ? 30 : 24} /></span><span>{label}</span></button>)}</nav>
+  return <nav className="home-bottom-nav" aria-label="Điều hướng chính">{items.map(({ label, icon, active, ai }) => <button key={label} type="button" className={`home-bottom-nav__item${active ? ' is-active' : ''}${ai ? ' is-ai' : ''}`} aria-current={active ? 'page' : undefined} aria-label={ai ? label : undefined} onClick={() => { const target = navigationTargets[label]; if (label === 'Trang chủ' && onHome) onHome(); else if (!active && target && onNavigate) onNavigate(target); else if (!active) onNotice(`Màn hình ${label} đang được phát triển.`) }}>
+    {ai ? <span className="home-bottom-nav__icon" aria-hidden="true"><img className="home-bottom-nav__ai-glow" src={aiButtonGlow} alt="" /><img className="home-bottom-nav__ai-disc" src={aiButtonActive} alt="" /></span> : <span className="home-bottom-nav__icon"><NavigationIcon name={icon} active={Boolean(active)} /></span>}
+    <span>{label === 'SafeRoom' ? <>Safe<wbr />Room</> : label}</span>
+  </button>)}</nav>
 }
 
 function HomePage({ search, rooms, overlay, inert = false, onNavigate, onOpenNotifications }: {
