@@ -1,21 +1,11 @@
-import { useState, type ComponentType } from 'react'
-import { ArrowLeft, Bookmark, CarFront, Copy, Droplets, House, MapPin, Share2, Snowflake, Users, Wallet, Wifi, Zap, CookingPot, Bath, Clock3, Refrigerator, WashingMachine } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeft, Bookmark, Copy, Droplets, House, MapPin, Share2, Users, Wallet, Wifi, Zap } from 'lucide-react'
+import { amenityDisplay } from './amenityDisplay'
 import { frontendPreviewEnabled } from './frontendPreview'
 import { previewRoomFixtures } from './roomFixtures'
 import '../RoomDetailPage.css'
 
 const money = (value: number) => `${new Intl.NumberFormat('vi-VN').format(value)} đ`
-
-const amenityDisplay: Record<string, { label: string; icon: ComponentType<{ size?: number; 'aria-hidden'?: boolean }> }> = {
-  wifi: { label: 'Wi-Fi', icon: Wifi },
-  'air-conditioner': { label: 'Điều hòa', icon: Snowflake },
-  parking: { label: 'Chỗ để xe', icon: CarFront },
-  kitchen: { label: 'Bếp', icon: CookingPot },
-  bathroom: { label: 'Phòng tắm', icon: Bath },
-  'flexible-hours': { label: 'Giờ giấc tự do', icon: Clock3 },
-  fridge: { label: 'Tủ lạnh', icon: Refrigerator },
-  'washing-machine': { label: 'Máy giặt', icon: WashingMachine },
-}
 
 const galleryPositions = ['center center', 'left center', 'right center']
 
