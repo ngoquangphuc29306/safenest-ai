@@ -40,7 +40,7 @@
 .safe-room__control select:focus-visible { outline-offset: -2px; }
 /* The whole sort control is the select's hit area: the select covers the box (border included), icons are drawn on top of it. */
 .safe-room__control:has(select) { position: relative; }
-.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 30px 0 34px; border-radius: inherit; cursor: pointer; } /* 16 px text (iOS does not zoom on focus): 4 px less padding than at 15 px so every label fits */
+.safe-room__control:has(select) select { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); padding: 0 30px 0 32px; border-radius: inherit; cursor: pointer; } /* 16 px text (iOS does not zoom on focus): 4 px less padding than at 15 px so every label fits */
 .safe-room__control:has(select) svg { position: relative; z-index: 1; pointer-events: none; }
 .safe-room__control:has(select) svg:last-of-type { margin-left: auto; }
 .safe-room__filter-trigger span { font-size: 15px; }

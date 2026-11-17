@@ -239,6 +239,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: initialFilters ?? DEFAULT_FILTERS })
   const { sort, filters } = query
   const [filterOpen, setFilterOpen] = useState(false)
+  const filterTrigger = useRef<HTMLButtonElement>(null)
   const [rooms, setRooms] = useState<PublicRoom[]>(() => restored?.rooms ?? [])
   const [hasMore, setHasMore] = useState(() => restored?.hasMore ?? false)
   const [nextOffset, setNextOffset] = useState(() => restored?.nextOffset ?? 0)
@@ -351,6 +352,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             type="button"
             aria-haspopup="dialog"
             aria-expanded={filterOpen}
+            ref={filterTrigger}
             onClick={() => setFilterOpen(true)}
           >
             <Icon name="filter" /><span>Lọc</span>
@@ -358,6 +360,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         </div>
         <BottomSheet
           open={filterOpen}
+          returnFocusTo={filterTrigger}
           onClose={() => setFilterOpen(false)}
           title="Lọc phòng"
           footer={(
