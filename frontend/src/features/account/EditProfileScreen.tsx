@@ -130,7 +130,7 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
     const failure = await real.onSave(patch)
     setBusy(false)
     if (failure) setNotice(failure)
-    else onSave({ ...profile, fullName: name, phone: phone ?? profile.phone, sharePhone: patch.phone_sharing_consent ?? profile.sharePhone })
+    else onSave({ ...profile, fullName: name, phone: phone ?? profile.phone, sharePhone: patch.phone ? false : patch.phone_sharing_consent ?? profile.sharePhone })
   }
 
   function validate(): FieldErrors {
@@ -181,7 +181,7 @@ export default function EditProfileScreen({ profile, real, onSave, onCancel }: E
               />
               <span>Cho phép người thuê đã đăng nhập xem số điện thoại này ở tin đã đăng</span>
             </label>
-            <p id="edit-profile-consent-hint">{canSharePhone(draft.phone) ? 'Nếu không chọn, người thuê sẽ không xem được số điện thoại của bạn. Đổi số điện thoại cần lưu lại lựa chọn này.' : 'Nhập số điện thoại hợp lệ trước khi cho phép chia sẻ.'}</p>
+            <p id="edit-profile-consent-hint">{canSharePhone(draft.phone) ? 'Nếu không chọn, người thuê sẽ không xem được số điện thoại của bạn. Khi đổi số điện thoại, việc chia sẻ sẽ tắt; hãy lưu rồi bật lại cho số mới.' : 'Nhập số điện thoại hợp lệ trước khi cho phép chia sẻ.'}</p>
           </div>
         )}
         {notice && <p className="edit-profile__notice" role="alert">{notice}</p>}

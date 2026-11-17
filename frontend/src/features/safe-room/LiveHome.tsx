@@ -27,7 +27,7 @@ function HomeSearch({ onSearch }: { onSearch: (filters: RoomFilters) => void }) 
       <form className="home-search live-home__search" role="search" onSubmit={submit}>
         <button type="submit" className="home-search__submit" aria-label="Tìm phòng"><Search size={21} aria-hidden="true" /></button>
         {/* The backend matches the province exactly and has no free-text search: the label says what is searched. */}
-        <input aria-label="Tìm phòng theo tỉnh/thành" placeholder="Tìm theo tỉnh/thành, ví dụ: Đà Nẵng" maxLength={100} enterKeyHint="search" value={text} onChange={(event) => setText(event.target.value)} />
+        <input aria-label="Tìm phòng theo tỉnh/thành (nhập đúng tên tỉnh/thành đã đăng)" placeholder="Nhập đúng tên tỉnh/thành, ví dụ: Đà Nẵng" maxLength={100} enterKeyHint="search" value={text} onChange={(event) => setText(event.target.value)} />
       </form>
       <nav className="home-categories live-home__categories" aria-label="Lọc nhanh trong SafeRoom">
         {HOME_CATEGORIES.map(({ label, icon, filters }) => {

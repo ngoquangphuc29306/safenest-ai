@@ -18,10 +18,12 @@ test('consent is sent only by landlord accounts and only when it changes', () =>
   assert.deepEqual(buildProfilePatch(saved, { ...saved, sharePhone: true }, false), {}, 'a tenant-only account never sends consent')
 })
 
-test('a new phone clears consent on the backend, so a kept consent is sent again with it', () => {
+test('a new phone never carries the consent given for the old number: no consent field is sent (the backend clears it)', () => {
   const sharing = { ...saved, sharePhone: true }
-  assert.deepEqual(buildProfilePatch(sharing, { ...sharing, phone: '0909888777' }, true), { phone: '0909888777', phone_sharing_consent: true })
-  assert.deepEqual(buildProfilePatch(sharing, { ...sharing, phone: '0909888777', sharePhone: false }, true), { phone: '0909888777', phone_sharing_consent: false })
+  assert.deepEqual(buildProfilePatch(sharing, { ...sharing, phone: '0909888777' }, true), { phone: '0909888777' })
+  assert.deepEqual(buildProfilePatch(sharing, { ...sharing, phone: '0909888777', sharePhone: false }, true), { phone: '0909888777' })
+  assert.deepEqual(buildProfilePatch(saved, { ...saved, phone: '0909888777', sharePhone: true }, true), { phone: '0909888777' }, 'ticking the box in the same save as a new number is not honoured: save the number first')
+  assert.deepEqual(buildProfilePatch({ ...sharing, phone: '0909888777', sharePhone: false }, { ...sharing, phone: '0909888777', sharePhone: true }, true), { phone_sharing_consent: true }, 'once the number is saved, the landlord can opt in again')
 })
 
 test('consent needs a valid phone', () => {

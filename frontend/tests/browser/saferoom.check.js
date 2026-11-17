@@ -29,7 +29,7 @@ async page => {
     // States: loading is announced, empty and error are distinct, retry fetches again.
     await open('slow')
     expect(await page.getByRole('status').filter({ hasText: 'Đang tải' }).count() === 1, `${width}px: loading state not announced`)
-    await page.waitForSelector('.room-card')
+    await page.waitForSelector('.room-card:not(.room-card--skeleton)')
     await open('empty')
     await page.getByRole('status').filter({ hasText: 'Chưa có phòng' }).waitFor({ timeout: 3000 }).catch(() => {})
     expect(await page.getByRole('status').filter({ hasText: 'Chưa có phòng' }).count() === 1, `${width}px: empty state`)
@@ -45,7 +45,7 @@ async page => {
     const before = requests.length
     mode = 'rooms'
     await page.getByRole('button', { name: 'Thử lại' }).click()
-    await page.waitForSelector('.room-card')
+    await page.waitForSelector('.room-card:not(.room-card--skeleton)')
     expect(requests.length > before, `${width}px: retry did not request again`)
 
     // Layout: the screen fills the phone, nothing scrolls sideways, every control is at least 44 x 44.
@@ -133,7 +133,7 @@ async page => {
     await sheet.getByLabel('Tỉnh / thành').fill('Hà Nội')
     const sent = requests.length
     await apply.click()
-    await page.waitForSelector('.room-card')
+    await page.waitForSelector('.room-card:not(.room-card--skeleton)')
     const query = new URL(requests[sent]).searchParams
     expect(query.get('min_rent_vnd') === '3000000' && query.get('province') === 'Hà Nội' && query.get('sort') === 'newest', `${width}px: filter query ${requests[sent]}`)
     expect(!(await sheet.isVisible()), `${width}px: sheet still open after Apply`)

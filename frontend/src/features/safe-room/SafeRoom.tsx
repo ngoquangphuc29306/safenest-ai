@@ -3,6 +3,7 @@ import './safe-room.css'
 import { fetchRoomPage } from './roomApi'
 import { describeRoomError } from './roomErrors'
 import { describeFilters } from './homeQueries'
+import { areaText } from './roomPresentation'
 import RoomThumb from './RoomThumb'
 import { cancelRoomImageRequests } from './useRoomImages'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
@@ -120,7 +121,7 @@ function RoomCard({ room, isFavorite, onToggleFavorite, onOpen }: {
         </h2>
         <p className="room-card__price"><strong>{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ</strong><span>/tháng</span></p>
         <p className="room-card__facts">
-          <span className="room-card__area"><Icon name="area" />{room.area_m2} m²</span>
+          <span className="room-card__area"><Icon name="area" />{areaText(room.area_m2)}</span>
           {location && <span className="room-card__location"><Icon name="pin" />{location}</span>}
         </p>
       </div>
@@ -167,7 +168,7 @@ function FilterPanel({ initialFilters, onApply }: {
   return (
     <form id={FILTER_FORM_ID} className="safe-room__filters" onSubmit={submit}>
       <div className="safe-room__filter-fields">
-        <label>Tỉnh / thành<input value={province} onChange={(event) => setProvince(event.target.value)} /></label>
+        <label>Tỉnh / thành (nhập đúng tên đã đăng)<input value={province} maxLength={100} onChange={(event) => setProvince(event.target.value)} /></label>
         <label>Giá tối thiểu (đ/tháng)<input type="number" min="0" value={minimumRent} onChange={(event) => setMinimumRent(event.target.value)} /></label>
         <label>Giá tối đa (đ/tháng)<input type="number" min="0" value={maximumRent} onChange={(event) => setMaximumRent(event.target.value)} /></label>
         <label>Diện tích tối thiểu (m²)<input type="number" min="0" step="0.01" value={minimumArea} onChange={(event) => setMinimumArea(event.target.value)} /></label>

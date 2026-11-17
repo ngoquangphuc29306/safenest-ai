@@ -1,5 +1,6 @@
 // What the real profile editor sends to `PATCH /api/v1/me` (pure). Backend rules (migration 0004, update_own_profile):
-// sharing consent needs a phone, and changing the phone clears an earlier consent, so a kept consent is sent again with the new phone.
+// sharing consent needs a phone, and changing the phone clears an earlier consent on the backend. The consent given for the OLD number is
+// never re-sent for a new one: after a phone change the landlord must save once and then tick the box again for the new number.
 import { normalizePhone, type ProfilePatch } from '../../lib/api/accountApi.ts'
 
 export interface ProfileEdit {
@@ -23,7 +24,8 @@ export function buildProfilePatch(saved: ProfileEdit, draft: ProfileEdit, landlo
   if (phoneChanged) patch.phone = phone
   if (landlord) {
     const share = draft.sharePhone && canSharePhone(draft.phone)
-    if (share !== saved.sharePhone || (share && phoneChanged)) patch.phone_sharing_consent = share
+    if (phoneChanged) return patch // the backend clears the consent itself; sending nothing keeps that
+    if (share !== saved.sharePhone) patch.phone_sharing_consent = share
   }
   return patch
 }

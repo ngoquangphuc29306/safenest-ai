@@ -155,7 +155,7 @@ async page => {
 
   // 6. Search: the typed province becomes SafeRoom's own province filter (visible, in the filter sheet, removable).
   const search = page.getByRole('search').getByLabel('Tìm phòng theo tỉnh/thành')
-  expect((await search.getAttribute('placeholder')).startsWith('Tìm theo tỉnh/thành'), 'the search box does not say what it searches')
+  expect(/đúng tên tỉnh\/thành/.test(await search.getAttribute('placeholder')) && /nhập đúng tên/.test(await search.getAttribute('aria-label')), 'the search box does not say it matches the exact province name')
   await search.fill('  Đà Nẵng ')
   await page.keyboard.press('Enter')
   await waitPath('/safe-room')
