@@ -17,7 +17,7 @@ async page => {
   const json = (route, status, body) => route.fulfill({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(body) }).catch(() => {})
   const CID = '11111111-1111-4111-8111-111111111111', RID = '22222222-2222-4222-8222-222222222222'
   const mock = { roles: ['tenant', 'landlord'], me: 'ok', rooms: 'list', contracts: 'list', review: null }
-  const room = (i) => ({ listing_id: `l-${i}`, title: `Phòng trọ mẫu số ${i} gần trường đại học, có ban công`, description: 'Mẫu', province: 'Thành phố Hồ Chí Minh', district: `Quận ${i}`, rent_vnd: 3500000 + i * 250000, area_m2: '25.50', images: [] })
+  const room = (i) => ({ listing_id: `00000000-0000-4000-8000-00000000000${i}`, title: `Phòng trọ mẫu số ${i} gần trường đại học, có ban công`, description: 'Mẫu', province: 'Thành phố Hồ Chí Minh', district: `Quận ${i}`, rent_vnd: 3500000 + i * 250000, area_m2: '25.50', deposit_vnd: null, availability: 'available', available_from: null, amenities: [], published_at: '2026-11-01T00:00:00Z', costs: [], images: [] })
   await page.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}) // page-level routes of other checks would override the context routes below
   await page.context().unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {})
   await page.context().route(`${SB}/**`, (route) => route.request().method() === 'OPTIONS' ? route.fulfill({ status: 204, headers: cors }) : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(route.request().url().includes('/user') ? user : session) }))

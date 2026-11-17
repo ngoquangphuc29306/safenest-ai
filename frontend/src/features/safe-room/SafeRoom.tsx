@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import './safe-room.css'
-import { fetchPublicRooms } from './roomApi'
+import { fetchRoomPage } from './roomApi'
+import { describeRoomError } from './roomErrors'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
 import SafeNestBrand from '../../components/SafeNestBrand'
 import BottomSheet from '../../components/ui/BottomSheet'
@@ -19,6 +20,14 @@ type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'hear
 export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' | 'contracts' | 'account'
 
 const DEFAULT_FILTERS: RoomFilters = {}
+const PAGE_SIZE = 20
+
+/** One list request; its object identity is the key of the request generation. */
+interface RoomQuery { sort: RoomSort; filters: RoomFilters }
+interface SavedList { query: RoomQuery; rooms: PublicRoom[]; hasMore: boolean; nextOffset: number; scrollTop: number }
+// The list as it was when a room was opened, so coming back shows the same rooms at the same place. Public data, memory only,
+// used once: any other way of reaching the screen loads the first page again.
+let savedList: SavedList | null = null
 
 function Icon({ name }: { name: IconName }) {
   const svgProps = {
@@ -208,34 +217,51 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
   onNavigate?: (destination: SafeRoomNavigationDestination) => void
   enabledDestinations?: SafeRoomNavigationDestination[]
 }) {
-  const [sort, setSort] = useState<RoomSort>('newest')
-  const [filters, setFilters] = useState<RoomFilters>(DEFAULT_FILTERS)
+  const [restored] = useState(() => savedList)
+  const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: DEFAULT_FILTERS })
+  const { sort, filters } = query
   const [filterOpen, setFilterOpen] = useState(false)
-  const [rooms, setRooms] = useState<PublicRoom[]>([])
+  const [rooms, setRooms] = useState<PublicRoom[]>(() => restored?.rooms ?? [])
+  const [hasMore, setHasMore] = useState(() => restored?.hasMore ?? false)
+  const [nextOffset, setNextOffset] = useState(() => restored?.nextOffset ?? 0)
   const [favorites, setFavorites] = useState<Set<string>>(() => new Set())
-  const [requestState, setRequestState] = useState<RequestState>('loading')
+  const [requestState, setRequestState] = useState<RequestState>(() => (restored ? (restored.rooms.length ? 'success' : 'empty') : 'loading'))
+  const [moreState, setMoreState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [requestVersion, setRequestVersion] = useState(0)
   const listingRef = useRef<HTMLElement>(null)
+  // Cancels everything that belongs to the current sort/filter generation (first page and "Tải thêm").
+  const generationRef = useRef<AbortController | null>(null)
   // Set when the pressed control disappears with the state it belongs to ("Xóa bộ lọc", "Thử lại"): focus then goes to the results.
   const focusResultsWhenSettled = useRef(false)
   const hasActiveFilters = Object.values(filters).some((value) => value !== undefined)
 
-  useEffect(() => {
-    const controller = new AbortController()
-    fetchPublicRooms(sort, filters, controller.signal)
-      .then((results) => {
-        setRooms(results)
-        setRequestState(results.length ? 'success' : 'empty')
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return
-        setErrorMessage(error instanceof Error ? error.message : 'Đã xảy ra lỗi khi tải phòng.')
-        setRequestState('error')
-      })
+  useLayoutEffect(() => {
+    if (restored && listingRef.current) listingRef.current.scrollTop = restored.scrollTop
+    savedList = null
+  }, [restored])
 
-    return () => controller.abort()
-  }, [sort, filters, requestVersion])
+  useEffect(() => {
+    const generation = new AbortController()
+    generationRef.current = generation
+    // A restored list is shown as it was: nothing is requested until the person changes the query or retries.
+    if (restored?.query !== query || requestVersion > 0) {
+      fetchRoomPage(query.sort, query.filters, 0, PAGE_SIZE, generation.signal)
+        .then((page) => {
+          if (generation.signal.aborted) return
+          setRooms(page.items)
+          setHasMore(page.has_more)
+          setNextOffset(page.items.length)
+          setRequestState(page.items.length ? 'success' : 'empty')
+        })
+        .catch((error: unknown) => {
+          if (generation.signal.aborted) return
+          setErrorMessage(describeRoomError(error))
+          setRequestState('error')
+        })
+    }
+    return () => generation.abort()
+  }, [query, requestVersion, restored])
 
   useEffect(() => {
     if (requestState === 'loading' || !focusResultsWhenSettled.current) return
@@ -243,18 +269,31 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
     listingRef.current?.focus()
   }, [requestState])
 
-  function applyFilters(nextFilters: RoomFilters) {
+  /** A new sort or filter starts again from the first page; the effect cleanup aborts the previous generation. */
+  function changeQuery(next: RoomQuery) {
     setRequestState('loading')
+    setMoreState('idle')
     setErrorMessage('')
-    setFilters(nextFilters)
+    setQuery(next)
     setFilterOpen(false)
   }
+  const applyFilters = (nextFilters: RoomFilters) => changeQuery({ sort, filters: nextFilters })
+  const clearFilters = () => changeQuery({ sort, filters: {} })
 
-  function clearFilters() {
-    setRequestState('loading')
-    setErrorMessage('')
-    setFilters({})
-    setFilterOpen(false)
+  function loadMore() {
+    const generation = generationRef.current
+    if (!generation || moreState === 'loading') return
+    setMoreState('loading')
+    fetchRoomPage(sort, filters, nextOffset, PAGE_SIZE, generation.signal)
+      .then((page) => {
+        if (generation.signal.aborted) return
+        // Offset pages can overlap when a room is published in between: a room is never listed twice.
+        setRooms((current) => current.concat(page.items.filter((room) => !current.some((shown) => shown.listing_id === room.listing_id))))
+        setHasMore(page.has_more)
+        setNextOffset(nextOffset + page.items.length)
+        setMoreState('idle')
+      })
+      .catch(() => { if (!generation.signal.aborted) setMoreState('error') })
   }
 
   function toggleFavorite(listingId: string) {
@@ -276,7 +315,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
           <label className="safe-room__control">
             <Icon name="sort" />
             <span className="safe-room__visually-hidden">Sắp xếp</span>
-            <select aria-label="Sắp xếp phòng" value={sort} onChange={(event) => { setRequestState('loading'); setErrorMessage(''); setSort(event.target.value as RoomSort) }}>
+            <select aria-label="Sắp xếp phòng" value={sort} onChange={(event) => changeQuery({ sort: event.target.value as RoomSort, filters })}>
               <option value="newest">Mới nhất</option>
               <option value="rent_asc">Giá tăng dần</option>
               <option value="rent_desc">Giá giảm dần</option>
@@ -309,14 +348,15 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         </BottomSheet>
         <div className="safe-room__categories" role="tablist" aria-label="Danh mục phòng">
           <button className="is-active" type="button" role="tab" aria-selected="true">
-            Tất cả phòng{requestState === 'success' ? ` (${rooms.length})` : ''}
+            Tất cả phòng
           </button>
         </div>
       </header>
 
       {/* Not a live region: the cards are not read out. State changes are announced by StatusState and the result count below. */}
       <section ref={listingRef} className="safe-room__listing" aria-label="Danh sách phòng" tabIndex={-1}>
-        <p className="sn-visually-hidden" role="status">{requestState === 'success' ? `Đã tải ${rooms.length} phòng.` : ''}</p>
+        {/* The API gives no total: the line says how many rooms are on screen. */}
+        <p className="safe-room__count" role="status">{requestState === 'success' ? `Đang hiển thị ${rooms.length} phòng${hasMore ? ' · còn nữa' : ''}` : ''}</p>
         {requestState === 'loading' && (
           <>
             <StatusState kind="loading" message="Đang tải danh sách phòng…" />
@@ -339,7 +379,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             kind="error"
             title="Không tải được danh sách phòng"
             message={errorMessage}
-            onRetry={() => { focusResultsWhenSettled.current = true; setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
+            onRetry={() => { focusResultsWhenSettled.current = true; setRequestState('loading'); setMoreState('idle'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
           />
         )}
         {requestState === 'success' && rooms.map((room) => (
@@ -350,6 +390,12 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             onToggleFavorite={() => toggleFavorite(room.listing_id)}
           />
         ))}
+        {requestState === 'success' && hasMore && (
+          <div className="safe-room__more">
+            {moreState === 'error' && <p role="alert">Không tải thêm được phòng. Hãy kiểm tra mạng rồi thử lại.</p>}
+            <button type="button" onClick={loadMore} disabled={moreState === 'loading'} aria-busy={moreState === 'loading'}>{moreState === 'loading' ? 'Đang tải…' : 'Tải thêm'}</button>
+          </div>
+        )}
       </section>
       <BottomNavigation activeDestination={activeDestination} onNavigate={onNavigate} enabledDestinations={enabledDestinations} />
     </main>
