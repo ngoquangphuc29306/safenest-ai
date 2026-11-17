@@ -20,10 +20,8 @@ export const AI_NOTICE = 'Kết quả do AI hỗ trợ tạo ra, có thể chưa
 
 export const COVERAGE_SCOPE = 'Phạm vi sàng lọc: báo cáo chỉ xét các điều khoản hệ thống tách được từ văn bản OCR và không bảo đảm OCR đã đọc đủ toàn bộ hợp đồng. Sàng lọc không phải là xác minh pháp lý.'
 export const LEGAL_VERIFICATION_NOT_PERFORMED = 'Chưa thực hiện xác minh pháp lý: báo cáo này không đối chiếu hợp đồng với văn bản pháp luật.'
-export const NO_LEGAL_REFERENCES = 'Không có văn bản pháp luật nào được dẫn kèm cho điểm này.'
-export const REFERENCE_HEADING = 'Tài liệu tham khảo — chưa xác minh tính áp dụng'
-export const REFERENCE_NOTE = 'Đây là đoạn văn bản pháp luật hệ thống tìm thấy có thể liên quan đến điều khoản này. Chưa phải căn cứ pháp lý đã xác minh, chưa phải kết luận về hợp đồng của bạn và chưa được kiểm tra có áp dụng cho trường hợp của bạn hay không.'
-export const REFERENCE_BADGE = 'Chưa xác minh tính áp dụng'
+export const REFERENCE_HEADING = 'Tài liệu tham khảo'
+export const REFERENCE_NOTE = 'Các đoạn dưới đây là nội dung văn bản pháp luật để tham khảo. Chưa phải căn cứ pháp lý đã xác minh và chưa được kiểm tra có áp dụng cho hợp đồng của bạn hay không.'
 export const REFERENCE_SOURCE_CHECKED = 'Nội dung khớp bản lưu của hệ thống'
 export const REFERENCE_STRUCTURE_PENDING = 'Cấu trúc đoạn này đang chờ rà soát'
 export const REFERENCE_TRUNCATED = 'Đã rút gọn đoạn trích'

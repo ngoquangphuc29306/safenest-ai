@@ -97,3 +97,14 @@ test('clause labels and the finding link name the clause; ids are stable and saf
   assert.equal(coverageDomId('a b/c'), 'report-coverage-a_b_c')
   assert.equal(coverageDomId('a b/c'), coverageDomId('a b/c'))
 })
+
+test('reference passages: the section title is exactly "Tài liệu tham khảo" and no text hints at a verified basis', async () => {
+  const text = await import('../../src/features/contract-review/reportText.ts')
+  assert.equal(text.REFERENCE_HEADING, 'Tài liệu tham khảo')
+  assert.equal('REFERENCE_BADGE' in text, false)
+  assert.equal('NO_LEGAL_REFERENCES' in text, false)
+  // The one neutral note keeps the honest signal without a badge: not a legal basis, applicability not checked.
+  assert.match(text.REFERENCE_NOTE, /Chưa phải căn cứ pháp lý đã xác minh/)
+  assert.match(text.REFERENCE_NOTE, /chưa được kiểm tra có áp dụng/)
+  assert.doesNotMatch(`${text.REFERENCE_HEADING} ${text.REFERENCE_NOTE}`, /xác minh tính áp dụng/i)
+})
