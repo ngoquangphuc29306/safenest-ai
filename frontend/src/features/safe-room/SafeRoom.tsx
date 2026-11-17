@@ -11,18 +11,13 @@ import type { PublicRoom, RoomFilters, RoomSort } from './types'
 import SafeNestBrand from '../../components/SafeNestBrand'
 import BottomSheet from '../../components/ui/BottomSheet'
 import StatusState from '../../components/ui/StatusState'
-import AccountOutlineIcon from '../../components/AccountOutlineIcon'
-import AccountFilledIcon from '../../components/AccountFilledIcon'
-import safeRoomBedActive from '../../assets/Safenest-logo saferoom.svg'
-import safeRoomBedInactive from '../../assets/logo_saferoom_0.svg'
-import contractIconActive from '../../assets/Icon_hopdong.svg'
-import aiButtonActive from '../../assets/Rà soát AI-1.svg'
-import aiButtonGlow from '../../assets/ai-review-glow-soft.svg'
-import aiLabelActive from '../../assets/ai-review-label-sharp.svg'
+import TenantBottomNavigation, { type TenantNavigationDestination } from '../../components/TenantBottomNavigation'
 
 type RequestState = 'loading' | 'success' | 'empty' | 'error'
-type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin'
-export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' | 'contracts' | 'account'
+type IconName = 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin'
+// The bottom bar is shared with Home (src/components/TenantBottomNavigation.tsx); the old import path keeps working for the other screens.
+export type SafeRoomNavigationDestination = TenantNavigationDestination
+export { default as BottomNavigation } from '../../components/TenantBottomNavigation'
 
 const DEFAULT_FILTERS: RoomFilters = {}
 const PAGE_SIZE = 20
@@ -42,10 +37,6 @@ function Icon({ name }: { name: IconName }) {
   }
 
   switch (name) {
-    case 'home': return <svg {...svgProps}><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
-    case 'bed': return <svg {...svgProps}><path d="M3 5v15M3 15h18v5M6 15V9h6a4 4 0 0 1 4 4v2M16 11h3a2 2 0 0 1 2 2v2" /></svg>
-    case 'document': return <svg {...svgProps}><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v6h6M8 13h8M8 17h6" /></svg>
-    case 'user': return <svg {...svgProps}><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
     case 'filter': return <svg {...svgProps}><path d="M4 6h16M7 12h10M10 18h4" /><circle cx="8" cy="6" r="2" fill="white" /><circle cx="15" cy="12" r="2" fill="white" /></svg>
     case 'sort': return <svg {...svgProps}><path d="M4 5h16l-6.3 7.2v5.2l-3.4 1.8v-7z" /></svg>
     case 'heart': return <svg {...svgProps}><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.4 4.4 0 0 1 8.8-1.1 4.4 4.4 0 0 1 8.8 1.1Z" /></svg>
@@ -53,28 +44,6 @@ function Icon({ name }: { name: IconName }) {
     case 'chevron': return <svg {...svgProps}><path d="m7 10 5 5 5-5" /></svg>
     case 'pin': return <svg {...svgProps}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
   }
-}
-
-export function NavigationIcon({ name, active }: { name: IconName; active: boolean }) {
-  if (name === 'bed') {
-    return <img className="safe-room__nav-icon" src={active ? safeRoomBedActive : safeRoomBedInactive} alt="" />
-  }
-
-  if (name === 'user') {
-    return (
-      <span className="safe-room__account-icon-slot" aria-hidden="true">
-        {active
-          ? <AccountFilledIcon className="safe-room__nav-icon safe-room__nav-icon--account-active" />
-          : <AccountOutlineIcon className="safe-room__nav-icon safe-room__nav-icon--account" />}
-      </span>
-    )
-  }
-
-  if (active) {
-    if (name === 'home') return <svg className="safe-room__nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2 10 8v11a1 1 0 0 1-1 1h-6v-7H9v7H3a1 1 0 0 1-1-1V10l10-8Zm0 2.6L4 11v9h3v-7h10v7h3v-9l-8-6.4Z" /><path fill="currentColor" d="M9 14h6v8H9z" /></svg>
-    if (name === 'document') return <img className="safe-room__nav-icon" src={contractIconActive} alt="" />
-  }
-  return <Icon name={name} />
 }
 
 function RoomCard({ room, isFavorite, onToggleFavorite, onOpen }: {
@@ -170,53 +139,6 @@ function FilterPanel({ initialFilters, onApply }: {
       </div>
       {validationMessage && <p className="safe-room__validation" role="alert">{validationMessage}</p>}
     </form>
-  )
-}
-
-export function BottomNavigation({ activeDestination, onNavigate, enabledDestinations = [] }: {
-  activeDestination: SafeRoomNavigationDestination
-  onNavigate?: (destination: SafeRoomNavigationDestination) => void
-  enabledDestinations?: SafeRoomNavigationDestination[]
-}) {
-  const items: Array<{ id: SafeRoomNavigationDestination; label: string; icon: IconName; ai?: boolean }> = [
-    { id: 'home', label: 'Trang chủ', icon: 'home' },
-    { id: 'safe-room', label: 'SafeRoom', icon: 'bed' },
-    { id: 'ai-review', label: 'Rà soát AI', icon: 'document', ai: true },
-    { id: 'contracts', label: 'Hợp đồng', icon: 'document' },
-    { id: 'account', label: 'Tài khoản', icon: 'user' },
-  ]
-
-  return (
-    <nav className="safe-room__navigation" aria-label="Điều hướng chính">
-      {items.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          className={`safe-room__navigation-item${item.id === activeDestination ? ' is-active' : ''}${item.id === 'account' ? ' safe-room__navigation-item--account' : ''}${item.ai ? ' safe-room__navigation-item--ai' : ''}`}
-          aria-current={item.id === activeDestination ? 'page' : undefined}
-          aria-label={item.ai ? item.label : undefined}
-          disabled={item.id !== activeDestination && (!onNavigate || (item.id !== 'ai-review' && !enabledDestinations.includes(item.id)))}
-          onClick={() => onNavigate?.(item.id)}
-        >
-          {item.ai ? (
-            <>
-              <span className="safe-room__ai-button" aria-hidden="true">
-                <img className="safe-room__ai-glow" src={aiButtonGlow} alt="" />
-                <img className="safe-room__ai-disc" src={aiButtonActive} alt="" />
-              </span>
-              <img className="safe-room__ai-label-image" src={aiLabelActive} alt="" />
-              {/* Real text for narrow screens / 200% zoom, where the fixed-width label image would cover its neighbours. */}
-              <span className="safe-room__ai-label-text">{item.label}</span>
-            </>
-          ) : (
-            <>
-              <NavigationIcon name={item.icon} active={item.id === activeDestination} />
-              <span>{item.id === 'safe-room' ? <>Safe<wbr />Room</> : item.label}</span>
-            </>
-          )}
-        </button>
-      ))}
-    </nav>
   )
 }
 
@@ -426,7 +348,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
           </div>
         )}
       </section>
-      <BottomNavigation activeDestination={activeDestination} onNavigate={onNavigate} enabledDestinations={enabledDestinations} />
+      <TenantBottomNavigation activeDestination={activeDestination} onNavigate={onNavigate} enabledDestinations={enabledDestinations} />
     </main>
   )
 }

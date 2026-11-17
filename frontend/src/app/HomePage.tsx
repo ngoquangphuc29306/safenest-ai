@@ -3,9 +3,7 @@
 // file never imports preview fixtures.
 import { useState, type FormEvent, type ReactNode } from 'react'
 import SmallBrandLogo from './SmallBrandLogo'
-import { NavigationIcon } from '../features/safe-room/SafeRoom'
-import aiButtonActive from '../assets/Rà soát AI-1.svg'
-import aiButtonGlow from '../assets/ai-review-glow-soft.svg'
+import TenantBottomNavigation, { type TenantNavigationDestination } from '../components/TenantBottomNavigation'
 import contractImage from '../assets/home-figma-0.png'
 import '../HomePage.css'
 
@@ -32,10 +30,9 @@ export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
 }
 
 // Destinations outside the search flow. Wired by the parent only when those screens exist (development preview).
-export type HomeNavigationTarget = 'safe-room' | 'ai-review' | 'contracts' | 'account'
-const navigationTargets: Partial<Record<string, HomeNavigationTarget>> = {
-  SafeRoom: 'safe-room', 'Rà soát AI': 'ai-review', 'Hợp đồng': 'contracts', 'Tài khoản': 'account',
-}
+export type HomeNavigationTarget = Exclude<TenantNavigationDestination, 'home'>
+const destinationLabels: Record<HomeNavigationTarget, string> = { 'safe-room': 'SafeRoom', 'ai-review': 'Rà soát AI', contracts: 'Hợp đồng', account: 'Tài khoản' }
+const allDestinations: TenantNavigationDestination[] = ['home', 'safe-room', 'ai-review', 'contracts', 'account']
 
 function HomeHeader({ onNotice, onOpenNotifications }: { onNotice: (message: string) => void; onOpenNotifications?: () => void }) {
   return <>
@@ -71,16 +68,16 @@ function RentalGuideCard({ onNotice }: { onNotice: (message: string) => void }) 
   return <section className="home-guide"><h2>Cẩm nang thuê trọ cho sinh viên</h2><p>Mô tả</p><button type="button" onClick={() => onNotice('Cẩm nang thuê trọ đang được phát triển.')}>xem thêm &gt;</button></section>
 }
 
+// Home and the search pages show the shared tenant bar (TenantBottomNavigation) pinned to the viewport. Every destination stays
+// pressable: one without a screen yet answers with a notice, as before.
 export function BottomNavigation({ onNotice, activePage = 'home', onHome, onNavigate }: { onNotice: (message: string) => void; activePage?: 'home' | 'search'; onHome?: () => void; onNavigate?: (target: HomeNavigationTarget) => void }) {
-  const items: { label: string; icon: 'home' | 'bed' | 'document' | 'user'; active?: boolean; ai?: boolean }[] = [
-    { label: 'Trang chủ', icon: 'home', active: activePage === 'home' }, { label: 'SafeRoom', icon: 'bed', active: activePage === 'search' },
-    { label: 'Rà soát AI', icon: 'document', ai: true }, { label: 'Hợp đồng', icon: 'document' },
-    { label: 'Tài khoản', icon: 'user' },
-  ]
-  return <nav className="home-bottom-nav" aria-label="Điều hướng chính">{items.map(({ label, icon, active, ai }) => <button key={label} type="button" className={`home-bottom-nav__item${active ? ' is-active' : ''}${ai ? ' is-ai' : ''}`} aria-current={active ? 'page' : undefined} aria-label={ai ? label : undefined} onClick={() => { const target = navigationTargets[label]; if (label === 'Trang chủ' && onHome) onHome(); else if (!active && target && onNavigate) onNavigate(target); else if (!active) onNotice(`Màn hình ${label} đang được phát triển.`) }}>
-    {ai ? <span className="home-bottom-nav__icon" aria-hidden="true"><img className="home-bottom-nav__ai-glow" src={aiButtonGlow} alt="" /><img className="home-bottom-nav__ai-disc" src={aiButtonActive} alt="" /></span> : <span className="home-bottom-nav__icon"><NavigationIcon name={icon} active={Boolean(active)} /></span>}
-    <span>{label === 'SafeRoom' ? <>Safe<wbr />Room</> : label}</span>
-  </button>)}</nav>
+  const active: TenantNavigationDestination = activePage === 'search' ? 'safe-room' : 'home'
+  function open(destination: TenantNavigationDestination) {
+    if (destination === active) return
+    if (destination === 'home') { if (onHome) onHome(); else onNotice('Màn hình Trang chủ đang được phát triển.'); return }
+    if (onNavigate) onNavigate(destination); else onNotice(`Màn hình ${destinationLabels[destination]} đang được phát triển.`)
+  }
+  return <TenantBottomNavigation fixed activeDestination={active} enabledDestinations={allDestinations} onNavigate={open} />
 }
 
 function HomePage({ search, rooms, overlay, inert = false, onNavigate, onOpenNotifications }: {
