@@ -9,6 +9,7 @@ import StatusState from '../../components/ui/StatusState'
 import { amenityIconFor } from '../../app/amenityDisplay'
 import { isApiError } from '../../lib/api/client'
 import { parseDescription } from '../landlord/listingForm'
+import RoomContact from './RoomContact'
 import { fetchRoom, isListingId } from './roomApi'
 import { describeRoomError } from './roomErrors'
 import { imageNote } from './roomImages'
@@ -78,7 +79,7 @@ function Gallery({ room }: { room: PublicRoom }) {
   )
 }
 
-function RoomBody({ room }: { room: PublicRoom }) {
+function RoomBody({ room, userId }: { room: PublicRoom; userId: string | null }) {
   const { roomType, description } = parseDescription(room.description)
   const facts: Array<[string, string]> = [
     ['Diện tích', areaText(room.area_m2)],
@@ -135,13 +136,18 @@ function RoomBody({ room }: { room: PublicRoom }) {
         <h2 id="live-room-description">Mô tả phòng</h2>
         <p className="room-detail__card live-room__text live-room__description">{description.trim() || 'Chủ trọ chưa viết mô tả.'}</p>
       </section>
+
+      {/* key: another room or another signed-in user never sees a number that was fetched before. */}
+      <RoomContact key={`${room.listing_id}:${userId ?? ''}`} listingId={room.listing_id} />
     </div>
   )
 }
 
-export default function LiveRoomDetail({ listingId, onBack, onOpenList }: {
+export default function LiveRoomDetail({ listingId, userId, onBack, onOpenList }: {
   /** The id from the address bar; anything that is not a UUID is shown as "not found" without a request. */
   listingId: string
+  /** The signed-in user; only used to drop a shown phone number when the user changes. */
+  userId: string | null
   onBack: () => void
   onOpenList: () => void
 }) {
@@ -180,7 +186,7 @@ export default function LiveRoomDetail({ listingId, onBack, onOpenList }: {
           <button type="button" onClick={onOpenList}>Về danh sách phòng</button>
         </section>
       )}
-      {state.status === 'ready' && <RoomBody room={state.room} />}
+      {state.status === 'ready' && <RoomBody room={state.room} userId={userId} />}
     </main>
   )
 }
