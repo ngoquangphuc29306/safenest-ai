@@ -71,10 +71,15 @@
 .safe-room__more button { width: 100%; min-height: var(--sn-touch-target); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: var(--sn-color-primary); font-weight: 600; }
 .safe-room__more button:disabled { opacity: 0.6; cursor: default; }
 .room-card { overflow: hidden; margin: 0 0 var(--sn-space-4); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-lg); background: var(--sn-color-surface); box-shadow: var(--sn-elevation-1); }
-/* Placeholder only: there is no public image URL yet, so no photo is shown or implied. */
-.room-card__media { position: relative; display: grid; aspect-ratio: 3.2; place-items: center; background: var(--sn-color-surface-muted); }
-.room-card__media-note { display: inline-flex; align-items: center; gap: var(--sn-space-2); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
-.room-card__media-note svg { width: 20px; height: 20px; }
+/* Fixed aspect ratio: the photo, its loading placeholder and every fallback text use the same box (no layout shift). */
+.room-card__media { position: relative; display: grid; aspect-ratio: 3.2; place-items: center; overflow: hidden; background: var(--sn-color-surface-muted); }
+/* RoomThumb: fills its positioned parent box. */
+.room-thumb__note { display: inline-flex; align-items: center; gap: var(--sn-space-2); padding: 0 var(--sn-space-2); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); text-align: center; }
+.room-thumb__note svg { width: 20px; height: 20px; flex: none; }
+.room-thumb__img, .room-thumb__skeleton { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.room-thumb__img { object-fit: cover; }
+.room-thumb__skeleton { background: var(--sn-color-surface-muted); animation: sn-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .room-thumb__skeleton { animation: none; } }
 /* 44 px hit area around a 32 px visual disc. */
 .room-card__favorite { position: absolute; top: 2px; right: 2px; display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, #ffffffe6 15.5px, transparent 16px); color: var(--sn-color-text-muted) !important; }
 .room-card__favorite svg { width: 20px; height: 20px; }

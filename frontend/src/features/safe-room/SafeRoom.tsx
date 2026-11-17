@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 're
 import './safe-room.css'
 import { fetchRoomPage } from './roomApi'
 import { describeRoomError } from './roomErrors'
+import RoomThumb from './RoomThumb'
+import { cancelRoomImageRequests } from './useRoomImages'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
 import SafeNestBrand from '../../components/SafeNestBrand'
 import BottomSheet from '../../components/ui/BottomSheet'
@@ -16,7 +18,7 @@ import aiButtonGlow from '../../assets/ai-review-glow-soft.svg'
 import aiLabelActive from '../../assets/ai-review-label-sharp.svg'
 
 type RequestState = 'loading' | 'success' | 'empty' | 'error'
-type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin' | 'image'
+type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin'
 export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' | 'contracts' | 'account'
 
 const DEFAULT_FILTERS: RoomFilters = {}
@@ -53,7 +55,6 @@ function Icon({ name }: { name: IconName }) {
     case 'area': return <svg {...svgProps}><path d="M3 4h12l6 6v10H3zM15 4v6h6M7 17l3-5 3 5" /></svg>
     case 'chevron': return <svg {...svgProps}><path d="m7 10 5 5 5-5" /></svg>
     case 'pin': return <svg {...svgProps}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-    case 'image': return <svg {...svgProps}><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m20.5 16-5-5-8.5 8" /></svg>
   }
 }
 
@@ -90,9 +91,9 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
 
   return (
     <article className="room-card" aria-labelledby={titleId}>
-      {/* No public image URL exists yet: an honest placeholder, never a stock photo. */}
+      {/* The landlord's own photo from the backend, or a text that says why there is none: never a stock photo. */}
       <div className="room-card__media">
-        <span className="room-card__media-note"><Icon name="image" />{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
+        <RoomThumb room={room} />
         <button
           className={`room-card__favorite${isFavorite ? ' is-favorite' : ''}`}
           type="button"
@@ -260,7 +261,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
           setRequestState('error')
         })
     }
-    return () => generation.abort()
+    return () => { generation.abort(); cancelRoomImageRequests() }
   }, [query, requestVersion, restored])
 
   useEffect(() => {
