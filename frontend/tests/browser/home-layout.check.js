@@ -44,8 +44,8 @@ async page => {
     const nav = document.querySelector('nav[aria-label="Điều hướng chính"]')
     const box = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height, right: r.right, bottom: r.bottom } }
     const buttons = [...nav.querySelectorAll('button')]
-    const first = buttons[0].querySelector('svg, img')
-    const ring = buttons[2].querySelector('.safe-room__ai-button, .home-bottom-nav__icon')
+    const first = buttons[3].querySelector('svg, img') // inactive on both screens (the first and second buttons swap their active state)
+    const ring = buttons[2].querySelector('.safe-room__ai-button')
     const active = buttons.findIndex((button) => button.getAttribute('aria-current') === 'page')
     const style = getComputedStyle(nav)
     const labelsInside = buttons.every((button) => { const label = button.querySelector('span:last-child'); const l = label.getBoundingClientRect(), b = button.getBoundingClientRect(); return l.left >= b.left - 0.5 && l.right <= b.right + 0.5 })
@@ -96,12 +96,12 @@ async page => {
     // Scrolled to the very end: the last content is fully above the nav and above the AI button.
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
     await page.waitForFunction(() => Math.abs(window.scrollY + innerHeight - document.documentElement.scrollHeight) < 1)
-    const end = await page.evaluate(() => ({ guide: document.querySelector('.home-guide').getBoundingClientRect().bottom, ring: document.querySelector('.home-bottom-nav__item.is-ai .home-bottom-nav__icon').getBoundingClientRect().top, nav: document.querySelector('.home-bottom-nav').getBoundingClientRect().top }))
+    const end = await page.evaluate(() => ({ guide: document.querySelector('.home-guide').getBoundingClientRect().bottom, ring: document.querySelector('.safe-room__navigation-item--ai .safe-room__ai-button').getBoundingClientRect().top, nav: document.querySelector('.safe-room__navigation').getBoundingClientRect().top }))
     expect(end.guide <= end.nav && end.guide <= end.ring, `${width}px the rental guide ends at ${end.guide}, nav starts ${end.nav}, AI button ${end.ring}`)
 
     // Safe area: a simulated inset (the app reads it through --sn-safe-bottom) adds padding to the bar and to the content.
     await page.addStyleTag({ content: ':root { --sn-safe-bottom: 34px !important; }' })
-    const safe = await page.evaluate(() => ({ nav: parseFloat(getComputedStyle(document.querySelector('.home-bottom-nav')).paddingBottom), height: document.querySelector('.home-bottom-nav').getBoundingClientRect().height, content: parseFloat(getComputedStyle(document.querySelector('.home-page__content')).paddingBottom) }))
+    const safe = await page.evaluate(() => ({ nav: parseFloat(getComputedStyle(document.querySelector('.safe-room__navigation')).paddingBottom), height: document.querySelector('.safe-room__navigation').getBoundingClientRect().height, content: parseFloat(getComputedStyle(document.querySelector('.home-page__content')).paddingBottom) }))
     expect(safe.nav >= 34 && safe.height >= home.nav.height + 34 - 1 && safe.content >= 34 + 83, `${width}px safe area not applied ${JSON.stringify(safe)}`)
     rows.push({ width, main: measured.mainWidth, nav: home.nav.width, navHeight: home.nav.height, saferoomNavHeight: sr.nav.height, ring: [home.ring.width, home.ring.top], saferoomRing: [sr.ring.width, sr.ring.top], overflow: measured.scrollWidth - measured.vw, guideGap: Math.round(end.nav - end.guide) })
   }
