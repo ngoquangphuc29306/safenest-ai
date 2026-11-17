@@ -161,8 +161,11 @@ function checkedToken(token: string): string {
   return token
 }
 
+/** The configured backend origin without a trailing slash; empty means same origin. Also used for public <img> addresses. */
+export const API_BASE_URL = ((import.meta.env?.VITE_API_BASE_URL as string | undefined) ?? '').replace(/\/$/, '')
+
 export function createApiClient(options: ApiClientOptions = {}) {
-  const baseUrl = (options.baseUrl ?? (import.meta.env?.VITE_API_BASE_URL as string | undefined) ?? '').replace(/\/$/, '')
+  const baseUrl = options.baseUrl === undefined ? API_BASE_URL : options.baseUrl.replace(/\/$/, '')
   const send: typeof fetch = options.fetchImpl ?? ((input, init) => globalThis.fetch(input, init))
 
   async function request(path: string, init: ApiRequestOptions = {}): Promise<ApiResponse> {

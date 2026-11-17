@@ -1,15 +1,14 @@
-import { useCallback, useState, type FormEvent } from 'react'
+// The Home screen's shell: header, AI-review banner, rental guide and bottom navigation. It has no room data of its own:
+// the search area and the room section are given by the caller (PreviewHomePage: fixtures; LiveHome: the backend), so this
+// file never imports preview fixtures.
+import { useState, type FormEvent, type ReactNode } from 'react'
 import SmallBrandLogo from './SmallBrandLogo'
-import SearchFilterSheet from './SearchFilterSheet'
-import RoomCard from './RoomCard'
-import { readSearchState, writeSearchState } from './searchFilters'
-import { roomFixtures } from './roomFixtures'
 import contractImage from '../assets/home-figma-0.png'
 import '../HomePage.css'
 
 type IconName = 'bell' | 'search' | 'filter' | 'home' | 'pin' | 'shield' | 'users' | 'star' | 'bed' | 'file' | 'user' | 'spark' | 'bolt' | 'check'
 
-function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
+export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
     bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
     search: <><circle cx="11" cy="11" r="7" /><path d="m16 16 5 5" /></>,
@@ -58,32 +57,10 @@ export function SearchBar({ query, onQueryChange, onSearch, onFilterClick, onFoc
   </form>
 }
 
-const categories: { label: string; icon: IconName }[] = [
-  { label: 'Tất cả', icon: 'home' }, { label: 'Gần tôi', icon: 'pin' },
-  { label: 'Chính chủ', icon: 'shield' }, { label: 'Ở ghép', icon: 'users' },
-  { label: 'Ưu đãi SV', icon: 'star' },
-]
-
-function QuickCategories() {
-  const [selected, setSelected] = useState('Tất cả')
-  return <div className="home-categories" aria-label="Danh mục tìm kiếm nhanh">
-    {categories.map(({ label, icon }) => <button key={label} type="button" className={selected === label ? 'home-category is-active' : 'home-category'} aria-pressed={selected === label} onClick={() => setSelected(label)}>
-      <span className="home-category__icon"><Icon name={icon} size={22} /></span><span>{label}</span>
-    </button>)}
-  </div>
-}
-
 function AIBanner({ onNotice, onTry }: { onNotice: (message: string) => void; onTry?: () => void }) {
   return <section className="home-ai-banner" aria-label="AI rà soát hợp đồng">
     <div className="home-ai-banner__copy"><div className="home-ai-banner__title"><Icon name="spark" size={29} /><span>AI RÀ SOÁT<br />HỢP ĐỒNG</span></div><button type="button" onClick={() => onTry ? onTry() : onNotice('Tính năng rà soát hợp đồng AI đang được phát triển.')}>Thử ngay</button></div>
     <img src={contractImage} alt="Minh họa tài liệu hợp đồng" />
-  </section>
-}
-
-function FeaturedRooms({ onOpenRoom }: { onOpenRoom: (roomId: string) => void }) {
-  return <section className="home-featured" aria-labelledby="featured-title">
-    <div className="home-featured__heading"><h2 id="featured-title">Phòng trọ nổi bật</h2><span>Dữ liệu minh họa · Chưa xác minh</span></div>
-    <div className="home-featured__list">{roomFixtures.map((room) => <RoomCard key={room.id} room={room} onOpen={() => onOpenRoom(room.id)} />)}</div>
   </section>
 }
 
@@ -100,45 +77,31 @@ export function BottomNavigation({ onNotice, activePage = 'home', onHome, onNavi
   return <nav className="home-bottom-nav" aria-label="Điều hướng chính">{items.map(({ label, icon, active, ai }) => <button key={label} type="button" className={`home-bottom-nav__item${active ? ' is-active' : ''}${ai ? ' is-ai' : ''}`} aria-current={active ? 'page' : undefined} onClick={() => { const target = navigationTargets[label]; if (label === 'Trang chủ' && onHome) onHome(); else if (!active && target && onNavigate) onNavigate(target); else if (!active) onNotice(`Màn hình ${label} đang được phát triển.`) }}><span className="home-bottom-nav__icon"><Icon name={icon} size={ai ? 30 : 24} /></span><span>{label}</span></button>)}</nav>
 }
 
-function HomePage({ onOpenSearch, onShowResults, onOpenRoom, onNavigate, onOpenNotifications }: { onOpenSearch: () => void; onShowResults: () => void; onOpenRoom: (roomId: string) => void; onNavigate?: (target: HomeNavigationTarget) => void; onOpenNotifications?: () => void }) {
+function HomePage({ search, rooms, overlay, inert = false, onNavigate, onOpenNotifications }: {
+  /** Search box and quick categories. */
+  search: ReactNode
+  /** The room section. */
+  rooms: ReactNode
+  /** A sheet shown above the page; the page behind it is `inert` while it is open. */
+  overlay?: ReactNode
+  inert?: boolean
+  onNavigate?: (target: HomeNavigationTarget) => void
+  onOpenNotifications?: () => void
+}) {
   const [notice, setNotice] = useState('')
-  const [initialSearchState] = useState(readSearchState)
-  const [keyword, setKeyword] = useState(initialSearchState.keyword)
-  const [appliedFilters, setAppliedFilters] = useState(initialSearchState.filters)
-  const [draftFilters, setDraftFilters] = useState(initialSearchState.filters)
-  const [filterOpen, setFilterOpen] = useState(false)
-  const closeFilter = useCallback(() => { setFilterOpen(false); setDraftFilters(appliedFilters) }, [appliedFilters])
-
-  function openSearch() {
-    writeSearchState(keyword, appliedFilters)
-    onOpenSearch()
-  }
-
-  function applyFilters() {
-    setAppliedFilters(draftFilters)
-    writeSearchState(keyword, draftFilters)
-    setFilterOpen(false)
-    onShowResults()
-  }
-
-  const navigate = onNavigate && ((target: HomeNavigationTarget) => { writeSearchState(keyword, appliedFilters); onNavigate(target) })
-
-  const searchBar = (open: boolean) => <SearchBar query={keyword} onQueryChange={setKeyword} onFocus={open ? undefined : openSearch} onSearch={open ? () => {} : openSearch} onFilterClick={open ? closeFilter : () => setFilterOpen(true)} filterOpen={open} />
-
-  return <main className="home-page">
-    <div inert={filterOpen}>
+  return <main className="home-page" aria-label="Trang chủ">
+    <div inert={inert}>
       <div className="home-page__content">
         <HomeHeader onNotice={setNotice} onOpenNotifications={onOpenNotifications} />
-        {searchBar(false)}
-        <QuickCategories />
-        <AIBanner onNotice={setNotice} onTry={navigate && (() => navigate('ai-review'))} />
-        <FeaturedRooms onOpenRoom={onOpenRoom} />
+        {search}
+        <AIBanner onNotice={setNotice} onTry={onNavigate && (() => onNavigate('ai-review'))} />
+        {rooms}
         <RentalGuideCard onNotice={setNotice} />
       </div>
-      <BottomNavigation onNotice={setNotice} onNavigate={navigate} />
+      <BottomNavigation onNotice={setNotice} onNavigate={onNavigate} />
     </div>
     {notice && <div className="home-notice" role="status">{notice}<button type="button" aria-label="Đóng thông báo" onClick={() => setNotice('')}>×</button></div>}
-    {filterOpen && <SearchFilterSheet searchBar={searchBar(true)} filters={draftFilters} onFiltersChange={setDraftFilters} onClose={closeFilter} onApply={applyFilters} />}
+    {overlay}
   </main>
 }
 

@@ -29,10 +29,22 @@ export interface PublicRoomCost {
   notes: string | null
 }
 
+/** One entry of `GET /rooms/{id}/images`. `content_url` is untrusted until `resolveImageUrl` accepts it. */
+export interface PublicImageItem {
+  image_id: string
+  display_order: number
+  alt_text: string | null
+  content_url: string
+}
+
+export interface RoomContact {
+  listing_id: string
+  phone: string
+}
+
+/** The fields of the backend `RoomPage` that the client reads. */
 export interface RoomPage {
   items: PublicRoom[]
-  limit: number
-  offset: number
   has_more: boolean
 }
 

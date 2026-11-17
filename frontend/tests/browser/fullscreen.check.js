@@ -22,7 +22,7 @@ async page => {
     const p = new URL(r.request().url()).pathname
     if (r.request().method() === 'OPTIONS') return r.fulfill({ status: 204, headers: cors })
     if (p === '/api/v1/me') return json(r, 200, { user_id: user.id, full_name: 'Nguyễn Văn A', phone: null, phone_sharing_consent_at: null, roles })
-    if (p === '/api/v1/rooms') return json(r, 200, { items: [1, 2].map((i) => ({ listing_id: `l-${i}`, title: `Phòng trọ mẫu ${i}`, description: 'Mẫu', province: 'TP. HCM', district: `Quận ${i}`, rent_vnd: 3000000, area_m2: '20.00', images: [] })), has_more: false })
+    if (p === '/api/v1/rooms') return json(r, 200, { items: [1, 2].map((i) => ({ listing_id: `00000000-0000-4000-8000-00000000000${i}`, title: `Phòng trọ mẫu ${i}`, description: 'Mẫu', province: 'TP. HCM', district: `Quận ${i}`, rent_vnd: 3000000, area_m2: '20.00', deposit_vnd: null, availability: 'available', available_from: null, amenities: [], published_at: '2026-11-01T00:00:00Z', costs: [], images: [] })), has_more: false })
     if (p === '/api/v1/contracts') return json(r, 200, { items: [], has_more: false })
     if (p.startsWith('/api/v1/reviews/')) return json(r, 200, review)
     return json(r, 404, { error: { code: 'NOT_FOUND', message: 'x' } })

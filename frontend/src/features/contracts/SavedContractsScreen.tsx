@@ -210,7 +210,7 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate, pr
 
       <BottomNavigation
         activeDestination="contracts"
-        enabledDestinations={['safe-room', 'contracts', 'account']}
+        enabledDestinations={['home', 'safe-room', 'contracts', 'account']}
         onNavigate={onNavigate}
       />
     </main>

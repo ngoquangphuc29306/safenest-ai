@@ -6,8 +6,10 @@
 async page => {
   const url = globalThis.SAFEROOM_URL || 'http://localhost:5181/safe-room'
   const expect = (ok, message) => { if (!ok) throw new Error(`saferoom: ${message}`) }
-  const room = (i) => ({ listing_id: `l-${i}`, title: `Phòng trọ mẫu số ${i} gần trường đại học, có ban công và chỗ để xe máy`, description: 'Mẫu tổng hợp',
-    province: 'Thành phố Hồ Chí Minh', district: `Quận Bình Thạnh phường mẫu số ${i}`, rent_vnd: 3500000 + i * 250000, area_m2: '25.50', images: [] })
+  // The full public Room shape (the client validates every field); no image metadata, so no image request is made.
+  const room = (i) => ({ listing_id: `00000000-0000-4000-8000-00000000000${i}`, title: `Phòng trọ mẫu số ${i} gần trường đại học, có ban công và chỗ để xe máy`, description: 'Mẫu tổng hợp',
+    province: 'Thành phố Hồ Chí Minh', district: `Quận Bình Thạnh phường mẫu số ${i}`, rent_vnd: 3500000 + i * 250000, deposit_vnd: null, area_m2: '25.50',
+    availability: 'available', available_from: null, amenities: [], published_at: '2026-11-01T00:00:00Z', images: [], costs: [] })
   let mode = 'rooms'
   const requests = []
   await page.unroute('**/api/v1/rooms**').catch(() => {})
@@ -15,8 +17,8 @@ async page => {
     requests.push(route.request().url())
     if (mode === 'slow') await new Promise((resolve) => setTimeout(resolve, 400))
     if (mode === 'error') return route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"code":"unavailable","message":"x"}}' })
-    if (mode === 'empty') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[],"has_more":false}' })
-    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [1, 2, 3].map(room), has_more: false }) })
+    if (mode === 'empty') return route.fulfill({ status: 200, contentType: 'application/json', body: '{"items":[],"limit":20,"offset":0,"has_more":false}' })
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ items: [1, 2, 3].map(room), limit: 20, offset: 0, has_more: false }) })
   })
   const open = async (next) => { mode = next; await page.goto(url); await page.waitForSelector('.safe-room__listing') }
   const results = []
@@ -27,7 +29,7 @@ async page => {
     // States: loading is announced, empty and error are distinct, retry fetches again.
     await open('slow')
     expect(await page.getByRole('status').filter({ hasText: 'Đang tải' }).count() === 1, `${width}px: loading state not announced`)
-    await page.waitForSelector('.room-card')
+    await page.waitForSelector('.room-card:not(.room-card--skeleton)')
     await open('empty')
     await page.getByRole('status').filter({ hasText: 'Chưa có phòng' }).waitFor({ timeout: 3000 }).catch(() => {})
     expect(await page.getByRole('status').filter({ hasText: 'Chưa có phòng' }).count() === 1, `${width}px: empty state`)
@@ -43,7 +45,7 @@ async page => {
     const before = requests.length
     mode = 'rooms'
     await page.getByRole('button', { name: 'Thử lại' }).click()
-    await page.waitForSelector('.room-card')
+    await page.waitForSelector('.room-card:not(.room-card--skeleton)')
     expect(requests.length > before, `${width}px: retry did not request again`)
 
     // Layout: the screen fills the phone, nothing scrolls sideways, every control is at least 44 x 44.
@@ -131,7 +133,7 @@ async page => {
     await sheet.getByLabel('Tỉnh / thành').fill('Hà Nội')
     const sent = requests.length
     await apply.click()
-    await page.waitForSelector('.room-card')
+    await page.waitForSelector('.room-card:not(.room-card--skeleton)')
     const query = new URL(requests[sent]).searchParams
     expect(query.get('min_rent_vnd') === '3000000' && query.get('province') === 'Hà Nội' && query.get('sort') === 'newest', `${width}px: filter query ${requests[sent]}`)
     expect(!(await sheet.isVisible()), `${width}px: sheet still open after Apply`)
@@ -212,7 +214,7 @@ async page => {
     count: [...document.querySelectorAll('.safe-room [role="status"]')].map((el) => el.textContent.trim()),
   }))
   expect(live.listLive === null, `the room list is a live region (${live.listLive})`)
-  expect(live.count.length === 1 && live.count[0] === 'Đã tải 3 phòng.', `result announcement ${JSON.stringify(live.count)}`)
+  expect(live.count.length === 1 && live.count[0] === 'Đang hiển thị 3 phòng', `result announcement ${JSON.stringify(live.count)}`)
   await open('empty')
   expect(await page.getByRole('button', { name: 'Xóa bộ lọc' }).count() === 0, 'clear-filters offered with no filter active')
   await open('error')

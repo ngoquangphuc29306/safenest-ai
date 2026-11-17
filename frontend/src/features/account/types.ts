@@ -10,6 +10,8 @@ export interface AccountProfile {
   gender: ProfileGender
   avatarDataUrl: string | null
   role: AccountRole
+  /** Real accounts only: the landlord agreed that signed-in tenants may see the phone on published listings. */
+  sharePhone?: boolean
 }
 
-export type ProfileField = Exclude<keyof AccountProfile, 'avatarDataUrl' | 'role'>
+export type ProfileField = Exclude<keyof AccountProfile, 'avatarDataUrl' | 'role' | 'sharePhone'>

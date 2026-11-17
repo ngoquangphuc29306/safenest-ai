@@ -213,6 +213,8 @@ async page => {
   expect(await page.getByRole('button', { name: 'Kiểm tra thông tin' }).count() === 0, 'old "Kiểm tra thông tin" button remains')
   await save.click() // empty form: errors, no request
   expect(count('POST /api/v1/landlord/listings') === 0, 'invalid draft was sent')
+  // The app moves focus in a timer after React marked the fields (WebKit reads earlier than that): wait for it, bounded.
+  await page.waitForFunction(() => document.activeElement?.getAttribute('aria-invalid') === 'true', null, { timeout: 3000 }).catch(() => {})
   const invalid = await page.evaluate(() => [...document.querySelectorAll('[aria-invalid="true"]')].map((el) => ({ described: (el.getAttribute('aria-describedby') || '').split(' ').some((id) => document.getElementById(id)?.textContent?.trim()), focused: el === document.activeElement })))
   expect(invalid.length >= 5 && invalid.every((f) => f.described), `invalid fields not described: ${JSON.stringify(invalid)}`)
   expect(invalid[0].focused, 'focus did not move to the first invalid field')

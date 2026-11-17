@@ -1,6 +1,12 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import './safe-room.css'
-import { fetchPublicRooms } from './roomApi'
+import { fetchRoomPage } from './roomApi'
+import { describeRoomError } from './roomErrors'
+import { describeFilters } from './homeQueries'
+import { rememberRoomList, savedRoomList, type RoomQuery } from './roomListMemory'
+import { areaText } from './roomPresentation'
+import RoomThumb from './RoomThumb'
+import { cancelRoomImageRequests } from './useRoomImages'
 import type { PublicRoom, RoomFilters, RoomSort } from './types'
 import SafeNestBrand from '../../components/SafeNestBrand'
 import BottomSheet from '../../components/ui/BottomSheet'
@@ -15,10 +21,12 @@ import aiButtonGlow from '../../assets/ai-review-glow-soft.svg'
 import aiLabelActive from '../../assets/ai-review-label-sharp.svg'
 
 type RequestState = 'loading' | 'success' | 'empty' | 'error'
-type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin' | 'image'
+type IconName = 'home' | 'bed' | 'document' | 'user' | 'filter' | 'sort' | 'heart' | 'area' | 'chevron' | 'pin'
 export type SafeRoomNavigationDestination = 'home' | 'safe-room' | 'ai-review' | 'contracts' | 'account'
 
 const DEFAULT_FILTERS: RoomFilters = {}
+const PAGE_SIZE = 20
+
 
 function Icon({ name }: { name: IconName }) {
   const svgProps = {
@@ -44,7 +52,6 @@ function Icon({ name }: { name: IconName }) {
     case 'area': return <svg {...svgProps}><path d="M3 4h12l6 6v10H3zM15 4v6h6M7 17l3-5 3 5" /></svg>
     case 'chevron': return <svg {...svgProps}><path d="m7 10 5 5 5-5" /></svg>
     case 'pin': return <svg {...svgProps}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
-    case 'image': return <svg {...svgProps}><rect x="3.5" y="5" width="17" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m20.5 16-5-5-8.5 8" /></svg>
   }
 }
 
@@ -70,10 +77,11 @@ function NavigationIcon({ name, active }: { name: IconName; active: boolean }) {
   return <Icon name={name} />
 }
 
-function RoomCard({ room, isFavorite, onToggleFavorite }: {
+function RoomCard({ room, isFavorite, onToggleFavorite, onOpen }: {
   room: PublicRoom
   isFavorite: boolean
   onToggleFavorite: () => void
+  onOpen?: () => void
 }) {
   const location = [room.district, room.province].filter(Boolean).join(', ')
 
@@ -81,9 +89,9 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
 
   return (
     <article className="room-card" aria-labelledby={titleId}>
-      {/* No public image URL exists yet: an honest placeholder, never a stock photo. */}
+      {/* The landlord's own photo from the backend, or a text that says why there is none: never a stock photo. */}
       <div className="room-card__media">
-        <span className="room-card__media-note"><Icon name="image" />{room.images.length ? 'Ảnh chưa có đường dẫn công khai' : 'Chưa có ảnh phòng'}</span>
+        <RoomThumb room={room} />
         <button
           className={`room-card__favorite${isFavorite ? ' is-favorite' : ''}`}
           type="button"
@@ -95,10 +103,19 @@ function RoomCard({ room, isFavorite, onToggleFavorite }: {
         </button>
       </div>
       <div className="room-card__body">
-        <h2 className="room-card__title" id={titleId} title={room.title}>{room.title}</h2>
+        <h2 className="room-card__title" id={titleId} title={room.title}>
+          {/* A real link stretched over the card (CSS), so the favourite button is not nested inside another control. */}
+          {onOpen
+            ? <a className="room-card__link" href={`/rooms/${room.listing_id}`} onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return // new tab/window: the browser's own behaviour
+                event.preventDefault()
+                onOpen()
+              }}>{room.title}</a>
+            : room.title}
+        </h2>
         <p className="room-card__price"><strong>{new Intl.NumberFormat('vi-VN').format(room.rent_vnd)} đ</strong><span>/tháng</span></p>
         <p className="room-card__facts">
-          <span className="room-card__area"><Icon name="area" />{room.area_m2} m²</span>
+          <span className="room-card__area"><Icon name="area" />{areaText(room.area_m2)}</span>
           {location && <span className="room-card__location"><Icon name="pin" />{location}</span>}
         </p>
       </div>
@@ -145,7 +162,7 @@ function FilterPanel({ initialFilters, onApply }: {
   return (
     <form id={FILTER_FORM_ID} className="safe-room__filters" onSubmit={submit}>
       <div className="safe-room__filter-fields">
-        <label>Tỉnh / thành<input value={province} onChange={(event) => setProvince(event.target.value)} /></label>
+        <label>Tỉnh / thành (nhập đúng tên đã đăng)<input value={province} maxLength={100} onChange={(event) => setProvince(event.target.value)} /></label>
         <label>Giá tối thiểu (đ/tháng)<input type="number" min="0" value={minimumRent} onChange={(event) => setMinimumRent(event.target.value)} /></label>
         <label>Giá tối đa (đ/tháng)<input type="number" min="0" value={maximumRent} onChange={(event) => setMaximumRent(event.target.value)} /></label>
         <label>Diện tích tối thiểu (m²)<input type="number" min="0" step="0.01" value={minimumArea} onChange={(event) => setMinimumArea(event.target.value)} /></label>
@@ -203,39 +220,62 @@ export function BottomNavigation({ activeDestination, onNavigate, enabledDestina
   )
 }
 
-export default function SafeRoom({ activeDestination, onNavigate, enabledDestinations }: {
+export default function SafeRoom({ activeDestination, onNavigate, enabledDestinations, onOpenRoom, initialFilters }: {
   activeDestination: SafeRoomNavigationDestination
   onNavigate?: (destination: SafeRoomNavigationDestination) => void
   enabledDestinations?: SafeRoomNavigationDestination[]
+  /** Opens the real room page; absent in the signed-out preview, where cards are not links. */
+  onOpenRoom?: (listingId: string) => void
+  /** The filter the screen starts with (chosen on Home); afterwards the screen's own filter state is the only one. */
+  initialFilters?: RoomFilters
 }) {
-  const [sort, setSort] = useState<RoomSort>('newest')
-  const [filters, setFilters] = useState<RoomFilters>(DEFAULT_FILTERS)
+  const [restored] = useState(() => savedRoomList())
+  const [query, setQuery] = useState<RoomQuery>(() => restored?.query ?? { sort: 'newest', filters: initialFilters ?? DEFAULT_FILTERS })
+  const { sort, filters } = query
   const [filterOpen, setFilterOpen] = useState(false)
-  const [rooms, setRooms] = useState<PublicRoom[]>([])
+  const filterTrigger = useRef<HTMLButtonElement>(null)
+  const [rooms, setRooms] = useState<PublicRoom[]>(() => restored?.rooms ?? [])
+  const [hasMore, setHasMore] = useState(() => restored?.hasMore ?? false)
+  const [nextOffset, setNextOffset] = useState(() => restored?.nextOffset ?? 0)
   const [favorites, setFavorites] = useState<Set<string>>(() => new Set())
-  const [requestState, setRequestState] = useState<RequestState>('loading')
+  const [requestState, setRequestState] = useState<RequestState>(() => (restored ? (restored.rooms.length ? 'success' : 'empty') : 'loading'))
+  const [moreState, setMoreState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [requestVersion, setRequestVersion] = useState(0)
   const listingRef = useRef<HTMLElement>(null)
+  // Cancels everything that belongs to the current sort/filter generation (first page and "Tải thêm").
+  const generationRef = useRef<AbortController | null>(null)
   // Set when the pressed control disappears with the state it belongs to ("Xóa bộ lọc", "Thử lại"): focus then goes to the results.
   const focusResultsWhenSettled = useRef(false)
-  const hasActiveFilters = Object.values(filters).some((value) => value !== undefined)
+  const activeFilters = describeFilters(filters)
+  const hasActiveFilters = activeFilters.length > 0
+
+  useLayoutEffect(() => {
+    if (restored && listingRef.current) listingRef.current.scrollTop = restored.scrollTop
+    rememberRoomList(null)
+  }, [restored])
 
   useEffect(() => {
-    const controller = new AbortController()
-    fetchPublicRooms(sort, filters, controller.signal)
-      .then((results) => {
-        setRooms(results)
-        setRequestState(results.length ? 'success' : 'empty')
-      })
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return
-        setErrorMessage(error instanceof Error ? error.message : 'Đã xảy ra lỗi khi tải phòng.')
-        setRequestState('error')
-      })
-
-    return () => controller.abort()
-  }, [sort, filters, requestVersion])
+    const generation = new AbortController()
+    generationRef.current = generation
+    // A restored list is shown as it was: nothing is requested until the person changes the query or retries.
+    if (restored?.query !== query || requestVersion > 0) {
+      fetchRoomPage(query.sort, query.filters, 0, PAGE_SIZE, generation.signal)
+        .then((page) => {
+          if (generation.signal.aborted) return
+          setRooms(page.items)
+          setHasMore(page.has_more)
+          setNextOffset(page.items.length)
+          setRequestState(page.items.length ? 'success' : 'empty')
+        })
+        .catch((error: unknown) => {
+          if (generation.signal.aborted) return
+          setErrorMessage(describeRoomError(error))
+          setRequestState('error')
+        })
+    }
+    return () => { generation.abort(); cancelRoomImageRequests() }
+  }, [query, requestVersion, restored])
 
   useEffect(() => {
     if (requestState === 'loading' || !focusResultsWhenSettled.current) return
@@ -243,18 +283,36 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
     listingRef.current?.focus()
   }, [requestState])
 
-  function applyFilters(nextFilters: RoomFilters) {
+  /** A new sort or filter starts again from the first page; the effect cleanup aborts the previous generation. */
+  function changeQuery(next: RoomQuery) {
     setRequestState('loading')
+    setMoreState('idle')
     setErrorMessage('')
-    setFilters(nextFilters)
+    setQuery(next)
     setFilterOpen(false)
   }
+  const applyFilters = (nextFilters: RoomFilters) => changeQuery({ sort, filters: nextFilters })
+  const clearFilters = () => changeQuery({ sort, filters: {} })
 
-  function clearFilters() {
-    setRequestState('loading')
-    setErrorMessage('')
-    setFilters({})
-    setFilterOpen(false)
+  function loadMore() {
+    const generation = generationRef.current
+    if (!generation || moreState === 'loading') return
+    setMoreState('loading')
+    fetchRoomPage(sort, filters, nextOffset, PAGE_SIZE, generation.signal)
+      .then((page) => {
+        if (generation.signal.aborted) return
+        // Offset pages can overlap when a room is published in between: a room is never listed twice.
+        setRooms((current) => current.concat(page.items.filter((room) => !current.some((shown) => shown.listing_id === room.listing_id))))
+        setHasMore(page.has_more)
+        setNextOffset(nextOffset + page.items.length)
+        setMoreState('idle')
+      })
+      .catch(() => { if (!generation.signal.aborted) setMoreState('error') })
+  }
+
+  function openRoom(listingId: string) {
+    rememberRoomList({ query, rooms, hasMore, nextOffset, scrollTop: listingRef.current?.scrollTop ?? 0 })
+    onOpenRoom?.(listingId)
   }
 
   function toggleFavorite(listingId: string) {
@@ -276,7 +334,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
           <label className="safe-room__control">
             <Icon name="sort" />
             <span className="safe-room__visually-hidden">Sắp xếp</span>
-            <select aria-label="Sắp xếp phòng" value={sort} onChange={(event) => { setRequestState('loading'); setErrorMessage(''); setSort(event.target.value as RoomSort) }}>
+            <select aria-label="Sắp xếp phòng" value={sort} onChange={(event) => changeQuery({ sort: event.target.value as RoomSort, filters })}>
               <option value="newest">Mới nhất</option>
               <option value="rent_asc">Giá tăng dần</option>
               <option value="rent_desc">Giá giảm dần</option>
@@ -288,6 +346,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             type="button"
             aria-haspopup="dialog"
             aria-expanded={filterOpen}
+            ref={filterTrigger}
             onClick={() => setFilterOpen(true)}
           >
             <Icon name="filter" /><span>Lọc</span>
@@ -295,6 +354,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         </div>
         <BottomSheet
           open={filterOpen}
+          returnFocusTo={filterTrigger}
           onClose={() => setFilterOpen(false)}
           title="Lọc phòng"
           footer={(
@@ -309,14 +369,22 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
         </BottomSheet>
         <div className="safe-room__categories" role="tablist" aria-label="Danh mục phòng">
           <button className="is-active" type="button" role="tab" aria-selected="true">
-            Tất cả phòng{requestState === 'success' ? ` (${rooms.length})` : ''}
+            Tất cả phòng
           </button>
         </div>
       </header>
 
       {/* Not a live region: the cards are not read out. State changes are announced by StatusState and the result count below. */}
       <section ref={listingRef} className="safe-room__listing" aria-label="Danh sách phòng" tabIndex={-1}>
-        <p className="sn-visually-hidden" role="status">{requestState === 'success' ? `Đã tải ${rooms.length} phòng.` : ''}</p>
+        {/* An applied filter is always visible here (also one that came from Home), with a way to remove it. */}
+        {hasActiveFilters && (
+          <p className="safe-room__active-filters">
+            <span>Đang lọc: {activeFilters.join(' · ')}</span>
+            <button type="button" onClick={clearFilters}>Bỏ lọc</button>
+          </p>
+        )}
+        {/* The API gives no total: the line says how many rooms are on screen. */}
+        <p className="safe-room__count" role="status">{requestState === 'success' ? `Đang hiển thị ${rooms.length} phòng${hasMore ? ' · còn nữa' : ''}` : ''}</p>
         {requestState === 'loading' && (
           <>
             <StatusState kind="loading" message="Đang tải danh sách phòng…" />
@@ -339,7 +407,7 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             kind="error"
             title="Không tải được danh sách phòng"
             message={errorMessage}
-            onRetry={() => { focusResultsWhenSettled.current = true; setRequestState('loading'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
+            onRetry={() => { focusResultsWhenSettled.current = true; setRequestState('loading'); setMoreState('idle'); setErrorMessage(''); setRequestVersion((version) => version + 1) }}
           />
         )}
         {requestState === 'success' && rooms.map((room) => (
@@ -348,8 +416,15 @@ export default function SafeRoom({ activeDestination, onNavigate, enabledDestina
             room={room}
             isFavorite={favorites.has(room.listing_id)}
             onToggleFavorite={() => toggleFavorite(room.listing_id)}
+            onOpen={onOpenRoom ? () => openRoom(room.listing_id) : undefined}
           />
         ))}
+        {requestState === 'success' && hasMore && (
+          <div className="safe-room__more">
+            {moreState === 'error' && <p role="alert">Không tải thêm được phòng. Hãy kiểm tra mạng rồi thử lại.</p>}
+            <button type="button" onClick={loadMore} disabled={moreState === 'loading'} aria-busy={moreState === 'loading'}>{moreState === 'loading' ? 'Đang tải…' : 'Tải thêm'}</button>
+          </div>
+        )}
       </section>
       <BottomNavigation activeDestination={activeDestination} onNavigate={onNavigate} enabledDestinations={enabledDestinations} />
     </main>

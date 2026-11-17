@@ -1,0 +1,17 @@
+/* Real tenant Home (LiveHome): room cards with backend photos inside the existing Home layout (HomePage.css). */
+@import './safe-room.css';
+
+.live-home__search input { font-size: 16px; } /* iOS does not zoom the page on focus */
+.live-home__search .home-search__submit { width: 44px; height: 44px; margin-left: -10px; }
+.live-home__categories { align-items: flex-start; }
+.live-home__categories .home-category { min-height: 44px; }
+.live-home__rooms .home-room-card__open { text-decoration: none; }
+.live-home__rooms a:focus-visible { outline: 2px solid #079f77; outline-offset: 4px; border-radius: 16px; }
+/* Fixed box: photo, skeleton and every fallback text have the same size (no layout shift). */
+.live-home__media { position: relative; display: grid; width: 100%; height: 105px; place-items: center; overflow: hidden; border-radius: 15px; background: #d8f3dc; }
+.live-home__media .room-thumb__note { flex-direction: column; gap: 2px; font-size: 12px; line-height: 15px; color: #1b4332; }
+.live-home__rooms .home-room-card__details { font-size: 12px; line-height: 16px; }
+.live-home__rooms .home-room-card__details strong { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.live-home__rooms .home-room-card__details > span { overflow-wrap: anywhere; }
+.live-home__rooms .home-room-card__details b { white-space: normal; }
+.live-home__rooms .sn-status { min-height: 0; padding-block: var(--sn-space-6); }

@@ -1,0 +1,48 @@
+/* Real room detail (LiveRoomDetail). Layout classes come from RoomDetailPage.css; this file adds the gallery, facts, chips and
+   contact, with body text at 14-16 px and controls of at least 44 px. */
+.live-room { width: min(100%, 600px); background: var(--sn-color-canvas); color: var(--sn-color-text); font-family: var(--sn-font-family); }
+.live-room .room-detail__header { grid-template-columns: 44px minmax(0, 1fr) 44px; min-height: 0; padding-top: calc(var(--sn-space-4) + var(--sn-safe-top)); border-bottom-color: var(--sn-color-border); }
+.live-room .room-detail__header button { width: var(--sn-touch-target); height: var(--sn-touch-target); color: inherit; }
+.live-room .room-detail__body { padding-bottom: calc(var(--sn-space-8) + var(--sn-safe-bottom)); }
+.live-room .room-detail__card { border-color: var(--sn-color-border); }
+.live-room .room-detail__rent { color: var(--sn-color-primary); }
+.live-room button:focus-visible, .live-room a:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.live-room__title { font-size: var(--sn-font-size-title) !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+.live-room__text { margin: 0; font-size: var(--sn-font-size-small); line-height: 1.5; overflow-wrap: anywhere; }
+.live-room .room-detail__address { margin: var(--sn-space-2) 0 var(--sn-space-3); color: var(--sn-color-text-muted); }
+.live-room__description { white-space: pre-wrap; }
+
+/* Gallery: one photo per view, swipe or use the buttons. The 4:3 box is fixed, so loading never moves the page. */
+.live-room__gallery { min-width: 0; }
+.live-room__slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--sn-radius-lg); scrollbar-width: none; }
+.live-room__slides::-webkit-scrollbar { display: none; }
+.live-room__slide { position: relative; display: grid; flex: none; width: 100%; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; border-radius: var(--sn-radius-lg); background: var(--sn-color-surface-muted); scroll-snap-align: start; }
+.live-room__slides .live-room__slide { border-radius: 0; }
+.live-room__gallery-controls { display: flex; align-items: center; justify-content: center; gap: var(--sn-space-3); margin-top: var(--sn-space-2); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); font-variant-numeric: tabular-nums; }
+.live-room__gallery-controls button { display: grid; width: var(--sn-touch-target); height: var(--sn-touch-target); place-items: center; padding: 0; border: 1px solid var(--sn-color-border); border-radius: 50%; background: var(--sn-color-surface); color: var(--sn-color-text); cursor: pointer; }
+.live-room__gallery-controls button:disabled { opacity: 0.4; cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .live-room__slides { scroll-behavior: smooth; } }
+
+.live-room__facts { display: grid; gap: var(--sn-space-2); margin: 0; }
+.live-room__facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sn-space-1) var(--sn-space-3); font-size: var(--sn-font-size-small); line-height: 1.5; }
+.live-room__facts dt { color: var(--sn-color-text-muted); }
+.live-room__facts dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.live-room__facts small { display: block; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-caption); font-weight: 400; }
+.live-room__chips { display: flex; flex-wrap: wrap; gap: var(--sn-space-2); margin: 0; padding: 0; list-style: none; }
+.live-room__chips li { display: inline-flex; align-items: center; gap: var(--sn-space-1); max-width: 100%; padding: var(--sn-space-1) var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-pill); background: var(--sn-color-surface); font-size: var(--sn-font-size-small); overflow-wrap: anywhere; }
+.live-room__chips svg { flex: none; color: var(--sn-color-primary); }
+
+.live-room__not-found h2 { font-size: var(--sn-font-size-title); }
+.live-room__not-found p { color: var(--sn-color-text-muted); font-size: var(--sn-font-size-body); }
+.live-room .live-room__not-found button { min-height: var(--sn-touch-target); border-radius: var(--sn-radius-md); background: var(--sn-color-primary); color: var(--sn-color-on-primary); font: 600 var(--sn-font-size-body) var(--sn-font-family); }
+
+/* Contact */
+.live-room__contact { display: grid; gap: var(--sn-space-3); }
+.live-room__contact-button, .live-room__contact-actions > * { display: inline-flex; min-height: var(--sn-touch-target); align-items: center; justify-content: center; gap: var(--sn-space-2); padding: 0 var(--sn-space-4); border: 1px solid var(--sn-color-primary); border-radius: var(--sn-radius-md); font: 600 var(--sn-font-size-body) var(--sn-font-family); text-decoration: none; cursor: pointer; }
+.live-room__contact-button, .live-room__contact-actions > a { background: var(--sn-color-primary); color: var(--sn-color-on-primary); }
+.live-room__contact-button:disabled { opacity: 0.6; cursor: default; }
+.live-room__contact-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: var(--sn-space-2); }
+.live-room__contact-actions > button { background: var(--sn-color-surface); color: var(--sn-color-primary); }
+.live-room__phone { margin: 0; font-size: var(--sn-font-size-price); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.live-room__contact-error { margin: 0; color: var(--sn-color-danger); font-size: var(--sn-font-size-small); }
+.live-room__contact-note { margin: 0; color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
