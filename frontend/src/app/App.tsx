@@ -32,6 +32,7 @@ import LandlordDashboard from '../features/landlord/LandlordDashboard'
 import CreateListingScreen from '../features/landlord/CreateListingScreen'
 import LandlordRoomsScreen from '../features/landlord/LandlordRoomsScreen'
 import type { LandlordDashboardPreviewData, LandlordNavigationDestination } from '../features/landlord/types'
+import AdminModerationScreen from '../features/admin/AdminModerationScreen'
 import NotificationCenter from '../features/notifications/NotificationCenter'
 import type { NotificationDestination, NotificationItem, NotificationsByRole } from '../features/notifications/types'
 import shield from '../assets/safenest-shield.svg'
@@ -374,6 +375,7 @@ function App() {
         if (!result.ok) return result.message
       },
       onSignOut: signOut,
+      onOpenModeration: roles.includes('admin') ? () => goTo('admin-moderation') : undefined,
     }
     : undefined
 
@@ -592,6 +594,11 @@ function App() {
         goTo(landingFor([role], role))
       }}
     />
+  }
+  // The guard shows this screen only to a signed-in account with the admin role; the backend authorises every call anyway.
+  if (screen === 'admin-moderation' && signedIn && roles.includes('admin')) {
+    const hasApp = roles.includes('tenant') || roles.includes('landlord')
+    return <AdminModerationScreen onSignOut={signOut} onBackToApp={hasApp ? () => goTo(landingFor(roles, preferredRole)) : undefined} />
   }
 
   return (
