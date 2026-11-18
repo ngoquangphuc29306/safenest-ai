@@ -59,6 +59,13 @@ export function parseLatestReview(data: unknown, contractId: string): ReviewResp
   return review
 }
 
+/** 202 body of DELETE /contracts/{id}: only the deletion request id is needed (completion is not implied). */
+export function parseDeletionAccepted(data: unknown): { deletionRequestId: string } {
+  const body = record(data)
+  if (!body || typeof body.deletion_request_id !== 'string' || !UUID.test(body.deletion_request_id)) throw invalid()
+  return { deletionRequestId: body.deletion_request_id }
+}
+
 export function createHistoryApi(getToken: () => Promise<string | null>, client: ApiClient = defaultClient) {
   async function token(): Promise<string> {
     const value = await getToken()
@@ -75,6 +82,11 @@ export function createHistoryApi(getToken: () => Promise<string | null>, client:
       if (!UUID.test(contractId)) throw new TypeError('Invalid contract id')
       const response = await client.get(`/api/v1/contracts/${contractId}/reviews`, { query: { limit: 1 }, token: await token(), signal })
       return parseLatestReview(response.data, contractId)
+    },
+    async deleteContract(contractId: string, signal?: AbortSignal): Promise<{ deletionRequestId: string }> {
+      if (!UUID.test(contractId)) throw new TypeError('Invalid contract id')
+      const response = await client.delete(`/api/v1/contracts/${contractId}`, { token: await token(), signal })
+      return parseDeletionAccepted(response.data)
     },
   }
 }
