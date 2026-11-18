@@ -81,6 +81,27 @@ SELECT status,count(*) FROM public.data_deletion_requests GROUP BY status;
 SELECT status,count(*) FROM public.review_jobs GROUP BY status;
 ```
 
+Ba query sau theo dõi xóa hợp đồng; chỉ chọn id/trạng thái/thời điểm, không join contracts,
+không in path, filename hay requester id:
+
+```sql
+-- failed và hết lượt thử
+SELECT id,status,attempt_count,last_error_code,created_at,updated_at,lease_expires_at
+FROM public.data_deletion_requests WHERE status='failed' AND attempt_count>=3;
+-- processing bị kẹt (lease hết hạn hơn 1 giờ)
+SELECT id,status,attempt_count,last_error_code,created_at,updated_at,lease_expires_at
+FROM public.data_deletion_requests
+WHERE status='processing' AND lease_expires_at < now() - interval '1 hour';
+-- accepted lâu chưa được worker nhận
+SELECT id,status,attempt_count,last_error_code,created_at,updated_at,lease_expires_at
+FROM public.data_deletion_requests
+WHERE status='accepted' AND created_at < now() - interval '1 day';
+-- failed còn lượt thử nhưng lâu không được thử lại (ví dụ bị chặn bởi review_executions/quiescence)
+SELECT id,status,attempt_count,last_error_code,created_at,updated_at,lease_expires_at
+FROM public.data_deletion_requests
+WHERE status='failed' AND attempt_count<3 AND updated_at < now() - interval '1 day';
+```
+
 Không có công cụ tự động xóa object không có metadata hoặc phục hồi metadata chỉ từ bucket.
 Đối chiếu inventory chỉ đọc trong phạm vi owner/resource được phép; object không rõ nguồn
 gốc phải cách ly để điều tra. Giữ API/worker dừng cho đến khi các consistency checks đạt.
@@ -91,6 +112,13 @@ DELETE acceptance chặn đọc/tạo review ngay; completed chỉ sau source, d
 workspace và DB content được xử lý. Lease/token và quiescence fence ngăn worker cũ ghi lại.
 `data_deletion_requests` giữ requester/resource UUID, timestamp/state; audit tối thiểu và
 idempotency hash không chứa report. Không gọi acceptance 202 là đã xóa xong.
+
+- 202 = đã nhận yêu cầu; `completed` = đã xóa vật lý.
+- Mỗi lần thử thất bại, worker ghi log `contract_deletion_retry_required deletion_request_id=<uuid>`;
+  dùng id này để đối chiếu với các query theo dõi ở trên.
+- Mọi thao tác ghi để phục hồi (reset `attempt_count`, xóa object thủ công) cần owner duyệt
+  từng trường hợp theo quy tắc Database/MCP trong AGENTS.md.
+- Không gỡ read-block và không đổi `completed`.
 
 `deletion_failed`/failed recovery cần retry/điều tra có kiểm soát. Không tự đổi completed,
 gỡ read-block hoặc phục hồi nội dung. Chưa có API retention_exception, policy ngoại lệ,
