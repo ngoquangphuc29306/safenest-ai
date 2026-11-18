@@ -14,6 +14,13 @@ async page => {
   const session = { access_token: 'mock.token.value', token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, refresh_token: 'mock-refresh', user }
   const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*', 'access-control-expose-headers': '*' }
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+  // The editor's leave guard (beforeunload) is removed by a passive effect a moment AFTER a save's notice is visible; navigating in that
+  // gap raises a real dialog that the CLI treats as modal state, so run-code returns with neither Result nor Error (WebKit, intermittent).
+  // Wait until the guard has really let go; a page that stays dirty fails here with a timeout instead of hanging.
+  const guardReleased = () => page.waitForFunction(() => { const event = new Event('beforeunload', { cancelable: true }); window.dispatchEvent(event); return !event.defaultPrevented }, null, { timeout: 5000 })
+  const gotoPage = page.goto.bind(page), reloadPage = page.reload.bind(page)
+  page.goto = async (...args) => { await guardReleased(); return gotoPage(...args) }
+  page.reload = async (...args) => { await guardReleased(); return reloadPage(...args) }
 
   // ---- in-memory fake backend ---------------------------------------------------------------------------------------
   let seq = 0
