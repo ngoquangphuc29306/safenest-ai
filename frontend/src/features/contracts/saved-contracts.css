@@ -36,6 +36,11 @@
 .saved-contract-card__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: var(--sn-space-2); }
 .saved-contracts .sn-button.saved-contract-card__remove { color: var(--sn-color-danger); }
 .saved-contracts__more { justify-self: center; }
+.saved-contracts .sn-button[aria-disabled="true"] { border-color: var(--sn-color-border); background: var(--sn-color-surface-muted); color: var(--sn-color-text-muted); cursor: not-allowed; }
+.saved-contracts__notice { margin: 0; padding: var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface-muted); overflow-wrap: anywhere; }
+/* Empty: stays in the accessibility tree (a live region must exist before its text) but takes no space. */
+.saved-contracts__notice:empty { padding: 0; border: 0; }
+.saved-contract-card__error { margin: 0; color: var(--sn-color-danger); overflow-wrap: anywhere; }
 
 /* Development-preview detail of a record without a report. */
 .saved-contracts--detail { display: flex; flex-direction: column; }

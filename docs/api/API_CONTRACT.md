@@ -114,6 +114,7 @@ Submitted and approved versions cannot be edited. Image and cost changes must be
 ## 5. Admin moderation
 
 - `GET /admin/listing-versions?status=pending_review`
+- `GET /admin/listing-versions/{version_id}/images/{image_id}/content` (admin only; image bytes of a submitted version for moderation)
 - `POST /admin/listing-versions/{version_id}/moderation`
 - `POST /admin/listings/{listing_id}/emergency-hide`
 - `POST /admin/listings/{listing_id}/emergency-unhide`

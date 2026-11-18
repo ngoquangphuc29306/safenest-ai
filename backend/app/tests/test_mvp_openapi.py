@@ -75,3 +75,10 @@ def test_listing_create_and_patch_document_the_same_amenities_limit():
     array_schema = next(option for option in patch["anyOf"] if option.get("type") == "array")
     assert array_schema["maxItems"] == 20
     assert "amenities" not in schemas["ListingPatch"].get("required", [])
+
+
+def test_admin_listing_image_content_documents_image_types_only():
+    operation = create_app().openapi()["paths"][
+        "/api/v1/admin/listing-versions/{version_id}/images/{image_id}/content"
+    ]["get"]
+    assert set(operation["responses"]["200"]["content"]) == {"image/jpeg", "image/png"}

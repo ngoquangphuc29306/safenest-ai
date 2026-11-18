@@ -64,6 +64,28 @@ test('ids that are not UUIDs never reach the URL', async () => {
   const { calls, api } = backend(() => json(listing()))
   await assert.rejects(api.getListing('../x'), TypeError)
   await assert.rejects(api.patchVersion(L, 'x', {}), TypeError)
+  await assert.rejects(api.showListing('../x'), TypeError)
+  await assert.rejects(api.hideListing('../x'), TypeError)
+  assert.equal(calls.length, 0)
+})
+
+test('show/hide POST the documented paths with the token and return the parsed listing', async () => {
+  const { calls, api } = backend((call) => json(listing({ landlord_visibility: call.url.endsWith('/show') ? 'visible' : 'hidden' })))
+  assert.equal((await api.showListing(L)).landlord_visibility, 'visible')
+  assert.equal((await api.hideListing(L)).landlord_visibility, 'hidden')
+  assert.deepEqual(calls.map((c) => `${c.init.method} ${c.url}`), [
+    `POST http://localhost:8000/api/v1/landlord/listings/${L}/show`, `POST http://localhost:8000/api/v1/landlord/listings/${L}/hide`,
+  ])
+  for (const c of calls) {
+    assert.equal(c.headers.get('Authorization'), 'Bearer T.o.k')
+    assert.equal(c.init.body ?? null, null)
+  }
+})
+
+test('show/hide without a token make no request and fail with 401', async () => {
+  const { calls, api } = backend(() => json(listing()), null)
+  await assert.rejects(api.showListing(L), (e: unknown) => isApiError(e) && e.status === 401)
+  await assert.rejects(api.hideListing(L), (e: unknown) => isApiError(e) && e.status === 401)
   assert.equal(calls.length, 0)
 })
 

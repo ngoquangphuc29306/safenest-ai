@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { ApiError, createApiClient, isApiError } from '../../src/lib/api/client.ts'
-import { createHistoryApi, loadHistory, parseContractPage, parseLatestReview } from '../../src/lib/api/historyApi.ts'
+import { createHistoryApi, loadHistory, parseContractPage, parseDeletionAccepted, parseLatestReview } from '../../src/lib/api/historyApi.ts'
 import { createReviewApi, parseReview } from '../../src/lib/api/reviewApi.ts'
 import { pollReview } from '../../src/lib/api/pollReview.ts'
 
@@ -82,6 +82,38 @@ test('history never calls the backend without a session, and rejects a non-UUID 
   const ok = backend(() => json({}))
   await assert.rejects(ok.history.latestReview('../x'), TypeError)
   assert.equal(none.calls.length + ok.calls.length, 0)
+})
+
+test('deleteContract sends DELETE with the bearer token and returns the request id', async () => {
+  const { calls, history } = backend(() => json({ deletion_request_id: R1, status_url: '/api/v1/deletion-requests/' + R1 }, 202))
+  assert.deepEqual(await history.deleteContract(C1), { deletionRequestId: R1 })
+  assert.equal(calls.length, 1)
+  assert.equal(calls[0].init.method, 'DELETE')
+  assert.ok(calls[0].url.endsWith(`/api/v1/contracts/${C1}`))
+  assert.equal(calls[0].headers.get('Authorization'), 'Bearer T.o.k')
+  assert.equal(calls[0].init.body ?? null, null)
+})
+
+test('deleteContract refuses a non-UUID id without any request', async () => {
+  const { calls, history } = backend(() => json({}))
+  await assert.rejects(history.deleteContract('../x'), TypeError)
+  assert.equal(calls.length, 0)
+})
+
+test('deleteContract without a session is a 401 ApiError and sends nothing', async () => {
+  const { calls, history } = backend(() => json({}), null)
+  await assert.rejects(history.deleteContract(C1), (e: unknown) => isApiError(e) && e.status === 401)
+  assert.equal(calls.length, 0)
+})
+
+test('parseDeletionAccepted rejects a body without a UUID deletion_request_id', () => {
+  for (const bad of [{}, { deletion_request_id: 'x' }])
+    assert.throws(() => parseDeletionAccepted(bad), (e: unknown) => isApiError(e) && e.kind === 'invalid_response')
+})
+
+test('deleteContract keeps 404 RESOURCE_NOT_ACCESSIBLE as an ApiError', async () => {
+  const { history } = backend(() => json({ error: { code: 'RESOURCE_NOT_ACCESSIBLE' } }, 404))
+  await assert.rejects(history.deleteContract(C1), (e: unknown) => isApiError(e) && e.status === 404 && e.code === 'RESOURCE_NOT_ACCESSIBLE')
 })
 
 test('cancelling the history load stops the review requests', async () => {

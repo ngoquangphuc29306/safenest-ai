@@ -1,0 +1,31 @@
+.admin-screen { box-sizing: border-box; width: min(100%, 720px); margin: 0 auto; padding: var(--sn-space-4); padding-bottom: calc(var(--sn-space-6) + var(--sn-safe-bottom, 0px)); color: var(--sn-color-text); font-family: var(--sn-font-family); overflow-wrap: anywhere; }
+.admin-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sn-space-3); margin-bottom: var(--sn-space-4); }
+.admin-header h1 { margin: 0; font-size: var(--sn-font-size-price); }
+.admin-header__actions { display: flex; flex-wrap: wrap; gap: var(--sn-space-2); }
+.admin-header__actions .sn-button.sn-button { width: auto; }
+.admin-notice { margin: var(--sn-space-3) 0; padding: var(--sn-space-3); border: 1px solid var(--sn-color-danger); border-radius: var(--sn-radius-md); color: var(--sn-color-danger); font-size: var(--sn-font-size-small); }
+.admin-queue { display: grid; gap: var(--sn-space-2); margin: 0 0 var(--sn-space-4); padding: 0; list-style: none; }
+.admin-queue button { display: grid; width: 100%; min-height: var(--sn-touch-target); gap: var(--sn-space-1); padding: var(--sn-space-3); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); background: var(--sn-color-surface); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.admin-queue small, .admin-detail__meta, .admin-costs small { color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.admin-queue button:focus-visible, .admin-back:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.admin-back { min-height: var(--sn-touch-target); margin-bottom: var(--sn-space-2); padding: 0 var(--sn-space-2); border: 0; background: transparent; color: var(--sn-color-primary-strong); font: inherit; font-weight: 600; cursor: pointer; }
+.admin-detail h2 { margin: 0; font-size: var(--sn-font-size-title); }
+.admin-detail h3 { margin: var(--sn-space-4) 0 var(--sn-space-2); font-size: var(--sn-font-size-body); }
+.admin-detail__description { white-space: pre-line; }
+.admin-facts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.admin-facts dt { margin-top: var(--sn-space-2); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.admin-facts dd { margin: 0; }
+.admin-costs { display: grid; gap: var(--sn-space-2); margin: 0; padding: 0; list-style: none; }
+.admin-images { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--sn-space-2); margin: 0; padding: 0; list-style: none; }
+.admin-images img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--sn-radius-md); object-fit: cover; }
+.admin-images__note { display: grid; min-height: 96px; place-items: center; border: 1px dashed var(--sn-color-border); border-radius: var(--sn-radius-md); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); text-align: center; }
+.admin-hint { margin: var(--sn-space-4) 0 var(--sn-space-2); padding: var(--sn-space-3); border-radius: var(--sn-radius-md); background: var(--sn-color-warning-surface); color: var(--sn-color-on-warning); font-size: var(--sn-font-size-small); }
+.admin-reason { display: block; margin-bottom: var(--sn-space-1); font-weight: 600; }
+.admin-detail textarea { box-sizing: border-box; width: 100%; padding: var(--sn-space-2); border: 1px solid var(--sn-color-border); border-radius: var(--sn-radius-md); font: inherit; resize: vertical; }
+.admin-detail textarea:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }
+.admin-count { margin: var(--sn-space-1) 0 var(--sn-space-3); color: var(--sn-color-text-muted); font-size: var(--sn-font-size-small); }
+.admin-count.is-over { color: var(--sn-color-danger); font-weight: 600; }
+.admin-actions { display: grid; gap: var(--sn-space-2); }
+.admin-actions .sn-button[aria-disabled='true'], .admin-header .sn-button[aria-disabled='true'], .admin-screen .sn-button[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.admin-actions .admin-actions__reject.admin-actions__reject { border-color: var(--sn-color-danger); color: var(--sn-color-danger); }
+.admin-screen .sn-button:focus-visible { outline: var(--sn-focus-ring); outline-offset: var(--sn-focus-offset); }

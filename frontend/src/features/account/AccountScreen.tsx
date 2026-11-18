@@ -19,6 +19,8 @@ export interface RealAccountActions {
   onActivateRole: (role: AccountRole) => Promise<string | void>
   onSaveProfile: (patch: ProfilePatch) => Promise<string | void>
   onSignOut: () => Promise<string | void>
+  /** Only given when the backend roles include `admin`. */
+  onOpenModeration?: () => void
 }
 
 interface AccountScreenProps {
@@ -114,6 +116,11 @@ export default function AccountScreen({ onNavigate, profile, profileLoading, onP
                   <span className="account-setting__icon"><ResetIcon /></span>
                   <span className="account-setting__copy"><b>Đổi mật khẩu</b><small>Chưa khả dụng trong ứng dụng</small></span>
                 </li>
+                {real?.onOpenModeration && <li>
+                  <button type="button" className="account-setting" onClick={real.onOpenModeration}>
+                    <span className="account-setting__icon"><ShieldIcon /></span><span className="account-setting__copy"><b>Kiểm duyệt tin đăng</b><small>Duyệt tin chờ xét duyệt</small></span><ChevronIcon />
+                  </button>
+                </li>}
                 {!real && <li className="account-setting">
                   <span className="account-setting__icon"><BellIcon /></span><span className="account-setting__copy"><b>Thông báo</b><small>Thay đổi cục bộ trong bản xem trước</small></span>
                   <button className={`account-switch${notificationsEnabled ? ' is-on' : ''}`} type="button" role="switch" aria-checked={notificationsEnabled} aria-label="Thông báo trong bản xem trước" onClick={() => setNotificationsEnabled((enabled) => !enabled)}><span /></button>

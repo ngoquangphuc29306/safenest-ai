@@ -16,6 +16,8 @@ export default function LiveContractsScreen({ onNavigate, onOpenReview }: {
       live={{
         loading: history.loading, loadingMore: history.loadingMore, error: history.error, hasMore: history.hasMore,
         onRetry: history.reload, onLoadMore: history.loadMore, onOpen: onOpenReview,
+        onDelete: (contractId) => { void history.remove(contractId) }, removing: history.removing,
+        removeErrors: history.removeErrors, notice: history.notice, canLoadMore: history.canLoadMore,
       }}
     />
   )

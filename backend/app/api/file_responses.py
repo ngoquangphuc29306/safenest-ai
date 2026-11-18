@@ -33,6 +33,15 @@ FILE_CONTENT_RESPONSES = {
 }
 
 
+_IMAGE_TYPES = ("image/jpeg", "image/png")
+IMAGE_CONTENT_RESPONSES = {
+    200: {
+        **FILE_CONTENT_RESPONSES[200],
+        "content": {mime: FILE_CONTENT_RESPONSES[200]["content"][mime] for mime in _IMAGE_TYPES},
+    }
+}
+
+
 def document_response(result):
     metadata, data = result
     extension = {"application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png"}[

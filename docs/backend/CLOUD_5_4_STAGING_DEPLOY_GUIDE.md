@@ -38,6 +38,15 @@ Không đặt: `PORT`, bất kỳ `VITE_*`, `MVP_VERIFICATION_*`/`MVP_LISTING_*`
 4. Deploy. Sau đó **Settings → Git → Production Branch = `dev`**, rồi Redeploy nếu lần đầu build ra từ nhánh khác. Chỉ domain Production dùng cho demo; domain Preview không nằm trong CORS/Redirect URLs.
 5. Biến `VITE_*` được nhúng vào bundle lúc build: đổi giá trị thì phải Redeploy. Gói Hobby có điều khoản dùng phi thương mại và giới hạn cộng tác viên; kiểm tra điều khoản hiện hành.
 
+### Cổng thông báo xử lý dữ liệu (G-PRIV) khi build
+`vite build` chạy plugin `safenest-notice-gate` (`frontend/vite.config.ts`) và in đúng một dòng `notice-gate: <on|off> (<lý do>)[ pass|fail]`.
+- Bật khi: `SAFENEST_REQUIRE_APPROVED_NOTICE=true` (`forced`); hoặc `VERCEL` có giá trị (bất kỳ, khác rỗng) và `VERCEL_ENV` là `production`, thiếu (`vercel env missing`) hay lạ (`vercel env unknown`) — fail-closed. Tắt khi `VERCEL_ENV` là `preview`/`development` hoặc không phải Vercel (local, CI: `not vercel`).
+- Khi bật mà `DATA_NOTICE` chưa `approved` kèm URL chính sách HTTPS hợp lệ, build thất bại (`Data-processing notice is not releasable: status=..., policyUrl=...`, không in nội dung thông báo) và Vercel giữ bản Production trước. Không có biến nào để bỏ qua cổng.
+- Thứ tự merge (design §10): PR có cổng không được merge trước nội dung đã duyệt (`status: 'approved'` + URL chính sách thật); hoặc merge chung một PR, rồi một deployment Production phải build xanh.
+- Host khác Vercel phải đặt `SAFENEST_REQUIRE_APPROVED_NOTICE=true` cho build production, vì ngoài Vercel cổng mặc định tắt.
+- Chưa kiểm chứng trên Vercel thật: một deployment Preview phải log `off (vercel preview)`; nếu log `off (not vercel)` thì đặt thêm cờ ép bật cho Production.
+- Khuyến nghị (rà soát bảo mật B4): khi merge nội dung đã duyệt cùng cổng, owner đặt luôn `SAFENEST_REQUIRE_APPROVED_NOTICE=true` cho môi trường **Production** trên Vercel (cờ chỉ siết, không nới). Đặt trước khi có nội dung đã duyệt sẽ làm mọi build Production thất bại.
+
 ## 4. Supabase (chỉ cấu hình Auth, không đụng schema/RLS/Storage)
 1. Authentication → **URL Configuration**: **Site URL** = `https://<vercel>.vercel.app`.
 2. **Redirect URLs** thêm `https://<vercel>.vercel.app/**` (giữ `http://localhost:5173/**` để dev).

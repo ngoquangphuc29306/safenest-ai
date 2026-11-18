@@ -6,7 +6,7 @@ import StatusState from '../../components/ui/StatusState'
 import LandlordNavigation from './LandlordNavigation'
 import { ROOM_TYPES, type FormErrors } from './listingForm'
 import { MAX_IMAGES } from './imageUploads'
-import { availabilityLabel, isPubliclyVisible, statusLabel, visibilityLabel } from './listingStatus'
+import { availabilityLabel, isPubliclyVisible, statusLabel, visibilityControl, visibilityLabel } from './listingStatus'
 import { useListingEditor } from './useListingEditor'
 import type { LandlordNavigationDestination } from './types'
 import '../../components/ui/ui.css'
@@ -31,7 +31,8 @@ export default function CreateListingScreen({ activeDestination, onNavigate, lis
   const { form, errors, mode, version, listing, queue, previews } = editor
   const fileInput = useRef<HTMLInputElement>(null)
   const readOnly = mode === 'pending'
-  const working = editor.busy !== null
+  const working = editor.busy !== null || editor.visibilityBusy
+  const visibility = !preview && editor.visibilityInput ? visibilityControl(editor.visibilityInput) : null
   const canAddPhotos = !readOnly && !editor.mediaDisabled && queue.length < MAX_IMAGES
 
   function navigate(destination: LandlordNavigationDestination) {
@@ -77,6 +78,13 @@ export default function CreateListingScreen({ activeDestination, onNavigate, lis
           {listing && version && (
             <section className="landlord-create__state" aria-label="Trạng thái tin đăng">
               <p><b>Trạng thái:</b> <span className={`landlord-status is-${version.status}`}>{statusLabel(version.status)}</span> · {visibilityLabel(listing)}</p>
+              {visibility && <>
+                <p>{visibility.hint}</p>
+                {visibility.action !== null && (
+                  // aria-disabled (not disabled) keeps keyboard focus on the control while the request runs.
+                  <button className="sn-button sn-button--secondary" type="button" aria-disabled={editor.visibilityBusy || editor.busy !== null} onClick={() => { if (!editor.visibilityBusy && editor.busy === null) void editor.setVisibility(visibility.action === 'show') }}>{visibility.buttonLabel}</button>
+                )}
+              </>}
               {mode === 'pending' && <p>Tin đang chờ duyệt nên chưa thể chỉnh sửa.</p>}
               {version.status === 'rejected' && version.rejection_reason && <p className="landlord-create__error">Lý do từ chối: {version.rejection_reason}</p>}
               {mode === 'reopen' && <p>Lưu sẽ tạo một phiên bản nháp mới; phiên bản đã {version.status === 'approved' ? 'duyệt' : version.status === 'rejected' ? 'bị từ chối' : 'rút'} được giữ nguyên.{isPubliclyVisible(listing) ? ' Tin hiện tại vẫn hiển thị công khai cho đến khi bản mới được duyệt.' : ''}</p>}

@@ -1,7 +1,7 @@
 // MOCK_VERIFIED: pure guard table; real authorization is the backend's job.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { activeRoleOf, landingFor, resolveScreen, screenForPath, type GuardInput } from '../../src/app/navigation.ts'
+import { activeRoleOf, isAdminOnly, landingFor, pathByScreen, resolveScreen, screenForPath, type GuardInput } from '../../src/app/navigation.ts'
 
 const base: GuardInput = { requested: 'safe-room', status: 'signed_out', recovery: false, account: null, preferredRole: null, previewEnabled: false }
 const ready = (...roles: Array<'tenant' | 'landlord' | 'admin'>) => ({ status: 'ready' as const, roles })
@@ -41,7 +41,28 @@ test('signed in: account loading / error screens', () => {
 test('signed in without a role must choose one first', () => {
   for (const requested of ['safe-room', 'account', 'login'] as const)
     assert.equal(screenOf({ status: 'signed_in', account: ready(), requested }), 'role-selection')
-  assert.equal(screenOf({ status: 'signed_in', account: ready('admin'), requested: 'safe-room' }), 'role-selection', 'admin alone is not a shell role')
+  assert.equal(screenOf({ status: 'signed_in', account: ready('admin'), requested: 'safe-room' }), 'admin-moderation', 'an admin-only account lands on moderation, not role selection')
+})
+
+test('admin moderation navigation table (design B4)', () => {
+  const s = { status: 'signed_in' as const }
+  assert.equal(screenForPath('/admin/moderation'), 'admin-moderation')
+  assert.equal(pathByScreen['admin-moderation'], '/admin/moderation')
+  assert.equal(screenOf({ ...s, account: ready('admin'), requested: 'admin-moderation' }), 'admin-moderation')
+  for (const requested of ['home', 'safe-room', 'contracts', 'account', 'landlord-home', 'role-selection', 'login'] as const)
+    assert.equal(screenOf({ ...s, account: ready('admin'), requested }), 'admin-moderation', `admin-only ${requested}`)
+  assert.equal(screenOf({ ...s, account: ready('tenant', 'admin'), requested: 'admin-moderation' }), 'admin-moderation')
+  assert.equal(screenOf({ ...s, account: ready('tenant', 'admin'), requested: 'home' }), 'home')
+  assert.equal(screenOf({ ...s, account: ready('landlord', 'admin'), requested: 'landlord-home' }), 'landlord-home')
+  assert.equal(screenOf({ ...s, account: ready('tenant'), requested: 'admin-moderation' }), 'safe-room')
+  assert.equal(screenOf({ ...s, account: ready(), requested: 'admin-moderation' }), 'role-selection')
+  for (const previewEnabled of [false, true])
+    assert.equal(screenOf({ previewEnabled, requested: 'admin-moderation' }), 'onboarding', `signed out preview=${previewEnabled}`)
+  assert.equal(isAdminOnly(['admin']), true)
+  assert.equal(isAdminOnly(['tenant', 'admin']), false)
+  assert.equal(isAdminOnly(['landlord', 'admin']), false)
+  assert.equal(isAdminOnly(['tenant']), false)
+  assert.equal(isAdminOnly([]), false)
 })
 
 test('tenant lands on SafeRoom, cannot open landlord screens', () => {

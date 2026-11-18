@@ -138,7 +138,7 @@ function parseCost(raw: unknown): ListingCost {
   return { cost_type: text(r.cost_type), disclosure_status: r.disclosure_status, amount_vnd: nullableInt(r.amount_vnd), billing_period: nullableText(r.billing_period), notes: nullableText(r.notes) }
 }
 
-function parseVersion(raw: unknown): ManagedVersion {
+export function parseManagedVersion(raw: unknown): ManagedVersion {
   const r = record(raw)
   return {
     id: uuid(r.id), version_number: int(r.version_number), status: status(r.status), title: text(r.title), description: text(r.description),
@@ -154,7 +154,7 @@ export function parseManagedListing(data: unknown): ManagedListing {
   const r = record(data)
   return {
     id: uuid(r.id), landlord_visibility: visibility(r.landlord_visibility), current_public_version_id: nullableUuid(r.current_public_version_id),
-    admin_blocked: bool(r.admin_blocked), created_at: text(r.created_at), versions: array(r.versions).map(parseVersion),
+    admin_blocked: bool(r.admin_blocked), created_at: text(r.created_at), versions: array(r.versions).map(parseManagedVersion),
     versions_has_more: r.versions_has_more === undefined ? false : bool(r.versions_has_more),
   }
 }
@@ -217,6 +217,14 @@ export function createLandlordApi(getToken: () => Promise<string | null>, client
     async submitVersion(listingId: string, versionId: string, signal?: AbortSignal): Promise<ManagedListing> {
       checked(listingId, versionId)
       return parseManagedListing((await client.post(`${base}/${listingId}/versions/${versionId}/submit`, { token: await token(), signal })).data)
+    },
+    async showListing(listingId: string, signal?: AbortSignal): Promise<ManagedListing> {
+      checked(listingId)
+      return parseManagedListing((await client.post(`${base}/${listingId}/show`, { token: await token(), signal })).data)
+    },
+    async hideListing(listingId: string, signal?: AbortSignal): Promise<ManagedListing> {
+      checked(listingId)
+      return parseManagedListing((await client.post(`${base}/${listingId}/hide`, { token: await token(), signal })).data)
     },
     async listMedia(listingId: string, signal?: AbortSignal): Promise<OwnerMediaPageResult> {
       checked(listingId)
