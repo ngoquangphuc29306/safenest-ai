@@ -40,6 +40,7 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
   const [mediaDisabled, setMediaDisabled] = useState(mediaDisabledForSession)
   const [imageMessages, setImageMessages] = useState<string[]>([])
   const [uploading, setUploading] = useState(false)
+  const [visibilityBusy, setVisibilityBusy] = useState(false)
 
   const listingRef = useRef<ManagedListing | null>(null)
   const queueRef = useRef<QueueItem[]>([])
@@ -50,6 +51,7 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
   const writes = useRef<Promise<unknown>>(Promise.resolve())
   const uploadRunning = useRef(false)
   const idCounter = useRef(0)
+  const visibilityRunning = useRef(false)
 
   const setListing = (next: ManagedListing | null) => { listingRef.current = next; setListingState(next) }
   const setQueue = (next: QueueItem[]) => { queueRef.current = next; setQueueState(next) }
@@ -71,6 +73,8 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
     abort.current = new AbortController()
     uploadRunning.current = false
     setUploading(false)
+    visibilityRunning.current = false
+    setVisibilityBusy(false)
     return generation.current
   }
 
@@ -254,6 +258,26 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
     })
   }
 
+  /** Show or hide the loaded listing. The server's ManagedListing replaces the state; a failure keeps the old state. */
+  async function setVisibility(visible: boolean): Promise<void> {
+    const current = listingRef.current
+    if (preview || !current || visibilityRunning.current) return
+    const mine = generation.current
+    visibilityRunning.current = true // a ref, so a second click in the same render sends nothing
+    setVisibilityBusy(true)
+    try {
+      const signal = abort.current.signal
+      const result = visible ? await landlordApi.showListing(current.id, signal) : await landlordApi.hideListing(current.id, signal)
+      if (mine !== generation.current) return
+      setListing(result)
+      setNotice(null)
+    } catch (error) {
+      if (mine === generation.current) setNotice({ tone: 'error', text: describeLandlordError(error) })
+    } finally {
+      if (mine === generation.current) { visibilityRunning.current = false; setVisibilityBusy(false) }
+    }
+  }
+
   function enqueueWrite(job: () => Promise<void>) {
     writes.current = writes.current.then(job, job)
     return writes.current
@@ -343,6 +367,7 @@ export function useListingEditor({ listingId, userId, preview, onListingIdChange
   return {
     phase, loadMessage, listing, version, mode, form, saved, declaration, errors, notice, busy, queue, previews, mediaDisabled, imageMessages, uploading, dirty,
     mediaNote: MEDIA_DISABLED_NOTE, uploadsNeedRetry: queue.some((item) => item.status === 'failed' || item.status === 'pending') && !uploading,
+    visibilityBusy, setVisibility, visibilityInput: listing ? { ...listing, latest_version_status: version?.status ?? null } : null,
     update, updateDeclaration, saveDraft, submit, addPhotos, retryUploads, removeImage, reload: () => { if (listingId) void load(listingId) },
     startNew: () => { reset(); onListingIdChange(null) },
   }

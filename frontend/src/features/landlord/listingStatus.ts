@@ -16,7 +16,7 @@ export function statusLabel(status: VersionStatus | null): string {
   return status === null ? 'Chưa có phiên bản' : LABELS[status]
 }
 
-type VisibilityFields = Pick<ListingSummary, 'current_public_version_id' | 'landlord_visibility' | 'admin_blocked'>
+export type VisibilityFields = Pick<ListingSummary, 'current_public_version_id' | 'landlord_visibility' | 'admin_blocked'>
 
 /** Public only when a version is live AND the landlord shows it AND no admin block. Submitting never makes anything public. */
 export function isPubliclyVisible(listing: VisibilityFields): boolean {
@@ -27,6 +27,23 @@ export function visibilityLabel(listing: VisibilityFields): string {
   if (listing.admin_blocked) return 'Bị quản trị viên ẩn'
   if (listing.landlord_visibility === 'hidden') return 'Đang ẩn'
   return isPubliclyVisible(listing) ? 'Đang hiển thị công khai' : 'Chưa hiển thị công khai'
+}
+
+export type VisibilityInput = VisibilityFields & { latest_version_status: VersionStatus | null }
+
+/** Table A1.1: status label, explanation and the one button, decided in one place. A withdrawn or missing version behaves like a draft. */
+export function visibilityControl(listing: VisibilityInput): { action: 'show' | 'hide' | null; buttonLabel: string | null; statusLabel: string; hint: string } {
+  const statusLabel = visibilityLabel(listing)
+  if (listing.admin_blocked) return { action: null, buttonLabel: null, statusLabel, hint: 'Tin bị quản trị viên tạm ẩn. Bạn không thể tự bật lại.' }
+  const hidden = listing.landlord_visibility === 'hidden'
+  const live = listing.current_public_version_id !== null
+  const newerPending = live && listing.latest_version_status !== 'approved'
+  const hint = !live
+    ? (hidden ? 'Tin sẽ không hiển thị kể cả khi được duyệt.' : 'Tin sẽ hiển thị ngay khi được duyệt.')
+    : newerPending
+      ? (hidden ? 'Tin đang ẩn. Bản đã duyệt trước đó sẽ hiển thị lại khi bạn bấm "Hiển thị tin".' : 'Người thuê đang thấy bản đã duyệt trước đó; thay đổi mới chỉ hiển thị sau khi được duyệt.')
+      : (hidden ? 'Tin đã được duyệt nhưng đang ẩn. Bấm "Hiển thị tin" để đăng công khai.' : 'Người thuê đang thấy tin này.')
+  return hidden ? { action: 'show', buttonLabel: 'Hiển thị tin', statusLabel, hint } : { action: 'hide', buttonLabel: 'Ẩn tin', statusLabel, hint }
 }
 
 /** Withdrawn listings appear only under "Tất cả". */
