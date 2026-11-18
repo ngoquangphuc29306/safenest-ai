@@ -218,6 +218,14 @@ export function createLandlordApi(getToken: () => Promise<string | null>, client
       checked(listingId, versionId)
       return parseManagedListing((await client.post(`${base}/${listingId}/versions/${versionId}/submit`, { token: await token(), signal })).data)
     },
+    async showListing(listingId: string, signal?: AbortSignal): Promise<ManagedListing> {
+      checked(listingId)
+      return parseManagedListing((await client.post(`${base}/${listingId}/show`, { token: await token(), signal })).data)
+    },
+    async hideListing(listingId: string, signal?: AbortSignal): Promise<ManagedListing> {
+      checked(listingId)
+      return parseManagedListing((await client.post(`${base}/${listingId}/hide`, { token: await token(), signal })).data)
+    },
     async listMedia(listingId: string, signal?: AbortSignal): Promise<OwnerMediaPageResult> {
       checked(listingId)
       return parseOwnerMediaPage((await client.get(`${base}/${listingId}/media`, { query: { limit: 100, offset: 0 }, token: await token(), signal })).data)
