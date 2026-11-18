@@ -7,6 +7,7 @@ import { reviewStatusLabel } from '../contract-review/reportText'
 import type { SafeRoomNavigationDestination } from '../safe-room/SafeRoom'
 import { BottomNavigation } from '../safe-room/SafeRoom'
 import type { SavedContractRecord } from './types'
+import { deletionConfirmText } from './deletion'
 import '../../components/ui/ui.css'
 import './saved-contracts.css'
 
@@ -27,6 +28,11 @@ interface SavedContractsScreenProps {
     onRetry: () => void
     onLoadMore: () => void
     onOpen: (reviewId: string) => void
+    onDelete: (contractId: string) => void
+    removing: ReadonlySet<string>
+    removeErrors: Readonly<Record<string, string>>
+    notice: string | null
+    canLoadMore: boolean
   }
 }
 
@@ -40,9 +46,11 @@ function reviewSummaryLine(review: ReviewResponse | undefined): string | null {
     : findings
 }
 
-function SavedContractCard({ record, onView, onRemove, preview, live }: {
+function SavedContractCard({ record, onView, onRemove, preview, live, deletion }: {
   preview: boolean
   live: boolean
+  /** Real deletion of a signed-in session's contract (undefined in the dev preview). */
+  deletion?: { busy: boolean; locked: boolean; error?: string; onDelete: () => void }
   record: SavedContractRecord
   onView: () => void
   onRemove: () => void
@@ -51,6 +59,13 @@ function SavedContractCard({ record, onView, onRemove, preview, live }: {
     if (!import.meta.env.DEV) return
     const confirmed = window.confirm(`Xóa “${record.fileName}” khỏi danh sách xem trước trên thiết bị này? Không có yêu cầu xóa nào được gửi đến máy chủ.`)
     if (confirmed) onRemove()
+  }
+
+  // aria-disabled (not `disabled`) keeps keyboard focus on the button while the request runs, like the review start button.
+  const deleteInert = deletion !== undefined && (deletion.busy || deletion.locked)
+  function requestDeletion() {
+    if (!deletion || deleteInert) return
+    if (window.confirm(deletionConfirmText(record.fileName))) deletion.onDelete()
   }
 
   const summary = reviewSummaryLine(record.review)
@@ -91,11 +106,19 @@ function SavedContractCard({ record, onView, onRemove, preview, live }: {
         </p>
       )}
 
-      {(canOpen || (import.meta.env.DEV && preview)) && (
+      {(canOpen || deletion || (import.meta.env.DEV && preview)) && (
         <div className="saved-contract-card__actions">
           {canOpen && (
             <button className="sn-button sn-button--secondary" type="button" onClick={onView}>
               {inProgress ? 'Xem tiến trình' : 'Xem kết quả'} <ArrowRight aria-hidden="true" />
+            </button>
+          )}
+          {deletion && (
+            <button
+              className="sn-button sn-button--secondary saved-contract-card__remove" type="button"
+              onClick={requestDeletion} aria-disabled={deleteInert || undefined} aria-busy={deletion.busy}
+            >
+              <Trash2 aria-hidden="true" /> {deletion.busy ? 'Đang gửi yêu cầu xóa…' : 'Xóa hợp đồng'}
             </button>
           )}
           {import.meta.env.DEV && preview && (
@@ -105,6 +128,7 @@ function SavedContractCard({ record, onView, onRemove, preview, live }: {
           )}
         </div>
       )}
+      {deletion?.error && <p className="saved-contract-card__error" role="alert">{deletion.error}</p>}
     </article>
   )
 }
@@ -170,6 +194,9 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate, pr
 
       {import.meta.env.DEV && preview && <p className="saved-contracts__dev-note">DEV PREVIEW · Hồ sơ và tóm tắt minh họa, chỉ lưu trong bộ nhớ phiên này.</p>}
 
+      {/* Always mounted (hidden while empty) so the outcome is announced when it arrives. */}
+      <p className="saved-contracts__notice" role="status">{live?.notice ?? ''}</p>
+
       <div className="saved-contracts__list">
         {/* Always mounted, so the count is announced when it arrives (a region inserted with its text often is not). */}
         <p className="sn-visually-hidden" role="status">{!live?.loading && !live?.error && records.length > 0 ? `Đã tải ${count} hồ sơ.` : ''}</p>
@@ -188,12 +215,17 @@ export default function SavedContractsScreen({ records, onRemove, onNavigate, pr
                     onRemove={() => onRemove(record.id)}
                     preview={preview}
                     live={live !== undefined}
+                    deletion={live && {
+                      busy: live.removing.has(record.id), locked: live.loadingMore, error: live.removeErrors[record.id],
+                      onDelete: () => live.onDelete(record.id),
+                    }}
                   />
                 </li>
               ))}
             </ul>
             {live?.hasMore && (
-              <button className="sn-button sn-button--secondary saved-contracts__more" type="button" onClick={live.onLoadMore} disabled={live.loadingMore} aria-busy={live.loadingMore}>
+              <button className="sn-button sn-button--secondary saved-contracts__more" type="button" onClick={() => { if (live.canLoadMore) live.onLoadMore() }}
+                aria-disabled={!live.canLoadMore || undefined} aria-busy={live.loadingMore}>
                 {live.loadingMore ? 'Đang tải…' : 'Tải thêm'}
               </button>
             )}
