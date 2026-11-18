@@ -48,7 +48,7 @@ Quyết định môi trường (thuần, test được) — **thứ tự đánh 
 
 | # | Điều kiện | Kết quả |
 |---|---|---|
-| 1 | `VITE_REQUIRE_APPROVED_NOTICE === 'true'` | cổng **bật** (ép bật ở mọi nơi, dùng để thử) |
+| 1 | `SAFENEST_REQUIRE_APPROVED_NOTICE === 'true'` | cổng **bật** (ép bật ở mọi nơi, dùng để thử) |
 | 2 | `VERCEL === '1'` và `VERCEL_ENV === 'preview'` hoặc `'development'` | cổng tắt |
 | 3 | `VERCEL === '1'` và `VERCEL_ENV` khác (gồm `'production'`, rỗng, không đặt, giá trị lạ) | cổng **bật** (fail-closed khi thiếu cấu hình) |
 | 4 | Không phải Vercel (`VERCEL` không phải `'1'`) | cổng tắt (local, CI) |
@@ -57,7 +57,7 @@ Cổng bật mà `isNoticeReleasable(DATA_NOTICE)` sai → `this.error(...)` tro
 
 ```mermaid
 flowchart TD
-    A[vite build] --> F{VITE_REQUIRE_APPROVED_NOTICE == 'true'}
+    A[vite build] --> F{SAFENEST_REQUIRE_APPROVED_NOTICE == 'true'}
     F -- có --> G[gate ON]
     F -- không --> V{VERCEL == '1'}
     V -- không --> OFF[gate OFF: local/CI]
@@ -72,16 +72,18 @@ flowchart TD
 
 Căn cứ giả định (**UNVERIFIED, phải kiểm bằng build log**): Vercel đặt biến hệ thống `VERCEL=1` và `VERCEL_ENV` (`production|preview|development`) trong bước build. Plan Task 3 xác minh bằng dòng log R7 trên một deployment Preview trước khi B4 được merge.
 
-Rủi ro còn lại: (a) nếu Vercel không đưa biến hệ thống vào bước build (ví dụ tùy chọn "Automatically expose System Environment Variables" bị tắt), cả `VERCEL` lẫn `VERCEL_ENV` vắng mặt → nhánh #4 tắt cổng. Phát hiện bằng Task 3 của plan: Preview phải log `off (vercel preview)`; nếu log `off (not vercel)` thì dừng và owner phải đặt thêm `VITE_REQUIRE_APPROVED_NOTICE=true` cho Production. (b) Nếu frontend chuyển khỏi Vercel, nhánh #4 tắt cổng. Giảm thiểu: comment trong `vite.config.ts` và tài liệu deploy ghi rõ; nền tảng mới phải đặt `VITE_REQUIRE_APPROVED_NOTICE=true` cho production.
+Rủi ro còn lại: (a) nếu Vercel không đưa biến hệ thống vào bước build (ví dụ tùy chọn "Automatically expose System Environment Variables" bị tắt), cả `VERCEL` lẫn `VERCEL_ENV` vắng mặt → nhánh #4 tắt cổng. Phát hiện bằng Task 3 của plan: Preview phải log `off (vercel preview)`; nếu log `off (not vercel)` thì dừng và owner phải đặt thêm `SAFENEST_REQUIRE_APPROVED_NOTICE=true` cho Production. (b) Nếu frontend chuyển khỏi Vercel, nhánh #4 tắt cổng. Giảm thiểu: comment trong `vite.config.ts` và tài liệu deploy ghi rõ; nền tảng mới phải đặt `SAFENEST_REQUIRE_APPROVED_NOTICE=true` cho production.
 
 ## 8. Phương án và quyết định
 | Phương án | Ưu | Nhược | Quyết định |
 |---|---|---|---|
-| A1. Cờ thủ công `VITE_REQUIRE_APPROVED_NOTICE` (bản 1) | Đơn giản | **Quên đặt = bypass im lặng** (vi phạm R4) | Thay bằng A2 |
+| A1. Cờ thủ công `SAFENEST_REQUIRE_APPROVED_NOTICE` (bản 1) | Đơn giản | **Quên đặt = bypass im lặng** (vi phạm R4) | Thay bằng A2 |
 | **A2. Tự bật theo `VERCEL`/`VERCEL_ENV`, thiếu cấu hình = bật** (trên) | Fail-closed mặc định; preview/dev/CI không bị ảnh hưởng | Dựa vào biến hệ thống Vercel (cần xác minh); merge sớm sẽ chặn deploy production | **Đề xuất** |
 | A3. Bật theo `mode === 'production'` của Vite | Không phụ thuộc Vercel | Chặn cả `npm run build` local và CI | Loại |
 | A4. Thêm biến "cho phép bỏ qua" | Deploy được khi chưa có nội dung | Chính là đường bypass; dễ để quên bật | **Loại**: thay bằng quy tắc thứ tự merge (§10) |
 | B. Cổng runtime (vô hiệu upload) | Không chặn deploy | Tắt tính năng chính trong bundle | Không |
+
+**Quyết định khi triển khai (2026-11-18):** cờ ép bật được đặt tên `SAFENEST_REQUIRE_APPROVED_NOTICE` (bản thiết kế trước ghi `VITE_REQUIRE_APPROVED_NOTICE`). Lý do: test bảo mật hiện có `frontend/tests/lib/security.test.ts` chỉ cho phép các biến `VITE_*` công khai đã khai báo xuất hiện trong `src/`; cờ này chỉ đọc lúc build qua `process.env` trong `vite.config.ts`, không phải biến phía client, nên không mang tiền tố `VITE_` (tránh bị hiểu nhầm hoặc vô tình lộ vào bundle) và không nới allow-list của test bảo mật.
 
 ## 9. Câu hỏi mở / cổng duyệt (owner)
 - Q1 **(blocker B4')**: Văn bản thông báo đã duyệt (paragraphs + nhãn xác nhận).
@@ -98,7 +100,7 @@ rồi một deployment Production phải build xanh. Trước thời điểm đ�
 ## 11. Tiêu chí chấp nhận
 1. Bảng §7: mỗi tổ hợp biến (gồm `VERCEL=1` + `VERCEL_ENV` không đặt / rỗng / `Production` viết hoa / `staging`) cho đúng bật/tắt — test đơn vị.
 2. Local `npm run build` (không biến) với notice `demo`: thành công; log `notice-gate: off (not vercel)`.
-3. `VITE_REQUIRE_APPROVED_NOTICE=true` + `demo`: build thất bại, thông điệp nêu `status=demo` và `policyUrl=missing`, không in paragraph.
+3. `SAFENEST_REQUIRE_APPROVED_NOTICE=true` + `demo`: build thất bại, thông điệp nêu `status=demo` và `policyUrl=missing`, không in paragraph.
 4. Mô phỏng `VERCEL=1` không có `VERCEL_ENV` + `demo`: build thất bại.
 5. Approved + URL HTTPS công khai: build thành công ở mọi tổ hợp.
 6. Vercel Preview thật: build log có `notice-gate: off (vercel preview)` (bằng chứng cho giả định §7).

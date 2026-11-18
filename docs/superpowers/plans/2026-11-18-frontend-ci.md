@@ -14,7 +14,7 @@
 - Batch **B0**. Branch `ci/frontend-dev-gate` from `dev`, own worktree. Push/Draft PR only when the owner authorizes (needed for Task 3).
 - No new dependency; lockfile unchanged (`npm ci` only); no secret; `permissions: contents: read`; trigger `pull_request` (never `pull_request_target`); no `paths` filter.
 - Node `22`; job name exactly `Frontend lint, typecheck, test, build`.
-- Do not set `VITE_REQUIRE_APPROVED_NOTICE` or `VERCEL_ENV` in CI (GAP-02).
+- Do not set `SAFENEST_REQUIRE_APPROVED_NOTICE` or `VERCEL_ENV` in CI (GAP-02).
 - No `continue-on-error`, `|| true`, skipped tests or relaxed lint rules to make CI green.
 
 ## Execution & Review Protocol (subagent-driven)

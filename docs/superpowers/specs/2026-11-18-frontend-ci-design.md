@@ -22,7 +22,7 @@ Browser checks (`tests/browser/*.check.js` cần `playwright-cli` và dev server
 | Lọc `paths` | (a) giữ — job không chạy khi PR không đụng frontend, required check bị treo "Expected"; (b) bỏ | **(b)**: workflow nhanh; required check luôn có kết quả |
 | Node | 20 / 22 / 24 | **22** (LTS, ≥ 22.6). Máy dev hiện là 24.15.0 — chấp nhận lệch, test không dùng API riêng của 24 (chưa kiểm chứng; CI sẽ chứng minh) |
 | Script test | lệnh dài trong YAML / script `test` | **script `test`** trong `package.json`: một lệnh cho người và CI |
-| Biến build | không đặt / đặt giá trị giả công khai | Đặt `VITE_ENABLE_FRONTEND_PREVIEW=false`; **không** đặt `VITE_REQUIRE_APPROVED_NOTICE` (GAP-02) |
+| Biến build | không đặt / đặt giá trị giả công khai | Đặt `VITE_ENABLE_FRONTEND_PREVIEW=false`; **không** đặt `SAFENEST_REQUIRE_APPROVED_NOTICE` (GAP-02) |
 | Backend CI | giữ nguyên / thêm `push: dev` | Ngoài phạm vi; ghi chú cho owner |
 
 ## 5. Baseline hợp lệ (điều kiện tiên quyết)
