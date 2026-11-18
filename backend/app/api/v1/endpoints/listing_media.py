@@ -3,7 +3,12 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query, Request, Response
 
-from app.api.file_responses import FILE_BODY, FILE_CONTENT_RESPONSES, document_response
+from app.api.file_responses import (
+    FILE_BODY,
+    FILE_CONTENT_RESPONSES,
+    IMAGE_CONTENT_RESPONSES,
+    document_response,
+)
 from app.api.private_files import (
     complete_private_upload,
     require_listing_media_enabled,
@@ -101,7 +106,7 @@ def public_image(listing_id: UUID, image_id: UUID, service: Service):
 @router.get(
     "/admin/listing-versions/{version_id}/images/{image_id}/content",
     response_class=Response,
-    responses=FILE_CONTENT_RESPONSES,
+    responses=IMAGE_CONTENT_RESPONSES,
 )
 def admin_version_image(
     version_id: UUID,
