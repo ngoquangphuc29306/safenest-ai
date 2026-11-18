@@ -11,6 +11,7 @@ export type Screen =
   | 'home' | 'search' | 'search-results' | 'room-detail'
   | 'safe-room' | 'ai-review' | 'contracts' | 'account'
   | 'landlord-home' | 'landlord-rooms' | 'landlord-create-listing'
+  | 'admin-moderation'
 
 export type ResolvedScreen = Screen | 'session-loading' | 'account-error'
 export type ShellRole = 'tenant' | 'landlord'
@@ -27,6 +28,7 @@ export const screenPaths: Record<string, Screen> = {
   '/landlord': 'landlord-home',
   '/landlord/rooms': 'landlord-rooms',
   '/landlord/create-listing': 'landlord-create-listing',
+  '/admin/moderation': 'admin-moderation',
 }
 export const pathByScreen = Object.fromEntries(Object.entries(screenPaths).map(([path, screen]) => [screen, path])) as Partial<Record<Screen, string>>
 
@@ -74,6 +76,9 @@ export function landingFor(roles: readonly AppRole[], preferred: ShellRole | nul
   return activeRoleOf(roles, preferred) === 'landlord' ? 'landlord-home' : 'safe-room'
 }
 
+/** An admin account with no tenant/landlord role has no other shell, so it always lands on moderation. */
+export const isAdminOnly = (roles: readonly AppRole[]) => roles.includes('admin') && !roles.includes('tenant') && !roles.includes('landlord')
+
 export interface Resolved {
   screen: ResolvedScreen
   /** The URL path that matches `screen`; null when the URL must be left alone. */
@@ -100,7 +105,7 @@ export function resolveScreen(input: GuardInput): Resolved {
     // Signed out or not configured. Production never shows a signed-in screen; the development preview may, and only then.
     if (requested === 'reset-password') return withPath('login')
     if (PUBLIC_AUTH.has(requested)) return withPath(requested)
-    return withPath(previewEnabled ? requested : 'onboarding')
+    return withPath(previewEnabled && requested !== 'admin-moderation' ? requested : 'onboarding') // no fixture admin screen
   }
 
   // Signed in. The preview is off for real sessions, so fixture screens are unreachable.
@@ -108,7 +113,9 @@ export function resolveScreen(input: GuardInput): Resolved {
   if (account.status === 'error') return withPath('account-error')
 
   const roles = account.roles
+  if (isAdminOnly(roles)) return withPath('admin-moderation')
   const active = activeRoleOf(roles, input.preferredRole)
+  if (requested === 'admin-moderation') return withPath(roles.includes('admin') ? 'admin-moderation' : active === null ? 'role-selection' : landingFor(roles, input.preferredRole))
   if (active === null) return withPath('role-selection') // an account without tenant/landlord role must choose one first
 
   const landing = landingFor(roles, input.preferredRole)
