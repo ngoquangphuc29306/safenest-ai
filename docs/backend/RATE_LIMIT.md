@@ -171,3 +171,11 @@ Khóa quota dùng chung capacity RATE_LIMIT_MAX_KEYS với các cửa sổ hiệ
 pending hoặc success chưa hết hạn để lấy chỗ; capacity/admission lỗi trả 503 fail closed.
 Không log token, email, phone hoặc nội dung hợp đồng. **Chỉ một process**; restart/reload
 mất bộ đếm, nhiều worker/instance không chia sẻ quota. Shared store cần thiết kế/duyệt riêng.
+
+## Admin: tải ảnh version chờ duyệt — chưa có limiter (đã biết)
+
+`GET /admin/listing-versions/{version_id}/images/{image_id}/content` (GAP-04, 2026-11-18) **không** nằm trong
+`PreAuthRateLimitMiddleware` và không có quota riêng. Route chỉ cho tài khoản `admin` (FastAPI `require_admin` +
+SQL `require_app_role`), bị chặn bởi cờ listing media, và mỗi request tải tối đa 5 MiB. Chấp nhận cho MVP vì admin
+là người được tin cậy; nếu cấp quyền admin rộng hơn hoặc cần chống lạm dụng token admin bị lộ, nhóm cần chốt policy
+riêng như với review. Không áp ngưỡng upload cho route này.

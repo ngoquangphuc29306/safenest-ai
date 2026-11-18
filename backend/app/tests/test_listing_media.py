@@ -16,7 +16,7 @@ from app.core.private_file_config import PrivateFileSettings
 from app.main import app
 from app.services.listing_media import ListingMediaService
 from app.services.private_files import PrivateFileUploader
-from app.tests.test_accounts_listings import AUTH, NOW, OWNER
+from app.tests.test_accounts_listings import ADMIN, AUTH, NOW, OWNER
 from app.tests.test_verifications import FakeStorage, api, png  # noqa: F401 -- reused isolated HTTP fixture
 
 LISTING = UUID("67000000-0000-4000-8000-000000000001")
@@ -228,3 +228,112 @@ def test_archive_system_failure_is_safe_envelope(media):
     response = client.delete(f"/api/v1/landlord/listings/{LISTING}", headers=AUTH)
     assert response.status_code == 500 and "private-object-path" not in response.text
     assert response.json()["error"]["code"] == "INTERNAL_ERROR"
+
+
+VERSION = UUID("67000000-0000-4000-8000-000000000003")
+ADMIN_AUTH = {"Authorization": "Bearer demo-admin"}
+ADMIN_URL = f"/api/v1/admin/listing-versions/{VERSION}/images/{PUBLIC_IMAGE}/content"
+
+
+class AdminImageRepository:
+    def __init__(self, **overrides):
+        self.calls = []
+        self.error = None
+        self.row = {
+            "file_id": str(PUBLIC_IMAGE),
+            "owner_id": OWNER,
+            "resource_id": str(LISTING),
+            "original_filename": "image.png",
+            "detected_content_type": "image/png",
+            "size_bytes": len(png()),
+            "upload_status": "ready",
+            "created_at": NOW,
+            "storage_path": f"{OWNER}/{LISTING}/{PUBLIC_IMAGE}/source.png",
+        } | overrides
+
+    def command(self, name, actor, **p):
+        self.calls.append((name, actor, p))
+        if self.error:
+            raise self.error
+        return self.row
+
+
+@pytest.fixture
+def admin_media(media):
+    client, _, storage, _ = media
+    repo = AdminImageRepository()
+    app.dependency_overrides[get_media_service] = lambda: ListingMediaService(repo, storage)
+    storage.objects[repo.row["storage_path"]] = png()
+    return client, storage, repo
+
+
+def test_admin_reads_submitted_version_image_bytes(admin_media):
+    client, storage, repo = admin_media
+    response = client.get(ADMIN_URL, headers=ADMIN_AUTH)
+    assert response.status_code == 200 and response.content == png()
+    assert response.headers["content-type"] == "image/png"
+    assert response.headers["cache-control"] == "no-store"
+    assert response.headers["x-content-type-options"] == "nosniff"
+    assert repo.calls == [
+        (
+            "get_admin_listing_version_image",
+            UUID(ADMIN),
+            {"p_version_id": str(VERSION), "p_image_id": str(PUBLIC_IMAGE)},
+        )
+    ]
+
+
+@pytest.mark.parametrize("headers", [AUTH, {"Authorization": "Bearer demo-other"}])
+def test_non_admin_cannot_read_admin_image_and_nothing_is_called(admin_media, headers):
+    client, storage, repo = admin_media
+    assert client.get(ADMIN_URL, headers=headers).status_code == 403
+    assert client.get(ADMIN_URL).status_code == 401
+    assert not repo.calls and not storage.calls
+
+
+def test_admin_image_not_found_maps_to_404(admin_media):
+    client, storage, repo = admin_media
+    repo.error = ApiError(404, "RESOURCE_NOT_ACCESSIBLE", "Unavailable.")
+    response = client.get(ADMIN_URL, headers=ADMIN_AUTH)
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "RESOURCE_NOT_ACCESSIBLE"
+    assert not storage.calls
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"storage_path": "another-owner/private.png"},
+        {"detected_content_type": "application/pdf"},
+        {"size_bytes": 5242881},
+        {"upload_status": "pending"},
+    ],
+)
+def test_admin_image_bad_projection_never_downloaded(admin_media, bad):
+    client, storage, repo = admin_media
+    repo.row.update(bad)
+    response = client.get(ADMIN_URL, headers=ADMIN_AUTH)
+    assert response.status_code == 500 and not storage.calls
+    assert "another-owner" not in response.text
+
+
+def test_admin_image_flag_off_and_bad_ids(admin_media):
+    client, storage, repo = admin_media
+    assert (
+        client.get(
+            f"/api/v1/admin/listing-versions/abc/images/{PUBLIC_IMAGE}/content",
+            headers=ADMIN_AUTH,
+        ).status_code
+        == 422
+    )
+    assert (
+        client.get(
+            f"/api/v1/admin/listing-versions/{VERSION}/images/abc/content", headers=ADMIN_AUTH
+        ).status_code
+        == 422
+    )
+    app.state.listing_media_settings = PrivateFileSettings()
+    response = client.get(ADMIN_URL, headers=ADMIN_AUTH)
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "FEATURE_NOT_ENABLED"
+    assert not repo.calls and not storage.calls

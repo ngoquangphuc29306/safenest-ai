@@ -99,17 +99,34 @@ class ListingMediaService:
                     "get_public_room_image", listing_id, p_image_id=str(image_id)
                 )
             row = StoredFile.model_validate(raw)
-            ext = {"image/jpeg": "jpg", "image/png": "png"}.get(row.detected_content_type)
-            if (
-                ext is None
-                or row.resource_id != listing_id
-                or row.upload_status != "ready"
-                or row.size_bytes > 5242880
-                or (actor and (row.owner_id != actor or row.file_id != image_id))
-                or row.storage_path != f"{row.owner_id}/{listing_id}/{row.file_id}/source.{ext}"
+            if row.resource_id != listing_id or (
+                actor and (row.owner_id != actor or row.file_id != image_id)
             ):
                 raise ValueError("Unexpected image identity")
-            self.storage.ensure_private()
-            return row, self.storage.download(row.storage_path, row.size_bytes)
+            return self._download_checked(row)
 
         return operation(execute)
+
+    def admin_content(self, actor: UUID, version_id: UUID, image_id: UUID):
+        def execute():
+            raw = self.repository.command(
+                "get_admin_listing_version_image",
+                actor,
+                p_version_id=str(version_id),
+                p_image_id=str(image_id),
+            )
+            return self._download_checked(StoredFile.model_validate(raw))
+
+        return operation(execute)
+
+    def _download_checked(self, row: StoredFile):
+        ext = {"image/jpeg": "jpg", "image/png": "png"}.get(row.detected_content_type)
+        if (
+            ext is None
+            or row.upload_status != "ready"
+            or row.size_bytes > 5242880
+            or row.storage_path != f"{row.owner_id}/{row.resource_id}/{row.file_id}/source.{ext}"
+        ):
+            raise ValueError("Unexpected image identity")
+        self.storage.ensure_private()
+        return row, self.storage.download(row.storage_path, row.size_bytes)
