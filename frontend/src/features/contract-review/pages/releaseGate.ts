@@ -7,7 +7,7 @@ export type GateReason = 'forced' | 'vercel preview' | 'vercel development' | 'v
 // Fail closed on Vercel: only an explicit preview/development environment skips the gate; a missing or unrecognised VERCEL_ENV keeps it ON.
 export function noticeGateMode(env: GateEnv): { on: boolean; reason: GateReason } {
   if (env.SAFENEST_REQUIRE_APPROVED_NOTICE === 'true') return { on: true, reason: 'forced' }
-  if (env.VERCEL !== '1') return { on: false, reason: 'not vercel' }
+  if (!env.VERCEL) return { on: false, reason: 'not vercel' }
   switch (env.VERCEL_ENV) {
     case 'preview': return { on: false, reason: 'vercel preview' }
     case 'development': return { on: false, reason: 'vercel development' }

@@ -49,9 +49,11 @@ Quyết định môi trường (thuần, test được) — **thứ tự đánh 
 | # | Điều kiện | Kết quả |
 |---|---|---|
 | 1 | `SAFENEST_REQUIRE_APPROVED_NOTICE === 'true'` | cổng **bật** (ép bật ở mọi nơi, dùng để thử) |
-| 2 | `VERCEL === '1'` và `VERCEL_ENV === 'preview'` hoặc `'development'` | cổng tắt |
-| 3 | `VERCEL === '1'` và `VERCEL_ENV` khác (gồm `'production'`, rỗng, không đặt, giá trị lạ) | cổng **bật** (fail-closed khi thiếu cấu hình) |
-| 4 | Không phải Vercel (`VERCEL` không phải `'1'`) | cổng tắt (local, CI) |
+| 2 | `VERCEL` khác rỗng và `VERCEL_ENV === 'preview'` hoặc `'development'` | cổng tắt |
+| 3 | `VERCEL` khác rỗng và `VERCEL_ENV` khác (gồm `'production'`, rỗng, không đặt, giá trị lạ) | cổng **bật** (fail-closed khi thiếu cấu hình) |
+| 4 | Không phải Vercel (`VERCEL` không đặt hoặc rỗng) | cổng tắt (local, CI) |
+
+Rà soát bảo mật B4 (2026-11-18): bản đầu chỉ coi `VERCEL === '1'` là Vercel, nên một giá trị khác (ví dụ `'true'`) sẽ tắt cổng; đã đổi sang "khác rỗng" để fail-closed. Khuyến nghị thêm của review: khi merge B4' + B4, owner **đặt luôn** `SAFENEST_REQUIRE_APPROVED_NOTICE=true` cho Production (cờ chỉ siết, không nới) thay vì chỉ đặt khi log Preview cho thấy biến hệ thống vắng mặt. Ngoài phạm vi: người có quyền sửa env project Vercel hoặc sửa `vercel.json`/`vite.config.ts` (đó là quyền quản trị/ghi repo, được bảo vệ bởi review + branch protection).
 
 Cổng bật mà `isNoticeReleasable(DATA_NOTICE)` sai → `this.error(...)` trong plugin Vite ở `buildStart` (`apply: 'build'`) → Vercel không có artefact, giữ bản production trước.
 

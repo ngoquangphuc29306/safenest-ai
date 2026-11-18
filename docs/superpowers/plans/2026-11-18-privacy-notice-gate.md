@@ -12,7 +12,7 @@
 
 ## Global Constraints
 - G-PRIV stays **BLOCKED**. Never set `status: 'approved'` or a `policyUrl` without owner-supplied, approved text and URL (`dataNotice.ts:1-2,6`).
-- Gate rules exactly as design §7 table (order matters). Only the exact string `'true'` forces the gate; only exact `'preview'` / `'development'` turn it off on Vercel.
+- Gate rules exactly as design §7 table (order matters). Only the exact string `'true'` forces the gate; any non-empty `VERCEL` means "on Vercel" (security review B4); only exact `'preview'` / `'development'` turn it off on Vercel.
 - No bypass/override variable (design §8 A4).
 - Log line format: `notice-gate: <on|off> (<reason>)[ pass|fail]`, reasons `forced`, `vercel preview`, `vercel development`, `vercel production`, `vercel env missing`, `vercel env unknown`, `not vercel`. Never print notice paragraphs.
 - Failure message: `Data-processing notice is not releasable: status=<status>, policyUrl=<missing|invalid|ok>[, paragraphs=empty]` (`ok` = a valid public HTTPS URL on a notice that is still not releasable for another reason; implementation decision 2026-11-18).

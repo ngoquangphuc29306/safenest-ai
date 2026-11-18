@@ -20,7 +20,10 @@ test('noticeGateMode follows the ordered rules', () => {
     ['env staging', { VERCEL: '1', VERCEL_ENV: 'staging' }, true, 'vercel env unknown'],
     ['not vercel', {}, false, 'not vercel'],
     ['VERCEL_ENV without VERCEL=1', { VERCEL_ENV: 'production' }, false, 'not vercel'],
-    ['VERCEL=true is not vercel', { VERCEL: 'true', VERCEL_ENV: 'production' }, false, 'not vercel'],
+    ['VERCEL=true + preview', { VERCEL: 'true', VERCEL_ENV: 'preview' }, false, 'vercel preview'],
+    ['VERCEL=true + production', { VERCEL: 'true', VERCEL_ENV: 'production' }, true, 'vercel production'],
+    ['VERCEL=true, env missing', { VERCEL: 'true' }, true, 'vercel env missing'],
+    ['VERCEL empty is not vercel', { VERCEL: '', VERCEL_ENV: 'production' }, false, 'not vercel'],
   ]
   for (const [name, env, on, reason] of rows) assert.deepEqual(noticeGateMode(env), { on, reason }, name)
 })
