@@ -24,6 +24,9 @@ export default function AdminModerationScreen({ onSignOut, onBackToApp }: Props)
   const [queue, setQueue] = useState<Queue>({ status: 'loading' })
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
+  // Latest selection for async callbacks: a moderation answer may arrive after the admin opened another version.
+  const selectedRef = useRef<string | null>(null)
+  useEffect(() => { selectedRef.current = selectedId }, [selectedId])
   const [signingOut, setSigningOut] = useState(false)
 
   const [attempt, setAttempt] = useState(0)
@@ -77,13 +80,14 @@ export default function AdminModerationScreen({ onSignOut, onBackToApp }: Props)
     // (the next "Tải thêm" starts from the number of items shown, which is right again) instead of merging a possibly shifted page.
     moreController.current?.abort()
     setQueue((current) => (current.status === 'ready' ? { ...current, items: current.items.filter((item) => item.id !== versionId), loadingMore: false } : current))
+    if (selectedRef.current !== versionId) return
     setSelectedId(null)
     setNotice('')
   }
 
-  function handledByAnother(message: string) {
-    setSelectedId(null)
-    setNotice(message)
+  function handledByAnother(versionId: string, message: string) {
+    // Always reload; the message and the close only apply while that version is still the one on screen.
+    if (selectedRef.current === versionId) { setSelectedId(null); setNotice(message) }
     reloadQueue()
   }
 
@@ -127,7 +131,7 @@ export default function AdminModerationScreen({ onSignOut, onBackToApp }: Props)
 
 type Images = Record<string, string | 'error'>
 
-function ModerationDetail({ versionId, onBack, onDone, onConflict }: { versionId: string; onBack: () => void; onDone: (versionId: string) => void; onConflict: (message: string) => void }) {
+function ModerationDetail({ versionId, onBack, onDone, onConflict }: { versionId: string; onBack: () => void; onDone: (versionId: string) => void; onConflict: (versionId: string, message: string) => void }) {
   const [state, setState] = useState<{ status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; version: ManagedVersion }>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
   const [imageState, setImageState] = useState<{ owner: string; map: Images }>({ owner: '', map: {} })
@@ -180,7 +184,7 @@ function ModerationDetail({ versionId, onBack, onDone, onConflict }: { versionId
       onDone(versionId)
     } catch (failure) {
       // A 409 still reloads the queue after the detail was left; nothing else touches the unmounted detail.
-      if (isApiError(failure) && failure.status === 409) { onConflict(moderationErrorText(failure)); return }
+      if (isApiError(failure) && failure.status === 409) { onConflict(versionId, moderationErrorText(failure)); return }
       if (!mounted.current) return
       setBusy(false)
       setError(moderationErrorText(failure))

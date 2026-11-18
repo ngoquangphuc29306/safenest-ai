@@ -38,7 +38,7 @@ async page => {
     2: makeVersion(2), 3: makeVersion(3), 4: makeVersion(4),
   }
   const queueItem = (n) => ({ id: vid(n), listing_id: lid(n), version_number: 1, status: 'pending_review', title: `Tin chờ duyệt số ${n}`, submitted_at: `2026-11-0${n}T03:00:00Z` })
-  const fake = { roles: ['admin'], queue: [1, 2, 3], pageSize: 20, moreDelay: 0, moderate: [], calls: [], bodies: [], imageCalls: 0 }
+  const fake = { roles: ['admin'], queue: [1, 2, 3], pageSize: 20, moreDelay: 0, moderateDelay: 0, moderate: [], calls: [], bodies: [], imageCalls: 0 }
   const count = (prefix) => fake.calls.filter((call) => call.startsWith(prefix)).length
   const respond = (route, status, body) => route.fulfill({ status, headers: cors, contentType: 'application/json', body: JSON.stringify(body) }).catch(() => {})
   const fail = (route, status, code) => respond(route, status, { error: { code, message: 'SECRET server text', request_id: 'r' } })
@@ -88,6 +88,7 @@ async page => {
       if (segs[1] === 'moderation' && method === 'POST') {
         fake.bodies.push(JSON.parse(req.postData() ?? '{}'))
         const answer = fake.moderate.shift() ?? 204
+        if (fake.moderateDelay) await new Promise((resolve) => setTimeout(resolve, fake.moderateDelay))
         if (answer === 409) { fake.queue = fake.queue.filter((x) => x !== n); return fail(route, 409, 'CONFLICT') }
         if (answer === 403) return fail(route, 403, 'FORBIDDEN')
         fake.queue = fake.queue.filter((x) => x !== n)
@@ -110,7 +111,7 @@ async page => {
   const submit = (name) => page.getByRole('button', { name, exact: true })
   const disabled = async (name) => (await submit(name).getAttribute('aria-disabled')) === 'true'
   const reason = () => page.getByLabel(/^Lý do/)
-  const reset = (roles, queue = [1, 2, 3]) => { fake.roles = roles; fake.queue = queue; fake.pageSize = 20; fake.moreDelay = 0; fake.moderate = []; fake.calls = []; fake.bodies = []; dialogs.length = 0; dialogAnswer = true }
+  const reset = (roles, queue = [1, 2, 3]) => { fake.roles = roles; fake.queue = queue; fake.pageSize = 20; fake.moreDelay = 0; fake.moderateDelay = 0; fake.moderate = []; fake.calls = []; fake.bodies = []; dialogs.length = 0; dialogAnswer = true }
   const openDetail = async (n) => { await row(n).click(); await page.getByRole('heading', { name: `Tin chờ duyệt số ${n}`, level: 2 }).waitFor({ timeout: 8000 }) }
   const backToQueue = () => page.getByRole('button', { name: 'Quay lại hàng chờ' }).click()
   const queueCalls = () => fake.calls.filter((call) => call === 'GET /api/v1/admin/listing-versions').length
@@ -288,6 +289,31 @@ async page => {
   await row(3).waitFor({ timeout: 8000 })
   const finalRows = await page.locator('.admin-queue button').allInnerTexts()
   expect(finalRows.length === 2 && finalRows[0].includes('số 2') && finalRows[1].includes('số 3'), `rows after the late page: ${JSON.stringify(finalRows)}`)
+
+  // 14. A moderation answered after the admin left that version and opened another must not close or disturb the other detail.
+  for (const [label, answer] of [['late 204', 204], ['late 409', 409]]) {
+    at = label
+    reset(['admin'])
+    await signIn()
+    await page.goto(`${LIVE}/admin/moderation`)
+    await row(2).waitFor({ timeout: 8000 })
+    fake.moderate = [answer]; fake.moderateDelay = 1200
+    await openDetail(1)
+    await submit('Duyệt').click()
+    await backToQueue()
+    await openDetail(2)
+    const before = queueCalls()
+    await page.waitForTimeout(2000) // the delayed answer for version 1 has now arrived
+    for (let i = 0; answer === 409 && queueCalls() === before && i < 50; i += 1) await page.waitForTimeout(100)
+    await page.waitForTimeout(300)
+    fake.moderateDelay = 0
+    expect(await page.getByRole('heading', { name: 'Tin chờ duyệt số 2', level: 2 }).count() === 1, `${label}: the other detail was closed`)
+    expect(await page.getByText('Tin này đã được xử lý bởi người khác.').count() === 0, `${label}: a stale notice appeared over the other detail`)
+    await backToQueue()
+    await row(2).waitFor({ timeout: 8000 })
+    expect(await row(1).count() === 0, `${label}: version 1 is still in the queue`)
+    if (answer === 409) expect(queueCalls() > before, `${label}: queue was not reloaded`)
+  }
 
   const allowed = new Set([new URL(LIVE).host, 'sbmock.localhost:54321', 'apimock.localhost:8000'])
   expect([...hosts].every((host) => allowed.has(host)), `unexpected hosts ${[...hosts]}`)
