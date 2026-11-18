@@ -31,7 +31,7 @@ export default function CreateListingScreen({ activeDestination, onNavigate, lis
   const { form, errors, mode, version, listing, queue, previews } = editor
   const fileInput = useRef<HTMLInputElement>(null)
   const readOnly = mode === 'pending'
-  const working = editor.busy !== null
+  const working = editor.busy !== null || editor.visibilityBusy
   const visibility = !preview && editor.visibilityInput ? visibilityControl(editor.visibilityInput) : null
   const canAddPhotos = !readOnly && !editor.mediaDisabled && queue.length < MAX_IMAGES
 
@@ -82,7 +82,7 @@ export default function CreateListingScreen({ activeDestination, onNavigate, lis
                 <p>{visibility.hint}</p>
                 {visibility.action !== null && (
                   // aria-disabled (not disabled) keeps keyboard focus on the control while the request runs.
-                  <button className="sn-button sn-button--secondary" type="button" aria-disabled={editor.visibilityBusy} onClick={() => { if (!editor.visibilityBusy) void editor.setVisibility(visibility.action === 'show') }}>{visibility.buttonLabel}</button>
+                  <button className="sn-button sn-button--secondary" type="button" aria-disabled={editor.visibilityBusy || editor.busy !== null} onClick={() => { if (!editor.visibilityBusy && editor.busy === null) void editor.setVisibility(visibility.action === 'show') }}>{visibility.buttonLabel}</button>
                 )}
               </>}
               {mode === 'pending' && <p>Tin đang chờ duyệt nên chưa thể chỉnh sửa.</p>}

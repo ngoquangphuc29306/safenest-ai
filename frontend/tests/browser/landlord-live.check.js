@@ -28,7 +28,7 @@ async page => {
   const fake = {
     roles: ['landlord'], listings: new Map(), media: new Map(), calls: [], contentAuth: [], uploadsByName: {}, flakyOnce: new Set(),
     mediaMode: 'on', listMode: 'ok', inflightUploads: 0, concurrencyViolations: 0, postBodies: [], patchBodies: [], conflictOnPatch: false,
-    visibilityDelay: 0, archived: new Set(),
+    visibilityDelay: 0, versionDelay: 120, archived: new Set(),
   }
   const count = (prefix) => fake.calls.filter((call) => call.startsWith(prefix)).length
   const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==', 'base64')
@@ -124,7 +124,7 @@ async page => {
       return respond(route, 200, managed(listing))
     }
     if (segs[1] === 'versions') {
-      await wait(120)
+      await wait(fake.versionDelay)
       if (segs.length === 2 && method === 'POST') {
         const body = JSON.parse(req.postData() ?? '{}')
         fake.postBodies.push(body)
@@ -468,6 +468,61 @@ async page => {
   await showBtn().waitFor({ timeout: 5000 })
   expect(visCalls() - dtBefore === 1, `double-tap: ${visCalls() - dtBefore} requests`)
   fake.visibilityDelay = 0
+
+  // visibility vs save/submit (P2-01): one mutating request at a time, so a late response can never overwrite a newer server state.
+  const mutating = () => fake.calls.filter((c) => /^(POST|PATCH) .*\/(show|hide|versions(\/[^/]+(\/submit)?)?)$/.test(c)).length
+  const saveBtn = () => page.getByRole('button', { name: /^(Lưu nháp|Đang lưu…)$/ })
+  const submitBtn = () => page.getByRole('button', { name: /^(Gửi duyệt|Đang gửi…)$/ })
+  const clickState = (label) => page.evaluate((text) => [...document.querySelectorAll('.landlord-create__state button')].find((b) => b.textContent === text).click(), label)
+  // (a) hide first (slow): Save / Gửi duyệt are disabled and nothing else is sent; the final state is the server's.
+  const va = live('Tin ẩn rồi lưu')
+  va.versions.push({ ...va.versions[0], id: uuid(), version_number: 2, status: 'draft' })
+  await openEditor(va)
+  fake.visibilityDelay = 800
+  const vaBefore = mutating()
+  await clickState('Ẩn tin')
+  await page.waitForFunction(() => [...document.querySelectorAll('.landlord-create__state button')].some((b) => b.getAttribute('aria-disabled') === 'true'))
+  expect(await saveBtn().isDisabled() && await submitBtn().isDisabled(), 'visibility-first: Save/Gửi duyệt are not disabled while hiding')
+  await page.evaluate(() => { for (const b of document.querySelectorAll('.landlord-create__form button')) if (/^(Lưu nháp|Gửi duyệt)$/.test(b.textContent)) b.click() })
+  await showBtn().waitFor({ timeout: 5000 })
+  fake.visibilityDelay = 0
+  expect(mutating() - vaBefore === 1, `visibility-first: ${mutating() - vaBefore} mutating requests`)
+  expect((await stateText()).includes('Đang ẩn') && va.visibility === 'hidden' && va.versions[1].status === 'draft' && (await stateText()).includes('Nháp'), `visibility-first: final state ${await stateText()}`)
+  expect(await saveBtn().isEnabled() && await submitBtn().isEnabled(), 'visibility-first: Save/Gửi duyệt are not re-enabled after hiding finished')
+  // (b) submit first (slow): the visibility control sends nothing; the final state is the submit result; visibility works afterwards.
+  const vb = live('Tin gửi rồi ẩn')
+  vb.versions.push({ ...vb.versions[0], id: uuid(), version_number: 2, status: 'draft' })
+  await openEditor(vb)
+  fake.versionDelay = 800
+  const vbBefore = visCalls()
+  await page.getByRole('checkbox', { name: /xác nhận thông tin/ }).check()
+  await submitBtn().click()
+  await page.getByRole('button', { name: 'Đang gửi…' }).waitFor()
+  expect(await hideBtn().getAttribute('aria-disabled') === 'true', 'submit-first: hide control is not aria-disabled while submitting')
+  await clickState('Ẩn tin')
+  await page.getByText('Đã gửi tin để chờ duyệt').waitFor({ timeout: 5000 })
+  fake.versionDelay = 120
+  expect(visCalls() === vbBefore, 'submit-first: a show/hide request was sent while submitting')
+  expect(vb.versions[1].status === 'pending_review' && vb.visibility === 'visible' && (await stateText()).includes('Chờ duyệt') && !(await stateText()).includes('Đang ẩn'), `submit-first: final state ${await stateText()}`)
+  await hideBtn().click()
+  await showBtn().waitFor()
+  expect(vb.visibility === 'hidden' && vb.versions[1].status === 'pending_review' && (await stateText()).includes('Chờ duyệt') && (await stateText()).includes('Đang ẩn'), `submit-first: visibility afterwards ${await stateText()}`)
+  // (b2) save first (slow) on an approved listing: the save result stands; visibility works afterwards.
+  const vc = live('Tin lưu rồi ẩn')
+  await openEditor(vc)
+  await page.getByLabel(/Tên tin đăng/).fill('Tin lưu rồi ẩn - bản sửa dài đủ chữ')
+  fake.versionDelay = 800
+  const vcBefore = visCalls()
+  await saveBtn().click()
+  await page.getByRole('button', { name: 'Đang lưu…' }).waitFor()
+  await clickState('Ẩn tin')
+  await page.getByText('Đã tạo phiên bản nháp mới.').waitFor({ timeout: 5000 })
+  fake.versionDelay = 120
+  expect(visCalls() === vcBefore, 'save-first: a show/hide request was sent while saving')
+  expect(vc.versions.length === 2 && (await stateText()).includes('Nháp') && (await stateText()).includes('Người thuê đang thấy'), `save-first: final state ${await stateText()}`)
+  await hideBtn().click()
+  await showBtn().waitFor()
+  expect(vc.visibility === 'hidden' && vc.versions.length === 2 && (await stateText()).includes('Nháp') && (await stateText()).includes('Đang ẩn'), `save-first: visibility afterwards ${await stateText()}`)
 
   // keyboard (Shift+Tab from the first field reaches the control; Enter activates) and 375px layout.
   const kb = live('Tin bàn phím')
